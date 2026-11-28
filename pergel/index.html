@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261128-2048">
+<meta name="surum" content="20261128-2052">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261128-2048" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261128-2048" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261128-2048">
-<link rel="manifest" href="manifest.webmanifest?v=20261128-2048">
+<link rel="icon" href="ikon.svg?v=20261128-2052" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261128-2052" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261128-2052">
+<link rel="manifest" href="manifest.webmanifest?v=20261128-2052">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -441,7 +441,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261128-2048"></script>
+<script async src="../sayac.js?v=20261128-2052"></script>
 </head>
 <body>
 <div id="app">
@@ -7749,7 +7749,8 @@ function loadDoc(d,keepUndo){
   uiLayers();uiProps();uiStatus();uiHist();uiName();zoomFit(false);dirty();
   if(doc.bld)insFix(0);
 }
-function insFix(n){if(!doc.bld)return;if(!OK){if(n<40)setTimeout(()=>insFix(n+1),500);return;}if(doc.entities.some(e=>e.st&&((e.st.k==='kiris'||e.st.k==='perde')&&e.t==='box'||e.st.k==='doseme'&&e.t==='extrude'))){strRefresh(null);toast(TRE('Taşıyıcı birleşimleri yenilendi (kiriş kolon yüzünde, döşeme kiriş/kolon yüzünde)','Member joints rebuilt'),5000);}}
+function insFix(n){if(!doc.bld)return;if(!n){const O={kolon:'#8d99ae',kiris:'#a3b1c6',perde:'#7b8798',doseme:'#c9d1dc',temel:'#9c8f80',duvar:'#b5654a',merdiven:'#9aa3ad'},N={kolon:['Kolonlar','Columns'],kiris:['Kirişler','Beams'],perde:['Perdeler','Walls'],doseme:['Döşemeler','Slabs'],temel:['Temeller','Foundations'],duvar:['Duvarlar','Walls'],merdiven:['Merdivenler','Stairs']};let c=0;
+    for(const l of doc.layers||[])for(const k in O)if(N[k].includes(l.name)&&String(l.color).toLowerCase()===O[k]){l.color=insCol(k);c++;}if(c){uiLayers&&uiLayers();rebuildAll();}}if(!OK){if(n<40)setTimeout(()=>insFix(n+1),500);return;}if(doc.entities.some(e=>e.st&&((e.st.k==='kiris'||e.st.k==='perde')&&e.t==='box'||e.st.k==='doseme'&&e.t==='extrude'))){strRefresh(null);toast(TRE('Taşıyıcı birleşimleri yenilendi (kiriş kolon yüzünde, döşeme kiriş/kolon yüzünde)','Member joints rebuilt'),5000);}}
 const baseName=()=>(doc.name||L('untitled')).replace(/[\\/:*?"<>|]+/g,'_');
 const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
 function crc32(u8){let c=0xFFFFFFFF;for(let i=0;i<u8.length;i++)c=CRC[(c^u8[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
