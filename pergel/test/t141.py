@@ -26,10 +26,10 @@ async def main():
           // taşı: boşluk da gelir
           const hx=e.holes[0][0][0];
           pushUndo();xfEnt(e,{k:'m',d:[1/mU,0,0]});const hx2=e.holes[0][0][0];undo();const nh=(doc.entities.find(x=>x.id===e.id).holes||[]).length;
-          return {h:A.h,A0,H,V0,V1,nh:e.holes.length,fe:A.fe,nHole:A.nHole,inH,sA,sA0,rgA:rg.A,w:rg.w,dx:(hx2-hx)*mU,nhU:nh}})()""")
+          const eq=entQty(e).vol;return {eq,h:A.h,A0,H,V0,V1,nh:e.holes.length,fe:A.fe,nHole:A.nHole,inH,sA,sA0,rgA:rg.A,w:rg.w,dx:(hx2-hx)*mU,nhU:nh}})()""")
         print(r)
         assert near((r['V0']-r['V1'])*1e-6,1*1*r['H'],1e-6), 'hacim'
-        assert r['fe'] and r['nHole']==1 and r['inH']==0
+        assert near(r['eq'],r['V1']*1e-6,1e-9); assert r['fe'] and r['nHole']==1 and r['inH']==0
         assert abs((r['sA0']-r['sA'])-1)<0.25, 'alan'
         assert near(r['rgA'],r['A0']-1,1e-9) and any('boşluk' in x for x in r['w'])
         assert near(r['dx'],1,1e-9) and r['nhU']==1
