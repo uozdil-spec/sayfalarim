@@ -56,8 +56,12 @@ async def main():
             txt=await ev(pg2,"document.querySelector('#modal').innerText")
             assert 'T01' in txt and 'Ø' in txt and ('footings' in txt.lower() if lang=='en' else 'temeller' in txt.lower()),(W,lang,txt[:300])
             assert not await ev(pg2,"(()=>{const m=document.querySelector('#modal');return m.scrollWidth>m.clientWidth+4})()"),('taşma',W,lang)
-            await ev(pg2,"document.querySelector('#dnSem').value=40;document.querySelector('#dnSem').onchange({target:document.querySelector('#dnSem')})"); await pg2.wait_for_timeout(400)
-            t2=await ev(pg2,"document.querySelector('#modal').innerText"); assert ('40' in t2),t2[:200]
+            await ev(pg2,"document.querySelector('#zmV').value=40;document.querySelector('#zmV').onchange({target:document.querySelector('#zmV')})"); await pg2.wait_for_timeout(400)
+            t2=await ev(pg2,"document.querySelector('#modal').innerText"); assert ('qt 40' in t2 and 'qo' in t2),t2[-900:]
+            await ev(pg2,"(()=>{const b=document.querySelector('#zmTur');b.value='orta_kum';b.onchange({target:b});})()");await pg2.wait_for_timeout(400)
+            await ev(pg2,"document.querySelector('[data-ks]').click()");await pg2.wait_for_timeout(400)
+            t3=await ev(pg2,"[zemDoc().ks,document.querySelector('#modal').innerText]");assert t3[0]==44800 and ('oturma' in t3[1] or 'settlement' in t3[1]),t3[1][:600]
+            await ev(pg2,"zemSet({v:null,ks:null,tur:''})")
             print(W,lang,'ok',e2[:2]); await pg2.close()
         print('errs',errs[:4]); await b.close()
 asyncio.run(main())
