@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261205-2001">
+<meta name="surum" content="20261205-2225">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261205-2001" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261205-2001" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-2001">
-<link rel="manifest" href="manifest.webmanifest?v=20261205-2001">
+<link rel="icon" href="ikon.svg?v=20261205-2225" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261205-2225" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-2225">
+<link rel="manifest" href="manifest.webmanifest?v=20261205-2225">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -442,7 +442,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261205-2001"></script>
+<script async src="../sayac.js?v=20261205-2225"></script>
 </head>
 <body>
 <div id="app">
@@ -4432,8 +4432,8 @@ function mk(name,arg){
     T.enter=()=>{if(T.pts.length>=2){const E=istChain(T.pts,istSet());T.pts=[];if(E.length)commit(E);}else setTool(null);};break;}
   case 'merdiven':case 'rampa':{const K2=name;T.free=true;T.pts=[];T.last=()=>T.pts.length?T.pts[0]:null;T.enter=()=>setTool(null);bldDoc();T.prompt=()=>L('arTip_'+K2);
     T.preview=p=>{if(!p||!T.pts.length)return [];const r=flightMake(K2,T.pts[0],p,arSet(K2));return r?[r.e]:[];};
-    T.point=p=>{if(!T.pts.length){T.pts.push(p.slice());return;}const r=flightMake(K2,T.pts[0],p,arSet(K2));T.pts=[];if(!r)return;commit([r.e]);
-      if(K2==='merdiven'){const bl=2*r.pr.r*um()*100+r.pr.g*um()*100;toast(L('arSt',r.pr.n,fmt(+(r.pr.r*um()*100).toFixed(2)),fmt(+(r.pr.g*um()*100).toFixed(1)),fmt(+bl.toFixed(1)),bl<60||bl>64?L('arBl'):''),7000);}else toast(L('arRp',fmt(+(r.pr.L*um()).toFixed(2)),fmt(r.pr.sl*100)),6000);};break;}
+    T.point=p=>{if(!T.pts.length){T.pts.push(p.slice());return;}const r=flightMake(K2,T.pts[0],p,arSet(K2));T.pts=[];if(!r)return;commit([r.e]);try{strRefresh(r.e.kat);}catch(er){}
+      if(K2==='merdiven'){const aa=r.pr.r*um()*100,bb=r.pr.g*um()*100,bl=2*aa+bb,B2=bldDoc(),ck=stairChk(aa,bb,+arSet(K2).w||0,(B2&&B2.k?B2.k.length:1)>=YON.imar.asnZ);toast(L('arSt',r.pr.n,fmt(+aa.toFixed(2)),fmt(+bb.toFixed(1)),fmt(+bl.toFixed(1)),bl<60||bl>64?L('arBl'):'')+(ck.length?' ⚠ '+ck.join('; '):''),9000);}else toast(L('arRp',fmt(+(r.pr.L*um()).toFixed(2)),fmt(r.pr.sl*100)),6000);};break;}
   case 'kolon':case 'kiris':case 'perde':case 'doseme':case 'temel':{const K2=name;T.free=true;T.pts=[];T.last=()=>T.pts.length?T.pts[T.pts.length-1]:null;T.enter=()=>setTool(null);bldDoc();
     const snapN=p=>OSN.has(cur.snap)?p:axNear(p,Math.max(stCm(60),wpp()*14))||p;T.prompt=()=>L('stTip_'+K2);
     T.preview=p=>{if(!p)return [];WLITE=true;try{return strPrev(p);}finally{WLITE=false;}};const strPrev=p=>{const o=strSet(K2);if(K2==='kolon'){const e=strKolon(snapN(p),o);return e?[e]:[];}if(K2==='doseme'){const c=axCell(p);const e=c&&strSlab(c,o);return e?[e]:[];}if((K2==='kiris'||K2==='perde')&&T.pts.length){const e=strBar(K2,T.pts[0],snapN(p),o);return e?[e]:[];}return [];};
@@ -4886,6 +4886,8 @@ function drawOverlay(){
 }
 
 /* ---------- UI ---------- */
+GUIDE.tr.push([(GUIDE.tr.length+1)+' · Merdiven (İmar Yönetmeliği md. 31)',["<b>Yeni bina</b> ve <b>Örnek bina</b> merdiveni yönetmeliğe göre hesaplar: basamak yüksekliği asansörsüz binada ≤ 16 cm, asansörlüde ≤ 18 cm (4 ve daha çok katta asansör zorunlu, md. 5), 2a+b = 60–64 cm, basamak ≥ 27 cm, kol ve sahanlık ≥ 1,20 m.","Biçim: ara sahanlıklı U (iki kollu) merdiven. Yer: cepheye bitişik bir göz (merdiven evi doğrudan ışık almalı), kollar cepheye paralel, iç tarafta ≥ 1,20 m kat holü (md. 29); öncelik giriş cephesinin karşısındaki orta göz. Giriş kapısı aynı doğrultuya konur.","Merdiven hiçbir göze sığmıyorsa program merdiveni zorla koymaz: gözün açıklığını gereken kadar büyütür (5 cm'e yuvarlar) ve bunu pencerede yazar. Bir katta yine sığmazsa o katta merdiven konmaz ve nedeni yazılır.","Döşemede merdiven boşluğu kendiliğinden açılır. Elle merdiven çizerken rıht, 2a+b ve kol genişliği denetlenir; uymayan ölçü uyarı olarak yazılır.","Not: merdivenin iki yanında küpeşte zorunludur; cephe penceresi önünde korkuluk gerekir. Baş yüksekliği (2,10 m) yönetmelikte sayı olarak yok, uygulama kuralıdır."]]);
+GUIDE.en.push([(GUIDE.en.length+1)+' · Stair (Zoning Regulation art. 31)',["<b>New building</b> and the <b>sample building</b> design the stair to the regulation: riser ≤ 16 cm without a lift, ≤ 18 cm with a lift (a lift is required from 4 storeys), 2a+b = 60–64 cm, tread ≥ 27 cm, flight and landing ≥ 1.20 m.","Form: U-shaped stair with a half landing. Location: a bay on the façade (the stairwell needs direct light), flights parallel to the façade, a ≥ 1.20 m floor hall on the inner side; the middle bay opposite the entrance is preferred. The entrance door is placed in line.","If the stair fits no bay, it is not forced in: the bay span is enlarged as needed (rounded to 5 cm) and this is reported. If it still does not fit on a floor, no stair is placed there and the reason is given.","The slab opening is cut automatically. When drawing a stair by hand, riser, 2a+b and flight width are checked and reported.","Note: handrails on both sides are required; a guard is needed at a façade window. Headroom (2.10 m) is a practice rule, not a number in the regulation."]]);
 GUIDE.tr.push([(GUIDE.tr.length+1)+' · Gerilme analizi (katı parça)',["<b>Gerilme analizi</b> (Katı sekmesi): analiz edilecek katıya tıkla, ağ sıklığını seç (kaba/orta/ince) ve <b>Ağ oluştur</b>. Panel ağ hacmini kesin hacimle karşılaştırır.","<b>Malzeme</b>: S235/S275/S355 yapı çeliği (Çelik Yapılar Yönetmeliği, E = 200 000 MPa), C25–C35 beton (TS 500 Ec) ya da özel (E, ν, ρ, fy kendin yaz).","<b>Mesnet</b>: + Sabit mesnet → parçanın tutulan yüzlerine tıkla (yeniden tıklamak çıkarır), sonra <b>Bitti</b>. <b>Kayar mesnet</b> yüzeye dik yönde tutar, yüzey boyunca bırakır: simetri düzleminde parçanın yarısını/çeyreğini çözmek için.","<b>Yük</b>: + Kuvvet (Fx, Fy, Fz kN; çizim eksenleri, aşağı = −z; seçilen yüzlere alanla dağıtılır), + Basınç (kPa, yüzeye doğru pozitif), <b>Öz ağırlık</b> kutusu.","<b>Çöz</b>: en büyük yer değiştirme (mm), en büyük von Mises gerilmesi (MPa) ve yerleri, çelikte akmaya göre güvenlik katsayısı fy/σvM (1’in altı kırmızı: doğrusal çözüm geçersiz), tepki dengesi denetimi.","<b>Renk haritası</b>: çözünce parça gerilmeye göre renklenir (mavi düşük, kırmızı yüksek); yer değiştirme haritasına geçebilir, <b>Şekil değiştirmiş görünüm</b> ile sehimi büyütülmüş görebilirsin. <b>Rapor</b> malzeme, yükler, sonuçlar ve görüntüyü yazdırılabilir sayfada verir.","Ayarlar katıyla birlikte dosyaya kaydedilir; geri al çalışır. Keskin iç köşelerde gerilme ağ inceldikçe büyür (tekil nokta): orada yuvarlatma ekle ya da ağı inceltip sonuç değişiyor mu bak.","Doğrulama: çekme çubuğu ve öz ağırlık kesin, konsol sehimi Timoshenko formülüyle %1, delikli levha gerilme yığılması Heywood formülüyle %3–5 (3B etkisi), bağımsız ikinci bir TET10 çözücüyle aynı sonuç."]]);
 GUIDE.en.push([(GUIDE.en.length+1)+' · Stress analysis (solid part)',["<b>Stress analysis</b> (Solid tab): click the solid to analyse, choose a mesh size (coarse/medium/fine) and <b>Create mesh</b>. The panel compares the mesh volume with the exact volume.","<b>Material</b>: S235/S275/S355 structural steel (E = 200 000 MPa), C25–C35 concrete (TS 500 Ec) or custom (enter E, ν, ρ, fy).","<b>Supports</b>: + Fixed support → click the held faces of the part (click again to remove), then <b>Done</b>. A <b>sliding support</b> holds normal to the face and frees in-plane motion: use it on symmetry planes to solve a half or quarter part.","<b>Loads</b>: + Force (Fx, Fy, Fz kN; drawing axes, down = −z; spread over the picked faces by area), + Pressure (kPa, positive into the face), <b>Self-weight</b> box.","<b>Solve</b>: max displacement (mm), max von Mises stress (MPa) and where, safety factor against yield fy/σvM for steel (below 1 in red: the linear result is invalid), reaction balance check.","<b>Colour map</b>: after solving the part is coloured by stress (blue low, red high); switch to displacement, or tick <b>Deformed shape</b> to see the exaggerated deflection. <b>Report</b> gives material, loads, results and a picture on a printable page.","Settings are saved with the solid in the file; undo works. At sharp re-entrant corners stress grows as the mesh is refined (singular point): add a fillet there or refine and see whether the result changes.","Validation: tension bar and self-weight exact, cantilever deflection within 1% of Timoshenko, plate-with-hole stress concentration within 3–5% of Heywood (3D effect), same result as an independent second TET10 solver."]]);
 GUIDE.tr.push([(GUIDE.tr.length+1)+' · Sulama',["<b>Su kaynağı</b> (Sulama sekmesi): suyun alındığı noktayı (şebeke bağlantısı, hidrofor) koy; Özellikler’de statik basıncı (bar) ve debiyi (m³/sa) yaz.","<b>Sulama başlığı</b>: üstteki küçük pencereden başlık türünü (sprey, rotator, rotor), atış yarıçapını ve açısını seç, sonra yerine tıkla. Tam daire değilse ikinci tıklama sulanacak tarafın başladığı yönü verir; alan saat yönünün tersine açılır. Sulanan alan açık renkle dolu görünür, böylece boş kalan yer hemen fark edilir.","<b>Alana başlık diz</b>: kapalı bir çoklu çizgi, alan ya da dairenin kenarına veya içine tıkla. Her köşeye köşe açısı kadar, kenarlara en çok bir yarıçap arayla yarım daire, içine kare ya da üçgen düzende tam daire başlıklar konur (baş başa). Sonunda başlık sayısı ve toplam debi yazılır.","<b>Değerler</b>: türlerin atış, basınç ve yağış değerleri ortalamadır (sprey 1,5–5,5 m · 40 mm/sa, rotator 4–9,5 m · 10 mm/sa, rotor 7–16 m · 13 mm/sa). Debi, aynı yağışı verecek şekilde açıyla orantılı hesaplanır; her başlıkta Özellikler’den kendi ürününün değerini girebilirsin. Başlıklar metrajda tür ve yarıçapa göre sayılır.","<b>PE boru</b>: küçük pencereden <b>ana hat</b> (su kaynağından vanalara, kalın çizgi) ya da <b>yan hat</b> (vanadan başlıklara) seç; dış çapı (PE100 Ø16–125) ve basınç sınıfını (PN6/10/16) gir ya da çapı otomatik bırak (hesap adımında seçilecek). Çoklu çizgi gibi çizilir, Enter bitirir; sonra taşı, uzat, kır, birleştir gibi tüm düzenleme araçları çalışır.","<b>Kendiliğinden bağlanma</b>: başlık ya da vana boruya 30 cm’den yakınsa bağlı sayılır. Birbirine değen yan hatlar tek gruptur ve üstündeki vananın numarasını alır; ana hat ile yan hat yalnızca vana üzerinden bağlanır. Her vana grubu (boru, başlıklar, vana) ayrı renkte görünür; bağlı olmayan başlık kendi rengiyle kalır.","<b>Vana</b>: ana hattın üstüne tıkla; numara (V1, V2…) sırayla verilir. Özellikler’de numarayı, çapı, bağlı başlık sayısını, toplam debiyi ve ana hatta olup olmadığını görürsün. <b>Kontrol ünitesi</b>: istasyon sayısı çizimdeki vana sayısına göre önerilir, Özellikler’den değişir.","<b>Başlıkları bağla</b>: başlıkları (pencereyle) seç, istersen bir vanayı da seç, Enter’a bas. Başlıklar o vanaya (seçmediysen en yakın vanaya) en kısa yan hatla bağlanır; dallanmalar ayrı boru olur. Metrajda borular çap, sınıf ve hatta göre, vanalar çapa göre, kontrol ünitesi istasyon sayısına göre sayılır.","<b>Damla hattı</b>: küçük pencereden damlatıcı aralığını (20–50 cm), damlatıcı debisini (1–4 L/sa) ve boru çapını (Ø16/20) seç, sonra hattı çoklu çizgi gibi çiz. Kesikli görünür. Damlatıcı sayısı = uzunluk ÷ aralık + 1; hattın debisi = damlatıcı sayısı × damlatıcı debisi.","<b>Alana damla hattı diz</b>: kapalı bir alanın kenarına ya da içine tıkla. Alanın en uzun kenarına paralel, sıra aralığıyla hatlar konur; kenarlardan 10 cm içeride biter. İstersen hatların başlarını birleştiren bir toplayıcı boru (yan hat) da eklenir; onun ucunu vanaya bağla. Sonunda toplam uzunluk, damlatıcı sayısı, debi ve yağış (L/sa ÷ alan = mm/sa) yazılır. Damla hatları da bağlı olduğu vananın renginde görünür, vanadaki toplam debiye eklenir.","<b>Sulama hesabı</b>: her vana grubunun başlık/damlatıcı sayısını ve debisini, vanadaki ve en kötü uçtaki basıncı (gerekenle birlikte) gösterir. Her vana tek başına çalışır sayılır; ana hat en büyük vana debisine göre boyutlanır. Boru kaybı Hazen-Williams formülüyle, ek parçalar için yüzde eklenerek, kot farkıyla birlikte hesaplanır. Çapı Otomatik bırakılan borulara, hızı sınırın (varsayılan 1,5 m/s) altında tutan en küçük PE100 boru seçilir; metrajda bu çap yazılır, “Otomatik çapları çizime yaz” ile kalıcı olur. Ayarlar (C, ek parça %, vana kaybı, hız sınırı, damlatıcı basıncı) çizimle birlikte kaydedilir.","<b>Uyarılar</b>: bağlanmamış başlık, vanasız ana hatta duran başlık, vanaya bağlı olmayan yan hat, aynı hatta iki vana, ana hatta bağlı olmayan vana, su kaynağının yetmediği debi, en kötü uçta yetersiz basınç, sprey başlıkta aşırı basınç (sisleme), hızı sınırı aşan boru, bir vanada farklı yağışlı başlıklar ve alanın sulanmayan kısmı (%3 ve üstü). Her uyarıdaki <b>Göster</b> ilgili nesneyi seçip yakınlaştırır.","<b>Sulama süresi</b>: hesap penceresinde her vana için yağış (mm/sa), günlük çalışma süresi ve günlük su miktarı yazılır. Süre = günlük su ihtiyacı (varsayılan 5 mm) ÷ yağış ÷ verim (başlıkta %70, damlada %90). Damla yağışı, hattın içinde bulunduğu kapalı alana göre hesaplanır. Toplam satırı vanalar sırayla çalışınca geçen süreyi verir.","<b>Excel’e aktar</b>: Vanalar (debi, basınç, yağış, süre, toplamlar formüllü), Borular (hat, çap, uzunluk, hız, kayıp) ve Ekipman (başlıklar türe ve yarıçapa göre, vanalar, kontrol ünitesi, damlatıcı sayısı) sayfalarından oluşan bir dosya iner.","<b>Paftada sulama lejantı</b>: Pafta penceresindeki “Sulama lejantı” açıkken paftanın sağına yalnızca çizimde kullanılan sulama sembolleri ile vana tablosu (debi, başlık/damlatıcı, süre) basılır; renkli çıktıda vana renkleri de görünür. Bitki listesi de açıksa ikisi alt alta durur."]]);
@@ -5596,7 +5598,9 @@ function strNet(e){const s0=occShape(e);if(!s0)return null;let v=OK.getVolume(s0
   /* cut one after another: a part inside both a column and a beam is taken off only once */
   let h=s0;for(const q of doc.entities){if(q===e||q.kat!==e.kat||!q.st||STPRI[q.st.k]==null||STPRI[q.st.k]>=p)continue;if(!bbHit(e,q))continue;const t=occShape(q);if(!t)continue;try{const r=OK.cut(h,t);if(r)h=r;}catch(_){}}
   const nv=h===s0?v:OK.getVolume(h);return {v,net:Math.max(0,Math.min(v,nv))};}
-function zRange(e){if(e.wa)return [e.wa.z,e.wa.z+e.wa.h];if(isLM(e)){const g=lmGeo(e);return [g.z0,g.z1];}if(isSL(e))return slZ(e);if(e.t==='box')return [e.p[2],e.p[2]+e.sz];if(e.t==='extrude')return [e.z||0,(e.z||0)+e.h];return null;}
+function zRange(e){if(e.wa)return [e.wa.z,e.wa.z+e.wa.h];if(isLM(e)){const g=lmGeo(e);return [g.z0,g.z1];}if(isSL(e))return slZ(e);if(e.t==='box')return [e.p[2],e.p[2]+e.sz];if(e.t==='extrude')return [e.z||0,(e.z||0)+e.h];
+  /* merdiven/rampa (kesin katı): katın tabanından kat yüksekliği kadar — önce yoktu, döşemede merdiven boşluğu hiç açılmıyordu */
+  if(e.ar&&(e.ar.k==='merdiven'||e.ar.k==='rampa')&&e.kat!=null){const K=katOf(e.kat);if(K)return [K.kot/um(),(K.kot+K.h)/um()];}return null;}
 function bbHit(a,b){const A=a.wa?planFoot(a):planFoot(a),B=planFoot(b),za=zRange(a),zb=zRange(b);if(!A||!B||!za||!zb)return false;if(za[1]<=zb[0]+1e-9||zb[1]<=za[0]+1e-9)return false;
   const bx=P=>[Math.min(...P.map(q=>q[0])),Math.min(...P.map(q=>q[1])),Math.max(...P.map(q=>q[0])),Math.max(...P.map(q=>q[1]))],x=bx(A),y=bx(B);return x[0]<y[2]-1e-9&&y[0]<x[2]-1e-9&&x[1]<y[3]-1e-9&&y[1]<x[3]-1e-9;}
 /* beam clear span: from column/shear-wall face to face along its axis */
@@ -7431,7 +7435,7 @@ function showBina(){if(!okNeed())return;const c=Object.assign({},BINA0,S.bina||{
       S.bina=c2;saveSet();const go=()=>{closeModal(false);binaBuild(c2);};if(doc.entities.length){closeModal(false);setTimeout(()=>openModal(TRE('Yeni bina','New building'),`<p>${esc(TRE('Açık çizim kapanacak ve yeni bina kurulacak. Kaydetmediğiniz değişiklikler kaybolur.','The open drawing will be replaced.'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Kur','Build'),pri:true,fn:()=>{closeModal(false);binaBuild(c2);}}]),30);}else go();}}]);
   const md=$('#modal');md.querySelectorAll('input,select').forEach(x=>{x.addEventListener('input',info);x.addEventListener('change',info);});
   $('#bnTem').addEventListener('change',()=>{$('#bnTk').value=TEMK[$('#bnTem').value];info();});info();}
-function binaBuild(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklenmedi','Geometry kernel not loaded yet'));loadDoc(newDoc());S.ws='ins';wsApply&&wsApply();const k=1/um(),B=bldDoc(),tr=S.lang==='tr';B.k=[];let id=1;
+function binaBuild(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklenmedi','Geometry kernel not loaded yet'));const SP=c.mer?stairPlan(c):null;if(SP&&SP.ok)c=SP.c;loadDoc(newDoc());S.ws='ins';wsApply&&wsApply();const k=1/um(),B=bldDoc(),tr=S.lang==='tr';B.k=[];let id=1;
   for(let i=c.nb;i>=1;i--)B.k.push({id:id++,ad:TRE(i+'. Bodrum','Basement '+i),kot:+(-i*c.hb).toFixed(3),h:c.hb});
   B.k.push({id:id++,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:c.hz});for(let j=1;j<c.nk;j++)B.k.push({id:id++,ad:TRE(j+'. Kat','Floor '+j),kot:+(c.hz+(j-1)*c.hn).toFixed(3),h:c.hn});
   B.nk=id;const ks=B.k.slice().sort((a,q)=>a.kot-q.kot),low=ks[0],top=ks[ks.length-1];B.ak=low.id;doc.name=c.ad||TRE('Yeni bina','New building');
@@ -7448,19 +7452,29 @@ function binaBuild(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklen
   if(c.tem==='tekil'&&c.bag){const [bb,bh]=strNums(c.bagk);if(bb>0&&bh>0){let n=0;for(const [a,b] of G.E){const e=strEnt('kiris',{t:'mesh'},low.id,{b:bb,h:bh,bc:c.bc,sc:c.sc,tip:'bag'});e.l=strLayer('bag');e.st.A=[G.N[a].p[0],G.N[a].p[1]];e.st.B=[G.N[b].p[0],G.N[b].p[1]];e.st.zt=zt;e.st.al=lmAuto(low.id,e.st.A,e.st.B,stCm(bb));fo.push(e);}}}
   if(c.zd&&c.tem!=='radye'){const t=strNums(c.zdk)[0];if(t>0)for(const P of axFaces(G)){const e=strEnt('doseme',{t:'mesh'},low.id,{b:t,h:t,bc:c.bc,sc:c.sc,tip:'zemin'});e.l=strLayer('zd');e.st.P=P.map(q=>[q[0],q[1]]);e.st.zt=zt;fo.push(e);}}
   if(fo.length){WLITE=true;try{for(const e of fo)memRebuild(e);}finally{WLITE=false;}commit(fo);let ib=0,iz=0;for(const e of fo)e.ad=isLM(e)?'BK'+String(++ib).padStart(2,'0'):'ZD'+String(++iz).padStart(2,'0');strRefresh(low.id);}
-  /* stairs: straight flight in the first bay along the numbered axes, between the column and beam faces */
-  const msg=[];
-  if(c.mer&&ks.length>1&&xs.length>1&&ys.length>1)for(const K of ks.slice(0,-1)){katSet(K.id);const fp=e=>planFoot(e)||[],on=doc.entities.filter(e=>e.kat===K.id&&e.st&&e.st.zt==null);
-    const colAt=(x,y)=>on.find(e=>e.st.k==='kolon'&&near2(colNode(e),[x,y],stCm(2))),f1=fp(colAt(X0,Y0)||{}),f2=fp(colAt(xs[1],Y0)||{});if(!f1.length||!f2.length)continue;
-    const xa=Math.max(...f1.map(q=>q[0])),xb=Math.min(...f2.map(q=>q[0])),yb=Math.max(Y0,...on.filter(e=>isLM(e)&&Math.abs(e.st.A[1]-Y0)<1e-6&&Math.abs(e.st.B[1]-Y0)<1e-6).flatMap(e=>fp(e).map(q=>q[1])),...f1.map(q=>q[1]).filter(v=>v<Y0+stCm(31)));
-    let o=null;for(const [r,g] of [[17,28],[17.5,27],[18,26],[18.5,25]]){const o2={w:120,r,g,ts:15},pr=stairProf(o2,K.h/um());if(pr.L<=xb-xa-stCm(5)){o=o2;break;}}
-    if(!o){msg.push(TRE(K.ad+': merdiven ilk açıklığa sığmadı','stair does not fit in '+K.ad));continue;}
-    const yc=yb+stCm(o.w)/2,r=flightMake('merdiven',[xa,yc],[xa+1,yc],o);if(r){commit([r.e]);strRefresh(K.id);}}
+  /* merdiven: yönetmeliğe göre sahanlıklı U merdiven, stairPlan'ın seçtiği cephe gözünde (kollar cepheye paralel, iç tarafta kat holü) */
+  const msg=SP?SP.msg.slice():[];let doorI=xs.length>2?1:0;
+  if(c.mer&&SP&&SP.ok&&ks.length>1){const fs=SP.fs,isY=fs[0]==='Y',ua=isY?xs:ys,va=isY?ys:xs,vAx=fs==='Y1'?Y1:fs==='Y0'?Y0:fs==='X0'?X0:X1,vSg=(fs==='Y1'||fs==='X1')?-1:1,u0=ua[SP.i],u1=ua[SP.i+1];
+    const vAx2=va[va.indexOf(vAx)+vSg],W2=(u,v)=>isY?[u,v]:[v,u],U2=p=>isY?p[0]:p[1],V2=p=>(isY?p[1]:p[0]);
+    if(fs==='Y0')doorI=Math.min(xs.length-2,SP.i+(SP.i+1<xs.length-1?1:-1));else if(fs==='Y1')doorI=SP.i;
+    for(const K of ks.slice(0,-1)){katSet(K.id);const on=doc.entities.filter(e=>e.kat===K.id&&e.st&&e.st.zt==null),fp=e=>planFoot(e)||[];
+      const colAt=(u,v)=>on.find(e=>e.st.k==='kolon'&&near2(colNode(e),W2(u,v),stCm(2)));const c00=fp(colAt(u0,vAx)||{}),c10=fp(colAt(u1,vAx)||{}),c01=fp(colAt(u0,vAx2)||{}),c11=fp(colAt(u1,vAx2)||{});
+      if(!c00.length||!c10.length){msg.push(TRE(K.ad+': merdiven gözünün kolonları bulunamadı',K.ad+': stair bay columns not found'));continue;}
+      const ulo=Math.max(...c00.map(U2),...c01.map(U2)),uhi=Math.min(...c10.map(U2),...c11.map(U2));
+      const onAx=(e,v)=>isLM(e)&&Math.abs(V2(e.st.A)-v)<1e-6&&Math.abs(V2(e.st.B)-v)<1e-6&&Math.min(U2(e.st.A),U2(e.st.B))<(u0+u1)/2&&Math.max(U2(e.st.A),U2(e.st.B))>(u0+u1)/2;
+      const fv=on.filter(e=>onAx(e,vAx)).flatMap(e=>fp(e).map(V2)),iv=on.filter(e=>onAx(e,vAx2)).flatMap(e=>fp(e).map(V2));
+      const vf=fv.length?(vSg>0?Math.max(...fv):Math.min(...fv)):vAx,vi=iv.length?(vSg>0?Math.min(...iv):Math.max(...iv)):vAx2;
+      const d=stairDesign(K.h,{asn:SP.asn}),cu=(uhi-ulo)*um()*100,cv=Math.abs(vi-vf)*um()*100;
+      if(d.err.length||cu<d.L+1||cv<d.W+YON.imar.hol){msg.push(TRE(`${K.ad}: merdiven sığmıyor — gerekli ${fmt(+(d.L/100).toFixed(2))} × ${fmt(+((d.W+YON.imar.hol)/100).toFixed(2))} m (kat holü dahil), net göz ${fmt(+(cu/100).toFixed(2))} × ${fmt(+(cv/100).toFixed(2))} m${d.err.length?'; '+d.err.join('; '):''}. Merdiven konmadı: göz açıklığını büyütün.`,`${K.ad}: the stair does not fit (needs ${fmt(+(d.L/100).toFixed(2))} × ${fmt(+((d.W+YON.imar.hol)/100).toFixed(2))} m incl. hall, clear bay ${fmt(+(cu/100).toFixed(2))} × ${fmt(+(cv/100).toFixed(2))} m); not placed.`));continue;}
+      /* sahanlık bina ortasından uzak uçta: kollar binanın ortasına (hole) bakar */
+      const mid=(U2([X0,Y0])+U2([X1,Y1]))/2,landHi=Math.abs(uhi-mid)>=Math.abs(ulo-mid),L=stCm(d.L),us=landHi?uhi-L:ulo+L;
+      const S0=W2(landHi?us:us,vf),du=landHi?W2(1,0).map((x,ii)=>ii===(isY?0:1)?1:0):W2(1,0).map((x,ii)=>ii===(isY?0:1)?-1:0),dv=isY?[0,vSg]:[vSg,0];
+      const e=stairUMake(K,S0,du,dv,d);if(e){commit([e]);strRefresh(K.id);}}}
   /* outer walls (above ground), door and windows */
   if(c.duv){S.ar=Object.assign(S.ar||{},{duvar:{tip:'tugla',t:19},kapi:{w:100,h:210,p:0},pencere:{w:150,h:140,p:90}});const C=[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]];
     const perBay=(K,x0,x1,y)=>doc.entities.some(e=>e.kat===K.id&&e.st&&e.st.k==='perde'&&isLM(e)&&Math.abs(e.st.A[1]-y)<1e-6&&Math.abs(e.st.B[1]-y)<1e-6&&Math.min(e.st.A[0],e.st.B[0])<(x0+x1)/2&&Math.max(e.st.A[0],e.st.B[0])>(x0+x1)/2);
     for(const K of ks){if(K.kot<0)continue;katSet(K.id);const ws=[];for(let i=0;i<4;i++){const e=wallMake(C[i],C[(i+1)%4],arSet('duvar'));if(e)ws.push(e);}commit(ws);wallsRefresh(K.id);
-      for(let i=0;i+1<xs.length;i++){const m=(xs[i]+xs[i+1])/2;for(const y of [Y0,Y1]){if(perBay(K,xs[i],xs[i+1],y))continue;openingAdd([m,y,0],K.kot===0&&y===Y0&&i===(xs.length>2?1:0)?'kapi':'pencere');}}}}
+      for(let i=0;i+1<xs.length;i++){const m=(xs[i]+xs[i+1])/2;for(const y of [Y0,Y1]){if(perBay(K,xs[i],xs[i+1],y))continue;openingAdd([m,y,0],K.kot===0&&y===Y0&&i===doorI?'kapi':'pencere');}}}}
   /* loads / earthquake */
   Object.assign(yukDoc(),{g:1.5,q:c.kul==='okul'?3.5:c.kul==='depo'?5:2,kul:c.kul,duv:{tugla:2.5},ss:c.ss,s1:c.s1,zs:c.zs,bks:c.bks,sys:c.sys,R:null,D:null});
   if(c.pf)for(const K of ks)pfMake({kat:K.id,kal:true,ap:K===ks.find(q=>q.kot>=0)||K===low,tem:K===low,mer:false,sc:'100',pa:'A3'});
@@ -7719,6 +7733,53 @@ function openingAdd(p,k){const hit=wallAt(p);if(!hit){toast(L('arNoW'),4000);ret
 function stairProf(o,H){const r0=stCm(o.r),g=stCm(o.g),ts=stCm(o.ts),n=Math.max(2,Math.ceil(H/r0-1e-9)),r=H/n,P=[[0,0]];for(let i=0;i<n;i++){P.push([i*g,(i+1)*r]);if(i<n-1)P.push([(i+1)*g,(i+1)*r]);}
   const Lx=(n-1)*g,ca=g/Math.hypot(g,r),dz=ts/ca,x0=dz*g/r;P.push([Lx,H-dz]);P.push([Math.min(x0,Lx*.5),0]);return {P,n,r,g,L:Lx};}
 function rampProf(o,H){const sl=(+o.eg||8)/100,L2=H/sl,ts=stCm(o.ts),dz=ts*Math.hypot(1,sl);return {P:[[0,0],[L2,H],[L2,H-dz],[dz/sl,0]],L:L2,sl};}
+/* ---- Merdiven: Planlı Alanlar İmar Yönetmeliği (birleştirilmiş metin 01.07.2026) — web'den doğrulandı 05.12.2026 ----
+   md. 31: konut ortak merdiven kol + sahanlık ≥ 1,20 m (Yangın Yön. kaçış genişliğinden az değil), diğer yapılar ≥ 1,50, bağımsız bölüm içi ≥ 1,00;
+   basamak yüksekliği asansörsüz ≤ 0,16, asansörlü ≤ 0,18; 2a+b = 60–64, b ≥ 0,27; merdiven evi doğrudan ışık; iki yanda küpeşte.
+   md. 29/3 kat holü ≥ 1,20; md. 30/1 bina giriş koridoru ≥ 1,50 (umumi 2,20); md. 5(27) 3 katta asansör yeri, 4 ve üstü katta asansör zorunlu (bodrum, bağımsız bölüm/ortak alan varsa sayılır). */
+YON.imar={kolK:120,kolD:150,kolB:100,aAs:16,aAl:18,b2lo:60,b2hi:64,bMin:27,sah:120,hol:120,gir:150,girU:220,asnYer:3,asnZ:4};
+/* uygulama kuralları (yönetmelikte sayı yok): baş yüksekliği 2,10 m, göz 10 cm, plak 15 cm, hedef 2a+b = 63 */
+YON.uyg=Object.assign(YON.uyg||{},{merBas:210,merGoz:10,merTs:15,merB2:63});
+/* kat yüksekliği Hm (m) → U (sahanlıklı, iki kollu) merdiven ölçüleri, cm */
+function stairDesign(Hm,o){o=o||{};const I=YON.imar,U=YON.uyg,H=Hm*100,amax=o.asn?I.aAl:I.aAs,n=Math.max(2,Math.ceil(H/amax-1e-9)),a=H/n;
+  let b=Math.round((U.merB2-2*a)*2)/2;b=Math.min(Math.max(b,I.bMin,I.b2lo-2*a),I.b2hi-2*a);
+  const w=Math.max(o.w||0,o.umumi?I.kolD:I.kolK),goz=o.goz!=null?o.goz:U.merGoz,n1=Math.ceil(n/2),n2=n-n1,run1=(n1-1)*b,run2=(n2-1)*b,Lr=Math.max(run1,run2),La=Math.max(w,I.sah);
+  return {H,n,a,b,n1,n2,run1,run2,Lr,La,L:Lr+La,w,goz,W:2*w+goz,ts:o.ts||U.merTs,amax,asn:!!o.asn,err:stairChk(a,b,w,!!o.asn,o.umumi)};}
+/* yönetmelik denetimi (a, b, kol genişliği cm) → uyarı listesi */
+function stairChk(a,b,w,asn,umumi){const I=YON.imar,e=[],am=asn?I.aAl:I.aAs,f=v=>fmt(+(+v).toFixed(1)),kw=umumi?I.kolD:I.kolK;
+  if(a>am+1e-6)e.push(TRE(`basamak yüksekliği ${f(a)} cm > ${am} cm (${asn?'asansörlü':'asansörsüz'} bina, İmar Yön. md. 31)`,`riser ${f(a)} cm > ${am} cm (${asn?'with':'without'} lift, Zoning Reg. art. 31)`));
+  if(2*a+b<I.b2lo-1e-6||2*a+b>I.b2hi+1e-6)e.push(TRE(`2a+b = ${f(2*a+b)} cm; 60–64 olmalı (md. 31)`,`2a+b = ${f(2*a+b)} cm; must be 60–64 (art. 31)`));
+  if(b<I.bMin-1e-6)e.push(TRE(`basamak genişliği ${f(b)} cm < ${I.bMin} cm (md. 31)`,`tread ${f(b)} cm < ${I.bMin} cm (art. 31)`));
+  if(w<kw-1e-6)e.push(TRE(`kol genişliği ${f(w)} cm < ${kw} cm (ortak merdiven, md. 31)`,`flight width ${f(w)} cm < ${kw} cm (common stair, art. 31)`));return e;}
+function stPrism(P,z0,z1){const K=OK,E=P.map((q,i)=>K.makeLineEdge(V3([q[0],q[1],z0]),V3([P[(i+1)%P.length][0],P[(i+1)%P.length][1],z0])));return K.extrude(K.makeFace(K.makeWire(E)),0,0,z1-z0);}
+/* tek kol: başlangıç O (dünya, kol ekseninin bir kenarı), yürüme yönü dir, kol hangi yana açılır: side (birim, dir'e dik), taban z0, n rıht */
+function stFlight(O,dir,side,z0,n,a,b,w,ts){const K=OK,o={r:a,g:b,ts},pr=stairProf(o,n*stCm(a)),P=pr.P.map(q=>[q[0],0,q[1]]),E=P.map((q,i)=>K.makeLineEdge(V3(q),V3(P[(i+1)%P.length])));
+  let h=K.extrude(K.makeFace(K.makeWire(E)),0,stCm(w),0);const an=Math.atan2(dir[1],dir[0]),pp=[-dir[1],dir[0]],sg=pp[0]*side[0]+pp[1]*side[1]>0;
+  if(!sg)h=K.translate(h,0,-stCm(w),0);h=K.rotate(h,{point:V3([0,0,0]),direction:V3([0,0,1])},an);return K.translate(h,O[0],O[1],z0);}
+/* U merdiven (iki kol + ara sahanlık): S0 = merdiven dikdörtgeninin cephe yüzü tarafındaki başlangıç köşesi, du yürüme (sahanlığa doğru), dv cepheden içeri; d = stairDesign */
+function stairUMake(K,S0,du,dv,d){const k=stCm(1),P=(u,v)=>[S0[0]+du[0]*u*k+dv[0]*v*k,S0[1]+du[1]*u*k+dv[1]*v*k],z=K.kot/um(),z1=z+stCm(d.n1*d.a),Kk=OK;
+  /* 1. kol iç şeritte (hole yakın), sahanlığa doğru çıkar; 2. kol cephe şeridinde, geri döner */
+  const f1=stFlight(P(d.Lr-d.run1,d.w+d.goz),du,dv,z,d.n1,d.a,d.b,d.w,d.ts),f2=stFlight(P(d.Lr,0),[-du[0],-du[1]],dv,z1,d.n2,d.a,d.b,d.w,d.ts);
+  const ld=stPrism([P(d.Lr,0),P(d.L,0),P(d.L,d.W),P(d.Lr,d.W)],z1-stCm(d.ts),z1);let h=Kk.fuse(Kk.fuse(f1,f2),ld);
+  const e=occEnt(h,arLayer('merdiven'),null);if(!e)return null;e.kat=K.id;e.mat='concrete';const A=P(0,d.W/2),B=P(1,d.W/2);
+  e.ar={k:'merdiven',tip:'U',a:A,b:B,L:+(d.L/100).toFixed(3),w:d.W,kw:d.w,goz:d.goz,La:d.La,n:d.n,n1:d.n1,n2:d.n2,rr:+d.a.toFixed(2),r:+d.a.toFixed(2),g:d.b,ts:d.ts,asn:d.asn,
+    sa:P(0,d.w+d.goz+d.w/2),sb:P(1,d.w+d.goz+d.w/2)};e.ad='M'+String(doc.entities.filter(q=>q.ar&&q.ar.k==='merdiven').length+1).padStart(2,'0');return e;}
+/* sihirbaz: merdiven yeri ve gerekirse aks aralığı değişikliği (tasarım sığmıyorsa) — mimari ölçüt: merdiven evi cepheye bitişik (doğrudan ışık, md. 31),
+   kollar cepheye paralel, iç tarafta ≥1,20 m kat holü (md. 29/3); öncelik giriş cephesinin karşısı, orta göz; giriş kapısı aynı doğrultuda */
+function stairPlan(c){const I=YON.imar,dx=axParse(c.dx),dy=axParse(c.dy),out={c,msg:[],ok:false};if(!dx.length||!dy.length)return out;
+  const Nk=(c.nb||0)+(c.nk||1);out.asn=Nk>=I.asnZ;const Hs=[];if(c.nb)Hs.push(c.hb);if(c.nk>1)Hs.push(c.hz);if(c.nk>2)Hs.push(c.hn);if(!Hs.length)return out;
+  const d=Hs.map(H=>stairDesign(H,{asn:out.asn})).sort((p,q)=>q.L-p.L)[0];out.d=d;const [cb,ch]=strNums(c.kol),cm=Math.max(cb||40,ch||40),bw=strNums(c.kir)[0]||30;
+  const side=(arr,i)=>(i===0||i===arr.length?cm:cm/2),cands=[];
+  const add=(fs,ua,va,i,j)=>{const su=ua[i],sv=va[j],cu=su*100-side(ua,i)-side(ua,i+1),cv=sv*100-bw-(va.length===1?bw:bw/2),pri={Y1:0,X0:1,X1:1,Y0:2}[fs],ctr=Math.abs(i+.5-ua.length/2)/ua.length;
+    const door=fs==='Y0'&&i===(dx.length>2?1:0);cands.push({fs,i,j,cu,cv,fit:cu>=d.L+2&&cv>=d.W+I.hol,sc:pri+ctr+(door?5:0)});};
+  for(let i=0;i<dx.length;i++){add('Y1',dx,dy,i,dy.length-1);add('Y0',dx,dy,i,0);}for(let j=0;j<dy.length;j++){add('X0',dy,dx,j,0);add('X1',dy,dx,j,dx.length-1);}
+  cands.sort((p,q)=>p.sc-q.sc);let C=cands.find(q=>q.fit);
+  if(!C){C=cands[0];const ua=C.fs[0]==='Y'?dx.slice():dy.slice(),va=C.fs[0]==='Y'?dy.slice():dx.slice(),r5=v=>Math.ceil(v*20-1e-9)/20,old=[ua[C.i],va[C.j]];
+    if(C.cu<d.L+2)ua[C.i]=r5((d.L+2+side(ua,C.i)+side(ua,C.i+1))/100);if(C.cv<d.W+I.hol)va[C.j]=r5((d.W+I.hol+bw+(va.length===1?bw:bw/2))/100);
+    const c2=Object.assign({},c);if(C.fs[0]==='Y'){c2.dx=ua.join(' ');c2.dy=va.join(' ');}else{c2.dy=ua.join(' ');c2.dx=va.join(' ');}out.c=c2;
+    out.msg.push(TRE(`Merdiven (${d.n} rıht ${fmt(+d.a.toFixed(1))}/${fmt(d.b)} cm, kol ${fmt(d.w/100)} m, sahanlıklı U, ${fmt(+(d.L/100).toFixed(2))} × ${fmt(d.W/100)} m + ${fmt(I.hol/100)} m kat holü) hiçbir cephe gözüne sığmadı. Tasarım değiştirildi: ${old[0]!==ua[C.i]?`göz açıklığı ${fmt(old[0])} → ${fmt(ua[C.i])} m`:''}${old[0]!==ua[C.i]&&old[1]!==va[C.j]?', ':''}${old[1]!==va[C.j]?`derinlik ${fmt(old[1])} → ${fmt(va[C.j])} m`:''}.`,
+      `The stair (${d.n} risers, U-shaped with landing) fits no façade bay; design changed: bay ${fmt(old[0])} → ${fmt(ua[C.i])} m${old[1]!==va[C.j]?', depth '+fmt(old[1])+' → '+fmt(va[C.j])+' m':''}.`));}
+  out.ok=true;out.fs=C.fs;out.i=C.i;out.j=C.j;return out;}
 function flightMake(k,A,B,o){const K=strKat(),H=K.H,pr=k==='merdiven'?stairProf(o,H):rampProf(o,H),w=stCm(o.w),Kk=OK,P=pr.P.map(q=>[q[0],0,q[1]]);
   const E=P.map((q,i)=>Kk.makeLineEdge(V3(q),V3(P[(i+1)%P.length])));let h=Kk.extrude(Kk.makeFace(Kk.makeWire(E)),0,w,0);h=Kk.translate(h,0,-w/2,0);
   h=Kk.rotate(h,{point:V3([0,0,0]),direction:V3([0,0,1])},Math.atan2(B[1]-A[1],B[0]-A[0]));h=Kk.translate(h,A[0],A[1],K.z);const e=occEnt(h,arLayer(k),null);if(!e)return null;
@@ -7893,7 +7954,7 @@ function pfMake(P){const B=bldDoc(),K=katOf(P.kat)||B.k[0],low=B.k.reduce((a,q)=
   if(P.kal){pfLabels(K.id,'kalip');pfSheet(K.ad+' · '+L('pfKal'),base,[pfn('aks'),pfn('kolon'),pfn('kiris'),pfn('perde'),pfn('doseme'),pfn('tabla'),pfn('mer'),pfn('kal')]);n++;}
   if(P.ap){pfLabels(K.id,'ap');pfSheet(K.ad+' · '+L('pfAp'),base,[pfn('aks'),pfn('kolon'),pfn('perde'),pfn('ap')]);n++;}
   if(P.tem&&doc.entities.some(e=>e.st&&e.st.k==='temel')){pfLabels(low.id,'temel');pfSheet(L('pfTem'),Object.assign({},base,{kat:low.id}),[pfn('aks'),pfn('temel'),pfn('bag'),pfn('zd'),pfn('kolon'),pfn('tl')]);n++;}
-  if(P.mer)for(const e of doc.entities)if(e.ar&&e.ar.k==='merdiven'&&e.ar.a){const sd=pfSecd(e.ar.a,e.ar.b),m=[(e.ar.a[0]+e.ar.b[0])/2,(e.ar.a[1]+e.ar.b[1])/2];
+  if(P.mer)for(const e of doc.entities)if(e.ar&&e.ar.k==='merdiven'&&e.ar.a){const sa=e.ar.sa||e.ar.a,sb=e.ar.sb||e.ar.b,sd=pfSecd(sa,sb),m=[(sa[0]+sb[0])/2,(sa[1]+sb[1])/2];
     pfSheet(e.ad+' · '+L('pfMer'),{scale:'20',paper:'A3',kat:e.kat,view:'sec',secd:{n:sd.n,k:-(sd.n[0]*m[0]+sd.n[1]*m[1])}},[pfn('mer'),pfn('kal')]);n++;}
   dirty();rebuildAll();toast(L('pfDone',n),5000);showSet();}
 function uiSlope(){const box=$('#ptBox'),on=!!(tool&&tool.name==='slope');if(!on)return false;if(box.classList.contains('on')&&box.dataset.k==='slope')return true;
