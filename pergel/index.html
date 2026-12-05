@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261205-1446">
+<meta name="surum" content="20261205-1453">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261205-1446" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261205-1446" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-1446">
-<link rel="manifest" href="manifest.webmanifest?v=20261205-1446">
+<link rel="icon" href="ikon.svg?v=20261205-1453" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261205-1453" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-1453">
+<link rel="manifest" href="manifest.webmanifest?v=20261205-1453">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -442,7 +442,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261205-1446"></script>
+<script async src="../sayac.js?v=20261205-1453"></script>
 </head>
 <body>
 <div id="app">
@@ -5757,6 +5757,85 @@ function rcmOrder(adj){const n=adj.length,deg=adj.map(a=>a.length),seen=new Uint
 function cholF(a,n){for(let j=0;j<n;j++){let d=a[j][j];for(let k=0;k<j;k++)d-=a[j][k]*a[j][k];if(!(d>1e-12))throw new Error(TRE('Sistem kararsız (mesnet ya da bağlantı eksik)','Unstable system (missing support or connection)'));const r=Math.sqrt(d);a[j][j]=r;
   for(let i=j+1;i<n;i++){let s1=a[i][j];for(let k=0;k<j;k++)s1-=a[i][k]*a[j][k];a[i][j]=s1/r;}}return a;}
 function cholS(L,n,b){if(L&&L.sky){const P=L.P,m=L.m,y=new Float64Array(m);for(let i=0;i<m;i++)y[P[i]]=b[i];skySolve(L.sky,y,m);const o=new Float64Array(m);for(let i=0;i<m;i++)o[i]=y[P[i]];return o;}const y=new Float64Array(n);for(let i=0;i<n;i++){let s1=b[i];for(let k=0;k<i;k++)s1-=L[i][k]*y[k];y[i]=s1/L[i][i];}for(let i=n-1;i>=0;i--){let s1=y[i];for(let k=i+1;k<n;k++)s1-=L[k][i]*y[k];y[i]=s1/L[i][i];}return y;}
+/* FEM-SHELL BEGIN */
+/* ---------- sonlu eleman: 4 düğümlü düz kabuk (SAP2000/ANSYS türü) ----------
+   zar: QM6 (Taylor–Beresford–Wilson uyumsuz modlar, statik yoğuşturma) · plak: MITC4 (Dvorkin–Bathe, kayma kilitlenmesiz)
+   burulma (θz): Hughes–Brezzi türü ceza — θz düzlem içi dönmeye bağlanır, sahte sıfır mod yok
+   düğüm serbestlikleri (genel): ux uy uz θx θy θz */
+const FEG2=[-1/Math.sqrt(3),1/Math.sqrt(3)],FEQ=[[-1,-1],[1,-1],[1,1],[-1,1]];
+function feQ4(r,s){const N=FEQ.map(([a,b])=>.25*(1+a*r)*(1+b*s)),dr=FEQ.map(([a,b])=>.25*a*(1+b*s)),ds=FEQ.map(([a,b])=>.25*b*(1+a*r));return {N,dr,ds};}
+function feJac(X,Y,dr,ds){let a=0,b=0,c=0,d=0;for(let i=0;i<4;i++){a+=dr[i]*X[i];b+=dr[i]*Y[i];c+=ds[i]*X[i];d+=ds[i]*Y[i];}const det=a*d-b*c;return {xr:a,yr:b,xs:c,ys:d,det,i11:d/det,i12:-b/det,i21:-c/det,i22:a/det};}
+/* yerel çerçeve: e1 kenar ortaları doğrultusu, n köşegenlerin çarpımı */
+function shellFrame(P){const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nr=a=>{const l=Math.hypot(...a);return a.map(v=>v/l);};
+  const c=[0,1,2].map(k=>(P[0][k]+P[1][k]+P[2][k]+P[3][k])/4),n=nr(crs(sub(P[2],P[0]),sub(P[3],P[1])));
+  let e1=sub([0,1,2].map(k=>(P[1][k]+P[2][k])/2),[0,1,2].map(k=>(P[0][k]+P[3][k])/2));e1=nr(sub(e1,n.map(v=>v*(e1[0]*n[0]+e1[1]*n[1]+e1[2]*n[2]))));const e2=crs(n,e1);
+  const X=P.map(p=>{const d=sub(p,c);return d[0]*e1[0]+d[1]*e1[1]+d[2]*e1[2];}),Y=P.map(p=>{const d=sub(p,c);return d[0]*e2[0]+d[1]*e2[1]+d[2]*e2[2];});
+  const warp=Math.max(...P.map(p=>{const d=sub(p,c);return Math.abs(d[0]*n[0]+d[1]*n[1]+d[2]*n[2]);}));
+  return {R:[e1,e2,n],X,Y,c,warp};}
+/* yerel 24×24 (düğüm başına u v w θx θy θz) */
+function shellKl(X,Y,E,nu,t){const K=Array.from({length:24},()=>new Float64Array(24)),Dm=E*t/(1-nu*nu),Db=E*t*t*t/(12*(1-nu*nu)),G=E/(2*(1+nu)),ks=5/6*G*t;
+  /* --- zar QM6 --- */
+  const J0=feJac(X,Y,feQ4(0,0).dr,feQ4(0,0).ds),Kcc=Array.from({length:8},()=>new Float64Array(8)),Kci=Array.from({length:8},()=>new Float64Array(4)),Kii=Array.from({length:4},()=>new Float64Array(4));
+  const Dmm=[[Dm,Dm*nu,0],[Dm*nu,Dm,0],[0,0,Dm*(1-nu)/2]];let A=0;
+  for(const r of FEG2)for(const s of FEG2){const q=feQ4(r,s),J=feJac(X,Y,q.dr,q.ds),w=J.det;A+=w;
+    const Bc=[new Float64Array(8),new Float64Array(8),new Float64Array(8)];for(let i=0;i<4;i++){const nx=J.i11*q.dr[i]+J.i12*q.ds[i],ny=J.i21*q.dr[i]+J.i22*q.ds[i];Bc[0][2*i]=nx;Bc[1][2*i+1]=ny;Bc[2][2*i]=ny;Bc[2][2*i+1]=nx;}
+    /* uyumsuz: (1−r²),(1−s²); türevler merkez Jacobian'ıyla, det0/det ölçeği (yama testi) */
+    const f=J0.det/J.det,gr=[-2*r,0],gs=[0,-2*s],Bi=[new Float64Array(4),new Float64Array(4),new Float64Array(4)];
+    for(let k=0;k<2;k++){const nx=(J0.i11*gr[k]+J0.i12*gs[k])*f,ny=(J0.i21*gr[k]+J0.i22*gs[k])*f;Bi[0][2*k]=nx;Bi[1][2*k+1]=ny;Bi[2][2*k]=ny;Bi[2][2*k+1]=nx;}
+    const DB=(B,n)=>[0,1,2].map(a=>{const o=new Float64Array(n);for(let j=0;j<n;j++)o[j]=Dmm[a][0]*B[0][j]+Dmm[a][1]*B[1][j]+Dmm[a][2]*B[2][j];return o;});
+    const DBc=DB(Bc,8),DBi=DB(Bi,4);
+    for(let a=0;a<8;a++){for(let b=0;b<8;b++)Kcc[a][b]+=w*(Bc[0][a]*DBc[0][b]+Bc[1][a]*DBc[1][b]+Bc[2][a]*DBc[2][b]);for(let b=0;b<4;b++)Kci[a][b]+=w*(Bc[0][a]*DBi[0][b]+Bc[1][a]*DBi[1][b]+Bc[2][a]*DBi[2][b]);}
+    for(let a=0;a<4;a++)for(let b=0;b<4;b++)Kii[a][b]+=w*(Bi[0][a]*DBi[0][b]+Bi[1][a]*DBi[1][b]+Bi[2][a]*DBi[2][b]);}
+  {const L=cholF(Kii.map(r=>Float64Array.from(r)),4),X2=[];for(let a=0;a<8;a++)X2.push(cholS(L,4,Kci[a]));
+    const md=[0,1,6,7,12,13,18,19];for(let a=0;a<8;a++)for(let b=0;b<8;b++){let s1=0;for(let k=0;k<4;k++)s1+=Kci[a][k]*X2[b][k];K[md[a]][md[b]]+=Kcc[a][b]-s1;}}
+  /* --- plak MITC4: düğüm başına (w, βx=θy, βy=−θx) --- */
+  const pw=i=>6*i+2,ptx=i=>6*i+3,pty=i=>6*i+4;
+  for(const r of FEG2)for(const s of FEG2){const q=feQ4(r,s),J=feJac(X,Y,q.dr,q.ds),w=J.det;
+    const kx=new Float64Array(24),ky=new Float64Array(24),kxy=new Float64Array(24);
+    for(let i=0;i<4;i++){const nx=J.i11*q.dr[i]+J.i12*q.ds[i],ny=J.i21*q.dr[i]+J.i22*q.ds[i];
+      kx[pty(i)]+=nx; ky[ptx(i)]-=ny; kxy[pty(i)]+=ny; kxy[ptx(i)]-=nx;}
+    const R3=[kx,ky,kxy],D3=[[Db,Db*nu,0],[Db*nu,Db,0],[0,0,Db*(1-nu)/2]];
+    for(let a=0;a<3;a++)for(let b=0;b<3;b++){const d=D3[a][b];if(!d)continue;const A1=R3[a],B1=R3[b];for(let p=0;p<24;p++){if(!A1[p])continue;for(let q2=0;q2<24;q2++)if(B1[q2])K[p][q2]+=w*d*A1[p]*B1[q2];}}}
+  /* kovaryant kayma tutma noktaları: γrz A(0,1) C(0,−1), γsz B(−1,0) D(1,0) */
+  const cov=(r,s,dir)=>{const q=feQ4(r,s),J=feJac(X,Y,q.dr,q.ds),o=new Float64Array(24),dN=dir==='r'?q.dr:q.ds,xa=dir==='r'?J.xr:J.xs,ya=dir==='r'?J.yr:J.ys;
+    for(let i=0;i<4;i++){o[pw(i)]+=dN[i];o[pty(i)]+=q.N[i]*xa;o[ptx(i)]-=q.N[i]*ya;}return o;};
+  const gA=cov(0,1,'r'),gC=cov(0,-1,'r'),gB=cov(-1,0,'s'),gD=cov(1,0,'s');
+  for(const r of FEG2)for(const s of FEG2){const q=feQ4(r,s),J=feJac(X,Y,q.dr,q.ds),w=J.det,gr=new Float64Array(24),gs=new Float64Array(24);
+    for(let p=0;p<24;p++){gr[p]=.5*(1+s)*gA[p]+.5*(1-s)*gC[p];gs[p]=.5*(1+r)*gD[p]+.5*(1-r)*gB[p];}
+    const gx=new Float64Array(24),gy=new Float64Array(24);for(let p=0;p<24;p++){gx[p]=J.i11*gr[p]+J.i12*gs[p];gy[p]=J.i21*gr[p]+J.i22*gs[p];}
+    for(const G2 of [gx,gy])for(let p=0;p<24;p++){if(!G2[p])continue;for(let q2=0;q2<24;q2++)if(G2[q2])K[p][q2]+=w*ks*G2[p]*G2[q2];}}
+  /* --- θz cezası: θz_i − ω(merkez) --- */
+  {const q=feQ4(0,0),J=feJac(X,Y,q.dr,q.ds),al=1e-3*G*t*A;
+    for(let i=0;i<4;i++){const d=new Float64Array(24);d[6*i+5]=1;for(let j=0;j<4;j++){const nx=J.i11*q.dr[j]+J.i12*q.ds[j],ny=J.i21*q.dr[j]+J.i22*q.ds[j];d[6*j+1]-=.5*nx;d[6*j]+=.5*ny;}
+      for(let p=0;p<24;p++){if(!d[p])continue;for(let q2=0;q2<24;q2++)if(d[q2])K[p][q2]+=al*d[p]*d[q2];}}}
+  return {K,A};}
+/* genel koordinatlara: Kg = Tᵀ Kl T (T düğüm başına iki 3×3 R bloğu) */
+function shellK(P,E,nu,t){const F=shellFrame(P),{K}=shellKl(F.X,F.Y,E,nu,t),R=F.R,Kg=Array.from({length:24},()=>new Float64Array(24)),T=(i,j)=>{const bi=Math.floor(i/3),bj=Math.floor(j/3);return bi!==bj?0:R[i%3][j%3];};
+  const KT=Array.from({length:24},()=>new Float64Array(24));for(let i=0;i<24;i++)for(let j=0;j<24;j++){let s1=0;const b=Math.floor(j/3)*3;for(let k=b;k<b+3;k++)s1+=K[i][k]*R[k-b][j-b];KT[i][j]=s1;}
+  for(let i=0;i<24;i++){const b=Math.floor(i/3)*3;for(let j=0;j<24;j++){let s1=0;for(let k=b;k<b+3;k++)s1+=R[k-b][i-b]*KT[k][j];Kg[i][j]=s1;}}
+  return {K:Kg,F};}
+/* yüzeye dik basınç q (yerel +n yönünde) → genel düğüm kuvvetleri */
+function shellPress(P,q){const F=shellFrame(P),f=new Float64Array(24);for(const r of FEG2)for(const s of FEG2){const Q=feQ4(r,s),J=feJac(F.X,F.Y,Q.dr,Q.ds);for(let i=0;i<4;i++)for(let k=0;k<3;k++)f[6*i+k]+=Q.N[i]*J.det*q*F.R[2][k];}return f;}
+/* eleman merkezinde iç kuvvetler (yerel): Nx Ny Nxy (kN/m), Mx My Mxy (kNm/m), Vx Vy */
+function shellRes(P,E,nu,t,ug){const F=shellFrame(P),R=F.R,ul=new Float64Array(24);for(let i=0;i<8;i++)for(let a=0;a<3;a++){let s1=0;for(let k=0;k<3;k++)s1+=R[a][k]*ug[i*3+k];ul[i*3+a]=s1;}
+  const q=feQ4(0,0),J=feJac(F.X,F.Y,q.dr,q.ds),Dm=E*t/(1-nu*nu),Db=E*t**3/(12*(1-nu*nu));let ex=0,ey=0,gxy=0,kx=0,ky=0,kxy=0;
+  for(let i=0;i<4;i++){const nx=J.i11*q.dr[i]+J.i12*q.ds[i],ny=J.i21*q.dr[i]+J.i22*q.ds[i],u=ul[6*i],v=ul[6*i+1],tx=ul[6*i+3],ty=ul[6*i+4];ex+=nx*u;ey+=ny*v;gxy+=ny*u+nx*v;kx+=nx*ty;ky-=ny*tx;kxy+=ny*ty-nx*tx;}
+  return {Nx:Dm*(ex+nu*ey),Ny:Dm*(ey+nu*ex),Nxy:Dm*(1-nu)/2*gxy,Mx:Db*(kx+nu*ky),My:Db*(ky+nu*kx),Mxy:Db*(1-nu)/2*kxy,F};}
+/* küçük genel FE çözücü (kabuk + düğüm yükleri): nodes [[x,y,z]], els [{n:[a,b,c,d],E,nu,t,q}], fix {i:[6 bool]}, P [[i,dof,val]] */
+function femRun(M){const nN=M.nodes.length,dof=nN*6,fixed=new Uint8Array(dof);for(const [i,f] of Object.entries(M.fix||{}))f.forEach((b,k)=>{if(b)fixed[+i*6+k]=1;});
+  const eq=new Int32Array(dof).fill(-1);const adj=Array.from({length:nN},()=>new Set());for(const e of M.els)for(const a of e.n)for(const b of e.n)if(a!==b)adj[a].add(b);
+  const ord=rcmOrder(adj.map(s=>[...s]));let n=0;for(const i of ord)for(let k=0;k<6;k++)if(!fixed[i*6+k])eq[i*6+k]=n++;
+  const fc=new Int32Array(n);for(let i=0;i<n;i++)fc[i]=i;const gdof=e=>e.n.flatMap(i=>[0,1,2,3,4,5].map(k=>eq[i*6+k]));
+  for(const e of M.els){const g=gdof(e).filter(x=>x>=0),mn=Math.min(...g);for(const x of g)if(mn<fc[x])fc[x]=mn;}
+  const S=skyNew(n,fc),F=new Float64Array(n),KE=[];
+  for(const e of M.els){const P=e.n.map(i=>M.nodes[i]),{K}=shellK(P,e.E,e.nu,e.t),g=gdof(e);KE.push(K);
+    for(let a=0;a<24;a++){const ga=g[a];if(ga<0)continue;for(let b=0;b<24;b++){const gb=g[b];if(gb<0||gb>ga)continue;S.a[S.off[ga]+gb-S.fc[ga]]+=K[a][b];}}
+    if(e.q){const f=shellPress(P,e.q);for(let a=0;a<24;a++)if(g[a]>=0)F[g[a]]+=f[a];}}
+  for(const [i,k,v] of M.P||[])if(eq[i*6+k]>=0)F[eq[i*6+k]]+=v;
+  skyFact(S);skySolve(S,F,n);const u=new Float64Array(dof);for(let i=0;i<dof;i++)if(eq[i]>=0)u[i]=F[eq[i]];
+  const res=M.els.map(e=>{const ug=new Float64Array(24);e.n.forEach((i,a)=>{for(let k=0;k<6;k++)ug[a*6+k]=u[i*6+k];});return shellRes(e.n.map(i=>M.nodes[i]),e.E,e.nu,e.t,ug);});
+  return {u,res,n};}
+/* FEM-SHELL END */
 function jacobiEig(A,n){const a=A.map(r=>Float64Array.from(r)),V=Array.from({length:n},(_,i)=>{const r=new Float64Array(n);r[i]=1;return r;});
   for(let sw=0;sw<100;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=a[p][q]**2;if(off<1e-22)break;
     for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(a[p][q])<1e-300)continue;const th=(a[q][q]-a[p][p])/(2*a[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s1=t*c;
