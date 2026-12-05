@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261205-1601">
+<meta name="surum" content="20261205-1609">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261205-1601" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261205-1601" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-1601">
-<link rel="manifest" href="manifest.webmanifest?v=20261205-1601">
+<link rel="icon" href="ikon.svg?v=20261205-1609" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261205-1609" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-1609">
+<link rel="manifest" href="manifest.webmanifest?v=20261205-1609">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -442,7 +442,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261205-1601"></script>
+<script async src="../sayac.js?v=20261205-1609"></script>
 </head>
 <body>
 <div id="app">
@@ -6118,23 +6118,33 @@ function showSolve(){const y=yukDoc();let R;const crack=!!y.crack;try{R=feSolve(
    ${R.sp?ezHtml(R):''}
    <p class="muted">${esc(TRE('δ/h: kat kütle merkezinde (R/I)·Δ/h, %5 ek dışmerkezlik dahil. Göreli kat ötelemesi sınırı her kolon ve perdede ayrı denetlenir (TBDY 4.9.1.3); aşan katta taşıyıcı sistem rijitleştirilmelidir (4.9.1.6). Sonuçları SAP2000 dosyasıyla karşılaştırabilirsiniz.','δ/h at the centre of mass, (R/I)·Δ/h incl. 5% accidental eccentricity. The drift limit is checked at every column and wall (TBDY 4.9.1.3); stiffen the structure where it fails (4.9.1.6).'))}</p></div>`;
   openModal(TRE('Analiz sonuçları','Analysis results'),body,[{label:TRE('Diyagramları göster','Show diagrams'),fn:()=>{closeModal(false);RESV={R,cs:'GQ',q:'M3',sc:1,stale:false};resDraw();resBar();uiProps();requestRender();}},{label:L('ok'),val:true,pri:true}]);$('#slCr').onchange=ev=>{y.crack=ev.target.checked;dirty();closeModal(false);showSolve();};$('#slSh').onchange=ev=>{y.shd=ev.target.checked?undefined:false;dirty();closeModal(false);showSolve();};$('#slKb').onchange=ev=>{y.kab=ev.target.checked;dirty();closeModal(false);showSolve();};$('#slDs').onchange=ev=>{y.dos=ev.target.checked;dirty();closeModal(false);showSolve();};}
+/* SAP2000'e giden model: analiz penceresindeki kabuk seçenekleri açıksa aynı kabuk ağı (alan elemanları) */
+function s2kModel(y){const M=anaModel();return (y.kab&&M.F.some(f=>f.k==='perde'))||(y.dos&&(M.SL||[]).length)?kabModel(M,{kab:!!y.kab,dos:!!y.dos,crack:!!y.crack}):M;}
 function s2kText(M,y,sp){const L=[],T=n=>L.push('\nTABLE:  "'+n+'"'),r=(o)=>L.push('   '+Object.entries(o).map(([k,v])=>k+'='+(typeof v==='string'&&/\s/.test(v)?'"'+v+'"':v)).join('   ')),f=v=>+(+v).toFixed(6);
   L.push('File '+baseName()+'.s2k — Pergel '+new Date().toISOString().slice(0,10)+' (kN, m)');
   T('PROGRAM CONTROL');r({ProgramName:'SAP2000',Version:'22.0.0',CurrUnits:'KN, m, C',SteelCode:'AISC360-16',ConcCode:'TS 500-2000(R2018)',RegenHinge:'Yes'});
   T('JOINT COORDINATES');M.J.forEach((j,i)=>r({Joint:i+1,CoordSys:'GLOBAL',CoordType:'Cartesian',XorR:f(j.x),Y:f(j.y),Z:f(j.z),SpecialJt:'No',GlobalX:f(j.x),GlobalY:f(j.y),GlobalZ:f(j.z)}));
   T('CONNECTIVITY - FRAME');M.F.forEach(fr=>r({Frame:fr.id,JointI:fr.i,JointJ:fr.j,IsCurved:'No'}));
-  const mats=new Set([...M.SEC.values()].map(q=>q.mat));
+  const mats=new Set([...M.SEC.values()].map(q=>q.mat));for(const e of M.SH||[])mats.add(e.slab?(e.f.e&&e.f.e.st&&e.f.e.st.bc)||'C30':String(e.f.sec||'').split('_')[1]||'C30');
   T('MATERIAL PROPERTIES 01 - GENERAL');for(const mt of mats)r({Material:mt,Type:'Concrete',SymType:'Isotropic',TempDepend:'No',Color:'Gray8Dark'});
   T('MATERIAL PROPERTIES 02 - BASIC MECHANICAL PROPERTIES');for(const mt of mats){const fck=+String(mt).replace(/\D/g,'')||30,E=ecMPa(fck)*1000;r({Material:mt,UnitWeight:25,UnitMass:f(25/9.80665),E1:f(E),G12:f(E/2.4),U12:.2,A1:.00001});}
   T('MATERIAL PROPERTIES 03b - CONCRETE DATA');for(const mt of mats){const fck=+String(mt).replace(/\D/g,'')||30;r({Material:mt,Fc:fck*1000,LtWtConc:'No',SSCurveOpt:'Mander',SSHysType:'Takeda',SFc:.002,SCap:.005,FinalSlope:-.1,FAngle:0,DAngle:0});}
   T('FRAME SECTION PROPERTIES 01 - GENERAL');for(const q of M.SEC.values())r({SectionName:q.nm,Material:q.mat,Shape:'Rectangular',t3:f(q.t3),t2:f(q.t2)});
   T('FRAME SECTION ASSIGNMENTS');M.F.forEach(fr=>r({Frame:fr.id,SectionType:'Rectangular',AutoSelect:'N.A.',AnalSect:fr.sec,DesignSect:fr.sec,MatProp:'Default'}));
   T('FRAME LOCAL AXES ASSIGNMENTS 1 - TYPICAL');M.F.forEach(fr=>{if(fr.ang)r({Frame:fr.id,Angle:fr.ang});});
+  const SH=M.SH||[];if(SH.length){const secA=new Map(),nmA=e=>(e.slab?'DK':'PK')+Math.round(e.t*100)+'_'+(e.slab?(e.f.e&&e.f.e.st&&e.f.e.st.bc)||'C30':String(e.f.sec||'').split('_')[1]||'C30');
+    SH.forEach(e=>{const n=nmA(e),mt=n.split('_')[1];e.s2k=n;if(!secA.has(n))secA.set(n,{t:e.t,mt});mats.add(mt);});
+    T('AREA SECTION PROPERTIES');for(const [n,q] of secA)r({Section:n,Material:q.mt,MatAngle:0,AreaType:'Shell',Type:'Shell-Thick',DrillDOF:'Yes',Thickness:f(q.t),BendThick:f(q.t)});
+    T('CONNECTIVITY - AREA');SH.forEach((e,i)=>r({Area:i+1,NumJoints:4,Joint1:e.n[0],Joint2:e.n[1],Joint3:e.n[2],Joint4:e.n[3]}));
+    T('AREA SECTION ASSIGNMENTS');SH.forEach((e,i)=>r({Area:i+1,Section:e.s2k,MatProp:'Default'}));
+    /* TBDY Tablo 4.2 çarpanları (zar f, eğilme m, kesme v=1); döşemede öz ağırlık G basıncının içinde → ağırlık/kütle çarpanı 0 */
+    T('AREA STIFFNESS MODIFIERS');SH.forEach((e,i)=>{const fm=e.fm||1,fb=e.fb||1,w=e.slab?0:1;r({Area:i+1,f11:fm,f22:fm,f12:fm,m11:fb,m22:fb,m12:fb,v13:1,v23:1,MMod:w,WMod:w});});
+    if(SH.some(e=>e.pq)){T('AREA LOADS - UNIFORM');SH.forEach((e,i)=>{if(!e.pq)return;for(const pt of ['G','Q'])if(e.pq[pt]>0)r({Area:i+1,LoadPat:pt,CoordSys:'GLOBAL',Dir:'Gravity',UnifLoad:f(e.pq[pt])});});}}
   T('JOINT RESTRAINT ASSIGNMENTS');for(const j of M.sup)r({Joint:j,U1:'Yes',U2:'Yes',U3:'Yes',R1:'Yes',R2:'Yes',R3:'Yes'});
   T('CONSTRAINT DEFINITIONS - DIAPHRAGM');for(const d of M.dia)r({Name:d.nm,CoordSys:'GLOBAL',Axis:'Z',MultiLevel:'No'});
   T('JOINT CONSTRAINT ASSIGNMENTS');for(const d of M.dia)for(const j of d.js)r({Joint:j,Constraint:d.nm,Type:'Diaphragm'});
   T('LOAD PATTERN DEFINITIONS');r({LoadPat:'DEAD',DesignType:'Dead',SelfWtMult:1});r({LoadPat:'G',DesignType:'Super Dead',SelfWtMult:0});r({LoadPat:'Q',DesignType:'Live',SelfWtMult:0});
-  T('FRAME LOADS - DISTRIBUTED');const len=id=>{const fr=M.F[id-1],a=M.J[fr.i-1],b=M.J[fr.j-1];return Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);};
+  T('FRAME LOADS - DISTRIBUTED');const FI=new Map(M.F.map(fr=>[fr.id,fr])),len=id=>{const fr=FI.get(id),a=M.J[fr.i-1],b=M.J[fr.j-1];return Math.hypot(b.x-a.x,b.y-a.y,b.z-a.z);};
   for(const l of M.LD){const Lf=len(l.f);r({Frame:l.f,LoadPat:l.pat,CoordSys:'GLOBAL',Type:'Force',Dir:'Gravity',DistType:'RelDist',RelDistA:f(l.ra),RelDistB:f(l.rb),AbsDistA:f(l.ra*Lf),AbsDistB:f(l.rb*Lf),FOverLA:f(l.wa),FOverLB:f(l.wb)});}
   if((M.PL||[]).length){T('JOINT LOADS - FORCE');for(const pl of M.PL)r({Joint:pl.j,LoadPat:pl.pat,CoordSys:'GLOBAL',F1:0,F2:0,F3:f(-pl.P),M1:0,M2:0,M3:0});}
   T('MASS SOURCE');r({MassSource:'MSSSRC1',Elements:'Yes',Masses:'Yes',Loads:'Yes',IsDefault:'Yes',LoadPat:'G',Multiplier:1});r({MassSource:'MSSSRC1',Elements:'Yes',Masses:'Yes',Loads:'Yes',IsDefault:'Yes',LoadPat:'Q',Multiplier:DEP.n[y.kul]||.3});
@@ -7305,7 +7315,7 @@ function showAna(){const y=yukDoc(),B=bldDoc();const fn=v=>fmt(+(+v).toFixed(3))
        <tr><td>${esc(TRE('Ağırlık G (taşıyıcı + döşeme/kaplama/duvar)','Weight G (frame + slab/finish/walls)'))}</td><td>${fn(M.W.self)} + ${fn(M.W.G)} kN</td></tr><tr><td>${esc(TRE('Hareketli Q / deprem ağırlığı W = G + nQ','Live Q / seismic weight W = G + nQ'))}</td><td>${fn(M.W.Q)} / <b>${fn(wt)}</b> kN</td></tr></table>
       ${M.lost?`<p style="color:var(--danger,#c0392b)">⚠ ${esc(TRE(M.lost+' döşeme/duvar kenarının altında kiriş bulunamadı; o yük modele aktarılmadı.',M.lost+' slab/wall edges have no beam under them; that load is not in the model.'))}</p>`:''}
       <p class="muted">${esc(TRE('Çubuk eksen modeli: kolon ve kirişler eksenlerinden, perdeler eşdeğer kolon, döşemeler rijit diyafram; döşeme yükleri 45° kuralıyla kirişlere (yamuk/üçgen), duvar yükü alttaki kirişe. SAP2000’de: Dosya › İçe aktar › SAP2000 .s2k. Yükleme durumları DEAD (öz ağırlık), G, Q, MODAL, EX, EY (azaltılmış spektrum, %5 ek dışmerkezlik) ve birleşimler 1,4G+1,6Q, G+Q±E, 0,9G±E (E = EX+0,3EY / 0,3EX+EY). Düşey deprem E(Z) henüz yok.','Line model: columns/beams on their axes, walls as equivalent columns, slabs as rigid diaphragms; slab loads to beams by the 45° rule, wall load to the beam below. In SAP2000: File › Import › .s2k.'))}</p></div>`;
-    openModal(TRE('Analiz modeli','Analysis model'),body,[{label:TRE('Analiz et','Analyse'),fn:()=>{rd();closeModal(false);showSolve();}},{label:TRE('SAP2000 (.s2k) indir','Download SAP2000 (.s2k)'),fn:()=>{rd();const sp2=depSp(y);if(!sp2)toast(TRE('SS/S1 yok: deprem durumları olmadan aktarılıyor','No SS/S1: exported without earthquake cases'),5000);saveFile(baseName()+'.s2k',s2kText(anaModel(),y,sp2));}},{label:L('ok'),val:true,pri:true,fn:()=>{rd();closeModal(true);}}]);
+    openModal(TRE('Analiz modeli','Analysis model'),body,[{label:TRE('Analiz et','Analyse'),fn:()=>{rd();closeModal(false);showSolve();}},{label:TRE('SAP2000 (.s2k) indir','Download SAP2000 (.s2k)'),fn:()=>{rd();const sp2=depSp(y);if(!sp2)toast(TRE('SS/S1 yok: deprem durumları olmadan aktarılıyor','No SS/S1: exported without earthquake cases'),5000);saveFile(baseName()+'.s2k',s2kText(s2kModel(y),y,sp2));}},{label:L('ok'),val:true,pri:true,fn:()=>{rd();closeModal(true);}}]);
     const md=$('#modal');md.querySelectorAll('input,select').forEach(x=>x.onchange=()=>{rd();draw();});const w=md.querySelector('#anQcW');if(w)w.onclick=()=>{rd();const r=roofCalc(y);if(r)y.qc=r.qc;dirty();draw();};};
   const rd=()=>{const md=$('#modal'),g=id=>md.querySelector('#'+id),nv=v=>+String(v).replace(',','.')||0;if(!g('anG'))return;y.g=nv(g('anG').value);y.q=nv(g('anQ').value);y.kul=g('anK').value;y.ss=String(g('anSs').value).replace(',','.');y.s1=String(g('anS1').value).replace(',','.');y.ss3=String(g('anSs3').value).replace(',','.');y.s13=String(g('anS13').value).replace(',','.');y.dwj=g('anDwj').value;y.met=g('anMet').value;y.duzA=g('anDuzA').checked;y.zs=g('anZ').value;y.bks=+g('anBks').value;y.sys=g('anSys').value;{const qt=g('anQt');if(qt&&qt.value!=='')y.q=YON.ts498.q[+qt.value][0];}
     if(g('anKi')){const il=g('anKi').value;y.krU=g('anCu').value;if(il!==y.krIl){y.krIl=il;y.krIlce='';}else y.krIlce=g('anKc').value;y.krH=g('anKh').value;y.krA=g('anKa').value;const qc=String(g('anQc').value).trim();y.qc=qc===''?'':nv(qc);}
