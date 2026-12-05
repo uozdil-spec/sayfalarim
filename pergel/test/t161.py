@@ -26,8 +26,9 @@ async def main():
         assert len(r['text'])==1, r['text']
         # akslar
         q=await ev(pg,r"""(()=>{doc.entities=[];insSample(true);closeModal&&closeModal(false);const P=parseDXF(dxfString());
-          return {ln:P.ents.filter(e=>e.type==='LINE'&&/Aks/.test(e.layer)).length,tx:P.ents.filter(e=>e.type==='TEXT'&&/Aks/.test(e.layer)).length,nax:doc.entities.filter(e=>e.t==='axg').length};})()""")
+          const g=doc.entities.find(e=>e.t==='axg'),pp=axPos(g);return {nx:pp.X.length,ny:pp.Y.length,dd:P.ents.filter(e=>e.type==='LINE'&&/Aks/.test(e.layer)&&/DASHDOT/i.test(e.lt||'')).length,ci:P.ents.filter(e=>e.type==='CIRCLE'&&/Aks/.test(e.layer)).length,ln:P.ents.filter(e=>e.type==='LINE'&&/Aks/.test(e.layer)).length,tx:P.ents.filter(e=>e.type==='TEXT'&&/Aks/.test(e.layer)).length,nax:doc.entities.filter(e=>e.t==='axg').length};})()""")
         print(q); assert q['nax']>=1 and q['ln']>0 and q['tx']>0, q
+        assert q['dd']==q['nx']+q['ny'] and q['ci']==2*(q['nx']+q['ny']) and q['ln']<100, q
         print('scale',sc,'errs',errs); assert not errs, errs
         await b.close()
 asyncio.run(main())
