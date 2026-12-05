@@ -23,7 +23,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        q=await ev(pg,r"""(()=>{doc.entities=[];insSample(true);closeModal&&closeModal(false);const y=yukDoc();const R=feSolve(anaModel(),y,{crack:true}),e=R.elf.X,sp=R.sp;
+        q=await ev(pg,r"""(()=>{doc.entities=[];insSample1(true);closeModal&&closeModal(false);const y=yukDoc();const R=feSolve(anaModel(),y,{crack:true}),e=R.elf.X,sp=R.sp;
           const base=Math.min(...R.M.sup.map(j=>R.M.J[j-1].z)),Hs=R.masters.map(m=>m.z-base),hand=R.masters.map((m,i)=>{const q=e.dEl.fl[i];const W=R.mass.slice(i).reduce((a,b)=>a+b,0)*9.81,h=Hs[i]-(i?Hs[i-1]:0);return q.sum/q.cnt*W/(e.shear[i]*h);});
           return {th:e.th,hand,D:sp.D,R:sp.R};})()""")
         print(q)
@@ -39,7 +39,7 @@ async def ui():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,r"""(()=>{doc.entities=[];insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.pd=true;y.ss3=y.ss*.5;y.s13=y.s1*.5;showSolve();const t=document.querySelector('#modal').innerText;closeModal(false);
+        r=await ev(pg,r"""(()=>{doc.entities=[];insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.pd=true;y.ss3=y.ss*.5;y.s13=y.s1*.5;showSolve();const t=document.querySelector('#modal').innerText;closeModal(false);
           const R=feSolve(anaModel(),y,{crack:true,pd:true});const st=solveStat(R);y.pd=false;const R0=feSolve(anaModel(),y,{crack:true});
           return {pd:/P-Delta: \d+/.test(t),th:/TBDY 4\.9\.2/.test(t),st:st.st,T:[R0.modes[0].T,R.modes[0].T],app:[R.stat.applied,R.stat.R.z]};})()""")
         print(r); assert r['pd'] and r['th'] and r['T'][1]>r['T'][0] and abs(r['app'][0]-r['app'][1])<1e-6*r['app'][0], r

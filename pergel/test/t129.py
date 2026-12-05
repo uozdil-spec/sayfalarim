@@ -18,7 +18,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"insSample&&insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1&&insSample1(true)"); await pg.wait_for_timeout(1500)
         r=await ev(pg,"""(()=>{const y=yukDoc(),R=feSolve(anaModel(),y,{crack:true}),s=rcAllSlab(R,null,{cc:25,pe:8});
           return {g:y.g,q:y.q,n:s.length,ok:s.filter(r=>r.ok).length,rows:s.map(r=>({ad:r.ad,h:r.h,ls:r.ls,ll:r.ll,lsn:r.lsn,ratio:r.ratio,cs:r.case,nd:r.nd,pd:r.pd,M:r.M,sb:r.shortBot,lb:r.longBot,w:r.w,top:r.edges.map(e=>[e.cont,e.isLong,e.top&&e.top.ph,e.top&&e.top.s,e.M])}))}})()""")
         print('n',r['n'],'ok',r['ok'],'g',r['g'],'q',r['q'])
@@ -45,7 +45,7 @@ async def main():
                 if await ev(pg2,'!!OK'):break
                 await pg2.wait_for_timeout(500)
             if lang=='en': await ev(pg2,"S.lang='en'")
-            await ev(pg2,"insSample(true)"); await pg2.wait_for_timeout(1200)
+            await ev(pg2,"insSample1(true)"); await pg2.wait_for_timeout(1200)
             await ev(pg2,"(()=>{const R=feSolve(anaModel(),yukDoc(),{crack:true});S.don={cc:25,pe:8,all:true,t:'doseme'};showDonati()})()")
             await pg2.wait_for_timeout(600)
             txt=await ev(pg2,"document.querySelector('#modal').innerText")

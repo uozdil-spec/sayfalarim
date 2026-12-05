@@ -35,7 +35,7 @@ async def main():
         print(h); assert h['it'][0]['poz']=='15.160.1003' and h['it'][0]['u']=='ton' and 'nervürlü' in h['it'][0]['d']
         assert h['h'][-1]['u']=='m²' and 'tuğla' in h['h'][-1]['d']
         # inşaat metrajı öneri pozları
-        m=await ev(pg,"""(()=>{closeModal&&closeModal(false);insSample(true);closeModal&&closeModal(false);const Q=insQ(doc.entities.filter(e=>e.st||e.ar));return Q.filter(r=>r.pz).map(r=>[r.type,r.pz])})()""")
+        m=await ev(pg,"""(()=>{closeModal&&closeModal(false);insSample1(true);closeModal&&closeModal(false);const Q=insQ(doc.entities.filter(e=>e.st||e.ar));return Q.filter(r=>r.pz).map(r=>[r.type,r.pz])})()""")
         print(m); d=dict(m)
         assert any(v=='15.150.1006' for v in d.values()) and any(v=='15.220.1015' for v in d.values()) and any(v=='15.180.1003' for v in d.values())
         print('errs',errs); assert not errs

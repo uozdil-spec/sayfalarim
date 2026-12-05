@@ -9,7 +9,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.entities=[];const mU=um(),o={tip:'T',H:4,tu:.25,ta:.4,b1:.8,b2:1.6,hf:.4,dd:0,sd:1};
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.entities=[];const mU=um(),o={tip:'T',H:4,tu:.25,ta:.4,b1:.8,b2:1.6,hf:.4,dd:0,sd:1};
           const out={};for(const [k,sd,P] of [['L',1,[[0,0],[10,0],[10,10]]],['R',1,[[0,0],[10,0],[10,-10]]],['S',1,[[0,0],[10,0],[20,0]]],['Z',-1,[[0,0],[8,0],[8,6],[14,6]]]]){
             const E=istChain(P.map(q=>[q[0]/mU,q[1]/mU]),Object.assign({},o,{sd}));const V=E.map(e=>okVol(e)*mU**3);let ov=0;
             for(let i=0;i<E.length;i++)for(let j=i+1;j<E.length;j++){try{const c=OK.common(occShape(E[i]),occShape(E[j]));ov+=OK.getVolume?OK.getVolume(c):0;}catch(er){ov=-1;}}

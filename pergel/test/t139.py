@@ -21,7 +21,7 @@ async def main():
         print(r,'teori',w0,M0)
         assert abs(r['w0']-w0)/w0<.01 and abs(r['M']-M0)/M0<.03 and near(r['R'],1000,1e-6) and near(r['wu'],10/20000,1e-6) and r['mu']<1e-6
         # 2) örnek bina + zemin verisi: tekil temel oturması, bağ kirişi yükleri, 4.10.3 büyütme
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.yuk=Object.assign({},yukDoc(),{zem:{mode:'qt',v:300,ks:30000}});const R=feSolve(anaModel(),yukDoc(),{crack:true}),o=fndOpt({zm:'yay',mom:'auto'});
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.yuk=Object.assign({},yukDoc(),{zem:{mode:'qt',v:300,ks:30000}});const R=feSolve(anaModel(),yukDoc(),{crack:true}),o=fndOpt({zm:'yay',mom:'auto'});
           const F=rcAllFoot(R,null,o),T=rcAllTie(R,null,{}),TI=tieInfo(R),f=F.find(x=>x.ok)||F[0];
           const el=R.EL.find(x=>x.f.k==='kolon'&&x.f.e.id===f.e.st.col),tf=temForces(R,el),c=rcCombos().find(c=>c.eq),u=new Float64Array(R.nr),D=(depSp(yukDoc())||{}).D,ff=Object.assign({},c.f,{EX:(c.f.EX||0)*.6*D,EY:(c.f.EY||0)*.6*D});for(const [k2,v] of Object.entries(ff))if(R.uC[k2])for(let i=0;i<R.nr;i++)u[i]+=v*R.uC[k2][i];
           const zi=R.M.J[el.f.i-1].z,zj=R.M.J[el.f.j-1].z,ix=zi<=zj?0:40,rr=resEl(R,el,R.full(u),ff);

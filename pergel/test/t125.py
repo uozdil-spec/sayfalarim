@@ -33,7 +33,7 @@ async def main():
         assert s['ph']==8 and s['s']==sexp and near(s['req'],req,1e-9)
         assert near(s['Vcr']*1e3,Vcr,1e-9)
         # --- 2) örnek bina uçtan uca
-        await ev(pg,"insSample&&insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1&&insSample1(true)"); await pg.wait_for_timeout(1500)
         out=await ev(pg,"""(()=>{const y=yukDoc(),R=feSolve(anaModel(),y,{crack:true}),res=rcAll(R,null,{cc:25,pe:8});
           return {n:res.length,ok:res.filter(r=>r.ok).length,w:res.map(r=>r.w.length),first:res.slice(0,2).map(r=>({ad:r.ad,b:r.b,h:r.h,L:r.L,ln:r.ln,mom:r.mom,tL:r.topL&&[r.topL.n,r.topL.ph,r.topL.As],tR:r.topR&&[r.topR.n,r.topR.ph],bot:r.bot&&[r.bot.n,r.bot.ph,r.bot.lay],Mr:r.Mr,Ve:r.Ve,Vdy:r.Vdy,sar:r.sar,ort:r.ort,Vc0:r.Vc0,dts:r.dts,msg:r.w})),
           chk:res.filter(r=>r.ok).map(r=>[r.Mr.tL>=r.mom.negL-.01,r.Mr.tR>=r.mom.negR-.01,r.Mr.bL>=r.mom.posL-.01,r.Mr.bR>=r.mom.posR-.01,r.Mr.bL>=r.mom.posS-.01||r.Mr.bR>=r.mom.posS-.01,!r.sar.fail&&r.sar.Vr>=r.Ve.max-.01])}})()""")
@@ -53,7 +53,7 @@ async def main():
         for i in range(40):
             if await ev(pg2,'!!OK'):break
             await pg2.wait_for_timeout(500)
-        await ev(pg2,"insSample&&insSample(true)"); await pg2.wait_for_timeout(1500)
+        await ev(pg2,"insSample1&&insSample1(true)"); await pg2.wait_for_timeout(1500)
         await ev(pg2,"setTool('donati')"); await pg2.wait_for_timeout(1500)
         ov=await ev(pg2,"(()=>{const m=$('#modal');const r=m.getBoundingClientRect();return {w:r.width,l:r.left,sw:m.scrollWidth,cw:m.clientWidth}})()")
         print('telefon',ov); await pg2.screenshot(path='/home/claude/work/donati390.png')

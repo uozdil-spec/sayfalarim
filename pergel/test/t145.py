@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);
           doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='kiris'&&e.st.zt==null));for(const e of doc.entities)if(e.st&&e.st.k==='doseme'&&e.st.zt==null){e.st.tip='kirissiz';e.st.b=25;}strRefresh();
           const mU=um(),k1=bldDoc().k.slice().sort((a,c)=>a.kot-c.kot)[0].id,cols=doc.entities.filter(q=>q.st&&q.st.k==='kolon'&&q.kat===k1&&flatAt(q).length);
           const R0=feSolve(anaModel(),yukDoc(),{crack:true}),Z0=rcAllFlat(R0,null,RCDEF).filter(x=>x.kind==='zim'),M0=anaModel();

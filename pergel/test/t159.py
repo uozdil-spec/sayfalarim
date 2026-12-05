@@ -23,7 +23,7 @@ async def main():
         assert await ev(pg,"rcStat({ok:true,w:['Çift donatılı kesit']},'kiris')")=='gecti'
         assert await ev(pg,"rcStat({ok:true,w:['x girilmedi','Kesit yetersiz']},'kiris')")=='kaldi'
         # örnek bina: her sekme
-        out=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const res={};
+        out=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const res={};
           for(const t of ['kiris','kolon','perde','doseme','temel']){S.don=Object.assign({},RCDEF,S.don||{},{t,all:true});showDonati();
             const m=document.querySelector('#modal');const txt=m?m.innerText:'';const bad=m?m.querySelectorAll('button[data-i]').length:0;
             const badges=(txt.match(/GEÇTİ|KALDI|EKSİK/g)||[]).length;const sum=(txt.match(/Sonuç: .*/)||[''])[0];

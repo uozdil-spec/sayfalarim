@@ -14,7 +14,7 @@ async def main():
         res={}
         for W,lang,th in [(390,'en','dark'),(390,'tr','dark'),(1360,'en','dark'),(390,'tr','light')]:
             pg, errs = await setup(b, W, lang)
-            await ev(pg,f"(()=>{{S.lang='{lang}';buildStatic();S.theme='{th}';document.documentElement.dataset.theme='{th}';applyTheme();doc.entities=[];insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=y.ss*.5;y.s13=y.s1*.5;}})()")
+            await ev(pg,f"(()=>{{S.lang='{lang}';buildStatic();S.theme='{th}';document.documentElement.dataset.theme='{th}';applyTheme();doc.entities=[];insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=y.ss*.5;y.s13=y.s1*.5;}})()")
             out={}
             for name,js in [('donati',"S.don=Object.assign({},RCDEF,S.don||{},{t:'kolon',all:true});showDonati();"),('solve',"showSolve();"),('ist',"showIst();")]:
                 await ev(pg,"(()=>{"+js+"})()")

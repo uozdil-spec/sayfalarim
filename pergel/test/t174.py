@@ -14,7 +14,7 @@ async def main():
         for i in range(60):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"doc.entities=[];insSample(true);closeModal&&closeModal(false);")
+        await ev(pg,"doc.entities=[];insSample1(true);closeModal&&closeModal(false);")
         r=await ev(pg,"""(()=>{const y=yukDoc(),A=feSolve(anaModel(),y,{dos:true}),B=feSolve(anaModel(),y,{flex:true});
           const mw=B.masters.map(m=>m.mw.reduce((a,q)=>a+q[2],0)),Ws=B.masters.map((m,i)=>[mw[i],B.mass[i]]);
           const sumF=(()=>{const F=new Float64Array(B.nr);return 0;})();

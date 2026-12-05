@@ -9,12 +9,12 @@ async def main():
         b = await p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         pg, errs = await setup(b, W)
         # motor yüklenmeden örnek bina: çökmemeli, 'yükleniyor' demeli
-        g=await ev(pg,"(()=>{const k=OK;OK=null;const C=[],o=toast;toast=m=>C.push(m);let er=null;try{insSample(true);showBina();}catch(x){er=String(x)}toast=o;OK=k;return {er,C,n:doc.entities.length};})()")
+        g=await ev(pg,"(()=>{const k=OK;OK=null;const C=[],o=toast;toast=m=>C.push(m);let er=null;try{insSample1(true);showBina();}catch(x){er=String(x)}toast=o;OK=k;return {er,C,n:doc.entities.length};})()")
         print('guard',g); assert g['er'] is None and len(g['C'])>=1, g
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const y=yukDoc(),o={};
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const y=yukDoc(),o={};
           const run=()=>{const R=feSolve(anaModel(),y,{crack:!!y.crack});return solveStat(R);};
           o.base=run();
           const s0=y.ss,s1=y.s1;y.ss=0;y.s1=0;o.noSeis=run();y.ss=s0;y.s1=s1;

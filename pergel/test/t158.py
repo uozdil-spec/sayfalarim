@@ -11,7 +11,7 @@ async def main():
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
         # 1) istinat durumu
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.entities=[];S.ar=S.ar||{};
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.entities=[];S.ar=S.ar||{};
           const run=(o,z,seis)=>{S.ar.istinat=o;istSetD(z);const R=istCalc(istSet(),istDoc());return {st:R.st,ok:R.ok,eks:R.eks};};
           const T={tip:'T',H:4,tu:.25,ta:.4,b1:.8,b2:1.6,hf:.4,dd:0,sd:1};
           const Z={g:18,phi:30,qt:300,q:0,beta:0,r:1,tb:.6,gd:1.3};

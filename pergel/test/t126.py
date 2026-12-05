@@ -39,7 +39,7 @@ async def main():
         print('pick',r); assert r['u']<=1 and r['u0']>1 or r['i']==0
         assert .01<=r['rho']<=.04
         # 4) örnek bina uçtan uca
-        await ev(pg,"insSample&&insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1&&insSample1(true)"); await pg.wait_for_timeout(1500)
         t0=time.time()
         out=await ev(pg,"""(()=>{const y=yukDoc(),R=feSolve(anaModel(),y,{crack:true});const t0=performance.now();const res=rcAllCol(R,null,{cc:25,pe:8});const ms=performance.now()-t0;
           const el0=R.EL.find(q=>q.f.k==='kolon');const N0=(()=>{const f={D:1,G:1,Q:1},u=new Float64Array(R.nr);for(const [k,v] of Object.entries(f))if(R.uC[k])for(let i=0;i<R.nr;i++)u[i]+=v*R.uC[k][i];const r=resEl(R,el0,R.full(u),f);return [r.N[0],r.N[40]]})();

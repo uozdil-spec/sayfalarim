@@ -12,7 +12,7 @@ async def main():
             await pg.wait_for_timeout(500)
         O="{cc:25,pe:8,all:false,sem:200,mom:'auto',dw:12,de:40,dt:7}"
         # 1) örnek bina: sehim/çatlak alanları
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const R=feSolve(anaModel(),yukDoc(),{crack:true});const S0=rcAllSlab(R,null,%s);const x=S0.find(q=>q.sh);
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const R=feSolve(anaModel(),yukDoc(),{crack:true});const S0=rcAllSlab(R,null,%s);const x=S0.find(q=>q.sh);
           return {n:S0.length,sh:x.sh,cr:x.cr,h:x.h,As:x.shortBot.As,req:x.shortBot.req,d:x.shortBot.d,s:x.shortBot.s,fck:x.m.fck,fctd:x.m.fctd,fyd:x.m.fyd,pd:x.pd,Msp:x.M.Msp,lsn:x.lsn,g:yukDoc().g,q:yukDoc().q,two:x.two,edges:x.edges.map(e=>({isLong:e.isLong,cont:e.cont,M:e.M,top:e.top&&{As:e.top.As,req:e.top.req,d:e.top.d}})),Msn:x.M.Msn}})()"""%O)
         print('sh',r['sh'],'cr',r['cr'])
         # çatlak elle: ω=1,3·(At·c)^(1/3)·0,7fyd·1e-5·(req/As if As>1.2req)
@@ -78,7 +78,7 @@ async def main():
         for i in range(40):
             if await ev(pg2,'!!OK'):break
             await pg2.wait_for_timeout(500)
-        await ev(pg2,"S.lang='en';insSample(true);closeModal&&closeModal(false);S.don=Object.assign({},RCDEF,{t:'doseme'});showDonati()");await pg2.wait_for_timeout(2500)
+        await ev(pg2,"S.lang='en';insSample1(true);closeModal&&closeModal(false);S.don=Object.assign({},RCDEF,{t:'doseme'});showDonati()");await pg2.wait_for_timeout(2500)
         ow=await ev(pg2,"(()=>{const m=document.querySelector('#modal');return [m.scrollWidth,m.clientWidth,m.innerText.slice(0,200)]})()");print('tel',ow[:2],ow[2][:120])
         print('errs',errs,e2); assert not errs and not e2
 asyncio.run(main())

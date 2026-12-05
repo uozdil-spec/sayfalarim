@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1(true)"); await pg.wait_for_timeout(1500)
         r=await ev(pg,"""(()=>{const R=feSolve(anaModel(),yukDoc(),{crack:true}),s=rcAllFoot(R,null,{sem:200,mom:'N'});
           return s.map(r=>({ad:r.ad,ok:r.ok,B:r.B,L:r.L,H:r.H,cx:r.cx,cy:r.cy,MB:r.MB,ML:r.ML,Nu:r.Nu,chk:r.chk,bB:r.bB,bL:r.bL,fck:r.m.fck,fctd:r.m.fctd,qS:r.qS,aB:r.aB,aL:r.aL,Vcrchk:r.chk&&r.chk.Vcr}))})()""")
         assert len(r)==12 and all(x['ok'] for x in r), [x['ad'] for x in r if not x['ok']]
@@ -51,7 +51,7 @@ async def main():
                 if await ev(pg2,'!!OK'):break
                 await pg2.wait_for_timeout(500)
             if lang=='en': await ev(pg2,"S.lang='en'")
-            await ev(pg2,"insSample(true)"); await pg2.wait_for_timeout(1200)
+            await ev(pg2,"insSample1(true)"); await pg2.wait_for_timeout(1200)
             await ev(pg2,"(()=>{S.don={cc:25,pe:8,all:true,t:'temel',sem:200,mom:'auto'};showDonati()})()"); await pg2.wait_for_timeout(600)
             txt=await ev(pg2,"document.querySelector('#modal').innerText")
             assert 'T01' in txt and 'Ø' in txt and ('footings' in txt.lower() if lang=='en' else 'temeller' in txt.lower()),(W,lang,txt[:300])

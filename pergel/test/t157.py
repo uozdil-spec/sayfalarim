@@ -10,7 +10,7 @@ async def main():
             for i in range(40):
                 if await ev(pg,'!!OK'):break
                 await pg.wait_for_timeout(500)
-            await ev(pg,"(()=>{insSample(true);return 1})()");await pg.wait_for_timeout(1500)
+            await ev(pg,"(()=>{insSample1(true);return 1})()");await pg.wait_for_timeout(1500)
             r=await ev(pg,"""(()=>{closeModal(false);const o={};o.n=Object.keys(YON.ts498.bolge).length;o.b=karBolge('Erzurum','Palandöken');o.sk=[skOf(1,100),skOf(8,650),skOf(9,1200),skOf(9,1600)];
               const y=yukDoc();y.q=2;y.qc='';const M0=anaModel();o.Q0=M0.W.Q;
               y.krU='';y.krIl='Erzurum';y.krIlce='Palandöken';y.krH='1900';y.krA='10';const rc=roofCalc(y);o.rc=rc;

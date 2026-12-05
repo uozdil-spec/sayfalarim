@@ -9,7 +9,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"insSample&&insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1&&insSample1(true)"); await pg.wait_for_timeout(1500)
         # SCWB: eşiği yükselt -> kolon donatısı artmalı ya da uyarı
         r=await ev(pg,"""(()=>{const y=yukDoc();y.g=25;y.q=10;const R=feSolve(anaModel(),y,{crack:true});const base=rcAllCol(R,null,{cc:25,pe:8}).map(r=>r.idx);
           const k0=YON.tbdy.colScwb;YON.tbdy.colScwb=2.0;const hi=rcAllCol(R,null,{cc:25,pe:8});YON.tbdy.colScwb=k0;
@@ -29,7 +29,7 @@ async def main():
         for i in range(40):
             if await ev(pg2,'!!OK'):break
             await pg2.wait_for_timeout(500)
-        await ev(pg2,"insSample&&insSample(true)"); await pg2.wait_for_timeout(1500)
+        await ev(pg2,"insSample1&&insSample1(true)"); await pg2.wait_for_timeout(1500)
         await ev(pg2,"S.lang='en'")
         await ev(pg2,"setTool('donati')"); await pg2.wait_for_timeout(1500)
         await ev(pg2,"document.getElementById('dnTc').click()"); await pg2.wait_for_timeout(2500)

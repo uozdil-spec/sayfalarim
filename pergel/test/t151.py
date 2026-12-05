@@ -9,7 +9,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=.5;y.s13=.15;y.dwj='bitisik';
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=.5;y.s13=.15;y.dwj='bitisik';
           const R=feSolve(anaModel(),y,{}),o={};for(const d of ['X','Y']){const e=R.elf[d],sp=R.sp,y3=Object.assign({},y,{ss:.5,s1:.15}),sp3=depSp(y3);
             o[d]={lam:e.dEl.lam,lamH:sp3.Sae(e.T1)/sp.Sae(e.T1),lim:e.dEl.lim,fl:e.dEl.fl.map(q=>q&&{r:q.r,v:q.v,ok:q.ok}),cm:e.dr.map(q=>q.ratio)};}
           y.dwj='derz';const R2=feSolve(anaModel(),y,{});o.lim2=R2.elf.X.dEl.lim;showSolve();const t=document.querySelector('#modal').innerText;o.ui=/Göreli kat ötelemesi/.test(t)&&/λδ\\/h/.test(t);closeModal(false);return o;})()""")

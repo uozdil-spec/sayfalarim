@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"insSample&&insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1&&insSample1(true)"); await pg.wait_for_timeout(1500)
         r=await ev(pg,"""(()=>{const y=yukDoc(),R=feSolve(anaModel(),y,{crack:true}),q=rcQty(R,{cc:25,pe:8});
           const s101=q.rows.filter(x=>x.ad==='S101'&&x.kind==='lb'),m=rcMat('C30','B420C');
           return {n:q.rows.length,kg:q.kg,kgB:q.kgB,kgC:q.kgC,volB:q.volB,volC:q.volC,sk:q.skipped,tot:q.tot,sumRows:q.rows.reduce((s,x)=>s+x.kg,0),s101,fyd:m.fyd,fctd:m.fctd,kats:q.kats,nB:q.nB,nC:q.nC}})()""")
@@ -33,7 +33,7 @@ async def main():
         for i in range(40):
             if await ev(pg2,'!!OK'):break
             await pg2.wait_for_timeout(500)
-        await ev(pg2,"insSample&&insSample(true)"); await pg2.wait_for_timeout(1500)
+        await ev(pg2,"insSample1&&insSample1(true)"); await pg2.wait_for_timeout(1500)
         await ev(pg2,"setTool('donati')"); await pg2.wait_for_timeout(1200)
         await ev(pg2,"document.getElementById('dnTq').click()"); await pg2.wait_for_timeout(4000)
         print('tel',await ev(pg2,"(()=>{const m=$('#modal');const r=m.getBoundingClientRect();return {w:r.width,sw:m.scrollWidth,cw:m.clientWidth}})()"))

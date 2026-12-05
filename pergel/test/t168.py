@@ -21,7 +21,7 @@ async def main():
         assert r['nsh']==100 and r['nVB']==4, r
         assert abs(r['app']-r['Rz'])<1e-6*r['app'], r
         assert .00126*0.95<=r['coef']<=.00126*1.15, r   # rijit kirişli kare plak ≈ ankastre plak (Timoshenko 0,00126)
-        r=await ev(pg,r"""(()=>{doc.entities=[];insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=y.ss*.5;y.s13=y.s1*.5;const M=anaModel(),o={};
+        r=await ev(pg,r"""(()=>{doc.entities=[];insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=y.ss*.5;y.s13=y.s1*.5;const M=anaModel(),o={};
           for(const dos of [false,true]){const R=feSolve(M,y,{crack:true,dos});const bm=rcAll(R,null,{cc:25,pe:8});const k=R.EL.filter(e=>e.f.k==='kiris');
             o[dos?'dos':'kla']={app:R.stat.applied,Rz:R.stat.R.z,mass:R.mass,T:R.modes.slice(0,2).map(m=>+m.T.toFixed(4)),nb:k.length,nsh:(R.SH||[]).length,skip:(R.M.slSkip||[]).length,ok:bm.filter(x=>x.ok).length,
               Mmax:Math.max(...bm.filter(x=>x.mom).map(x=>Math.max(x.mom.negL,x.mom.negR,x.mom.posS||0)))};}

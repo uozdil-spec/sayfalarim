@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));
           const B=bldDoc(),low=B.k.slice().sort((a,c)=>a.kot-c.kot)[0],mU=um(),k1=low.id;katSet(k1);
           const tie=()=>doc.entities.filter(e=>e.st&&e.st.k!=='kazik'&&!(e.st.k==='temel')).reduce((s,e)=>s+strNet(e).net,0)*mU**3,tie0=tie();const F0=insQ(doc.entities.filter(e=>e.st));const kal0=(F0.find(r=>/Kalıp \\(temel/.test(r.type))||{area:0}).area;
           S.str=S.str||{};S.str.temel={tip:'kazikli',ks:'60/15/4',kzT:'daire',kzS:'',kzH:''};const n0=doc.entities.length;strBulk('temel');

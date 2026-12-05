@@ -18,7 +18,7 @@ async def main():
           return {lost:M.lost,n:M.PL.length,PG,gS,PQ,qA:(+y.q||0)*A,app:R.stat.applied,Rz:R.stat.R.z,T1:R.modes&&R.modes[0]&&R.modes[0].T}})()""")
         print(r); assert r['lost']==0 and r['n']>0 and near(r['PG'],r['gS'],1e-6) and near(r['PQ'],r['qA'],1e-6) and near(r['app'],r['Rz'],1e-6)
         # 2) temele aktarılan işaretli kuvvetler = temForces (N, momentlerin bileşkesi)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const R=feSolve(anaModel(),yukDoc(),{crack:true});let dN=0,dM=0;for(const el of temKolList(R)){const a=colBaseG(R,el),b2=temForces(R,el);a.forEach((x,i)=>{dN=Math.max(dN,Math.abs(x.N-b2[i].N));dM=Math.max(dM,Math.abs(Math.hypot(x.Mx,x.My)-Math.hypot(b2[i].M3,b2[i].M2)));});}return {dN,dM}})()""")
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const R=feSolve(anaModel(),yukDoc(),{crack:true});let dN=0,dM=0;for(const el of temKolList(R)){const a=colBaseG(R,el),b2=temForces(R,el);a.forEach((x,i)=>{dN=Math.max(dN,Math.abs(x.N-b2[i].N));dM=Math.max(dM,Math.abs(Math.hypot(x.Mx,x.My)-Math.hypot(b2[i].M3,b2[i].M2)));});}return {dN,dM}})()""")
         print(r); assert r['dN']<1e-6 and r['dM']<1e-6
         # 3) bodrum perdesi: TBDY 16.11 elle
         r=await ev(pg,"""(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');binaBuild(Object.assign({},BINA0,{nk:3,nb:1,sys:'A15',tem:'radye'}));closeModal(false);doc.yuk=Object.assign({},yukDoc(),{ss:1.2,s1:.35,zs:'ZC',zem:{bc:'kum',g:18,q:10,su:null}});

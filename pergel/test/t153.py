@@ -9,7 +9,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=.5;y.s13=.15;const sp=depSp(y),C=rcCombos();
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=.5;y.s13=.15;const sp=depSp(y),C=rcCombos();
           const R=feSolve(anaModel(),y,{}),s2=s2kText(anaModel(),y,sp);showSolve();const t=document.querySelector('#modal').innerText;closeModal(false);
           return {SDS:sp.SDS,c1:C.find(c=>c.n==='G+Q+1EX+0.3EY').f,c2:C.find(c=>c.n==='0,9G+1EX+0.3EY').f,s2:s2.includes('ComboName=C_09GEX'),dead:(s2.match(/ComboName=C_09GEX[^\\n]*CaseName=DEAD[^\\n]*/)||[''])[0],
             fl:R.elf.X.dEl.fl.map(q=>({eta:q.eta,del:q.del,dmin:q.dmin})),ui:/Düşey deprem|DÜŞEY DEPREM/.test(t)&&/ηbi|η/.test(t),tt:t.slice(-900)};})()""")

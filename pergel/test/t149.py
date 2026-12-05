@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));
           S.str=S.str||{};S.str.temel={tip:'kazikli',ks:'60/15/4'};katSet(lowKat());strBulk('temel');kzSet({t:{'Ø60/15':{Qks:1500,Qku:900,Qty:150}}});
           const R=feSolve(anaModel(),yukDoc(),{crack:true}),A=rcAllPile(R,null,{}),g=A[0],e=g.e,mU=um(),a=(e.rot||0)*RAD,ca=Math.cos(a),sa=Math.sin(a);
           const loc=(x,y)=>{const dx=(x-e.p[0])*mU,dy=(y-e.p[1])*mU;return [dx*ca+dy*sa,-dx*sa+dy*ca];};

@@ -25,7 +25,7 @@ async def main():
         assert any('7.6.8.3' in w for w in r['Dw'])
         assert r['E'] is None
         # metraj: çapraz çubuklar satırı
-        q=await ev(pg,"""(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');insSample(true);closeModal&&closeModal(false);const R=feSolve(anaModel(),yukDoc(),{crack:true});const out=rcAll(R,null,RCDEF);const k0=rcQty(R,RCDEF);const sum=Q=>JSON.stringify(Q).length;const orig=rcCoupling;rcCoupling=(R2,out2,o2)=>{const r=out2[0];r.cb={diag:true,ph:14,n:4,Ld:3000,etr:{ph:8,n:10}};};
+        q=await ev(pg,"""(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');insSample1(true);closeModal&&closeModal(false);const R=feSolve(anaModel(),yukDoc(),{crack:true});const out=rcAll(R,null,RCDEF);const k0=rcQty(R,RCDEF);const sum=Q=>JSON.stringify(Q).length;const orig=rcCoupling;rcCoupling=(R2,out2,o2)=>{const r=out2[0];r.cb={diag:true,ph:14,n:4,Ld:3000,etr:{ph:8,n:10}};};
           let k1;try{k1=rcQty(R,RCDEF);}finally{rcCoupling=orig;}const tot=Q=>(Q.rows||Q).reduce?(Q.rows||Q).reduce((s,x)=>s+(x.kg||0),0):null;return {n:out.length,cb:out.filter(r=>r.cb).length,t0:tot(k0),t1:tot(k1)}})()""")
         print(q); assert q['n']>0
         kg=8*3000/1e3*(math.pi*14*14/4)*1e-6*7850; print('beklenen çapraz kg',kg,'fark',q['t1']-q['t0'])

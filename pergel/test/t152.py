@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=.5;y.s13=.15;y.met='mod';
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=.5;y.s13=.15;y.met='mod';
           const R=feSolve(anaModel(),y,{}),o={mass:R.mass,modes:R.modes.map(m=>({T:m.T,phi:Array.from(m.phi)})),N:R.masters.length,g:DEP2.g};
           o.Sa=R.modes.map(m=>R.sp.SaR(m.T));for(const d of ['X','Y']){const e=R.elf[d];o[d]={Vst:e.mod.Vst,Vtx:e.mod.Vtx,beta:e.mod.beta,gE:e.mod.gE,V:e.V,Rb:e.Rb,meff:e.mod.meff,fl:e.dEl.fl.map(q=>q.r),elfdr:e.dr.map(q=>q.ratio)};}
           showSolve();o.ui=/Mod birleştirme/.test(document.querySelector('#modal').innerText);closeModal(false);

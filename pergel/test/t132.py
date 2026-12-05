@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"insSample(true)"); await pg.wait_for_timeout(1500)
+        await ev(pg,"insSample1(true)"); await pg.wait_for_timeout(1500)
         r=await ev(pg,"""(()=>{const y=yukDoc(),sp=depSp(y),R=feSolve(anaModel(),y,{crack:true}),s=rcAllTie(R,null,{});return {SDS:sp.SDS,n:s.length,rows:s.map(r=>({ad:r.ad,ok:r.ok,b:r.b,h:r.h,L:r.L,Nk:r.Nk,Nb:r.Nb,asT:r.asT,asMin:r.asMin,bars:r.bars,fyd:r.m.fyd,fcd:r.m.fcd,Nr:r.Nr,w:r.w,nm:r.nm}))}})()""")
         print(r['n'],'SDS',r['SDS']); assert r['n']>=4
         for x in r['rows']:
@@ -34,7 +34,7 @@ async def main():
                 if await ev(pg2,'!!OK'):break
                 await pg2.wait_for_timeout(500)
             if lang=='en': await ev(pg2,"S.lang='en'")
-            await ev(pg2,"insSample(true)"); await pg2.wait_for_timeout(1200)
+            await ev(pg2,"insSample1(true)"); await pg2.wait_for_timeout(1200)
             await ev(pg2,"(()=>{S.don={cc:25,pe:8,all:true,t:'temel',sem:200,mom:'auto'};showDonati()})()"); await pg2.wait_for_timeout(700)
             txt=await ev(pg2,"document.querySelector('#modal').innerText")
             assert ('tie beam' in txt.lower() if lang=='en' else 'bağ kirişi' in txt.lower()) and 'Nb' in txt,(W,lang,txt[:300])

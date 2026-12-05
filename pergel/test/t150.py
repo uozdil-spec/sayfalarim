@@ -28,7 +28,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));
           S.str=S.str||{};S.str.temel={tip:'kazikli',ks:'60/15/4'};katSet(lowKat());strBulk('temel');
           const out={};doc.yuk=Object.assign(yukDoc(),{zs:'ZC'});out.m0=kzMethod();doc.yuk.zs='ZE';out.m1=kzMethod();
           kzSet({t:{'Ø60/15':{Qks:1500,Qku:900,Qty:150}}});let R=feSolve(anaModel(),yukDoc(),{crack:true});out.noKh=rcAllPile(R,null,{})[0].lat;
@@ -62,7 +62,7 @@ async def main():
         for i in range(40):
             if await ev(pg2,'!!OK'):break
             await pg2.wait_for_timeout(500)
-        await ev(pg2,"""(()=>{insSample(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));S.str=S.str||{};S.str.temel={tip:'kazikli',ks:'60/15/4'};katSet(lowKat());strBulk('temel');doc.yuk=Object.assign(yukDoc(),{zs:'ZE'});kzSet({kh:20000});return 1;})()""")
+        await ev(pg2,"""(()=>{insSample1(true);closeModal&&closeModal(false);doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='temel'));S.str=S.str||{};S.str.temel={tip:'kazikli',ks:'60/15/4'};katSet(lowKat());strBulk('temel');doc.yuk=Object.assign(yukDoc(),{zs:'ZE'});kzSet({kh:20000});return 1;})()""")
         await pg2.wait_for_timeout(1500)
         await ev(pg2,"""(()=>{closeModal(false);showDonati();const b=[...document.querySelectorAll('#modal button')].find(x=>/^Temeller|^Foundations/.test(x.textContent.trim()));b&&b.click();return 1;})()""")
         await pg2.wait_for_timeout(1500)

@@ -10,7 +10,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const S0=doc.entities.filter(e=>e.st&&e.st.k==='doseme'&&e.st.zt==null);for(const e of S0){e.st.tip='kaset';e.st.b=32;}
+        r=await ev(pg,"""(()=>{insSample1(true);closeModal&&closeModal(false);const S0=doc.entities.filter(e=>e.st&&e.st.k==='doseme'&&e.st.zt==null);for(const e of S0){e.st.tip='kaset';e.st.b=32;}
           const R=feSolve(anaModel(),yukDoc(),{crack:true}),o=Object.assign({},RCDEF),A=rcAllRib(R,null,o),y=yukDoc(),Q=rcQty(R,o),T=YON.ts500;
           const x=A.find(r=>r.dirs&&r.case==='c2a')||A.find(r=>r.dirs);const tb=T.c111,c=tb[x.case];
           const ap=dosCoef(tb,c.pos,x.ratio),an=dosCoef(tb,c.neg,x.ratio);

@@ -9,7 +9,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        r=await ev(pg,"""(async()=>{insSample(true);closeModal&&closeModal(false);const y=yukDoc();const M=anaModel();const R=feSolve(M,y,{crack:true});
+        r=await ev(pg,"""(async()=>{insSample1(true);closeModal&&closeModal(false);const y=yukDoc();const M=anaModel();const R=feSolve(M,y,{crack:true});
           const o={cc:25,pe:8,all:false,sem:200,mom:'auto'};
           const bs=rcAll(R,null,o);const cs=rcAllCol(R,null,o);
           const web=bs.filter(x=>x.web).length,cap=bs.filter(x=>x.VeCap).length;
@@ -31,7 +31,7 @@ async def main():
         for i in range(40):
             if await ev(pg2,'!!OK'):break
             await pg2.wait_for_timeout(500)
-        await ev(pg2,"insSample(true);closeModal&&closeModal(false);showDonati()")
+        await ev(pg2,"insSample1(true);closeModal&&closeModal(false);showDonati()")
         await pg2.wait_for_timeout(2500)
         print('tel ok',e2)
         print('errs',errs)

@@ -25,7 +25,7 @@ async def main():
         pl=r['poly'][0]; assert len(pl)>=4 and near(pl[2][0],4*sc) and near(pl[2][1],3*sc), pl
         assert len(r['text'])==1, r['text']
         # akslar
-        q=await ev(pg,r"""(()=>{doc.entities=[];insSample(true);closeModal&&closeModal(false);const P=parseDXF(dxfString());
+        q=await ev(pg,r"""(()=>{doc.entities=[];insSample1(true);closeModal&&closeModal(false);const P=parseDXF(dxfString());
           const g=doc.entities.find(e=>e.t==='axg'),pp=axPos(g);return {nx:pp.X.length,ny:pp.Y.length,dd:P.ents.filter(e=>e.type==='LINE'&&/Aks/.test(e.layer)&&/DASHDOT/i.test(e.lt||'')).length,ci:P.ents.filter(e=>e.type==='CIRCLE'&&/Aks/.test(e.layer)).length,ln:P.ents.filter(e=>e.type==='LINE'&&/Aks/.test(e.layer)).length,tx:P.ents.filter(e=>e.type==='TEXT'&&/Aks/.test(e.layer)).length,nax:doc.entities.filter(e=>e.t==='axg').length};})()""")
         print(q); assert q['nax']>=1 and q['ln']>0 and q['tx']>0, q
         assert q['dd']==q['nx']+q['ny'] and q['ci']==2*(q['nx']+q['ny']) and q['ln']<100, q

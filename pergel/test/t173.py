@@ -13,7 +13,7 @@ async def main():
         for i in range(60):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        await ev(pg,"doc.entities=[];insSample(true);closeModal&&closeModal(false);doc.mlist=[{k:'profil',ad:'IPE 200',kg:100,poz:'15.165.1001',u:'Ton'}]")
+        await ev(pg,"doc.entities=[];insSample1(true);closeModal&&closeModal(false);doc.mlist=[{k:'profil',ad:'IPE 200',kg:100,poz:'15.165.1001',u:'Ton'}]")
         await ev(pg,"S.don=Object.assign({},S.don||{},{t:'metraj'});showDonati()")
         await pg.wait_for_timeout(1500)
         has=await ev(pg,"!!$('#dnKesif')")

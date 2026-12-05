@@ -14,7 +14,7 @@ async def main():
         for i in range(40):
             if await ev(pg,'!!OK'):break
             await pg.wait_for_timeout(500)
-        cases=[('sample',"doc.entities=[];insSample(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=y.ss*.5;y.s13=y.s1*.5;"),
+        cases=[('sample',"doc.entities=[];insSample1(true);closeModal&&closeModal(false);const y=yukDoc();y.ss3=y.ss*.5;y.s13=y.s1*.5;"),
                ('sampleMod',"const y=yukDoc();y.met='mod';"),
                ('b12',"doc.entities=[];binaBuild(Object.assign({},BINA0,{nk:12,nb:1,dx:'6*5',dy:'5*5',sys:'A14',duv:false,mer:false,pf:false,ss:'1.2',s1:'.35'}));const y=yukDoc();y.met='elf';y.ss3=.6;y.s13=.17;"),
                ('b12mod',"const y=yukDoc();y.met='mod';")]
