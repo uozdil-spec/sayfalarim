@@ -25,6 +25,10 @@ F. Yönetmelik: TBDY 2018 esas (2027 revizyonu çıkınca kullanıcı bildirir, 
 
 ## Telifli belgeler (TS 500, TS 498, İMO tabloları, fiyat kitapları, sözlük vb.)
 Depoda YOK (depo herkese açık). Kullanıcı 05.12.2026: yeni sohbet bunları bu sohbetten (05.12.2026, "Pergel devam belgesi") almaya çalışsın. Dene: geçmiş sohbet araçlarıyla (conversation_search/read_conversation) ve /mnt/user-data/uploads. Dosya içeriği gelmezse ASIL İŞ İÇİN GEREKEN belgeyi kullanıcıdan iste (hepsini değil).
+GEÇMİŞ SOHBET ARAÇLARI DOSYA VERMEZ (yalnız metin). Kullanıcının bilgisayarı (Windows, uguro) bağlı: device_request_folder_access ~/Desktop → device_stage_files. Bulunanlar (05.12.2026):
+ - Desktop\yönetmelikler\: TS500.pdf (Şubat 2000), 'TS 498 - ...Yu\u0308kler.pdf' (Kasım 1997 baskısı; dosya adında ü ayrışık U+0308 — aynen yaz), TBDY 2018 pdf + Ek docx, çelik yönetmelik pdf.
+ - Desktop\İş\Birim Fiyat Kitapları\: ÇŞB 2026 Nisan inşaat/rayiç/mekanik/elektrik, KTB 2026, DSİ, İLB, KGM, PTT, MSB 2025, TÜFE/ÜFE xls.
+ - BULUNAMADI (Desktop 2000 girdi sınırında kesik; Downloads/Documents'ta yok): TS 498:2021, İMO profil/hasır tabloları, TS 4559, Darılmaz kitabı, sözlük, nakliye/sac/doğal taş — telefondan yüklenmiş olabilir; gerektiğinde kullanıcıdan iste.
 
 ## DENETİM İLERLEMESİ (05.12.2026, ChatGPT devir belgesi: 'MEVCUT PERGEL'İ KORU, TÜMÜ denetlenecek')
 Kullanıcı 'Devam' dedi. Taban çizgisi: t3 + t104–t157 çalıştırıldı, 55/56 hatasız (t148 yalnız fiyat listesi dosyası depoda olmadığı için çalışamadı). DİKKAT: testlerin çoğu değer yazdırır, yalnız bazıları assert eder (t154 elle hesap assert'li); 'rc=0' doğruluk kanıtı değildir.
