@@ -20,4 +20,5 @@ B. Bekleyen kısa iş: çelik hasır (TS 4559) seçeneği+metraj, yoğunluk/nakl
 C. Kullanım kılavuzları: her araç için çok basit yardım kartı (3–5 adım + ipucu), ana işlerde kısa adım animasyonu, TR+EN. Önce plan+onay.
 D. Büyük başlıklar (her biri plan+onay): çelik yapılar (resmî yönetmelik metni gerek), ahşap (ÇŞB Ahşap Binalar Yön., TS 647 değil), yığma (2024 şartname), hafif çelik (yürürlük 1.1.2027).
 E. Bilinen eksikler: istinat (nervürlü, su basıncı, donatı metrajı, kesit paftası), hakediş (mal alımı, ihzarat, md.9 süre uzatımı, 6/2), analiz (iç kuvvet CQC, perde kabuk, kirişe oturan kiriş), kesitte kot/ölçü yazıları, sahanlıklı merdiven, çıkma aracı, TS 498 md.16 yük azaltması, özel poz, PDF okuma, Yeni bina geri bildirimi, .s2k SAP2000 denemesi (kullanıcıda).
+F0. Kaynaklar pergel/kaynak/ altında (TBDY, çelik yön., ahşap kılavuz, yığma, KİK, FF esasları; telifli TS/İMO/fiyat kitapları depoda YOK, gerekirse iste).
 F. Yönetmelik: TBDY 2018 esas (2027 revizyonu çıkınca kullanıcı bildirir, hatırlatma yapma). Eksik metinler (yalnız o işe başlarken iste): çelik yapılar, hafif çelik, güçlendirme.
