@@ -12,7 +12,7 @@
 - Donatı (TS 500 + TBDY 2018): kiriş, kolon (P-M-M, SCWB), perde (Hcr, kesme sürtünmesi, bodrum), döşeme (kirişli, asmolen, kaset, kirişsiz, tabla/başlık, konsol, sehim), tekil/sürekli/radye temel (Winkler, oturma), bağ kirişi, kazıklı temel (taşıma, başlık, kazık donatısı, yanal), donatı metrajı.
 - İstinat duvarı (T/L/ağırlık; TBDY 16.12; köşe birleşimi), TS 498:2021 yükler + kar.
 - Hakediş (ÇŞB/KİK; fiyat farkı güncel Esaslar, revize birim fiyat, kesin hakediş, iş artışı limitleri, Excel), poz kütüphanesi (fiyatsız).
-- Testler: pergel/test/t104–t157, tam regresyon geçti (04.12.2026). Artifact son sürüm 1796483080-1784 (publish öncesi get_artifact).
+- Testler: pergel/test/t104–t157, tam regresyon geçti (04.12.2026). Artifact son sürüm 1796484038-d469 (publish öncesi get_artifact).
 
 ## YAPILACAKLAR (sıra kullanıcı/ChatGPT analiziyle belirlenecek)
 A. ChatGPT analizi maddeleri (yapıştırılacak) — ÖNCELİKLİ.
