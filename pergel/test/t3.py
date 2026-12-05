@@ -17,6 +17,9 @@ async def setup(b, W, lang='tr'):
         if '/npm/occt-wasm@' in u:
             f = u.split('occt-wasm@')[1].split('/', 1)[1].split('?')[0]
             return await rt.fulfill(path=NM + 'occt-wasm/' + f, content_type='application/wasm' if f.endswith('.wasm') else 'application/javascript')
+        if '/npm/float-tetwild-wasm@' in u:
+            f = u.split('float-tetwild-wasm@')[1].split('/', 1)[1].split('?')[0]
+            return await rt.fulfill(path=NM + 'float-tetwild-wasm/' + f, content_type='application/wasm' if f.endswith('.wasm') else 'application/javascript')
         return await rt.abort()
     await pg.route('https://**/*', route)
     async def idx(rt):
