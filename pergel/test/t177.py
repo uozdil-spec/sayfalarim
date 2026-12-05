@@ -18,7 +18,7 @@ async def main():
         chk('pencere: güncel özet + AFAD/zemin uyarısı',('TS 498:2021' in m) and ('AFAD' in m),m[:120])
         r=await ev(pg,"""(()=>{const n=f=>doc.entities.filter(f).length,st=k=>n(e=>e.st&&e.st.k===k&&e.st.zt==null&&e.st.tip!=='bag'&&e.st.tip!=='zemin');return {kat:bldDoc().k.length,kol:st('kolon'),kir:st('kiris'),dos:st('doseme'),tem:st('temel'),bag:n(e=>e.st&&e.st.tip==='bag'),zd:n(e=>e.st&&e.st.tip==='zemin'),mer:n(e=>e.ar&&e.ar.k==='merdiven'),duv:n(e=>e.ar&&e.ar.k==='duvar'),pf:(doc.sheets||[]).length,clash:clashFind(null).length,name:doc.name};})()""")
         print(json.dumps(r,ensure_ascii=False))
-        chk('2 kat, 24 kolon, bağ kirişi, zemin döşemesi, merdiven, duvar, pafta',r['kat']==2 and r['kol']==24 and r['kir']==34 and r['dos']==12 and r['bag']>0 and r['zd']>0 and r['mer']>=1 and r['duv']>0 and r['pf']>0,r)
+        chk('2 kat, 24 kolon, radye temel (tek), merdiven, duvar, pafta',r['kat']==2 and r['kol']==24 and r['kir']==34 and r['dos']==12 and r['tem']==1 and r['bag']==0 and r['mer']>=1 and r['duv']>0 and r['pf']>0,r)
         chk('çakışma yok',r['clash']==0,r['clash'])
         s=await ev(pg,"(()=>{const y=yukDoc(),M=anaModel(),R=feSolve(M,y);return {app:R.stat.applied,Rz:R.stat.R.z,T1:R.modes[0].T,lost:M.lost,q:y.q,g:y.g}})()")
         print(s);chk('düşey denge: tepki = yük, kayıp yük yok',abs(s['app']-s['Rz'])<1e-6*abs(s['app']) and not s['lost'],s)
