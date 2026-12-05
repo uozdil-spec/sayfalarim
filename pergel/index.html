@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261205-2305">
+<meta name="surum" content="20261205-2310">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261205-2305" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261205-2305" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-2305">
-<link rel="manifest" href="manifest.webmanifest?v=20261205-2305">
+<link rel="icon" href="ikon.svg?v=20261205-2310" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261205-2310" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261205-2310">
+<link rel="manifest" href="manifest.webmanifest?v=20261205-2310">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -442,7 +442,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261205-2305"></script>
+<script async src="../sayac.js?v=20261205-2310"></script>
 </head>
 <body>
 <div id="app">
@@ -5372,18 +5372,19 @@ const lowKat=()=>{const B=doc.bld;return B&&B.k.length?B.k.slice().sort((a,c)=>a
 function offKat(e){if(!PLAN())return false;const k=e.klb!=null?e.klb:e.kat;if(k==null)return false;
   if(S.tPlan)return !(fndE(e)||k===lowKat()&&e.st&&e.st.k==='kolon');
   return fndE(e)||k!==doc.bld.ak;}
-const GHM=new THREE.MeshBasicMaterial({color:0x8f99a6,transparent:true,opacity:.16,depthWrite:false}),SLM=new THREE.MeshLambertMaterial({color:0xc9d3de,transparent:true,opacity:.3,depthWrite:false});
+const FGM=new THREE.MeshBasicMaterial({color:0x8b5a2b,transparent:true,opacity:.28,depthWrite:false}),GHM=new THREE.MeshBasicMaterial({color:0x8f99a6,transparent:true,opacity:.16,depthWrite:false}),SLM=new THREE.MeshLambertMaterial({color:0xc9d3de,transparent:true,opacity:.3,depthWrite:false});
 /* before the plan frame: other storeys hidden, the storey below as a faint ghost, this storey's slabs see-through (beams and columns under them stay visible) */
 function planSwap(){if(!PLAN()||!objMap.size)return null;const B=doc.bld,ak=katOf(B.ak);if(!ak)return null;const lo=B.k.filter(k=>k.kot<ak.kot-1e-9).sort((a,c)=>c.kot-a.kot)[0],EM=new Map(doc.entities.map(e=>[e.id,e])),Lst=[];
   const sw=(o,m)=>o.traverse(c=>{if(c.isMesh){Lst.push([c,c.material]);c.material=m;}else if((c.isLine||c.isLineSegments)&&c.visible&&m===GHM){c.visible=false;Lst.push([c,null]);}});
   for(const [id,o] of objMap){const e=EM.get(id);if(!e||e.kat==null&&e.klb==null)continue;const sl=e.st&&e.st.k==='doseme';
     if(S.tPlan){if(fndE(e)){if(sl)sw(o,SLM);continue;}if((e.klb!=null?e.klb:e.kat)===lowKat()&&e.st&&e.st.k==='kolon')continue;if(o.visible){o.visible=false;Lst.push([o,null]);}continue;}
-    if(fndE(e)){if(o.visible){o.visible=false;Lst.push([o,null]);}continue;}
+    /* en alt katın planında temeller (tekil/sürekli/radye) kahverengi gölge olarak görünür — radye bina altında kaldığı için hiç görünmüyordu */
+    if(fndE(e)){if(e.st&&e.st.k==='temel'&&B.ak===lowKat()){const v=o.visible;o.visible=true;if(!v)Lst.push([o,null,true]);sw(o,FGM);continue;}if(o.visible){o.visible=false;Lst.push([o,null]);}continue;}
     if(e.kat===B.ak){if(sl)sw(o,SLM);continue;}
     if(lo&&e.kat===lo.id&&!sl&&!(e.st&&e.st.k==='temel')){sw(o,GHM);continue;}
     if(o.visible){o.visible=false;Lst.push([o,null]);}}
   return Lst;}
-function planBack(Lst){if(!Lst)return;for(let i=Lst.length-1;i>=0;i--){const [o,m]=Lst[i];if(m)o.material=m;else o.visible=true;}}
+function planBack(Lst){if(!Lst)return;for(let i=Lst.length-1;i>=0;i--){const [o,m,wasOff]=Lst[i];if(m)o.material=m;else o.visible=!wasOff;}}
 /* plan footprint of a member (for picking: the slab must not hide the columns and beams under it) */
 function planFoot(e){const R=(c,L,W,a)=>{const C=Math.cos(a),S_=Math.sin(a),u=[C*L/2,S_*L/2],v=[-S_*W/2,C*W/2];return [[c[0]-u[0]-v[0],c[1]-u[1]-v[1]],[c[0]+u[0]-v[0],c[1]+u[1]-v[1]],[c[0]+u[0]+v[0],c[1]+u[1]+v[1]],[c[0]-u[0]+v[0],c[1]-u[1]+v[1]]];};
   if(e.wa){const w=e.wa,an=Math.atan2(w.b[1]-w.a[1],w.b[0]-w.a[0]),o=w.off||0;return R([(w.a[0]+w.b[0])/2-Math.sin(an)*o,(w.a[1]+w.b[1])/2+Math.cos(an)*o],Math.hypot(w.b[0]-w.a[0],w.b[1]-w.a[1]),w.t,an);}
