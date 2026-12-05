@@ -22,3 +22,6 @@ D. Büyük başlıklar (her biri plan+onay): çelik yapılar (resmî yönetmelik
 E. Bilinen eksikler: istinat (nervürlü, su basıncı, donatı metrajı, kesit paftası), hakediş (mal alımı, ihzarat, md.9 süre uzatımı, 6/2), analiz (iç kuvvet CQC, perde kabuk, kirişe oturan kiriş), kesitte kot/ölçü yazıları, sahanlıklı merdiven, çıkma aracı, TS 498 md.16 yük azaltması, özel poz, PDF okuma, Yeni bina geri bildirimi, .s2k SAP2000 denemesi (kullanıcıda).
 F0. Kaynaklar pergel/kaynak/ altında (TBDY, çelik yön., ahşap kılavuz, yığma, KİK, FF esasları; telifli TS/İMO/fiyat kitapları depoda YOK, gerekirse iste).
 F. Yönetmelik: TBDY 2018 esas (2027 revizyonu çıkınca kullanıcı bildirir, hatırlatma yapma). Eksik metinler (yalnız o işe başlarken iste): çelik yapılar, hafif çelik, güçlendirme.
+
+## Telifli belgeler (TS 500, TS 498, İMO tabloları, fiyat kitapları, sözlük vb.)
+Depoda YOK (depo herkese açık). Kullanıcı 05.12.2026: yeni sohbet bunları bu sohbetten (05.12.2026, "Pergel devam belgesi") almaya çalışsın. Dene: geçmiş sohbet araçlarıyla (conversation_search/read_conversation) ve /mnt/user-data/uploads. Dosya içeriği gelmezse ASIL İŞ İÇİN GEREKEN belgeyi kullanıcıdan iste (hepsini değil).
