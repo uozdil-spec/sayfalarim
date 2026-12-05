@@ -8,6 +8,12 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'])
         pg, errs = await setup(b, W)
+        # motor yüklenmeden örnek bina: çökmemeli, 'yükleniyor' demeli
+        g=await ev(pg,"(()=>{const k=OK;OK=null;const C=[],o=toast;toast=m=>C.push(m);let er=null;try{insSample(true);showBina();}catch(x){er=String(x)}toast=o;OK=k;return {er,C,n:doc.entities.length};})()")
+        print('guard',g); assert g['er'] is None and len(g['C'])>=1, g
+        for i in range(40):
+            if await ev(pg,'!!OK'):break
+            await pg.wait_for_timeout(500)
         r=await ev(pg,"""(()=>{insSample(true);closeModal&&closeModal(false);const y=yukDoc(),o={};
           const run=()=>{const R=feSolve(anaModel(),y,{crack:!!y.crack});return solveStat(R);};
           o.base=run();
