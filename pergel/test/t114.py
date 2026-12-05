@@ -19,6 +19,9 @@ async def main():
         E=(3250*math.sqrt(30)+14000)*1000
         kx=4*12*E*(.6*.4**3/12)/27; ky=4*12*E*(.4*.6**3/12)/27
         print('rigid-beam kx',round(r['kx']),'analytic',round(kx),' ky',round(r['ky']),'analytic',round(ky))
+        # Timoshenko (kesme dahil, SAP2000 varsayılanı): k/(1+Φ), Φ = 12EI/(G·5/6·A·h²) = (E/G)·d²/(5/6·h²)
+        kxT=kx/(1+2.4*.4**2/(5/6*9)); kyT=ky/(1+2.4*.6**2/(5/6*9)); print('Timoshenko kx',round(kxT),'ky',round(kyT))
+        assert .97<r['kx']/kxT<=1.0 and .96<r['ky']/kyT<=1.0, (r['kx'],kxT,r['ky'],kyT)
         m=r['m'][0]; print('mass t',m,' T_x analytic',2*math.pi*math.sqrt(m/kx),' T_y',2*math.pi*math.sqrt(m/ky)); print('modes',r['T']); print('applied',r['app'],'Rz',r['Rz'])
         await ev(pg,"doc.entities.splice(0);rebuildAll()")
         pg2, errs2 = await setup(b, 390)
