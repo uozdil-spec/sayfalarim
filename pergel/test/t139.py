@@ -36,7 +36,7 @@ async def main():
         r=await ev(pg,"""(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');binaBuild(Object.assign({},BINA0,{nk:3,nb:0,sys:'A11',tem:'radye'}));closeModal(false);doc.yuk=Object.assign({},yukDoc(),{ss:1.2,s1:.35,zs:'ZC',zem:{mode:'qt',v:250,ks:25000}});
           const R=feSolve(anaModel(),yukDoc(),{crack:true}),o=fndOpt({zm:'yay',mom:'auto'}),A=rcAllRaft(R,null,o)[0],e=A.e,mU=um(),P=e.pts.map(p=>[p[0]*mU,p[1]*mU]);
           const F=wkFound(R,P,[1,0],A.H,A.m,o,temKolList(R),gWalls().filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],P)),A.h);
-          const bal=F.sol.map((S,k)=>{let q=0;for(let i=0;i<S.q.length;i++)q+=S.q[i];let N=0;const c=rcCombos()[k];for(const el of F.mine){const f=temForces(R,el).find(x=>x.n===c.n);N+=f.N;}const g=(c.f&&c.f.G)||1;let wl=0;for(const W of gWalls())if(ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],P))wl+=W.w*W.L*g;return [q,N+wl];});
+          const bal=F.sol.map((S,k)=>{let q=0;for(let i=0;i<S.q.length;i++)q+=S.q[i];let N=0;const c=rcCombos()[k];for(const el of F.mine){const f=temForces(R,el).find(x=>x.n===c.n);N+=f.N;}const g=(c.f&&c.f.G)||1,gQ=(c.f&&c.f.Q)||0;let wl=0;for(const W of gWalls())if(ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],P))wl+=(W.w*g+(W.q||0)*gQ)*W.L;return [q,N+wl];});
           // döndürülmüş radye (30°)
           const c0=[P.reduce((s,p)=>s+p[0],0)/P.length,P.reduce((s,p)=>s+p[1],0)/P.length],a=Math.PI/6,Pr=P.map(p=>[c0[0]+(p[0]-c0[0])*Math.cos(a)-(p[1]-c0[1])*Math.sin(a),c0[1]+(p[0]-c0[0])*Math.sin(a)+(p[1]-c0[1])*Math.cos(a)]);
           const e2=JSON.parse(JSON.stringify(e));e2.pts=Pr.map(p=>[p[0]/mU,p[1]/mU]);const B2=rcRaftFE(R,e2,o,temKolList(R));

@@ -14,7 +14,7 @@ async def main():
         r=await ev(pg,"""(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');binaBuild(Object.assign({},BINA0,{nk:2,nb:0,sys:'A11',tem:'tekil'}));closeModal(false);doc.yuk=Object.assign({},yukDoc(),{ss:1.2,s1:.35,zs:'ZC',duv:{}});
           const k0=doc.bld.k.slice().sort((a,b)=>a.kot-b.kot)[0].id;doc.entities=doc.entities.filter(e=>!(e.st&&e.st.k==='kiris'&&e.st.tip!=='bag'&&e.kat===k0));doc.entities.filter(e=>e.st&&e.st.k==='doseme'&&e.kat===k0&&e.st.zt==null).forEach(e=>{e.st.tip='kirissiz';e.st.b=25;});
           const M=anaModel(),y=yukDoc(),m=um();let A=0,gS=0;for(const e of doc.entities)if(e.st&&e.st.k==='doseme'&&e.kat===k0&&e.st.zt==null){const a=Math.abs(polyA2(e.st.P))*m*m;A+=a;gS+=(25*okVol(e)*m*m*m)+(+y.g||0)*a;}
-          const PG=M.PL.filter(p=>p.pat==='G').reduce((s,p)=>s+p.P,0),PQ=M.PL.filter(p=>p.pat==='Q').reduce((s,p)=>s+p.P,0),R=feSolve(M,y,{crack:true});
+          const isAr=p=>{const q=doc.entities.find(e=>e.id===p.e);return q&&q.ar;},PG=M.PL.filter(p=>p.pat==='G'&&!isAr(p)).reduce((s,p)=>s+p.P,0),PQ=M.PL.filter(p=>p.pat==='Q'&&!isAr(p)).reduce((s,p)=>s+p.P,0),R=feSolve(M,y,{crack:true});
           return {lost:M.lost,n:M.PL.length,PG,gS,PQ,qA:(+y.q||0)*A,app:R.stat.applied,Rz:R.stat.R.z,T1:R.modes&&R.modes[0]&&R.modes[0].T}})()""")
         print(r); assert r['lost']==0 and r['n']>0 and near(r['PG'],r['gS'],1e-6) and near(r['PQ'],r['qA'],1e-6) and near(r['app'],r['Rz'],1e-6)
         # 2) temele aktarılan işaretli kuvvetler = temForces (N, momentlerin bileşkesi)
