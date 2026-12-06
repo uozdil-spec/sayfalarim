@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261206-1153">
+<meta name="surum" content="20261206-1207">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261206-1153" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261206-1153" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261206-1153">
-<link rel="manifest" href="manifest.webmanifest?v=20261206-1153">
+<link rel="icon" href="ikon.svg?v=20261206-1207" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261206-1207" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261206-1207">
+<link rel="manifest" href="manifest.webmanifest?v=20261206-1207">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -442,7 +442,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261206-1153"></script>
+<script async src="../sayac.js?v=20261206-1207"></script>
 </head>
 <body>
 <div id="app">
@@ -5603,7 +5603,10 @@ function zRange(e){if(e.wa)return [e.wa.z,e.wa.z+e.wa.h];if(isLM(e)){const g=lmG
   /* merdiven/rampa (kesin katı): katın tabanından kat yüksekliği kadar — önce yoktu, döşemede merdiven boşluğu hiç açılmıyordu */
   if(e.ar&&e.ar.z)return e.ar.z;
   if(e.ar&&(e.ar.k==='merdiven'||e.ar.k==='rampa')&&e.kat!=null){const K=katOf(e.kat);if(K)return [K.kot/um(),(K.kot+K.h)/um()];}return null;}
-function bbHit(a,b){const A=a.wa?planFoot(a):planFoot(a),B=planFoot(b),za=zRange(a),zb=zRange(b);if(!A||!B||!za||!zb)return false;if(za[1]<=zb[0]+1e-9||zb[1]<=za[0]+1e-9)return false;
+/* plan ayak izi ya da kot aralığı bilinmeyen eleman (korkuluk, kuyu dibi, istinat…) için kesin katının sınır kutusu — önce bunlar çakışma denetiminden sessizce düşüyordu */
+function occBB(e){let b;try{const h=occShape(e);if(!h)return null;b=OK.getBoundingBox(h);}catch(er){return null;}const mn=b.min?[b.min.x??b.min[0],b.min.y??b.min[1],b.min.z??b.min[2]]:[b.xmin,b.ymin,b.zmin],mx=b.max?[b.max.x??b.max[0],b.max.y??b.max[1],b.max.z??b.max[2]]:[b.xmax,b.ymax,b.zmax];
+  return {P:[[mn[0],mn[1]],[mx[0],mn[1]],[mx[0],mx[1]],[mn[0],mx[1]]],z:[mn[2],mx[2]]};}
+function bbHit(a,b){let A=planFoot(a),B=planFoot(b),za=zRange(a),zb=zRange(b);if(!A||!za){const o=occBB(a);if(!o)return false;A=A||o.P;za=za||o.z;}if(!B||!zb){const o=occBB(b);if(!o)return false;B=B||o.P;zb=zb||o.z;}if(za[1]<=zb[0]+1e-9||zb[1]<=za[0]+1e-9)return false;
   const bx=P=>[Math.min(...P.map(q=>q[0])),Math.min(...P.map(q=>q[1])),Math.max(...P.map(q=>q[0])),Math.max(...P.map(q=>q[1]))],x=bx(A),y=bx(B);return x[0]<y[2]-1e-9&&y[0]<x[2]-1e-9&&x[1]<y[3]-1e-9&&y[1]<x[3]-1e-9;}
 /* beam clear span: from column/shear-wall face to face along its axis */
 function beamClear(e){if(!isLM(e)||!OK)return null;const g=lmGeo(e),h=occShape(e);if(!h)return null;const b=OK.getBoundingBox(h),G=(o,k,i2)=>o[k]!=null?o[k]:o[i2],mn=b.min?[G(b.min,'x',0),G(b.min,'y',1)]:[b.xmin,b.ymin],mx=b.max?[G(b.max,'x',0),G(b.max,'y',1)]:[b.xmax,b.ymax];
