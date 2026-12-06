@@ -35,6 +35,14 @@ async def main():
         for nm,t,d3 in [('satır=düzey (virgüllü)',F1,True),('satır=parametre',F2,True),('ÇŞB örneği (yıl)',F3,True),('anahtar=değer',F4,False)]:
             r=await ev(pg,"afadParse("+json.dumps(t)+")")
             chk(nm+': DD-2 SS 1,09 S1 0,30'+(' + DD-3 0,414/0,112' if d3 else ''),r['ok'] and r['ss']==1.09 and r['s1']==0.3 and ((r.get('ss3')==0.414 and r.get('s13')==0.112) if d3 else 'ss3' not in r),r)
+        F5="Konum\nEnlem 41.0996716\nBoylam 28.7612854\nTASARIM SPEKTRUMU (TBDY 2018)\nZC\nDD-2 (475 yıl)\nSs / S1\t0.771 / 0.221\nFs / F1\t1.20 / 1.50\nSDS / SD1\t0.925 / 0.331\nTA / TB / TL\t0.072 / 0.358 / 6"
+        r=await ev(pg,"afadParse("+json.dumps(F5)+")")
+        chk('AFAD Bilgi Al paneli (kullanıcının sorgusu): SS 0,771 S1 0,221, ZC, SDS/SD1 Pergel ile aynı',r['ok'] and r['ss']==0.771 and r['s1']==0.221 and r.get('zs')=='ZC' and r['chk']['ok'] and not r.get('noLv'),r)
+        F6="Ss / S1\n0,771 / 0,221"
+        r=await ev(pg,"afadParse("+json.dumps(F6)+")")
+        chk('yalnız Ss / S1 (alt satırda değer, düzey yok): okunur + DD-2 uyarısı',r['ok'] and r['ss']==0.771 and r['s1']==0.221 and r.get('noLv'),r)
+        r=await ev(pg,"afadParse("+json.dumps(F5.replace('DD-2 (475 yıl)','DD-3 (72 yıl)'))+")")
+        chk('DD-3 seçiliyken yapıştırılan: yalnız DD-3 alanları',r['ok'] and r.get('ss3')==0.771 and 'ss' not in r,r)
         r=await ev(pg,"afadParse('merhaba 1.2 3.4\\nbaşka satır')")
         chk('anlamsız metin: okunmaz, değer yazılmaz',not r['ok'],r)
         r=await ev(pg,"afadParse('SS S1\\nDD-2 0.30 1.09')")
