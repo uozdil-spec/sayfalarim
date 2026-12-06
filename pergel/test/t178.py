@@ -89,13 +89,13 @@ async def main():
         chk('5 kat: asansörlü bina, 5 merdiven (çatıya dahil), a ≤ 18, aynı göz üst üste',len(r3['st'])==5 and all(q['a']<=18 for q in r3['st']) and len({json.dumps([round(v,3) for p in q['F'] for v in p]) for q in r3['st']})==1 and r3['clash']==0)
         OV=r"""(()=>{const mU=um(),K=OK,A=doc.entities.filter(e=>e.ar&&(e.ar.k==='asansor'||e.ar.k==='kova'||e.ar.k==='merdiven')),S2=doc.entities.filter(e=>e.st&&e.st.zt==null&&(e.st.k==='kolon'||e.st.k==='kiris'||e.st.k==='perde'||e.st.k==='doseme'));let v=0,bad=[];
           for(const a of A)for(const b of S2){if(a.kat!==b.kat&&!(a.ar.k==='kova'))continue;let w=0;try{w=Math.abs(K.getVolume(K.common(occShape(a),occShape(b))));}catch(er){}if(w*mU**3>1e-6){v+=w*mU**3;bad.push(a.ad+'/'+b.ad);}}
-          const sh=doc.entities.filter(e=>e.ar&&e.ar.k==='asansor');return {n:sh.length,yer:sh.filter(e=>e.ar.yer).length,v,bad:bad.slice(0,6),msg:$('#modal').textContent};})()"""
-        a5=await ev(pg,OV);print('asansör 5',{k:a5[k] for k in ('n','yer','v','bad')})
-        chk('5 kat: her katta asansör kuyusu (5), kesin katı çakışması 0',a5['n']==5 and a5['yer']==0 and a5['v']<1e-6,a5)
+          const sh=doc.entities.filter(e=>e.ar&&e.ar.k==='asansor'),tp=sh.filter(e=>e.ar.tepe);return {tp:tp.length,tz:tp.map(e=>+((e.ar.z[1]-e.ar.z[0])*mU*100).toFixed(3)),n:sh.length,yer:sh.filter(e=>e.ar.yer).length,v,bad:bad.slice(0,6),msg:$('#modal').textContent};})()"""
+        a5=await ev(pg,OV);print('asansör 5',{k:a5[k] for k in ('n','tp','tz','yer','v','bad')})
+        chk('5 kat: her katta asansör kuyusu (5) + çatıda kuyu üst boşluğu (360 − 300 + 12 kapak = 72 cm), çakışma 0',a5['n']==6 and a5['tp']==1 and abs(a5['tz'][0]-72)<1e-6 and a5['yer']==0 and a5['v']<1e-6,a5)
         chk('5 kat: pencerede asansör (md. 5/27, 34) bilgisi',('asansör zorunlu' in a5['msg']),a5['msg'][-300:])
         await ev(pg,"(()=>{const c=Object.assign({},BINA0,{nk:3,duv:false,pf:false});binaBuild(c);return true;})()");await pg.wait_for_timeout(800)
         a3=await ev(pg,OV);print('asansör 3',{k:a3[k] for k in ('n','yer','v','bad')})
-        chk('3 kat: asansör YERİ (3 kuyu, döşeme kesilmez), çakışma 0',a3['n']==3 and a3['yer']==3 and a3['v']<1e-6 and 'YERİ' in a3['msg'],a3)
+        chk('3 kat: asansör YERİ (3 kuyu, döşeme kesilmez, tepe yok), çakışma 0',a3['n']==3 and a3['tp']==0 and a3['yer']==3 and a3['v']<1e-6 and 'YERİ' in a3['msg'],a3)
         await ev(pg,"(()=>{const c=Object.assign({},BINA0,{nk:8,dx:'4*5',duv:false,pf:false});binaBuild(c);return true;})()");await pg.wait_for_timeout(800)
         r8=await ev(pg,Q);print('8 kat',len(r8['st']),r8['msg'][-400:])
         chk('8 kat (yapı yük. 24 m > 21,50): 2 merdiven grubu (16) ya da açıklama',len(r8['st'])==16 or 'ikinci merdivene uygun' in r8['msg'],len(r8['st']))
