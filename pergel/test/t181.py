@@ -26,6 +26,16 @@ async def main():
         await ev(pg,"(()=>{doc.yuk=Object.assign({},yukDoc(),{zem:{mode:'qt',v:300,ks:30000}});return 1})()")
         f=await ev(pg,r"""(()=>{const y=yukDoc(),R=feSolve(anaModel(),y,{crack:true}),e=doc.entities.find(q=>q.st&&q.st.k==='temel'&&q.st.tip==='radye'),res=rcAllRaft(R,null,fndOpt({zm:'yay',mom:'auto'}));return {fe:!!res[0].fe,ok:res[0].ok,nWall:res[0].nWall,w:res[0].w};})()""")
         print(f);chk('elastik radye çalışıyor, duvar+merdiven çizgileri dahil',f['fe'] and f['nWall']==r['nW']+r['nS'],f)
+        # rijit sürekli temel: şerit toplamları = kolon N + şerit üstündeki duvar/merdiven (G+Q)
+        st=await ev(pg,r"""(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');binaBuild(Object.assign({},BINA0,{nk:2,nb:0,sys:'A11',tem:'surekli'}));closeModal(false);doc.yuk=Object.assign({},yukDoc(),{ss:1.2,s1:.35,zs:'ZC'});
+          const mU=um(),R=feSolve(anaModel(),yukDoc(),{crack:true}),res=rcAllStrip(R,null,fndOpt({zm:'rijit',mom:'auto'})),S2=doc.entities.filter(e=>e.st&&e.st.k==='temel'&&e.st.tip==='surekli');
+          let wOn=0;for(const W of gWalls()){const c=[(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2];if(S2.some(e=>ptInPoly(c,planFoot(e).map(p=>[p[0]*mU,p[1]*mU]))))wOn+=(W.w+(W.q||0))*W.L;}
+          let N=0;const cols=temKolList(R);const used=new Set();for(const r of res){if(!r.nCol)continue;}
+          for(const el of cols){const f=temForces(R,el).find(x=>x.n==='G+Q');N+=f.N;}
+          const nOn=res.filter(r=>r.nCol).length,P=res.reduce((a,r)=>a+(r.Pgq||0),0),Pw=res.reduce((a,r)=>a+(r.Pw||0),0);
+          return {n:res.length,nOn,P,Pw,wOn,N,nW:res.reduce((a,r)=>a+(r.nWall||0),0),ok:res.filter(r=>r.ok).length};})()""")
+        print('sürekli',st)
+        chk('rijit sürekli temel: duvar + merdiven yükü şeritlere girdi (toplam = şerit üstündekiler)',st['nW']>0 and abs(st['Pw']-st['wOn'])<1e-6*max(1,st['wOn']),st)
         chk('tarayıcı hata kaydı boş',not errs,errs)
         await b.close()
     print('SONUÇ',ok);sys.exit(0 if ok else 1)
