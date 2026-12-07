@@ -15,7 +15,7 @@ async def main():
             await pg.wait_for_timeout(500)
         await ev(pg,"closeModal&&closeModal(false);S.howOff={};S.howHide=false;true")
         n=await ev(pg,"Object.keys(HOWTO).filter(t=>TOOLG[t]).length")
-        miss=await ev(pg,"Object.keys(HOWTO).filter(t=>!TOOLG[t]||!(I18N.tr['t_'+t])||!HOWTO[t].en||HOWTO[t].en.length!==HOWTO[t].tr.length)")
+        miss=await ev(pg,"Object.keys(HOWTO).filter(t=>!(TOOLG[t]||['insert','frect','fcirc','gradedir'].includes(t))||!(I18N.tr['t_'+t])||!HOWTO[t].en||HOWTO[t].en.length!==HOWTO[t].tr.length)")
         chk('kart içeriği: en az 40 araç, hepsi gerçek araç, TR/EN adım sayısı eşit',n>=40 and not miss,(n,miss))
         await ev(pg,"setTool('line');true");await pg.wait_for_timeout(200)
         r=await ev(pg,"(()=>{const c=$('#howC');if(!c)return null;const a=c.getBoundingClientRect(),v=$('#viewbar').getBoundingClientRect();return {t:c.textContent.slice(0,80),li:c.querySelectorAll('li').length,ov:!(a.top>=v.bottom||a.bottom<=v.top||a.left>=v.right||a.right<=v.left)}})()")

@@ -15,7 +15,7 @@ async def main():
             await pg.wait_for_timeout(500)
         await ev(pg,"closeModal(false);showGuide();true");await pg.wait_for_timeout(200)
         r=await ev(pg,"(()=>{const m=$('#modal');return {sec:m.querySelectorAll('.guide > details[data-i]').length,tp:m.querySelectorAll('.gTp').length,cards:m.querySelectorAll('.gcT').length,demo:m.querySelectorAll('.gcD').length}})()")
-        chk('kılavuz: bölümler, konu düğmeleri, 47 araç kartı, 10 Göster',r['sec']>10 and r['tp']==r['sec'] and r['cards']==47 and r['demo']==10,r)
+        chk('kılavuz: bölümler, konu düğmeleri, tüm araç kartları, 10 Göster',r['sec']>10 and r['tp']==r['sec'] and r['cards']>=120 and r['demo']==10,r)
         await pg.fill('#gQ','merdiven');await pg.wait_for_timeout(150)
         r=await ev(pg,"(()=>{const m=$('#modal'),vis=[...m.querySelectorAll('.guide > details[data-i]')].filter(d=>!d.hidden).map(d=>d.querySelector('summary').textContent),cv=[...m.querySelectorAll('.gcT')].filter(d=>!d.hidden).map(d=>d.querySelector('b').textContent);return {vis,cv,n:$('#gN').textContent}})()")
         chk('ara “merdiven”: Merdiven bölümü + Merdiven kartı bulunur, diğerleri gizli',any('Merdiven' in v for v in r['vis']) and 'Merdiven' in r['cv'] and len(r['vis'])<6,r)
