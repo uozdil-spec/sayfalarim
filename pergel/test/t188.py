@@ -48,7 +48,7 @@ async def main():
         # kart düğmesi
         await ev(pg,"setTool('line');true")
         chk('kartta ▶ Göster düğmesi',await ev(pg,"!!$('#howC .hcD')"))
-        await ev(pg,"setTool('circle');true")
+        await ev(pg,"setTool('arc');true")
         chk('canlandırması olmayan araçta düğme yok',not await ev(pg,"!!$('#howC .hcD')"))
         chk('tarayıcı hata kaydı boş',not errs,errs)
         await b.close()

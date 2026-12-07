@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261207-1551">
+<meta name="surum" content="20261207-1559">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261207-1551" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261207-1551" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261207-1551">
-<link rel="manifest" href="manifest.webmanifest?v=20261207-1551">
+<link rel="icon" href="ikon.svg?v=20261207-1559" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261207-1559" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261207-1559">
+<link rel="manifest" href="manifest.webmanifest?v=20261207-1559">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 </style>
-<script async src="../sayac.js?v=20261207-1551"></script>
+<script async src="../sayac.js?v=20261207-1559"></script>
 </head>
 <body>
 <div id="app">
@@ -4014,7 +4014,7 @@ function mk(name,arg){
         const en=T.ent(h);commit([en]);reset();if(S.boxDlg!==false)setTimeout(()=>showBoxDlg(en,true),0);}else{log(L('needH'),'e');tipHeight();}};
     T.number=n=>{if(T.step===2){T.height(Math.abs(n));return true;}return false;};
     T.preview=(p,h)=>{if(wpTilt()&&T.step){const Q=T.flat(T.step===1?p:T.pts[1]),n=T.wp.n,hh=T.step===2?h||0:0,U=Q.map(q=>[q[0]+n[0]*hh,q[1]+n[1]*hh,q[2]+n[2]*hh]),o=[{t:'poly',pts:Q,closed:true}];if(hh>0){o.push({t:'poly',pts:U,closed:true});for(let i=0;i<4;i++)o.push({t:'line',p1:Q[i],p2:U[i]});}return o;}
-      return T.step===1?[{t:'poly',pts:rectPts(T.pts[0],p),closed:true}]:T.step===2?[h>0?T.ent(h):{t:'poly',pts:rectPts(T.pts[0],T.pts[1]),closed:true}]:[];};break;
+      {const q=T.step?rectPts(T.pts[0],T.step===1?p:T.pts[1]):null;return T.step===2&&h>0?[T.ent(h)]:q?[{t:'poly',pts:q,closed:true}]:[];}};break;
   case 'cyl':case 'cone':T.prompt=()=>L(['pCenter','pRadius','pHeight'][T.step]);
     T.hBase=()=>T.step===2?(T.rp||T.pts[0]):null;
     /* on a side or sloping face the cylinder/cone grows out of that face along its normal (exact solid), as in SpaceClaim */
@@ -4692,6 +4692,22 @@ const HDEMO={
 };
 function demoRect(x0,y0,x1,y1){const k=1/um(),e={t:'poly',l:doc.active,closed:true,pts:[[x0*k,y0*k,0],[x1*k,y0*k,0],[x1*k,y1*k,0],[x0*k,y1*k,0]]};addEnt(e);rebuildAll();return e;}
 function demoAx(){const k=1/um();S.axg=Object.assign({},S.axg||{},{dx:'3*5',dy:'2*4.5'});setTool('axgrid');if(tool&&tool.point)tool.point([0,0,0]);setTool(null);rebuildAll();}
+/* Ek canlandırmalar (07.12.2026) */
+const demoCols=()=>{demoAx();setTool('kolon');const b=$('#stAll');if(b)b.click();setTool(null);rebuildAll();};
+Object.assign(HDEMO,{
+ circle:[{s:['Daire: merkeze tıkla','Circle: click the centre'],tool:'circle',c:[2.5,2]},{s:['Yarıçapı yaz: 100, Enter','Type the radius: 100, Enter'],m:[3.5,2],t:'100'}],
+ poly:[{s:['Çoklu çizgi: köşelere sırayla tıkla','Polyline: click the corners in order'],tool:'poly',c:[1,1]},{s:['İkinci köşe','Second corner'],c:[4,1]},{s:['Üçüncü köşe','Third corner'],c:[4,3]},{s:['Dördüncü köşe','Fourth corner'],c:[2,3.5]},{s:['İlk noktaya tıkla: şekil kapanır','Click the first point: the shape closes'],c:[1,1]}],
+ box:[{s:['Kutu: tabanın bir köşesine tıkla','Box: click a base corner'],tool:'box',c:[1,1]},{s:['Karşı köşeye tıkla','Click the opposite corner'],c:[3.5,2.5]},{s:['Yüksekliği yaz: 100, Enter','Type the height: 100, Enter'],t:'100'},{s:['3B bakış','3D view'],v:'iso'}],
+ copy:[{s:['Kopyalanacak nesne seçili','The object to copy is selected'],f:()=>{const e=demoRect(1,1,2.5,2);sel.clear();sel.add(e.id);selChanged();}},{s:['Kopyala: temel noktaya tıkla','Copy: click a base point'],tool:'copy',c:[1,1]},{s:['Kopyanın yerine tıkla','Click where the copy goes'],c:[3.5,1]},{s:['Bir kopya daha; Enter bitirir','One more copy; Enter finishes'],c:[3.5,2.6],e:1}],
+ rotate:[{s:['Döndürülecek nesne seçili','The object to rotate is selected'],f:()=>{const e=demoRect(2,1,4,2);sel.clear();sel.add(e.id);selChanged();}},{s:['Döndür: merkeze tıkla','Rotate: click the centre'],tool:'rotate',c:[2,1]},{s:['Açıyı yaz: 45, Enter','Type the angle: 45, Enter'],t:'45'}],
+ offset:[{s:['Ötelenecek bir dikdörtgen','A rectangle to offset'],f:()=>demoRect(1,1,4,3)},{s:['Ötele: uzaklığı yaz, 30, Enter','Offset: type the distance, 30, Enter'],tool:'offset',t:'30'},{s:['Şekle tıkla','Click the shape'],c:[2.5,1]},{s:['İçeri tarafa tıkla','Click the inner side'],c:[2.5,2]}],
+ dimlin:[{s:['Ölçülecek bir dikdörtgen','A rectangle to dimension'],f:()=>demoRect(1,1,4,3)},{s:['Ölçü: birinci köşeye tıkla','Dimension: click the first corner'],tool:'dimlin',c:[1,1]},{s:['İkinci köşeye tıkla','Click the second corner'],c:[4,1]},{s:['Ölçü çizgisinin yerine tıkla','Click where the dimension line goes'],c:[2.5,0.4]}],
+ area:[{s:['Alan: köşelere sırayla tıkla','Area: click the corners in order'],tool:'area',c:[1,1]},{s:['İkinci köşe','Second corner'],c:[4,1]},{s:['Üçüncü köşe','Third corner'],c:[4,3]},{s:['Dördüncü köşe; Enter kapatır, alan yazar','Fourth corner; Enter closes and shows the area'],c:[1,3],e:1}],
+ kiris:[{ws:'ins',s:['Önce aks ağı kurulur','First an axis grid is set up'],f:()=>demoAx(),fit:1},{s:['Kiriş: kesiti yaz (30/60)','Beam: type the section (30/60)'],tool:'kiris',val:['#stKs','30/60']},{s:['İki aks kesişimine tıkla','Click two axis crossings'],c:[0,0]},{s:['İkinci kesişim','Second crossing'],c:[5,0]},{s:['“Tüm akslar” ile hepsine koy','“All” places them everywhere'],b:'#stAll'},{s:['3B bakış','3D view'],v:'iso'}],
+ doseme:[{ws:'ins',s:['Önce aks ağı kurulur','First an axis grid is set up'],f:()=>demoAx(),fit:1},{s:['Döşeme: aks gözünün içine tıkla','Slab: click inside a bay'],tool:'doseme',c:[2.5,2.25]},{s:['“Tüm gözler” ile hepsine koy','“All” fills every bay'],b:'#stAll'},{s:['3B bakış','3D view'],v:'iso'}],
+ duvar:[{ws:'ins',s:['Önce aks ağı kurulur','First an axis grid is set up'],f:()=>demoAx(),fit:1},{s:['Duvar: köşelere sırayla tıkla','Wall: click the corners in order'],tool:'duvar',c:[0,0]},{s:['İkinci köşe','Second corner'],c:[15,0]},{s:['Üçüncü köşe','Third corner'],c:[15,9]},{s:['Dördüncü köşe; Enter bitirir','Fourth corner; Enter finishes'],c:[0,9],e:1},{s:['3B bakış: köşeler birleşti','3D view: corners are joined'],v:'iso'}],
+ temel:[{ws:'ins',s:['Aks ağı ve kolonlar hazır','Axis grid and columns are ready'],f:demoCols,fit:1},{s:['Temel: türü seç, ölçüleri yaz','Foundation: choose the type, type the sizes'],tool:'temel',h:'#ptBox'},{s:['Temeli oluştur','Create the foundation'],b:'#stAll',w:1500},{s:['3B bakış','3D view'],v:'iso'}]
+});
 function demoUI(){let L2=$('#demoL');if(!L2){document.body.insertAdjacentHTML('beforeend','<div id="demoL"><div class="dCur"></div><div class="dRip"></div><div class="dBar"><span class="dTx"></span><button type="button" class="dStop"></button></div><div class="dHi"></div></div>');L2=$('#demoL');L2.querySelector('.dStop').onclick=()=>{DEMO.stop=true;};}
   L2.querySelector('.dStop').textContent=TRE('Durdur','Stop');L2.hidden=false;return L2;}
 const demoWait=ms=>new Promise(r=>setTimeout(r,ms*(DEMO.k||1)));
@@ -4705,7 +4721,7 @@ async function howDemo(t){const sc=HDEMO[t];if(!sc||DEMO.on)return;DEMO.on=true;
   const sv={doc,u:undoStack,r:redoStack,wf:WF.h,lk:lastKey,ws:S.ws,hh:S.howHide,V:{t:V.t.clone(),d:V.d,az:V.az,el:V.el},sel:[...sel],p2d:S.p2d,bina:S.bina?JSON.stringify(S.bina):null};
   const L2=demoUI(),tx=L2.querySelector('.dTx');S.howHide=true;howShow(null);closeModal&&closeModal(false);
   try{const d=newDoc();d.sample=true;d.demo=true;loadDoc(d);if(S.ws!=='gen'&&!sc.some(q=>q.ws))wsSet('gen');tweenView(VIEWS.top,false);zoomFit(false);
-    for(const st of sc){if(DEMO.stop)break;if(st.ws&&S.ws!==st.ws){wsSet(st.ws);await demoWait(200);if(t!=='yenibina')closeModal(false);S.p2d=true;}
+    for(const st of sc){if(DEMO.stop)break;if(st.ws&&S.ws!==st.ws){wsSet(st.ws);await new Promise(r=>setTimeout(r,250));if(t!=='yenibina')closeModal(false);S.p2d=true;}
       tx.textContent=(S.lang==='tr'?st.s[0]:st.s[1]);demoHi(L2,null);
       if(st.f){st.f();await demoWait(300);}if(st.fit){zoomFit(false);await demoWait(300);}
       if(st.tool){setTool(st.tool);await demoWait(400);}
