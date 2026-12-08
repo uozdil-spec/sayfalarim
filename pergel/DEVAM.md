@@ -120,3 +120,4 @@ PLAN (kullanıcı 08.12.2026 'Yap'; sıra 2→3→1): 2) Yeni bina kolay aks gir
 
 
 AHŞAP (08.12.2026): kullanıcı Ahşap Binaların Tasarım, Hesap ve Yapım Esasları (RG 24.03.2024, 290 s) yükledi → pergel/kaynak/mevzuat/Ahsap-Esaslar-2024-ocr.txt (tarama; OCR FORMÜLLERİ BOZAR — formül sayfalarını pdf'ten görüntü olarak oku, Tasarım Örnekleri Kılavuzu'ndaki sayısal örneklerle doğrula). Kullanıcı: "formüller hatalı olmasın". Plan sunuldu, onay bekliyor: 1) tasarım arayüzü 2) hesap 3) birleşim 4) metraj.
+AHŞAP: İMO İstanbul sunumu (N. Parlar, 259 s) metin katmanlı — Esaslar OCR'ını çapraz doğrulamak için: pergel/kaynak/mevzuat/Ahsap-Esaslar-IMO-Sunum-2024.txt

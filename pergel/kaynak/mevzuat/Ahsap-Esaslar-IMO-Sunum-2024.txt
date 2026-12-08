@@ -1,0 +1,3437 @@
+Ahşap Binaların Tasarım,
+Hesap ve Yapım Esasları
+       Niyazi Parlar
+        İnşaat Mühendisi
+Ahşap Yapıların Tasarım, Hesap ve Yapım Esaslarına Dair Yönetmelik’e (2024) Genel Bir Bakış
+
+
+  Ahşap Yapılar ile ilgili, Çevre Şehircilik ve İklim
+  Değişikliği Bakanlığı tarafından hazırlatılan ve 1
+  Ocak 2025 tarihinden itibaren geçerli olacak olan
+  “Ahşap Yapıların Tasarım, Hesap ve Yapım
+  Esaslarına Dair Yönetmelik” kurallarına ve
+  getirilen yeniliklere genel bir bakış yapılacaktır.
+
+  “Türkiye Köprü ve İnşaat Cemiyeti” 1958
+  yılında “Ahşap İnşaat Şartnamesi” adıyla
+  Türkiye’de ilk ahşap yapı yönetmeliğini
+  yayımlamıştır.
+
+  Sonrasında, 1979 yılında yayımlanan ve emniyet
+  gerilmeleri yöntemi ile hesap esaslarını içeren
+  TS647 yönetmeliğinin yayımı üzerinden 45 yıl
+  geçti. Bu süreçte tasarım felsefesi değişti. Bu
+  paradigma değişikliği yanında, hem ahşap
+  malzemede hem de birleşim araçlarında yenilikler
+  oldu. Ahşap yapıların tasarımında taşıma gücü
+  esaslı hesap yöntemleri geçerli oldu. Bu seminerde
+  yeni kavramlara ve malzemelere genel bir bakış
+  yapılacaktır.
+    GİRİŞ
+
+GENEL BİLGİLER
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+1. Ahşap Tarihçesi
+
+ Ahşap insanlık tarihinde kullanılan en eski yapı malzemelerinden
+ biridir. 19. yüzyıla kadar yapılarda geleneksel olarak kullanılmıştır.
+ Bu yüzyılda teknolojinin ilerlemesiyle bilimde de ilerlemeler oldu,
+ dolayısıyla bu da ahşabın daha bilimsel olarak kullanılmasını
+ sağladı. Ahşabın yapılarda taşıyıcı iskelet olarak kullanılmasındaki
+ asıl gelişme 1914-1925 yılları arasındadır. Bu yıllarda çeliğin harp
+ malzemesi olarak kullanılması ahşabın yapılarda kullanılmasını
+ geliştirdi. Ahşaptaki ilk teknik gelişmeler birleşim araçlarında
+ yapılmıştır. 1928 yılında STOY çiviyi bilimsel olarak incelemiş,
+ sonuçta modern ahşap birleşimlerin yapılabilmesi imkanını
+ sağlamıştır.
+
+ İkinci Dünya Savaşı sıralarında her türlü iklim şartlarına dayanıklı
+ suni reçine tutkalı icat edilmiştir. Daha sonraları sentetik tutkal
+ çeşitlerinin bulunması ile tutkallı ahşap yapı tekniğinde büyük
+ ilerlemeler meydana gelmiştir.
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+                                Tutkallı Ahşap Patenti
+Otto Karl Friedrich Hetzer
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+Otto Karl Friedrich Hetzer
+
+ İstasyon Yapısı, 1923, İsveç, 17.9 m açıklık (günümüzde mevcut)
+
+
+
+
+                                                                   Otto Hetzer web sitesi
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+                                                                   Mühendis Taburu Salonu, Almanya 17 m
+Otto Karl Friedrich Hetzer                                         açıklık (günümüzde mevcut değil)
+
+  Yaya Köprüsü, İsviçre 20/35 m açıklık (günümüzde mevcut değil)
+
+
+
+
+                                                                   Sülfat Depolama Alanı (günümüzde mevcut değil)
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+Otto Karl Friedrich Hetzer
+
+  Reichseisenbahn Salonu Dünya Sergisi, 1910, Belçika, 43 m açıklık
+                     (günümüzde mevcut değil)
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+1. Ahşap Tarihçesi
+
+ Günümüzde tutkallı ahşap birleşimlerin ve yeni ahşap
+ malzemelerin (CLT) gelişmesiyle beraber çok büyük açıklı ve
+ çok katlı yapılar yapılmaktadır ve her gün yeni gelişmeler
+ olmaktadır.
+
+                                        Brock Commons
+                                        Tallwood House
+
+                                       Vancouver, Kanada
+
+                                   Acton Ostry Architects Inc
+
+                                   Öğrenci yurdu binası Brock
+                                   Commons Tallwood House:
+                                  dünyadaki ahşap yapıya sahip
+                                        en yüksek bina
+
+                                          54m (18 kat)
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+
+
+
+ H.C.Andersen Hus
+      Müzesi
+
+ Odense, Danimarka
+
+   Kengo Kuma &
+ Associates Mimarlık
+
+    Søren Jensen
+    Mühendislik
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+
+
+      Ahşap Konut
+
+          İtalya
+
+
+
+
+  Is golden age of wooden
+ architecture approaching?
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+
+
+
+                                Rusya Madencilik
+                                 ve İşletme Tesisi
+
+                                   TSNISK
+                                 KUCHERENKO
+
+                                  85 m açıklıklı
+                                     çerçeve
+
+
+                                   (Orta kolonlar
+                                      mesnet
+                                oluşturmamaktadır)
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+2. Ahşabın Oluşumu
+
+ Ahşap malzemenin elde edildiği ağaç türleri tabiatta çok değişik ve çok sayıdadır. Bu çeşitli ağaç cinsleri botanik yönden iki sınıfa
+ ayrılmaktadır:
+                1. İğne yapraklı ağaçlar (yumuşak ağaçlar)
+                (Çam, köknar, ladin, sedir, ardıç ve diğerleri)                                          Ormanlarımızda Yayılış Gösteren Asli
+                                                                                                        Ağaç Türleri - Orman Genel Müdürlüğü
+                2. Geniş yapraklı ağaçlar (sert ağaçlar)
+                (Meşe, kayın, gürgen, kestane, kızılağaç, kavak, ıhlamur, dişbudak ve diğerleri)
+
+ Yıllık Halkalar
+
+                Her yıl ağacın çevresinde kambiyum hücrelerinin çoğalması ile bir odun tabakası teşekkül eder. Bu tabaka ilkbaharda bol su
+ ve besin sebebiyle çabuk gelişmiş gözenekli, daha hafif bir görünüştedir. Yıllık halkanın bu kısmına «İlkbahar halkası» denir. Mevsimin
+ ilerlemesiyle gelişme yavaşlar, daha koyu, ağır, ince çeperli hücrelerden bir tabaka meydana gelir ki yıllık halkanın bu kısmına da
+ «Sonbahar halkası» denir.
+
+                 İlkbahar halkası içerisinde iletken borular daha fazladır. Nisan, Mayıs aylarında ağaçlara su yürümesiyle İlkbahar halkası
+ teşekkül etmeye başlar, Sonbahar halkası ise Haziran ve Temmuz aylarında husule gelir. Yağışlar devam ederse, İlkbahar halkası daha
+ geniş olur. Kurak geçen senelerde yıllık halka dar olarak teşekkül eder. Yaşlı ağaçlar kesildiği zaman yıllık halkaların genişliğine bakarak
+ hangi yılların kurak gittiğini tespit etmek mümkündür.
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+2. Ahşabın Oluşumu
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+3. Rötre
+
+  Ahşabın inşaatta kullanımına doğrudan etki eden en önemli yönlerinden biri neme karşı duyarlılığıdır. Su içeriği özgül ağırlığı, boyutları,
+  formların stabilitesini ve mekanik direnci etkiler; aynı zamanda yüksek nem (%18’in üzerinde) ahşabın bozulmasının biyolojik süreçlerini
+  belirler.
+
+  Taze kesilmiş ahşabın kurutulması işlemi, nem içeriğini önemli deformasyon tehlikesi olmadan ahşabın inşaatlarda kullanımı için kabul
+  edilebilir bir sınıra getirmeyi amaçlar; nem içeriğinin iç mekan kullanımında %8-12, dış mekan kullanımında ise %13-18 civarında olması
+  tavsiye edilir.
+
+  Bununla birlikte ahşap, çevredeki ortamla nem alışverişi yapma
+  özelliğini korur (higroskopiktir): bu nedenle: önceden kurutma
+  uygulanmasının ötesinde, ahşabın yerleştirileceği ortama uyarlanması,
+  yani optimal bir nem elde edilmesi gerekmektedir.
+
+  Büzülme 3 yönde farklı değerlere sahiptir: büzülme teğetsel yönde
+  radyal yönde olduğundan daha büyüktür; eksenel büzülme enine
+  (radyal ve teğetsel) büzülmeden daha azdır.
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+  Ahşap elemanlar çıkarıldıkları gövdenin yeri ve alanına bağlı olarak farklı şekillerde deforme olurlar.
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+4. Ağaç Kusurları
+
+
+
+
+                    EĞİLME      BURULMA
+
+
+
+
+                     KILICINA   OLUKLAŞMA
+                     EĞİLME
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+5. Anizotropik Özellikler
+
+  Mekanik ve termal özellikleri her yönde aynı olan bir malzeme izotropiktir. Ahşap anizotropik bir malzemedir; her yönde mekanik ve
+  termal özellikleri değişir.
+
+  Bir noktadaki ahşabın mekanik özellikleri doğrultusal, radyal ve teğet yönlerde tanımlanır. Doğrusal eksen, damar yönüne paralel olur; radyal
+  eksen yaş halkalarına dik olur; ve teğet eksen yaş halkalarına teğet olur.
+
+
+                                                               doğrusal
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+6. Avantaj ve Dezavantajları       AVANTAJLARI
+
+                                     HAFİFLİK
+
+                                   HIZLI MONTAJ
+
+                                 NAKLİYE KOLAYLIĞI
+
+                                İŞÇİLİK      DOĞAL
+
+                                 SÜRDÜRÜLEBİLİRLİK
+
+                                      YALITIM
+
+                                     EKONOMİK
+
+                               TEKRAR KULLANILABİLİR
+
+                               KİMYASAL DAYANIKLILIK
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+6. Avantaj ve Dezavantajları
+                                  DEZAVANTAJLARI
+
+                                       RÖTRE
+
+                                  ANİZOTROP OLMASI
+
+                                LİFLER DOĞRULTUSUNDA
+                               MUKAVEMETİNİN DEĞİŞMESİ
+
+                                 BİYOLOJİK ETKİLERE
+                                   KARŞI ZAYIFLIĞI
+
+                                      YANGIN ?
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+6. Avantaj ve Dezavantajları             YANGIN ?
+
+
+
+
+                     30. dakika   60. dakika
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+7. Geleneksel Ahşap Yapılar
+AHŞAP HAKKINDA GENEL BİLGİLER
+
+8. Yönetmelik İçeriği
+
+
+
+  BÖLÜM 1 - GENEL HÜKÜMLER
+
+  BÖLÜM 2 - MALZEME
+
+  BÖLÜM 3 - YAPISAL MODELLEME, ANALİZ VE HESAPLAMA YÖNTEMİ
+
+  BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+  BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+  BÖLÜM 6 - YANGINA KARŞI TASARIM
+
+  BÖLÜM 7 - YALITIM TASARIMI
+   BÖLÜM 1
+
+GENEL HÜKÜMLER
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.6. Yapısal Tasarım İçin Temel İlkeler
+
+
+
+1.6.1. Güvenilirlik
+              Tasarlanan herhangi bir ahşap binanın, planlanan/tasarlanan kullanım ömrü boyunca, yeterli güvenlik düzeyini sağlayacak
+      ve ekonomik olacak şekilde tasarlanması ve inşa edilmesi için bu bölümde ve TS EN 1990’da verilen kurallara ve sınırlara uyulur.
+      Bu kapsamda bir ahşap bina, inşası ve kullanımı esnasında meydana gelebilecek muhtemel tüm etkilere, yüklere ve tesirlere karşı
+      dayanım gösterebilmeli ve kullanım süresince bu dayanımı uygun bir şekilde koruyabilmelidir. Bu amaçla Denklem (1.1)’de verilen
+      koşul sağlanacak şekilde, tasarım yük etkileri, yapı ve yapı elemanlarının tasarım dayanımlarını hiçbir zaman aşmayacak şekilde
+      tasarlanır.
+
+
+
+                                                                    𝑬𝒅 ≤ 𝑹𝒅               Denklem 1.1
+
+
+
+             Güvenilirlik, genellikle olasılık parametreleri ile ifade edilir ve yapının güvenlik, kullanılabilirlik ve dayanıklılığını kapsar.
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.6. Yapısal Tasarım İçin Temel İlkeler                                        Tasarımdaki temel amaç, bina göçme olasılığını en aza
+                                                                       indirmektir. Bina güvenliğinin sağlanabilmesi adına, yük etkileri ve
+                                                                       dayanımlar için belirlenen/hesaplanan ortalama değerler (sırasıyla 𝑬𝒐𝒓𝒕 ve
+                                                                       𝑹𝒐𝒓𝒕 ) yerine, istatistiki hesap yöntemleri kullanılarak ilgili standartlar
+1.6.1. Güvenilirlik                                                    uyarınca, yük etkileri için belirli bir üst sınır değer (𝑬𝒌 ) ve malzeme
+                                                                       dayanımlarının istatistiki olarak toplulukta alt %5’ine karşılık gelen sınır
+                                                                       değer (𝑹𝒌 ), karakteristik değerler olarak alınır. Bu Esaslarda, kısmi
+                                                                       güvenlik katsayılarının kullanılması yoluyla, göçmenin gerçekleşme
+                                                                       olasılığının azaltılması ve bina güvenliğinin artırılması yöntemi kullanılır.
+                                                                       Bu amaçla yük etkisi karakteristik değerleri (𝑬𝒅 ), dayanım karakteristik
+                                                                       değerleri (𝑹𝒌 ) kısmi güvenlik katsayılarına bölünerek tasarım dayanım
+ Ortaya Çıkma Sıklığı
+
+
+
+
+                                                                       değerleri (𝑹𝒅 ) elde edilir (Şekil 1.1).
+
+                                                                              Tasarımda, kolon-kiriş birleşimi ile hafif çerçeve sistemlerdeki
+                                                                       duvar paneli-çerçeve birleşiminin davranışlarının sünek olması ve eleman
+                                                                       dayanımının birleşimlerin dayanımından daha fazla olması esastır.
+
+
+
+                                                                           Yük Etkisi / Dayanımı
+
+
+                        Şekil 1.1 Yük etkisi ve kapasite dağılımları
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.6. Yapısal Tasarım İçin Temel İlkeler
+
+
+
+1.6.2. Sınır Durumlar Tasarım Yöntemi
+             Kullanılacak her bir sınır durum için tasarımda, aşağıdaki koşullar dikkate alınır.
+
+                       ●     Malzeme özelliklerindeki farklılıklar (dayanım, rijitlik vb.),
+                       ●     Malzemelerin zamana bağlı davranışlarındaki farklılıklar (yükleme süresi, sünme),
+                       ●     Farklı sıcaklık ve nem koşulları,
+                       ●     Farklı Tasarım durumları (inşaat aşamaları, zemin ve mesnet koşullarının değişikliği).
+
+             Binada sehim ve titreşimleri kısıtlamak için yeterli yapı ve eleman rijitlikleri sağlanmalıdır.
+
+             Temel olarak aşağıda yer alan dört çeşit sınır duruma göre tasarım yapılmalıdır.
+
+                       (a)   Dayanım sınır durumu (Taşıma gücü sınır durumu)
+                       (b)   Kullanılabilirlik sınır durumu
+                       (c)   Yangına karşı tasarım
+                       (d)   Yalıtım tasarımı
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.7. Yükler ve Yük Birleşimleri
+                                                                    Kullanılabilirlik sınır durumları için temel yük
+                                                                    bileşimleri:
+     Dayanım sınır durumu (taşıma gücü sınır durumu) için temel
+     yük bileşimleri:
+                                                                    1.    1.0 𝑮𝒌 + 1.0 𝑸𝒌
+                                                                    2.    1.0 𝑮𝒌 + 1.0 𝑺𝒌
+     1. 1.35 𝑮𝒌 + 1.5 𝑸𝒌
+                                                                    3.    1.0 𝑮𝒌 + 1.0 𝑾𝒌
+     2. 1.35 𝑮𝒌 + 1.5 𝑺𝒌
+                                                                    4.    1.0 𝑮𝒌 + 1.0 𝑸𝒌 + 0.7 𝑺𝒌 + 0.7 𝑾𝒌
+     3. 1.35 𝑮𝒌 + 1.5 𝑾𝒌
+                                                                    5.    1.0 𝑮𝒌 + 0.7 𝑸𝒌 + 1.0 𝑺𝒌 + 0.7 𝑾𝒌
+     4. 0.9 𝑮𝒌 + 1.5 𝑾𝒌
+                                                                    6.    1.0 𝑮𝒌 + 0.7 𝑸𝒌 + 0.7 𝑺𝒌 + 1.0 𝑾𝒌
+     5. 1.35 𝑮𝒌 + 1.5 𝑸𝒌 + 1.05 𝑺𝒌
+     6. 1.35 𝑮𝒌 + 1.05 𝑸𝒌 + 1.5 𝑺𝒌
+     7. 1.35 𝑮𝒌 + 1.5 𝑸𝒌 + 1.05 𝑺𝒌 + 1.05 𝑾𝒌                      Not: depolama binalarında daha detaylı yük birleşimleri
+     8. 1.35 𝑮𝒌 + 1.05 𝑸𝒌 + 1.5 𝑺𝒌 + 1.05 𝑾𝒌                      alınmadığı ve depremsiz durumlarda 𝑄𝑘 =1.5 alınır.
+     9. 1.35 𝑮𝒌 + 1.05 𝑸𝒌 + 1.05 𝑺𝒌 + 1.5 𝑾𝒌
+                                                                  𝑮𝒌 = Kalıcı/Zati yükün karakteristik değeri
+     10. 1.0 𝑮𝒌 + 1.0 𝑸𝒌 + 0.4 𝑺𝒌 + 1.0 𝑬𝒅𝒆𝒑𝒓𝒆𝒎
+                                                                  𝑸𝒌 = Hareketli/değişken yükün karakteristik değeri
+     11. 0.9 𝑮𝒌 + 1.0 𝑬𝒅𝒆𝒑𝒓𝒆𝒎                                     𝑺𝒌 = Kar yükünün karakteristik değeri
+                                                                  𝑾𝒌 = Rüzgar yükünün karakteristik değeri
+                                                                  𝑬𝒅𝒆𝒑𝒓𝒆𝒎 = Deprem yükünün karakteristik değeri
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8. Dayanım ve Rijitliğe İlişkin Temel Esaslar
+
+             Ahşap yapı elemanlarında yük etki süresi ve nem içeriği, dayanım ve rijitlik değerlerini doğrudan etkiler.
+
+            Ahşap malzemenin nem içeriğindeki değişim, boyutlarında ve dayanımında değişime sebep olmaktadır. İnşaat sırasında genellikle
+      nem içeriği, binanın kullanımı aşamasındaki duruma göre daha fazladır. Bu sebeple, yapının inşası tamamlandıktan sonra ahşap
+      elemanların kuruması sırasında meydana gelecek boy kısalmalarından, yapının zarar görmemesi sağlanmalıdır.
+
+1.8.1. Yük Etki Sınıfları
+             Yük etki sınıfları, Tablo 1.1’de verilen yük etki sürelerine göre belirlenir.
+
+              Yük Etki Sınıfı             Açıklama
+
+              Kalıcı Etki                 Yük 6 aydan uzun süre etki etmektedir (zati ve hareketli yük vb.)
+
+              Orta Süreli Etki            Yük 1 haftadan 6 aya kadar etki etmektedir (kar yükü vb.)
+
+              Anlık Etki                  Yük anlık durumdan 1 haftaya kadar etki etmektedir (rüzgar ve deprem yükleri vb.)
+
+
+                                               Tablo 1.1 Yük Etki Süresi Sınıflandırma Tablosu
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8. Dayanım ve Rijitliğe İlişkin Temel Esaslar
+
+
+
+1.8.2. Ortamın Bağıl Nem Oranına Bağlı Kullanım Sınıfları
+                    Ahşap binalardaki taşıyıcı ahşap elemanların nem içeriği, ortam nem oranına bağlı olarak değişkenlik gösterir. Bu Esaslarda
+       ortam nem oranına bağlı olarak ahşap taşıyıcı elemanlar, 3 sınıfa ayrılır.
+
+       i) Kullanım sınıfı 1 (KS1): Sadece yılda birkaç hafta içinde çevredeki havanın bağıl nem oranının %65’i aştığı duruma (20℃ sıcaklık
+       için) karşılık gelen malzeme nem içeriği ile karakterize edilir. Bu sınıfta ortalama nem içeriği çoğu yumuşak ağaç türünde %12’yi
+       aşmayacaktır.
+
+       ii) Kullanım sınıfı 2 (KS2): Sadece yılda birkaç hafta çevredeki havanın bağıl nem oranının %85’i aştığı duruma (20℃ sıcaklık için)
+       karşılık gelen malzeme nem içeriği ile karakterize edilir. Bu sınıfta ortalama nem içeriği çoğu yumuşak ağaç türünde %20’yi
+       aşmayacaktır.
+
+       iii) Kullanım sınıfı 3 (KS3): Kullanım sınıfı 2’den daha fazla nem içeriğine neden olan iklim koşulları ile karakterize edilir. Özetle
+       kullanım sınıfı 1 ve 2 dışındaki durumları kapsamaktadır.
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8. Dayanım ve Rijitliğe İlişkin Temel Esaslar
+
+
+
+1.8.2. Ortamın Bağıl Nem Oranına Bağlı Kullanım Sınıfları                  Ahşapta rutubet aşağıdaki formüle göre ifade edilir.
+
+             Kullanım sınıfları, Tablo 1.2’de belirtilmiştir.                                     Yaş ağırlık −Kuru ağırlık
+                                                                           (%) olarak rutubet =                               x 100
+                                                                                                        Kuru ağırlık
+
+
+
+
+           Kullanım Sınıfı                          Ortalama Nem İçeriği               İklim Koşulları
+
+           KS1 (Nem durumu az)                      ≤ 12                               maks. %65 bağıl ortam nemi (20℃ için)
+
+           KS2 (Nem durumu orta)                    ≤ 20                               maks. %85 bağıl ortam nemi (20℃ için)
+
+           KS3 (Nem durumu çok)                     > 20                               Kullanım sınıfı 1 ve 2 dışında
+
+
+                                          Tablo 1.2 Ortamın Nem Oranına Göre Kullanım Sınıfları
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3. Malzeme Özellikleri
+
+1.8.3.1. Malzeme Tasarım Değerleri
+
+     Malzeme tasarım dayanımları (𝑿𝒅 ), aşağıdaki denklem kullanılarak bulunacaktır.
+
+                  𝑪𝑵 𝑪𝒀
+           𝑿𝒅 =         𝑿𝑲       Denk. (1.2)
+                   𝜴
+
+     𝑿𝑲 = Karakteristik dayanım değeri
+     𝜴 = Malzeme kısmi güvenlik katsayısı (Tablo 1.3)
+     𝑪𝑵 = Kullanım sınıfına bağlı nem durumu düzeltme katsayısı
+     𝑪𝒀 = Yük etki sınıfına bağlı yük etki süresi düzeltme katsayısı
+
+     Tasarım eleman rijitlik parametreleri aşağıdaki denklem kullanılarak hesaplanır:
+
+                   𝑬𝒐𝒓𝒕            𝑮𝒐𝒓𝒕
+            𝑬𝒅 =          , 𝑮𝒅 =               Denk. (1.3)
+                    𝜴               𝜴
+
+     𝑬𝒐𝒓𝒕= Elastisite modülü ortalama değeri
+     𝑮𝒐𝒓𝒕= Kayma modülü ortalama değeri
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.1. Malzeme Tasarım Değerleri
+
+                                        Malzeme Kısmi Güvenlik Katsayıları               𝜴
+                              Temel Yük Birleşimi
+                              Masif Ahşap                                               1.30
+                              Tutkallı Lamine Ahşap                                     1.25
+                              Yonga Levha Ahşap LVL, kontrplak, OSB                     1.20
+                              Yonga Levhalar                                            1.30
+                              Lif Levhalar, sert                                        1.30
+                              Lif Levhalar, orta                                        1.30
+                              Lif Levhalar, MDF                                         1.30
+                              Lif Levhalar, yumuşak                                     1.30
+                              Çapraz Lamine Ahşap, CLT                                  1.30
+                              Birleşimler                                               1.30
+                              Delikli metal plaka bağlantı elemanları                   1.25
+
+                              Kazara Oluşan Tasarım Durumu Yük Birleşimi                1.00
+
+                                       Tablo 1.3 Malzeme Kısmi Güvenlik Katsayısı (𝜴)
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3. Malzeme Özellikleri
+
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+             𝐶𝑁 , 𝐶𝑌 katsayıları kullanım sınıfı ve yük etkisi süresini dikkate alan tasarım dayanımı düzeltme katsayılarıdır ve Tablo 1.4,
+      Tablo 1.5 ve Tablo 1.6 kullanılarak belirlenir.
+
+
+              Nem Durumu           Nem Durumu Düzeltme Katsayısı, 𝑪𝑵            Açıklama
+
+
+              Az                   1.00                                         Ahşabın nem içeriği %12’den az (KS1)
+
+              Orta                 0.95                                         Ahşabın nem içeriği %12’den fazla (KS2)
+
+              Çok                  0.85                                         Ahşabın nem içeriği %20’den fazla (KS3)
+
+                                               Tablo 1.4 Nem Durumu Düzeltme Katsayısı, 𝑪𝑵
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+         Yük Etki Süresi       Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀                         Açıklama
+
+      Kalıcı Etki                                                            Yük 6 aydan fazla etki etmektedir (zati,
+                                                                             hareketli yük vs.)
+
+      Orta Süreli Etki          Malzeme cinsine ve nem durumuna göre         Yük 1 hafta - 6 ay arası etki etmektedir (kar
+                                           değişmektedir                     yükü vs.)
+
+      Anlık Etki                                                             Yük anlık durumdan 1 haftaya kadar etki
+                                                                             etmektedir (rüzgar ve deprem yükleri vs.)
+
+                                                  Tablo 1.5 Yük Etkisi Süresi Tanımları
+
+
+
+               Bu birleşimde, zamana bağlı davranış açısından farklı özellikte                     𝑪𝑵 = 𝑪𝑵,𝟏 𝑪𝑵,𝟐            Denk. (1.4)
+        iki ahşap malzemenin kullanılması durumunda 𝐶𝑁 ve 𝐶𝑌 değerleri
+        yandaki denklemler ile hesaplanır.
+                                                                                                   𝑪𝒀 = 𝑪𝒀,𝟏 𝑪𝒀,𝟐            Denk. (1.5)
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                     Masif Ahşap Elemanlar
+
+                                          Nem Durumu                         Yük Etki Süresi Katsayıları, 𝐶𝑌
+                                           Katsayıları
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁    Kalıcı Etki       Orta Süreli Etki         Anlık Etki
+
+                                           Az         1.00
+
+
+                                          Orta        0.95
+                   Masif Ahşap                                    0.60                0.80                     1.10
+
+
+                                          Çok         0.85
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                   Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁          Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                           Az            1.00
+                                                                        0.60                0.80                 1.10
+
+                                          Orta           0.95
+              Tutkallı Lamine Ahşap                                     0.60                0.80                 1.10
+
+                                          Çok            0.85
+                                                                        0.60                0.80                 1.10
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                   Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁          Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                           Az            1.00
+                                                                        0.60                0.80                 1.10
+              Çapraz Lamine Ahşap
+                     (CLT)
+                                          Orta           0.95
+                                                                        0.60                0.80                 1.10
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                   Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁          Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                           Az            1.00
+                                                                        0.60                0.80                 1.10
+
+               Lamine Levha Ahşap         Orta           0.95
+                                                                        0.60                0.80                 1.10
+                     (LVL)
+
+                                          Çok            0.85
+                                                                        0.60                0.80                 1.10
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                   Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁          Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                           Az            1.00
+                                                                        0.60                0.80                 1.10
+
+                                          Orta           0.95
+                    Kontrplak                                           0.60                0.80                 1.10
+
+                                          Çok            0.85
+                                                                        0.60                0.80                 1.10
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                     Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                        Nem Durumu         𝐶𝑁        Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                        Az (OSB/2)         1.00
+                                                                        0.30                0.60                 1.10
+
+                                      Az (OSB/3 ve 4)      1.00
+                      OSB                                               0.40                0.70                 1.10
+
+                                      Orta (OSB/3 ve 4)    0.95
+                                                                        0.30                0.60                 0.95
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                   Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁          Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                           Az            1.00
+                                                                        0.30                0.65                 1.10
+                  Yonga Levha
+                                          Orta           0.95
+                                                                        0.20                0.45                 0.85
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+
+                                                   Tabakalı Ahşap Elemanlar
+
+                                       Nem Durumu Katsayıları                  Yük Etki Süresi Katsayıları, 𝐶𝑌
+                    Malzeme
+                                      Nem Durumu         𝐶𝑁          Kalıcı Etki       Orta Süreli Etki      Anlık Etki
+
+                                           Az            1.00
+                                                                        0.30                0.65                 1.10
+                 Lif Levha, sert
+                                          Orta           0.95
+                                                                        0.20                0.45                 0.85
+
+
+
+
+                                         Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+                                                         Tabakalı Ahşap Elemanlar
+
+                                           Nem Durumu Katsayıları                       Yük Etki Süresi Katsayıları, 𝐶𝑌
+                      Malzeme
+                                          Nem Durumu           𝐶𝑁          Kalıcı Etki          Orta Süreli Etki        Anlık Etki
+
+                                               Az              1.00
+                                                                                0.30                 0.60                  1.10
+               Lif Levha, orta sert ve
+                       MDF
+                                               Orta            0.95
+                                                                                0.00                 0.00                  0.85
+
+                                             Tablo 1.6 Yük Etki Süresi Düzeltme Katsayısı, 𝑪𝒀
+
+                  𝒌𝒅𝒆𝒇 kullanım sınıfına göre değişiklik gösteren, zamana bağlı şekil
+    değiştirme davranışı (sünme) için düzeltme katsayısıdır ve Denklem (1.6) veya
+                                                                                                                          𝑾𝒔ü𝒏𝒎𝒆
+    Tablo (1.7) kullanılarak bulunacaktır.                                                                  𝒌𝒅𝒆𝒇 =
+                                                                                                                           𝑾𝒂𝒏𝒊
+    𝒌𝒅𝒆𝒇    : zamana bağlı şekil değiştirme davranışı için düzeltme katsayısı
+    𝑾𝒔ü𝒏𝒎𝒆 : sünme kaynaklı sehim                                                                                  Denklem (1.6)
+    𝑾𝒂𝒏𝒊   : ani sehim
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+                                                                                                      Kullanım Sınıfı
+                     Malzeme                                 Standart
+                                                                                             KS1          KS2           KS3
+
+       Masif Ahşap                          TS EN 14081-1+A1                                0.60         0.80           2.00
+
+       Tutkallı Lamine Ahşap                TS EN 14080                                     0.60         0.80           2.00
+
+                                            TS EN 14374,
+       Lamine Levha Ahşap                                                                   0.60         0.80           2.00
+                                            TS EN 14279+A1
+
+                                            TS EN 636:2012+A1
+                                            Bölüm 1                                         0.80           -              -
+       Kontrplak
+                                            Bölüm 2                                         0.80         1.00             -
+                                            Bölüm 3                                         0.80         1.00           2.50
+
+                                            TS EN 300
+       OSB                                  OSB/2                                           2.25           -             -
+                                            OSB/3, OSB/4                                    1.50         2.25            -
+
+                               Tablo 1.7 Zamana Bağlı Şekil Değiştirme Davranışı için Düzeltme Katsayısı 𝒌𝒅𝒆𝒇
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+                                                                                                     Kullanım Sınıfı
+                    Malzeme                                 Standart
+                                                                                           KS1          KS2            KS3
+
+                                           TS EN 312
+                                           Bölüm 4                                         2.25           -             -
+       Yonga Levhalar                      Bölüm 5                                         2.25         3.00            -
+                                           Bölüm 6                                         1.50           -             -
+                                           Bölüm 7                                         1.50         2.25            -
+
+                                           TS 64-2 EN 622-2
+                                                                                           2.25           -             -
+       Lif Levhalar, sert                  HB.LA, HB.HLA 1
+                                                                                           2.25         3.00            -
+                                           HB.HLA 2
+
+                                           TS 64-2 EN 622-3
+                                                                                           3.00           -             -
+       Lif Levhalar, orta                  MBH.LA1, HB.HLA 2
+                                                                                           3.00         4.00            -
+                                           MBH.HLS1, MBH.HLS2
+
+                                           TS EN 622-5
+                                                                                           2.25           -             -
+       Lif Levhalar, MDF                   MDF.LA
+                                                                                           2.25         3.00            -
+                                           MDF.HLS
+
+
+                              Tablo 1.7 Zamana Bağlı Şekil Değiştirme Davranışı için Düzeltme Katsayısı 𝒌𝒅𝒆𝒇
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+              Kullanılabilirlik sınır durumunda, tasarımı yapılan bina, zamana bağlı davranış açısından farklı özelliklere sahip
+      elemanlardan oluşuyorsa nihai (son) ortalama elastisite modülü, kayma modülü ve arayüz kayma rijitliği değerleri Denklem (1.7)
+      kullanılarak hesaplanır.
+
+                             𝑬𝒐𝒓𝒕                              𝑮𝒐𝒓𝒕                           𝑲𝒔𝒆𝒓
+            𝑬𝒐𝒓𝒕,𝒔𝒐𝒏 =                      , 𝑮𝒐𝒓𝒕,𝒔𝒐𝒏 =                   , 𝑲𝒔𝒆𝒓,𝒔𝒐𝒏 =                     Denklem (1.7)
+                         (𝟏+𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 )                     (𝟏+𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 )                  (𝟏+𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 )
+
+
+               Dayanım sınır durumunda, eleman iç kuvvetleri binadaki rijitlik dağılımından etkileniyorsa, kullanılacak nihai ortalama
+      elastisite modülü, kayma modülü ve arayüz kayma rijitliği değerleri Denklem (1.8) kullanılarak hesaplanır.
+
+                              𝑬𝒐𝒓𝒕                                𝑮𝒐𝒓𝒕                               𝑲𝒔𝒆𝒓
+            𝑬𝒐𝒓𝒕,𝒔𝒐𝒏 =                       , 𝑮𝒐𝒓𝒕,𝒔𝒐𝒏 =                       , 𝑲𝒔𝒆𝒓,𝒔𝒐𝒏 =                      Denklem (1.8)
+                         (𝟏+𝝍𝟐 𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 )                    (𝟏+𝝍𝟐 𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 )                  (𝟏+𝝍𝟐 𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 )
+
+
+
+       𝑬𝒐𝒓𝒕,𝒔𝒐𝒏   ortalama elastisite modülü,
+       𝑮𝒐𝒓𝒕       ortalama kayma modülü,
+       𝑲𝒔𝒆𝒓       arayüz kayma rijitliği,
+       𝒌𝒅𝒆𝒇,𝒐𝒓𝒕       kullanım sınıfına göre değişiklik gösteren, zamana bağlı şekil değiştirme davranışı (sünme) için düzeltme katsayısı
+       𝝍𝟐         kısmi yük katsayısı
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.2. 𝑪𝑵 , 𝑪𝒀 ve 𝒌𝒅𝒆𝒇 Düzeltme Katsayıları
+
+
+              Bu birleşimi oluşturan iki ahşap eleman aynı özellikteyse, nihai şekil değiştirme hesabında kullanılacak düzeltme katsayısı,
+      𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 , 𝒌𝒅𝒆𝒇 ‘in iki katı olarak alınır. Birleşimde tek bir ahşap eleman varsa (ahşap elemanın beton/yığma duvar, beton, çelik ile
+      birleşimi gibi) bu değer ahşap elemanın kendi düzeltme katsayısı olarak kullanılır. Bir birleşimi oluşturan iki ahşap elemanın
+      zamana bağlı davranışlarında farklılık varsa, nihai şekil değiştirme hesabında kullanılacak düzeltme katsayısı, 𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 Denk.(1.9)
+      kullanılarak hesaplanır.
+
+
+
+
+            𝒌𝒅𝒆𝒇,𝒐𝒓𝒕 = 2 𝒌𝒅𝒆𝒇,𝟏 𝒌𝒅𝒆𝒇,𝟐               Denklem (1.9)
+
+
+
+
+       𝒌𝒅𝒆𝒇,𝟏 ve 𝒌𝒅𝒆𝒇,𝟐 iki elemanın şekil değiştirme için farklı düzeltme katsayılarını gösterir.
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.8.3.3. Boyut Katsayıları 𝑪𝑩
+
+              Bu katsayılar hacim etkilerini dikkate alır. Bir ahşap elemanın kesit boyutu ne kadar büyükse içindeki kusurlar da o
+      kadar fazla olur, buna bağlı olarak elemanın dayanımında da düşüş gözlenebilir. Benzer şekilde kesit boyutu referans test
+      boyutunun altındaysa dayanımlar, karakteristik dayanım değerlerinin üzerinde alınabilir. Tasarımda bu etki, boyut katsayıları ile
+      dikkate alınır. Boyut katsayıları, Bölüm 2.2. Masif Ahşap Boyut Katsayısı (𝑪𝑩 ) ve 2.3. Tutkallı Lamine Ahşap Boyut Katsayısı
+      (𝑪𝑩 ) başlıkları altında yer almaktadır.
+
+
+
+
+1.8.4. Karma Sistemler
+
+              Karma sistemlerde malzemelerin dayanımları ve gerilmelerin dağılım hesapları, genel yapı mekaniği kuralları esas
+      alınarak yapılır. Bununla birlikte, sıcaklık genleşme katsayıları arasındaki farklılıklar, ahşap elemanların uzun süre sabit yük
+      etkisinde kaldığında sünme özellikleri, nem koşullarında değişim durumunda ahşap elemanların şekil değiştirmesi ve yük taşıma
+      kapasitelerindeki değişiklikler, ısı iletme katsayıları, yangın sırasında farklı malzemelerin performansı gibi uyumsuzluk oluşturması
+      muhtemel tüm parametrelere göre tasarım yapılır.
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+1.9. Bu Esaslar Kapsamında Tanımlı Olan Ağaç Türleri
+
+        a)   Türk karaçamı,                                            l)   Sibirya karaçamı
+        b)   Türk köknarı,                                             m)   Dahurian karaçamı
+        c)   Ladin (Avrupa ladini)                                     n)   Sahil çamı
+        d)   Köknar (Orta ve güney Avrupa köknarı)                     o)   Kavak
+        e)   Sarı çam (İskoçya çamı)                                   p)   Monteri çamı veya Radiata çamı
+        f)   Kaliforniya çamı ya da kızılağaç                          q)   Sıtka ladini
+        g)   Douglas köknarı,                                          r)   Çıralı çam
+        h)   KuzeyBatı Amerika kaliteli, ibreli iri ağaç               s)   Kırmızı Ardıç
+        i)   Korsika çamı                                              t)   Sedir
+        j)   Avusturya karaçamı                                        u)   Kızılçam
+        k)   Avrupa melezçam - karaçamı                                v)   Sarıçam
+
+
+1.10. Kalite Kontrolü
+
+             Uygulamada kullanılan ahşap eleman boyutları ve tolerans değerleri dikkate alınarak tasarım yapılmalıdır.
+             Tüm elemanlar için nominal ve gerçek eleman boyutlarında olması beklenen farklılıklar tasarımda göz önüne alınır.
+     Tasarımda göz önünde bulundurulmayan, uygulamada karşılaşılabilecek ahşap elemanların gerçek kesit boyutlarının toleransı
+     yapısal uygunluk açısından TS EN 336 Yapı kerestesi – Ölçüler, müsaade edilen sapmalar standardına uygun olarak
+     gerçekleştirilecektir.
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+EK-1A Yük Birleşimlerinin Oluşturulması
+
+
+             Yük birleşimleri, bu bölüm kurallarına uygun olarak oluşturulur. İlave bilgiler için TS EN 1990’dan yararlanılacaktır. Her
+     yük birleşimi, bir birincil değişken/hareketli yük (𝑸𝒌,𝟏 ) veya bir kazara oluşan yük (𝑨𝒅 veya 𝑨𝑬𝒅 ) içerecek biçimde oluşturulur.
+             Sınır durumlarında tasarım yöntemi için yük ve etki birleşimleri Denk. (Ek-1A.1, Ek-1A.2 ve Ek-1A.3)’te verilmiştir.
+
+
+
+
+                                                                  (Ek-1 A.1)
+
+
+
+                                                              (Ek-1 A.2)
+
+
+
+                                                 (Ek-1 A.3)
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+EK-1A Yük Birleşimlerinin Oluşturulması
+
+Etkiler   Kalıcı/zati yük                              Birincil hareketli/değişken yük           Eşlik eden ikincil hareketli/değişken yük(ler)
+
+
+          Elverişsiz şartlar      Elverişli şartlar    Elverişsiz şartlar   Elverişli şartlar    Elverişsiz şartlar       Elverişli şartlar
+
+Grup A    1.10                    0.90                 1.50                 0                    1.50                     0
+
+Etkiler   Kalıcı/zati yük         Birincil             Eşlik eden ikincil   Etkiler              Kalıcı/zati yük          Birincil
+                                  hareketli/değişken   hareketli/değişken                                                 hareketli/değişken
+                                  yük                  yük(ler)                                                           yük
+
+Grup B    1.35                    1.00                 1.50                 0                    1.50                     0
+
+          veya aşağıdakilerden en elverişsizi
+
+          1.35                    1.00                 1.50                 0                    1.50                     0
+
+          0.85*1.35               1.00                 1.50                 0                    1.50                     0
+
+Grup C    1.00                    1.00                 1.30                 0                    1.30                     0
+
+                                   Tablo Ek 1A.1 Yük Etkileri için Kısmi Yük Katsayıları (𝛄𝑮,𝒋, 𝛄𝑸,𝒊)
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+EK-1A Yük Birleşimlerinin Oluşturulması
+
+
+ Sınır Durum                                                             Kısmi Yük Katsayısı Grubu
+
+ DEN (EQU) - Binaların rijit cisim hareketi olarak statik dengesi için
+                                                                         Grup A
+ tasarım durumu
+
+ DAY (STR) - Yapı elemanlarının, Geoteknik etkileri kapsamayan
+                                                                         Grup B
+ dayanım için tasarım durumu
+
+                                                                         Yaklaşım 1: Grup C ve Grup B’den ayrı ayrı hesaplanan tasarım değerlerinin,
+                                                                         geoteknik etkiler ve ilave olarak yapıya etkiyen/yapıdan kaynaklanan diğer
+ DAY (STR) - Yapı elemanlarının, Geoteknik etkileri kapsayan             etkilere uygulanması. Yaygın durumlarda, temel pabuçlarının boyut tayininde
+                                                                         Grup C ve yapısal dayanımda Grup B dikkate alınır.
+ dayanım için tasarım durumu (temel pabuçları, kazıklar, temel
+ duvarları, vb.)
+                                                                         Yaklaşım 2: Grup B’den hesaplanan tasarım değerlerinin, geoteknik etkiler ve
+                                                                         ilave olarak yapıya etkiyen/yapıdan kaynaklanan diğer etkilere uygulanması.
+
+ GEO- Zemin dayanımı için tasarım durumu                                 Yaklaşım 3: Grup C’den hesaplanan tasarım değerlerinin, geoteknik etkiler ve
+                                                                         aynı zamanda Grup B’den hesaplanan kıksmi yük katsayılarının yapıya
+                                                                         etkiyen/yapıdan kaynaklanan diğer etkilere uygulanması.
+
+
+                                                Tablo Ek 1A.2 Kısmi Yük Katsayısı Grupları
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+EK-1A Yük Birleşimlerinin Oluşturulması
+
+Kullanılabilirlik sınır durumu için uygulanacak formüller aşağıdadır. Kullanılabilirlik sınır durumu için oluşturulacak yük birleşimlerinde,
+kısmi yük katsayıları uygulanmaz
+
+Karakteristik etki birleşimi ( geri dönüşsüz sınır durumlar, 𝑊𝑎𝑛𝑖 için):
+
+           𝑭𝒅 = 𝜮𝒋≥𝟏 𝑮𝒌,𝒋 + P + 𝑸𝒌,𝟏 + 𝜮𝒊>𝟏 𝝍𝟎,𝒊 𝑸𝒌,𝒊                      Ek-1 A.4
+
+
+
+
+Sık etki birleşimi ( geri dönüşümlü sınır durumlar)
+
+           𝑭𝒅 = 𝜮𝒋≥𝟏 𝑮𝒌,𝒋 + P + 𝑸𝒌,𝟏 + 𝜮𝒊>𝟏 𝝍𝟐,𝒊 𝑸𝒌,𝒊                      Ek-1 A.5
+
+
+
+Kalıcı etki birleşimi (uzun süreli etkile ve görünüşü etkileyen durumlar):
+
+          𝑭𝒅 = 𝜮𝒋≥𝟏 𝑮𝒌,𝒋 + P + 𝝍𝟐,𝒊 𝑸𝒌,𝒊               Ek-1 A.6
+BÖLÜM 1 - GENEL HÜKÜMLER
+
+EK-1A Yük Birleşimlerinin Oluşturulması
+
+
+ Etki                                                                             𝝍𝟎                      𝝍𝟏          𝝍𝟐
+
+ Binalara etkiyen yükler
+ Kategori A : Ev, konut alanları                                           0.70                 0.50           0.30
+ Kategori B : Ofis alanları                                                0.70                 0.50           0.30
+ Kategori C : Kongre alanları                                              0.70                 0.70           0.60
+ Kategori D : Alışveriş alanları                                           0.70                 0.70           0.60
+ Kategori E : Depolama alanları                                            1.00                 0.90           0.80
+ Kategori F : Trafiğe açık alanlar (Araç ağırlığı ≤30 kN)                  0.70                 0.70           0.60
+ Kategori G : Trafiğe açık alanlar (30 kN < Araç ağırlığı ≤160 kN)         0.70                 0.50           0.30
+ Kategori H : Çatılar                                                      0                    0              0
+
+ Binalara etkiyen kar yükü
+ Ortalama kotu H > 1000 m olan yerler                                      0.70                 0.50           0.20
+ Ortalama kotu H < 1000 m olan yerler                                      0.50                 0.20           0
+
+ Binalara etkiyen rüzgar yükü (≥ 0.5 kN/m², ≥ 25 m/s, TS 498)              0.60                 0.20           0
+
+ Binalardaki sıcaklık etkisi                                               0.60                 0.50           0
+
+                                           Tablo Ek 1A.3 Binalar için Önerilen Birleşim (𝝍) Katsayıları
+ BÖLÜM 2
+
+MALZEMELER
+BÖLÜM 2 - MALZEME
+
+2.1 Genel
+                                          𝒇𝒎,𝒌      Karakteristik eğilme dayanımı
+     Ahşap binalarda, Tablo 1.7’de        𝒇𝒕,𝟎,𝒌    Liflere paralel doğrultudaki karakteristik çekme dayanımı
+     standartlar sütununda belirtilen     𝒇𝒕,𝟗𝟎,𝒌   Liflere dik doğrultudaki karakteristik çekme dayanımı
+     kalitede, özellikte ve sertifikalı
+      malzeme kullanılması şarttır;       𝒇𝒄,𝟎,𝒌    Liflere paralel doğrultudaki karakteristik basınç dayanımı
+    yumuşak ve sert ağaçlardan elde
+                                          𝒇𝒄,𝟗𝟎,𝒌   Liflere dik doğrultudaki karakteristik basınç dayanımı
+        edilen masif ahşap kereste
+       elemanlarının karakteristik        𝒇𝒗,𝒌      Karakteristik kayma dayanımı
+         dayanımları ve mekanik
+       özellikleri, TS EN 338’den         𝑬𝟎,𝒐𝒓𝒕    Liflere paralel doğrultudaki ortalama elastisite modülü
+      alınarak uygulanacaktır. İlgili     𝑬𝟎,𝟎𝟓     Liflere paralel doğrultudaki %5’lik karakteristik elastisite modülü
+      mekanik özellikler Tablo 2.1,
+      Tablo2.2 ve Tablo2.3’te yer         𝑬𝟗𝟎,𝒐𝒓𝒕   Liflere dik doğrultudaki ortalama elastisite modülü
+    almaktadır. Tablolarda yer alan
+                                          𝑮𝒐𝒓𝒕      Ortalama kayma modülü
+     değerler yanda tanımlanmıştır.
+                                          𝝆𝒌        Karakteristik yoğunluk
+                                          𝝆𝒐𝒓𝒕      Ortalama yoğunluk
+BÖLÜM 2 - MALZEME
+
+2.1 Genel
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+BÖLÜM 2 - MALZEME
+
+                  𝒇𝒎,𝒌    𝒇𝒕,𝟎,𝒌   𝒇𝒕,𝟗𝟎,𝒌    𝒇𝒄,𝟎,𝒌   𝒇𝒄,𝟗𝟎,𝒌   𝒇𝒗,𝒌   𝑬𝟎,𝒐𝒓𝒕   𝑬𝟎,𝟎𝟓     𝑬𝟗𝟎,𝒐𝒓𝒕    𝑮𝒐𝒓𝒕     𝝆𝒌        𝝆𝒐𝒓𝒕
+2.1 Genel                                                                                                    (kg/m³)   (kg/m³)
+                                      (MPa)                                            (GPa)
+            D18    18       11       0.6       18        4.8     3.5     9.5       8           0.63   0.59     475       570
+
+            D24    24       14       0.6       21        4.9     3.7     10       8.4          0.67   0.63     485       580
+
+            D27    27       16       0.6       22        5.1     3.8     10.5     8.8          0.7    0.66     510       610
+
+            D30    30       18       0.6       24        5.3     3.9     11       9.2          0.73   0.69     530       640
+
+            D35    35       21       0.6       25        5.4     4.1     12      10.1          0.8    0.75     540       650
+
+            D40    40       24       0.6       27        5.5     4.2     13      10.9          0.87   0.81     550       660
+
+            D45    45       27       0.6       29        5.8     4.4     13.5    11.3          0.9    0.84     580       700
+
+            D50    50       30       0.6       30        6.2     4.5     14      11.8          0.93   0.88     620       740
+
+            D55    55       33       0.6       32        6.6     4.7     15.5     13           1.03   0.97     660       790
+
+            D60    60       36       0.6       33       10.5     4.8     17      14.3          1.13   1.06     700       840
+
+            D65    65       39       0.6       35       11.3      5      18.5    15.5          1.23   1.16     750       900
+
+            D70    70       42       0.6       36        12       5      20      16.8          1.33   1.25     800       960
+
+            D75    75       45       0.6       37       12.8      5      22      18.5          1.47   1.38     850      1020
+
+            D80    80       48       0.6       38       13.5      5      24      20.2          1.6    1.5      900      1080
+
+                         Tablo 2.1 Sert ağaçların (Meşe, kayın, akça ağaç vb.) mekanik özellikleri
+BÖLÜM 2 - MALZEME
+
+2.1 Genel
+                  𝒇𝒎,𝒌    𝒇𝒕,𝟎,𝒌   𝒇𝒕,𝟗𝟎,𝒌    𝒇𝒄,𝟎,𝒌   𝒇𝒄,𝟗𝟎,𝒌   𝒇𝒗,𝒌   𝑬𝟎,𝒐𝒓𝒕   𝑬𝟎,𝟎𝟓     𝑬𝟗𝟎,𝒐𝒓𝒕    𝑮𝒐𝒓𝒕     𝝆𝒌        𝝆𝒐𝒓𝒕
+                                                                                                             (kg/m³)   (kg/m³)
+                                      (MPa)                                            (GPa)
+            C14    14      7.2       0.4       16        2        3       7       4.7          0.23   0.44     290       350
+
+            C16    16      8.5       0.4       17        2.2     3.2      8       5.4          0.27   0.5      310       370
+
+            C18    18      10        0.4       18        2.2     3.4      9        6           0.3    0.56     320       380
+
+            C20    20      11.5      0.4       19        2.3     3.6     9.5      6.4          0.32   0.59     330       400
+
+            C22    22      13        0.4       20        2.4     3.8     10       6.7          0.33   0.63     340       410
+
+            C24    24      14.5      0.4       21        2.5      4      11       7.4          0.37   0.69     350       420
+
+            C27    27      16.5      0.4       22        2.5      4      11.5     7.7          0.38   0.72     360       430
+
+            C30    30      19        0.4       24        2.7      4      12        8           0.4    0.75     380       460
+
+            C35    35      22.5      0.4       25        2.7      4      13       8.7          0.43   0.81     390       470
+
+            C40    40      26        0.4       27        2.8      4      14       9.4          0.47   0.88     400       480
+
+            C45    45      30        0.4       29        2.9      4      15      10.1          0.5    0.94     410       490
+
+            C50    50      33.5      0.4       30        3        4      16      10.7          0.53    1       430       520
+
+                   Tablo 2.2 Yumuşak ağaçların (Ladin, çam, köknar, karaçam vb.) mekanik özellikleri
+BÖLÜM 2 - MALZEME
+
+                    𝒇𝒎,𝒌     𝒇𝒕,𝟎,𝒌   𝒇𝒕,𝟗𝟎,𝒌    𝒇𝒄,𝟎,𝒌   𝒇𝒄,𝟗𝟎,𝒌   𝒇𝒗,𝒌   𝑬𝟎,𝒐𝒓𝒕   𝑬𝟎,𝟎𝟓     𝑬𝟗𝟎,𝒐𝒓𝒕    𝑮𝒐𝒓𝒕     𝝆𝒌        𝝆𝒐𝒓𝒕
+2.1 Genel                                                                                                       (kg/m³)   (kg/m³)
+                                         (MPa)                                            (GPa)
+             T8     13.5       8        0.4       16        2       2.8      7       4.7          0.23   0.44     290       350
+
+             T9     14.5       9        0.4       17        2.1      3      7.5       5           0.25   0.47     300       360
+
+            T10      16       10        0.4       17        2.2     3.2      8       5.4          0.27   0.5      310       370
+
+            T11      17       11        0.4       18        2.2     3.4      9        6           0.3    0.56     320       380
+
+            T12      18       12        0.4       19        2.3     3.6     9.5      6.4          0.32   0.59     330       400
+
+            T13     19.5      13        0.4       20        2.4     3.8     10       6.7          0.33   0.63     340       410
+
+            T14     20.5      14        0.4       21        2.5      4      11       7.4          0.37   0.69     350       420
+
+            T14.5    21      14.5       0.4       21        2.5      4      11       7.4          0.37   0.69     350       420
+
+            T15      22       15        0.4       21        2.5      4      11.5     7.7          0.38   0.72     360       430
+
+            T16      23       16        0.4       22        2.6      4      11.5     7.7          0.38   0.72     370       440
+
+            T18     25.5      18        0.4       23        2.7      4      12        8           0.4    0.75     380       460
+
+            T21      29       21        0.4       25        2.7      4      13       8.7          0.43   0.81     390       470
+
+            T22     30.5      22        0.4       26        2.7      4      13       8.7          0.43   0.81     390       470
+
+            T24      33       24        0.4       27        2.8      4      13.5      9           0.45   0.84     400       480
+
+                           Tablo 2.3 Yumuşak ağaçların çekme dayanımına göre mekanik özellikleri
+BÖLÜM 2 - MALZEME
+
+2.1 Genel           𝒇𝒎,𝒌     𝒇𝒕,𝟎,𝒌   𝒇𝒕,𝟗𝟎,𝒌    𝒇𝒄,𝟎,𝒌   𝒇𝒄,𝟗𝟎,𝒌   𝒇𝒗,𝒌   𝑬𝟎,𝒐𝒓𝒕   𝑬𝟎,𝟎𝟓   𝑬𝟗𝟎,𝒐𝒓𝒕   𝑮𝒐𝒓𝒕     𝝆𝒌           𝝆𝒐𝒓𝒕
+                                                                                                             (kg/m³)      (kg/m³)
+                                         (MPa)                                         (GPa)
+            T26      35        26       0.4       28        2.9      4      14       9.4       0.47   0.88      410         490
+
+            T27     36.5       27       0.4       29        2.9      4      15      10.1       0.5    0.94      410         490
+
+            T28     37.5       28       0.4       29        2.9      4      15      10.1       0.5    0.94      420         500
+
+            T30      40        30       0.4       30        3.0     4.0     15.5    10.4       0.52   0.97      430         520
+
+                             Tablo 2.3 Yumuşak ağaçların çekme dayanımına göre mekanik özellikleri
+
+
+            NOT 1: Bu tablodaki eğilme dayanımı, basınç dayanımı, kayma dayanımı, çekmede karakteristik elastisite modülü,
+            liflere dik doğrultudaki ortalama elastisite modülü ve kayma modülü değerleri EN384’teki denklemler kullanılarak
+            hesaplanmıştır.
+            NOT 2: Sınıflandırma, çekme dayanımlarına göre yapıldığı için eğilme dayanım değerleri, güvenli tarafta kalınarak
+            tahmin edilmiştir.
+            NOT 3: Bu tablodaki değerler 20 ⁰C sıcaklığı ve %65 bağıl nem (%12 nem içeriğine karşılık gelir) oranındaki
+            ahşaplarla uyumludur.
+            NOT 4: Kayma dayanımının karakteristik değerleri, EN 408 ile uyumlu olarak çatlaksız ahşaplar için verilmiştir.
+            NOT 5: Bu sınıflar benzer dayanım ve yoğunluğa sahip olan sert ağaçlar için de kullanılabilir. Örn. Kavak ve kestane
+            NOT 6: Bu tablodaki dayanım değerleri kesitin her iki eksenindeki eğilme için de kullanılabilir.
+BÖLÜM 2 - MALZEME
+
+2.1 Genel
+
+                                                                                        Liflere paralel doğrultudaki %5’lik karakteristik
+Liflere paralel doğrultudaki karakteristik çekme dayanımı: 𝒇𝒕,𝟎,𝒌 = 0,6 𝒇𝒎,𝒌            elastisite modülü:
+
+Liflere paralel doğrultudaki karakteristik basınç dayanımı: 𝒇𝒄,𝟎,𝒌 = 5(𝒇𝒎,𝒌 ) 0,45      𝑬𝟎,𝟎𝟓 = 0,67 𝑬𝟎,𝒐𝒓𝒕 => yumuşak ağaçlar
+
+                                                                                        𝑬𝟎,𝟎𝟓 = 0,84 𝑬𝟎,𝒐𝒓𝒕 => sert ağaçlar
+                                                𝟑, 𝟖
+Karakteristik kayma dayanımı: 𝒇𝐯,𝐤 = 𝒎𝒊𝒏. ቊ𝟎, 𝟐(𝒇 )0,8
+                                                     𝒎,𝒌
+
+
+                                                                             𝟎, 𝟔       Liflere dik doğrultudaki ortalama elastisite modülü:
+Liflere dik doğrultudaki karakteristik çekme dayanımı: 𝒇𝒕,𝟗𝟎,𝒌 = 𝒎𝒊𝒏. ቊ
+                                                                          0,0015 𝝆𝒌
+                                                                                        𝑬𝟗𝟎,𝒐𝒓𝒕 = 𝑬𝟎,𝒐𝒓𝒕 / 30      => yumuşak ağaçlar
+
+Liflere dik doğrultudaki karakteristik basınç dayanımı:                                 𝑬𝟗𝟎,𝒐𝒓𝒕 = 𝑬𝟎,𝒐𝒓𝒕 / 15      => sert ağaçlar
+
+
+𝒇𝒄,𝟗𝟎,𝒌 = 0,007 𝝆𝒌 => yumuşak ağaçlar
+                                                                                        Ortalama kayma modülü: 𝑮𝒐𝒓𝒕 = 𝑬𝟎,𝒐𝒓𝒕 / 16
+
+𝒇𝒄,𝟗𝟎,𝒌 = 0,015 𝝆𝒌 => sert ağaçlar
+                                                                                      «The European Standart EN 338:2003 has the status of a
+                                                                                                                          British Standart»
+BÖLÜM 2 - MALZEME
+
+2.2 Masif Ahşap için Boyut Katsayısı (𝑪𝑩 )
+
+
+                          𝟏𝟓𝟎     𝟎, 𝟐
+             𝑪𝑩 = 𝒎𝒊𝒏 ൝    𝒉             Denk. (2.1)
+                           𝟏. 𝟑
+
+             h: Eğilme elemanı için kesit yüksekliği veya çekme elemanı için genişlik ( mm)
+
+
+
+
+2.3 Tutkallı Lamine Ahşap için Boyut Katsayısı (𝑪𝑩 )
+
+
+                          𝟔𝟎𝟎     𝟎. 𝟏
+             𝑪𝑩 = 𝒎𝒊𝒏 ൝    𝒉             Denk. (2.2)
+                           𝟏. 𝟏
+
+             h: Eğilme elemanı için kesit yüksekliği veya çekme elemanı için genişlik ( mm)
+BÖLÜM 2 - MALZEME
+
+2.4 Lamine Levha Ahşap için Boyut Katsayısı (𝑪𝑩 )
+
+
+             Eğilmede referans kesit yüksekliği 300mm’dir. 300 mm’ye eşit olmayan kesit yükseklikleri için karakteristik değer 𝒇𝒎,𝒌,
+             Denklem (2.3)’te verilen katsayı ile çarpılır.
+
+
+                          𝟑𝟎𝟎     𝑺
+             𝑪𝑩 = 𝒎𝒊𝒏 ൝    𝒉              Denk. (2.3)
+                           𝟏. 𝟐
+
+             h: Eğilme elemanı için kesit yüksekliği, ( mm)
+             s: boyut etkisi katsayısı
+
+
+             Çekmede referans boy 3000mm’dir. 3000 mm’den az boylar için karakteristik değer 𝒇𝒕,𝟎,𝒌 Denklem (2.4)’te verilen
+             katsayı ile çarpılır.
+
+                       𝟑𝟎𝟎𝟎           𝑺
+             𝑪𝑩 = 𝒎𝒊𝒏 ൝ 𝒍             𝟐   Denk. (2.4)
+                           𝟏. 𝟏
+
+             l: uzunluk, ( mm)
+BÖLÜM 2 - MALZEME
+
+2.5 Levha Ahşap Ürünlerinin Özellikleri
+
+
+
+                Levha ahşap ürünler, ahşap parçalarının tutkallarla yapıştırılmasıyla oluşur.
+
+                Tüm levha ahşap ürünler TS EN 13986 +A1 ile panel olarak kullanılan Lamine Levha Ahşap (LVL) ise TS EN
+ 14279+A1 ile uyumlu olmalıdır. Levha ahşap ürünler lamine levha ahşap, kontrplak, yönlendirilmiş yonga levha, lifli levha
+ türlerinden oluşur. (Bkz. Ek-2A)
+
+               Lamine lifli levhalar TS EN 14374 ve TS EN 14279+A1 standartlarına, kontrplaklar ise TS EN 636:2012+A1
+ standardına uygun olmalıdır.
+
+                Yönlendirilmiş yonga levha, açma/soyma işlemi sonucu elde edilmiş göreli kısa şeritler, levha boyunca üst üste farklı
+ doğrultularda serilerek oluşturulur. Yönlendirilmiş yonga levhalar TS EN 636:2012+A1 standardına uygun olmak zorundadır.
+
+                 Lifli levha, tomruktan ayrıştırılmış olan ağaç lifleri, yapıştırıcı ile preslenerek oluşturulmaktadır. Lifli levhalar,
+ kullanılan türe göre TS 64-2 EN 622-2, TS 64-3 EN 622-3, TS EN 622-5 standartlarına uygun olmak zorundadır.
+BÖLÜM 2 - MALZEME
+
+2.6 Metal Bağlantı Elemanlarının Malzeme Özellikleri
+
+
+
+
+           a) Çivi                         b) Zımba                        c) Bulon              ç) Kesilmiş halka ve kayma plakası
+
+
+
+
+             d) Çubuk kama                              e) Vida                               f) Delikli metal plaka
+
+
+                                     Şekil 2.1 Metal bağlantı elemanlarının genel gösterimi
+BÖLÜM 2 - MALZEME
+
+2.7 Tutkallar
+
+     Sıcaklık                       İklim Eşdeğeria                  Örnek                           Tutkal Tipi
+
+     >50℃                           Tanımsız                         Yüksek sıcaklıklara uzun süre   I
+                                                                     maruz kalan ahşap yapılar
+
+     ≤50℃                           >%85 bağıl nem (20℃’de)          Havaya tamamen maruz            II
+                                                                     kalan ahşap yapılar
+
+                                    ≤%85 bağıl nem (20℃’de)          Isıtılan ve havalandırılan      III
+                                                                     binalar. Dış kısmı havadan
+                                                                     korunmuş. Havaya kısa süre
+                                                                     maruz kalan ahşap yapılar.
+
+     a 20℃’de %85 bağıl nem, yumuşak ve sert ahşaplarda yaklaşık %20 ve ahşap bazlı panellerde oldukça düşük nem içeriğine sebep
+
+     olacaktır.
+
+                                          Tablo 2.4 Farklı sıcaklık koşulları için tutkal tipleri
+BÖLÜM 2 - MALZEME
+
+Ek-2A Bilgilendirme Eki
+
+    2A.3 Madde 2.7 Levha Ahşap Ürünlerinin Özellikleri ile İlgili
+
+                    Ahşap yapısal tutkallar sentetiktir ve ilgili bilgiler aşağıda verilmektedir:
+
+    i.    Üre formaldehit reçinesi (ÜF): Kolay işlenebilirliği, hızlı kürlenmesi ve farklı ahşap türleriyle kullanılabilirliği nedeniyle
+          çok yaygın kullanılmaktadır. ÜF’ler nem ve sıcaklığa dayanıklı değildir. ÜF genellikle mobilya sektöründe iç ve kuru
+          mekan için kullanılır ancak yapısal taşıyıcı elemanlar için iç ve kuru ortam olsa dahi uygun değildir, kullanılmamalıdır.
+
+    ii.   Üre melamin formaldehit reçinesi (MÜF): ÜF’e melaminin ilave edilmesiyle oluşan MÜF’ün nem etkisine karşı
+          dayanıklılığı ÜF’e göre daha fazladır. Yapısal olarak kulanımda, nem durumuna dikkat edilmeli ve MÜF tutkalında katı
+          madde oranı en az %60 olmalıdır
+
+    iii. Melamin formaldehit reçinesi (MF): Nem ve sıcaklık etkilerine dayanıklıdır, dolayısıyla şişme ve büzülme etkilerinde
+         daha yüksek performansa sahiptir.
+
+    iv. Fenol formaldehit reçinesi (FF): FF’ler de nem etkisine dayanıklıdır ve genellikle OSB, Lamine Levha Ahşap (LVL) ve
+        kontrplak üretiminde kullanılır. Şişme-büzülme performansı iyidir.
+
+    v.    Poliüretan (PUR): Lamine endüstrisinde dünyada sıklıkla kullanılan bir tutkal türüdür. Çözücü içermez, yüksek
+          yapıştırma kuvvetine sahiptir, neme ve hava şartlarına tepki verir ama kalıcı olarak sertleştiğinde hem suya hem de
+          çözücülere karşı dayanıklılık gösterir.
+     BÖLÜM 3
+
+YAPISAL MODELLEME,
+ANALİZ VE HESAPLAMA
+      YÖNTEMİ
+BÖLÜM 3 - YAPISAL MODELLEME, ANALİZ VE HESAPLAMA YÖNTEMİ
+
+3.1. Kolon ve Taşıyıcı Duvarlara Gelen Yatay ve Düşey Kuvvetler
+
+    min (𝜹𝒎𝒅 /Δ𝒐𝒌 ) ≥ 4.00       => esnek döşeme
+
+    maks (𝜹𝒎𝒅 /Δ𝒐𝒌 ) ≤ 0.5      => rijit döşeme          Denk. (3.1)
+
+    diğer durumlar               => yarı rijit döşeme
+
+
+
+ 𝜹𝒎𝒅 = Yatay maksimum göreli döşeme yerdeğiştirmesi
+ Δ𝒐𝒌 = Ortalama yatay döşeme kat ötelemesi
+
+                                                                                      Şekil 4.75 Diyafram varsayımının doğrulanmasında
+                                                                                    kullanılacak eşdeğer yatay yük, yerdeğiştirme ve öteleme
+3.2. Deprem Hesapları
+
+                 Bu esaslar kapsamında yapılacak deprem hesapları, Yönetmeliğin 1.1. maddesinde açıklandığı gibi yapılır:
+
+                 Depreme dayanıklı ahşap binaların tasarımı, bu Esaslarda verilen kurallar ve güncel Türkiye Bina Deprem
+   Yönetmeliğinde yer alan kurallar birlikte kullanılarak gerçekleştirilir. Depreme karşı daha iyi davranış açısından, çatı hafif malzemeler
+   kullanılarak inşa edilir. Depremde alttan açık ve taşıyıcı diyafram etkisi oluşturamayan çatılarda, makasın duvarlara düzlem dışı
+   doğrultuda açma ve yük aktarma etkisi göz önüne alınarak değerlendirilir ve tasarlanır.
+BÖLÜM 3 - YAPISAL MODELLEME, ANALİZ VE HESAPLAMA YÖNTEMİ
+
+3.3. Çatı Makası Analitik Modellemesi ve Analizi
+
+
+
+
+  (1) Çubuk eleman ekseni, (2) Mesnet, (3) Düğüm noktaları arası açıklık,
+          (4) Dış eleman, (5) İç eleman, (6) Sanal rijit kiriş elemanı
+
+ Şekil 3.1 Makas sisteminin analitik modelini oluşturan elemanlar           Şekil 3.2 Makas sistemlerinde kar biriktirme
+                                                                                  potansiyeli olan örnek durumlar
+BÖLÜM 3 - YAPISAL MODELLEME, ANALİZ VE HESAPLAMA YÖNTEMİ
+
+3.4. Çapraz Lamine ve Hafif Çerçeve Duvarların Analitik Modellemesi ve Analizi
+
+   CLT duvar tipi için;
+
+   i. CLT paneller (𝒌𝑪𝑳𝑻 )
+   ii. Kesme bağlantıları (𝒌𝒂 )
+   iii. Çekme bağlantılarının (𝒌𝒉 ) rijitlikleri,
+        tüm duvar rijitliğinde etkindir.
+
+
+
+
+                                                    Şekil 3.3 Çapraz lamine ahşap (CLT) duvarın analitik modellemesi
+BÖLÜM 3 - YAPISAL MODELLEME, ANALİZ VE HESAPLAMA YÖNTEMİ
+
+3.4. Çapraz Lamine ve Hafif Çerçeve Duvarların Analitik Modellemesi ve Analizi
+
+   Hafif çerçeve sistemlerdeki duvarlarda ise;
+
+   i.     Paneller (𝒌𝒔 )
+   ii.    Panel bağlantı elemanları (𝒌𝒄 )
+   iii.   Kesme bağlantıları (𝒌𝒂 )
+   iv.    Çekme bağlantılarının (𝒌𝒉 ) rijitlikleri,
+          tüm duvar rijitliğinde etkindir.
+
+
+
+
+                                                      Şekil 3.4 Hafif Çerçeveli Ahşap Duvarın analitik modellemesi
+BÖLÜM 3 - YAPISAL MODELLEME, ANALİZ VE HESAPLAMA YÖNTEMİ
+
+3.5. Ahşap Çerçeve Sistemleri Analitik Modellemesi
+
+                  Çerçeve tipi ahşap binaların, kiriş ve kolon birleşimleri, mafsallı, yarı rijit ya da rijit olarak oluşturulur. İç kuvvetlerin
+   ve yerdeğiştirmelerin doğru hesaplanabilmesi için seçilen birleşim kabulünün analitik modelde doğru şekilde hesaba katılması gerekir.
+
+
+
+
+                         Şekil 3.5 Mafsal mesnetli çerçeve tipi ahşap binalar düğüm noktası analitik modellemesi
+                                                   (a) rijit birleşim (b) yarı rijit birleşim
+       BÖLÜM 4
+
+DAYANIMA GÖRE TASARIM
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.1. Eksenel Çekme Kuvveti Etkisi
+
+4.1.1. Etkin Net Enkesit Alanı
+                Liflere paralel doğrultuda çekme kuvveti etkisindeki
+ elemanlarda şaşırtmalı olarak açılan iki komşu delik arasındaki yük
+ doğrultusunda paralel mesafenin (s), bağlantıda kullanılacak elemanın (çivi,
+ bulon, vida vb.) çapının (𝒅𝒃 ) 4 katından küçük olması durumunda (s<4𝒅𝒃 )
+ bu deliklerin aynı yırtılma çizgisi üzerinde olduğu kabul edilir. (Şekil 4.1)            Şekil 4.1 Şaşırtmalı delik yerleştirimi
+
+
+                                                                                          h
+                                       h
+
+
+
+
+                                                                 t
+       t
+
+
+
+
+                        𝒅𝒉                         𝒅𝒉                            𝒅𝒉                 𝒅𝒉
+
+
+                                                                                 𝒅𝒉𝒃               𝒅𝒉𝒃
+                     a) Bulon deliğine sahip enkesit               b) Kesilmiş halka veya kayma plakasına sahip enkesit
+
+                                      Şekil 4.2 Çekme elemanlarında yırtılma çizgisi üzerindeki enkesit
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.1.1. Etkin Net Enkesit Alanı                                                                      h
+
+
+
+
+                                                                            a
+
+                                                                                 t
+                                                                                               𝒅𝒉       𝒅𝒉
+ 𝑨𝒏 = 𝑨𝒈 - 𝜮𝟎 𝒅𝒉 (t-2a) - 𝜮𝟎 𝒅𝒉𝒃 𝒂          Denk. (4.1)
+
+
+ 𝑨𝒈 : Kayıpsız enkesit alanı, (mm²)                                                         𝒅𝒉𝒃         𝒅𝒉𝒃
+ 𝒅𝒉 : Delik çapı (𝒅𝒉 =𝒅𝒃 +1), (mm)
+ 𝒅𝒃 : Birleşimde kullanılan bağlantı elemanının çapı, (mm)
+ 𝒅𝒉𝒃 : Eleman içindeki kesilmiş halka veya kayma plakasının oluğunun çapı, (mm)
+ a : Kesilmiş halka veya kayma plakasının kalınlığı (diğer bağlantı elemanlarında a=0 alınır)
+ t   : Elemanın kalınlığı, (mm)
+ s    : Şaşırtmalı olarak açılan iki komşu delik arasındaki yük doğrultusuna paralel mesafe
+
+ Çivili birleşimlerde 𝒅𝒃 ≥ 5 mm ise 𝑨𝒏 ≤ 0.8𝑨𝒈 alınarak en küçük etkin net enkesit alanı dikkate
+ alınmalıdır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.1.2. Liflere Paralel Doğrultuda Çekme Gerilmesi Kontrolü
+
+             𝑪𝑵 𝑪𝒀 𝑪𝑩
+  𝒇𝒕,𝟎,𝒅 =              𝒇𝒕,𝟎,𝒌 ≥ σ𝒕,𝟎,𝒅   Denk. (4.2)
+               𝜴
+
+
+ 𝒇𝒕,𝟎,𝒌 : Ahşabın liflerine paralel doğrultuda hesaplanan karakteristik çekme dayanımı, (MPa)
+ 𝜴      : Malzeme kısmi güvenlik katsayısı
+ 𝑪𝑵      : Nem durumu düzeltme katsayısı
+ 𝑪𝒀     : Yük etki süresi düzeltme katsayısı
+ 𝑪𝑩      : Boyut etkisi düzeltme katsayısı
+
+ σ𝒕,𝟎,𝒅 Yük katsayıları altında liflere paralel doğrultuda hesaplanan maksimum çekme gerilmesi, (MPa)
+
+4.1.3. Liflere Dik Doğrultuda Çekme Gerilmesi Kontrolü
+
+               Liflere dik doğrultuda çekme oluşturacak yüklemelerden kaçınılmalıdır. Bu durumdan kaçınılamıyorsa liflere dik
+ doğrultudaki gerilmeleri karşılayacak yeterlilikte mekanik takviyeler yapılmalıdır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2. Eğilme Elemanları
+               Sadece eğilme momenti etkisi altında olan elemanların güvenliği iki durum için kontrol edilir. Dış mekan taşıyıcı
+ elemanlarda ahşabın suya karşı korunması için (emprenye, ısıl işlem vb.) önlem alınması gerekir.
+
+4.2.1. Eğilme Etkisinde Sınır Durum
+               Uzunluğu boyunca yanal destekli olan elemanlarda basınç bölgesi
+ için Denk.(4.3) ve Denk.(4.4)’te verilen koşullar sağlanır:
+
+  𝝈𝒎,𝒙,𝒅          𝝈𝒎,𝒚,𝒅                                  𝝈        𝝈𝒎,𝒚,𝒅
+           + 𝑪𝑬            ≤ 1.0   Denk. (4.3)        𝑪𝑬 𝒎,𝒙,𝒅 +            ≤ 1.0 Denk. (4.4)
+  𝒇𝒎,𝒙,𝒅          𝒇𝒎,𝒚,𝒅                                  𝒇𝒎,𝒙,𝒅   𝒇𝒎,𝒚,𝒅
+
+  𝝈𝒎,𝒙,𝒅 , 𝝈𝒎,𝒚,𝒅 Şekil 4.3’te gösterilen eksenler doğrultusunda yük etkileri
+  altında hesaplanan eğilme gerilmeleri
+                                                                                        Şekil 4.3 Tipik bir Kiriş için Yerel Eksen Kabulleri
+                       𝑪𝑵 𝑪𝒀 𝑪 𝑩
+  𝒇𝒎,𝒙,𝒅 , 𝒇𝒎,𝒚,𝒅                𝒇𝒎,𝒌 ifadesi kullanılarak elde edilecektir.
+                          𝜴
+
+  𝒇𝒎,𝒌 : Karakteristik eğilme dayanımı
+  𝑪𝑬 : Ahşabın kesitindeki heterojenliği dikkate alan katsayı
+  Dikdörtgen kesitli masif ahşap, tutkallı lamine ahşap ve lamine ahşap levha ahşapta 0.7, diğer enkesitlerde ve ahşaplarda 1.0
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.2. Yanal Burkulma Sınır Durumu
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.2. Yanal Burkulma Sınır Durumu
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.2. Yanal Burkulma Sınır Durumu
+
+
+
+                         Kiriş Tipi                      Yükleme Tipi                          𝐋𝐞 / L*
+
+                                                         Sabit moment                            1.0
+
+                       Basit mesnetli                  Düzgün yayılı yük                         0.9
+
+                                                   Açıklık ortasında tekil yük                   0.8
+
+                                                       Düzgün yayılı yük                         0.5
+                          Konsol
+                                                     Serbest uçta tekil yük                      0.8
+
+               * Le / L oranı yükün kirişin ağırlık merkezinden etkilediği ve kiriş uçlarının burulmaya karşı
+               desteklendiği durum için verilmiştir. Eğer yük basınç lifine etkiyorsa Le 2h kadar artırılır, eğer
+               çekme lifine etkiyorsa 0.5h kadar azaltılır.
+
+                                               Tablo 4.1 Kirişin etkili uzunluğu
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+a) Tek Doğrultuda En Kesit Yüksekliği Değişen Elemanların Eğilme Dayanımı Kontrolü
+
+                  Tek doğrultuda enkesit yüksekliği değişen
+  elemanların eğilme kontrollerinde değişken enkesit etkisi
+  dikkate alınır.
+
+                 Şekil 4.4’te gösterilen kirişin 𝐌𝐝 eğilme
+  momenti altında sağ ucunda oluşacak çekme (𝝈𝐦,𝜭,𝐝 ) ve
+  basınç (𝝈𝒎,𝟎,𝒅) gerilmeleri aşağıdaki denklem ile
+  hesaplanır.
+
+
+                                         Denk. (4.10)
+
+
+                                                              Şekil 4.4 Tek Doğrultuda Enkesit Yüksekliği Değişen Kiriş Özellikleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+a) Tek Doğrultuda En Kesit Yüksekliği Değişen Elemanların Eğilme Dayanımı Kontrolü
+
+                 Kirişin herhangi bir enkesitindeki eğilme dayanımı Denk.(4.11) ile hesaplanır. Verilen denklemde 𝐂𝐃𝐊
+  değeri, değişken enkesit doğrultusuna paralel ekme ve basınç gerilmesi için Denk.(4.12) ile hesaplanır.
+
+
+                      Denk.(4.11)
+
+
+
+
+                                                                         Denk.(4.12)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+b) Çift Doğrultuda En Kesit Yüksekliği Değişen Elemanlar ile Kemerli Elemanların Eğilme Dayanımı Kontrolü
+
+  Çift doğrultuda enkesit yüksekliği değişen elemanlar sadece tutkallı lamine ahşap ve lamine levha ahşap elemanlardan imal edilir.
+
+  Tek doğrultuda enkesit yüksekliği değişen kiriş bölümlerinin dayanım kontrolünde Bölüm 4.2.3.a kuralları geçerlidir.
+
+  Değişken enkesitin tepe noktasındaki gerilme Denk.(4.13)’ü sağlayacaktır.
+
+
+                𝑪𝑬𝑭 𝒇𝒎,𝒅 ≥ 𝝈𝐦,𝜭,𝐝             Denk.(4.13)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+b) Çift Doğrultuda En Kesit Yüksekliği Değişen Elemanlar ile Kemerli Elemanların Eğilme Dayanımı Kontrolü
+
+                Eğrilik katsayısı 𝑪𝑭𝑬 , çift doğrultuda enkesit yüksekliği değişen elemanlarda 1.0 olarak alınır.
+  Kemerli ve eğimli kemerli elemanlarda ise, Denk.(4.14) kullanılır.
+
+
+
+
+                                                                  Denk.(4.14)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+b) Çift Doğrultuda En Kesit Yüksekliği Değişen Elemanlar ile Kemerli Elemanların Eğilme Dayanımı Kontrolü
+
+  Tepe noktasındaki eğilme gerilmesi Denk.(4.15) ile hesaplanır.
+
+
+
+                                   Denk.(4.15)
+
+                                   Denk.(4.16)
+
+
+
+
+   𝑴𝒕𝒅    Kirişin tepe noktasına etkiyen eğilme momenti, Nmm
+   𝒉𝒕     Kirişin tepe noktasındaki yüksekliği, (mm) (Şekil 4.5)
+   𝜭𝒕     Tepe noktasında çizilen teğetin kiriş ile yaptığı açı (Şekil 4.5)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+b) Çift Doğrultuda En Kesit Yüksekliği Değişen Elemanlar ile Kemerli Elemanların Eğilme Dayanımı Kontrolü
+
+  Kirişin tepe noktasında liflere dik doğrultuda meydana gelecek en büyük çekme gerilmesi Denk.(4.17)’deki koşulu sağlamalıdır.
+
+                                    Denk.(4.17)
+
+  Denklemdeki hacim katsayısı (𝑪𝑯𝑭 ) ve gerilme dağılımı katsayısı (𝑪𝑮𝑫 ) Denk.(4.18) ve Denk.(4.19) ile belirlenir.
+
+
+
+                     Denk.(4.18)
+
+
+
+                     Denk.(4.19)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+b) Çift Doğrultuda En Kesit Yüksekliği Değişen Elemanlar ile Kemerli Elemanların Eğilme Dayanımı Kontrolü
+
+  Liflere dik doğrultuda kirişin tepe noktasında oluşacak maksimum gerilme Denk.(4.20) ile hesaplanır.
+
+
+
+   Denk.(4.20)
+   Denk.(4.21)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.2.3. Enkesit Yüksekliği Değişken Elemanlar
+
+
+
+
+                                               Şekil 4.5 Enkesitli Değişken Elemanlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3. Eksenel Basınç Kuvveti Etkisi
+
+
+
+
+  Şekil 4.6 Farklı mesnet ve yanal öteleme koşulları için
+           elemanların burkulma boyu katsayısı
+                                                            «Çelik Yapıların Tasarım, Hesap ve Yapımına Dair Esaslar»
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3. Eksenel Basınç Kuvveti Etkisi
+
+
+
+
+                                     Şekil 4.7 İdealize edilmiş mesnet koşulları için elemanların
+                                                       burkulma boyu katsayısı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3.1. Liflere Paralel Doğrultuda Basınç Gerilmesi Kontrolü
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3.2. Liflere Dik Doğrultuda Basınç Gerilmesi Kontrolü
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3.2. Liflere Dik Doğrultuda Basınç Gerilmesi Kontrolü
+
+
+
+
+                                    Şekil 4.8 a) Sürekli Mesnet b) Ayrık Mesnet
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3.3. Liflere Belirli Bir Açı ile Etkiyen Basınç Gerilmesi Kontrolü
+
+
+                                                                          «Hankinson Formülü, 1921»
+                                                                          Denk. (4.25)
+
+
+
+
+     𝑪𝑷𝟗𝟎           Liflere dik doğrultuda etkiyen yükün etki katsayısı
+
+                                                                                     Şekil 4.9 Belirli bir açı ile etkiyen basınç gerilmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.3.4. Değişken Enkesitli Dikdörtgen Kolonların Basınç Gerilmesi Kontrolü
+
+
+                                                                 Denk. (4.26)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.4. Kesme Kuvveti Etkisi
+
+4.4.1. Liflere Paralel Doğrultuda Kayma Gerilmesi Kontrolü
+
+                                                             Denk. (4.27)
+
+
+
+
+     Şekil 4.10 Liflere Paralel Doğrultuda Kayma Gerilmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.4. Kesme Kuvveti Etkisi
+
+4.4.2. Yuvarlama Kayma Gerilmesi Kontrolü
+
+
+
+                                 Denk. (4.28)
+
+
+        Ahşabın liflerine dik doğrultudaki kayma dayanımı, (MPa)
+
+        Ahşabın liflerine dik doğrultuda hesaplanan kayma gerilmesi, (MPa)
+
+        değeri liflere dik doğrultudaki çekme dayanımı değerinin iki katına
+        eşit olarak kabul edilir.
+
+
+
+
+                                                                              Şekil 4.11 Yuvarlama Kayma Gerilmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.4. Kesme Kuvveti Etkisi
+
+4.4.3. Enkesit Yüksekliği Değişen Elemanlarda Kayma Gerilmesi Kontrolü
+
+
+                 Eğilme elemanlarında çekme etkisi tarafındaki enkesit
+ azaltılmış ise kayma gerilmesi dayanımı Denk.(4.29) ile kontrol edilir.
+
+
+                                   Denk. (4.29)
+
+
+
+
+                                                                           Şekil 4.12 Enkesitli Uçta Azaltılan Kiriş
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.4. Kesme Kuvveti Etkisi
+
+4.4.3. Enkesit Yüksekliği Değişen Elemanlarda Kayma Gerilmesi Kontrolü
+
+
+
+                Dikdörtgen en kesitli eğilme elemanında kesilmiş halka
+ uygulaması, kayma plakası uygulaması, bulonlu bir birleşim yapılmış ise kayma
+ gerilmesi dayanımı aşağıda verildiği gibi kontrol edilir.
+                Birleşim eleman ucuna olan uzaklığı 5h’den küçük ise Denk.(4.30)
+ kullanılarak kesme güvenliği kontrolü yapılır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.4. Kesme Kuvveti Etkisi
+
+4.4.3. Enkesit Yüksekliği Değişen Elemanlarda Kayma Gerilmesi Kontrolü
+               Birleşimin eleman ucuna olan uzaklığı 5h’ye eşit veya
+ daha büyük ise uyarlanmış kesme kuvveti Denk.(4.31) ile hesaplanır.
+
+
+                                   Denk. (4.31)
+
+
+               Enkesit yüksekliğinin eğimli bir şekilde değiştiği eğilme
+ elemanlarında Denk.(4.32)’De verilen koşul sağlanır.
+
+
+                                  Denk. (4.32)
+
+
+
+                                                                           Şekil 4.13 Birleşimlerde Etkili Yükseklik
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.4. Kesme Kuvveti Etkisi
+
+4.4.3. Enkesit Yüksekliği Değişen Elemanlarda Kayma Gerilmesi Kontrolü
+                Mesnetle aynı yüzde enkesit yüksekliği değişen
+ kirişlerde (Şekil 4.14.a) 𝑪𝒗 , Denk.(4.33) ile hesaplanır.
+
+
+
+
+                                                      Denk. (4.33)
+
+
+
+
+                                                                     Şekil 4.14 Uçlarda Enkesit Kesit Yüksekliği Değişken Kirişler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.5. Burulma Momenti Etkisi
+
+               Burulma momentinin etkin olduğu enkesitlerde 𝑪𝒗 , Denk.(4.34)‘te
+verilen koşullar sağlanır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.6. Bileşik Etkiler (Eğilme Momenti ve Eksenel Kuvvetler)
+
+             İlgili bölümde aksi belirtilmediği sürece aşağıdaki formüller geçerlidir.
+
+
+
+
+                                                    Denk. (4.36)                         Denk. (4.38)
+
+
+
+
+                                                    Denk. (4.37)                         Denk. (4.39)
+
+
+
+
+      𝑪𝑬 : Ahşabın kesitindeki heterojenliği dikkate alan katsayı
+      𝑪𝑷 : Burkulma katsayısı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7. Kafes Kiriş Türü Sistemler
+
+                 Çatı kaplaması ve çeşitli dış etkilerin çatı üzerinde oluşturduğu yükleri kolonlar ve
+ duvarlar gibi düşey taşıyıcı elemanlara aktaran, genellikle eksenel yük, bazen eğilme momenti
+ etkilerini de taşımak üzere tasarlanan ve elemanların üçgensel alanlar oluşturduğu sistemler,
+ döşemede kafes kiriş ve çatıda çatı makası olarak adlandırılır. Şekil 4.15’te genel hatlarıyla çatı
+ makası elemanları gösterilmektedir. Kafes kirişleri ve çatı makaslarını oluşturan elemanlar,
+ bulundukları bölgeye ve işlevleriyle uyumlu olarak Alt Başlık, Üst Başlık, Diyagoneller, Dikmeler
+ olarak isimler alırlar.
+                 Çatı makasının formu Şekil 4.15 ile sınırlı olmayıp, Şekil 4.16’da gösterildiği gibi
+ ya da farklı formlarda teşkil edilebilir.
+
+
+
+
+                                                                                                  Şekil 4.16 Farklı Formlarda Ahşap Çatı Makası
+           Şekil 4.15 Çatı Makası Sistemi Genel Görünümü ve Sistem Elemanları                                   Sistemleri ve İsimleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7.1. Kafes Kiriş Türü Sistemlerin Dayanımı
+
+                 Makası oluşturan elemanların birbirine bağlantılarında lif doğrultusuna göre farklı açılarda yük aktarımı oluşabilir. Elemanların
+ liflerine eğimli bir doğrultuda basınç uygulandığı durumlarda (örneğin makas üst başlığının alt başlığa oturduğu bağlantı noktalarında) basınç
+ gerilmesinin hesaplanmasında Bölüm 4.3.3’te verilen Denk.(4.25) geçerlidir.
+
+                Analiz sonucunda elde edilen eğilme momenti ve eksenel kuvvetlere göre elemanların dayanımı ve stabilite tasarımı Bölüm 4.6
+ kurallarına göre yapılacaktır.
+
+                Çatı elemanlarının birbirine yükleri uygun şekilde aktarabilmesi için birleşim ve ankrajların tasarımı Bölüm 4.11 kurallarına
+ göre yapılacaktır.
+
+               Tasarımda nem, sıcaklık değişimlerinin etkisi ve uzun süreli etkiyen kuvvetler altında hiperstatik sistemlerde sünmenin sebep
+ olacağı yükün yeniden dağılımı (uyum) hesaba katılır.
+
+                 Çatının yangına dayanıklı tasarımında minimum yangın süreleri için (örneği 30-60 dk), yanma sırasında ve tasarım süresi
+ sonunda kalan enkesitin çatı yüklerini taşıyabilecek (binanın tahliyesi, yangın söndürme çalışmalarında kolaylık ve yangının diğer bölümlere
+ yayılmasını zorlaştırmak için) yeterli kapasitede olması gerekir. Yangına karşı tasarım hesaplamaları için Bölüm 6 kuralları ve yük
+ birleşimleri için Bölüm 1.7 kuralları geçerli olup, yanma süresi ve tasarım süresi sonunda kesit kaybı, ısıya bağlı genleşme etkileri vb. hesaba
+ katılır. Yangın süresince çatıya deprem, rüzgar, kar yüklerinin etki etmediği kabul edilir.
+
+                Çatı makasının mimari ve statik tasarımında kar birikme ve su birikme potansiyeli olan bölgelere dikkat edilmeli ve hesaplar
+ ilave yükler göz önünde bulundurularak yapılır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7.2. Kafes Kiriş Türü Sistemlerin Stabilitesi
+
+
+
+              Stabilitenin sağlanması için aşağıdaki kurallara uyulması gerekir:
+ 1) Çatı makaslarının yerine yerleştirilme aşamasında devrilmelerini engellemek
+    amacıyla geçici önlemler alınması gereklidir. (Şekil 4.17)
+
+ 2) Geçici ve kalıcı desteklere gelen kuvvetlerde, daha farklı etkenler
+    bulunmadığı hallerde elemanlara gelen rüzgar yükleri ve elemanın kendi
+    ağırlığından oluşacak dış merkezli etkileri hesaba alınır.
+
+ 3) Geçici destek yan yana yerleştirilen iki makasın birbirine diyagonellerle
+    bağlanması sonucu da oluşturulabilir. Bu tür destek geçici ya da kalıcı
+    sınıfında olabilir. İki makasın yeterli diyagonal elemanlarla kesit ve bağlantı
+    detayı içeren yapısal analiz sonucu birbirine bağlanması ile Şekil 4.18’de
+    görülen (2) nolu yanal destek bloğu oluşur.
+
+
+                                                                                      Şekil 4.17 Geçici Stabilite Sağlamak Amaçlı
+                                                                                                Destek için Örnek Sistem
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7.2. Kafes Kiriş Türü Sistemlerin Stabilitesi                                    Makaslarda oluşan stabilite kuvvetleri (4)
+                                                                   aynı zamanda mesnetlere etki eder (7) ve mesnetlerin
+                                                                   tasarımında makastan ve destek bloğundan gelen bu
+                                                                   ilave kuvvetlerin de hesaba katılması gereklidir.
+                                                                   Sistemin (3) ile gösterilen doğrultuda deformasyonu (4)
+                                                                   ve dış kuvvetler (5) ile oluşan düzlem dışı
+                                                                   şekildeğiştirmelerin 𝒍𝒎 /500 sınırını geçmemesi gerekir.
+                                                                   Burada 𝒍𝒎 makas boyunu gösterir.
+
+                                                                                    Makasların stabilitesini sağlamak için (2)
+                                                                   yanal destek bloğu, en az çatı makaslarının en dışta
+                                                                   (binanın uzak iki ucunda) bulunan makasları ile teşkil
+                                                                   edilmeli ve uzun çatılarda makaslara dik doğrultudaki
+                                                                   önerilen her üçüncü ya da dördüncü açıklığa gelecek
+                                                                   şekilde düzlem dışı ötelemeye karşı diyagonal
+                                                                   elemanlarla yanal destek bloğu oluşturulmalıdır.
+                                                                   Makasların sıklığına ve özelliğine göre bu aralık
+                                                                   değişebilir, ancak her durumda (4) stabilite için oluşan
+                                                                   kuvvetleri aşıkların burkulmadan aktarabileceği ve
+                                                                   düzlem dışı şekildeğiştirmelerin (3)
+                                                                   sınırlandırılabileceği ve bağlantıların yük aktarabileceği
+          Şekil 4.18 İki Makas Hattının Birbirine Diyagonellerle   kontrol edilmelidir ve gerekli dayanım, stabilite ve
+              Bağlanarak Oluşturduğu Yanal Destek Bloğu            kullanılabilirlik sınır koşulları sağlanmalıdır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7.2. Kafes Kiriş Türü Sistemlerin Stabilitesi
+
+
+ 4) Aşıklar makas üst başlıklarına oturup üst başlıklara uygun bir biçimde
+    bağlantısı yapılmış ve aşıkların üstü diyafram oluşturacak şekilde ahşap
+    kaplama ile örtülü olduğunda, makasların üst başlıkları arasına yerleştirilen
+    diyagonal destek elemanlarının kullanılmasına gerek yoktur. Aşık örtüsü
+    ahşaptan başka bir malzeme ise, makas üst başlıkları düzlem dışı destek
+    elemanları ile desteklenir (Şekil 4.19).
+
+ 5) Çatı makaslarının düzlem dışı stabilitesi için çatı makasının bulunduğu
+    düşey düzleme dik doğrultuda makas elemanları ile entegre şekilde kafes
+    sistemi oluşturulabilir. Kafes sisteme ve kafes sistemini oluşturacak
+    elemanlara etkiyen kuvvetler (rüzgâr, deprem, kar vb. etkiler) üç boyutlu
+    modelleme ve analizler ile tespit edilir. Çatı makasları arasında göreli
+    yerdeğiştirmelerin, makas düzlemine dik doğrultuda teşkil edilecek kafes
+    sistemi üzerinde kuvvetler oluşturacağı unutulmamalı ve bu etki de
+    modelleme, analiz ve tasarımda göz önünde bulundurulmalıdır. Her
+    durumda stabilite için oluşan kuvvetleri (4), aşıkların burkulmadan
+    aktarabileceği, düzlem dışı şekildeğiştirmelerin (3) sınırlandırılabileceği ve
+    bağlantıların yük aktarabileceği kontrol edilmelidir ve gerekli dayanım,
+                                                                                     Şekil 4.19 Makas üst başlıklarının düzlem dışı ötelemeye
+    stabilite ve kullanılabilirlik sınır koşulları sağlanmalıdır.
+                                                                                                       karşı desteklenmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7.2. Kafes Kiriş Türü Sistemlerin Stabilitesi
+
+
+ 6) Stabilite sağlayacak elemanın tasarımda esas alınacak eksenel kuvvetler
+    (Şekil 4.18 kuvvet (4)) hesabı için daha gelişmiş yöntemler kullanılmadığı
+    durumlarda, stabilitesi sağlanacak olan elemanlarda oluşacak maksimum
+    eksenel basınç kuvvetinin en az %2'sine eşit olacaktır.
+
+ 7) Makas düzlemine dik doğrultuda, çatı makası tepe noktasının yanal olarak
+    ötelenmesini önlemek amacıyla, arada ya da en dışta duvarlar kullanılabilir.
+    Duvarlar çatı üst kotuna kadar çıkabileceği gibi, mesnet seviyesine kadar
+    yükselen duvarlara çapraz destek elemanlarıyla da bağlanabilir. Makaslar
+    arası etkileşim yeterli değilse 3., 4. veya 5. maddeler ilave olarak
+    uygulanmalıdır.
+
+ 8) Ayrıca, makasların alt başlıkları, duvardan duvara uzanacak şekilde, yatay
+    elemanlarla makas düzleminin dışına kadar ötelenmeye karşı
+    desteklenmelidir. Örnek bir detay Şekil 4.20'de verilmektedir.
+
+
+                                                                                   Şekil 4.20 Makas alt başlığının düzlem dışı ötelemeye
+                                                                                                   karşı desteklenmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.7.3. Kafes Kiriş Tipi Sistemlere Ters Sehim Verilmesi
+
+               Çeşitli durumlarda, örneğin kafes kiriş tipi sistemlere etkiyen düşey yüklerin sebep olacağı sehimin makasın görüntüsünü
+ bozmasına karşı ya da göllenme etkisini azaltmak amacıyla, makasa ters sehim uygulanır. Ancak, ters sehim verilmesi gerçekte oluşacak
+ sehim miktarını azaltmaz. Ayrıca, daha küçük enkesitli makas elemanları kullanmak ya da çok büyük sehimleri karşılamak, titreşimleri
+ engellemek vb. amacıyla kullanılabilirlik sınır durumunu göz ardı ederek (uç düğüm noktalarında aşırı dönme, aşırı titreşimler, diğer
+ elemanların hizalanmasında kaçıklık olması vb. sorunlar sebebiyle) makasa ters sehim verilemez.
+
+               Ahşap makaslar için daha kesin hesap yöntemi kullanılmadığı durumlarda Denk.(4.40) ters sehim miktarının yaklaşık
+ hesabında kullanılır.
+
+
+
+
+            Denk.(4.40)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8. Yapma Enkesitli Kolonlar
+
+                 Yapma enkesitli kolon ve kirişler, tutkallı lamine ahşap kirişler, çapraz lamine ahşap panellerin tasarım ve hesap yöntemleri
+ bu başlık altında ayrı bölümler halinde aşağıda verilmektedir.
+
+4.8.1. Çok Parçalı Yapma Enkesitli Kolonlar
+
+ Eksenel basınç kuvveti etkisindeki çok parçalı yapma enkesitli kolonlar ile ilgili hesap yöntemleri bu bölümde verilmektedir.
+
+ Genel varsayımlar
+
+ Aşağıdaki varsayımlar geçerlidir:
+
+ 1) Kolonların uzunluğu L olmakla birlikte, hesaplarda mesnetlerin (dönme ve yatay hareket) durumuna göre 𝑳𝒆𝒕 etkin kolon uzunluğu
+    hesapta kullanılır.
+
+ 2) Kolona etkiyen eksenel basınç kuvveti, 𝑷𝒅𝟎 , kolonun geometrik ağırlık merkezine etki etmektedir. Yük merkezden etkimiyor ya da
+    kolona etkiyen eğilme momenti (tek ya da çift yönlü) var ise, Bölüm 4.6'de verilen formüller sadece kendi ağırlığından vb oluşan küçük
+    eğilme momentleri için geçerli olacaktır.
+
+ 3) Çok parçalı yapma enkesitli kolonları oluşturan her bir elemanın enkesit boyutları ve boyları aynı olacaktır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1. Çok Parçalı Yapma Enkesitli Kolonlar
+
+ 4) Aralıklı yapma enkesitli elemanlarda takoz, kuşak ya da (bulunması durumunda) yanal stabilite (Şekil 4.21) için destek elemanları
+    arasında kalan parçaların (1) burkulma analizleri de ayrıca yapılacaktır.
+
+ 5) Aralıklı yapma enkesitli kolonların her bir elemanının yerel ve yapma enkesitli kolonların genel burkulma narinliği λ < 200 koşulunu
+    sağlayacaktır.
+
+ 6) Çok parçalı yapma enkesitli kolonlar için aynı özellikte ahşap malzeme kullanılır.
+
+ 7) Yanal destekler arası mesafeler 𝒍𝟏 ve 𝒍𝟐 (Şekil 4.21) olup, yanal burkulmaya karşı her iki yönde stabilite görevi gösterebilir; yanal
+    yerdeğiştirmeyi önleyici özelliğine göre burkulma boyu katsayısı hesabında göz önüne alınırlar.
+
+ 8) Kolonu oluşturan elemanların birbirine çivi ile bağlanması durumunda:
+
+ a. Çiviler arası mesafeler için Bölüm 4.11 Birleşimlerin Tasarım Esasları Altında Bağlantı Elemanlarının Yerleşim Aralıkları ile ilgili
+    bölümlerdeki tanımlamalar ve kurallar geçerlidir.
+
+ b. h= lamine kolonun katmansız yüzeyinin genişliği olup, h > 3𝒕𝒎𝒊𝒏 ise, yatayda yan yana 2 veya daha fazla çivi kullanılacaktır.
+
+ c. Sadece bir çivi sırasının gerekli olduğu durumlarda (h≤ 3𝒕𝒎𝒊𝒏 ), çiviler şaşırtmalı uygulanacaktır (Şekil 4.21).
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1. Çok Parçalı Yapma Enkesitli Kolonlar
+
+ 9) Bulonlu yapma enkesitli kolonlara
+
+ a) Bitişik laminasyonların yüzlerinin temas halinde olmasını sağlamak için pul kullanılır ve somunlar ahşap ezilmeyecek kadar sıkılır.
+
+ d) Bulonlar arası mesafeler için Bölüm 4.11 Birleşimlerin Tasarım Esasları Altında Bağlantı Elemanlarının Yerleşim Aralıkları ile ilgili
+ bölümlerdeki tanımlamalar ve kurallar geçerlidir.
+
+ b) b = lamine kolonun katmanlı yüzey kalınlığı olup, b > 𝒕𝒎𝒊𝒏 ise yatayda yan yana 2 veya daha fazla bulon kullanılır.
+
+ Yük taşıma kapasitesi
+
+ 1. x-ekseni etrafında kolon burkulması için hesaplanacak yük taşıma kapasitesi, aynı doğrultuda bireysel dikmelerin Bölüm 4.3.1'e göre
+    hesaplanacak yük taşıma kapasitelerinin toplamı olarak alınır (Şekil 4.22, Şekil 4.23 ve Şekil 4.25).
+
+ 2. 2. y-ekseni etrafında burkulma sınır durumu hesabı için yapma enkesitli kolonun özelliğine göre hesaplanacak etkin narinlik kullanılarak
+    Bölüm 4.3.1'e göre hesaplanacak yük taşıma kapasitesi ile hesaplanacaktır. Yük taşıma kapasitesi Denk. 4.41 ile ya da iki taraf kolon
+    alanı ile çarpılarak hesaplanır.
+
+
+                                   Denk. 4.41
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar
+
+
+
+
+     Şekil 4.21 Çivi ve Bulonların Dizilimi   Şekil 4.22 Aralıksız Yapma Enkesitli Kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar   Etkin I değeri, n adet parçadan oluşan kolon için Denk.(4.42-4.43) ile hesaplanır.
+                                              (n tek sayı ise, ortadaki eleman için 𝛄=1 alınır.):
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar                                                𝑲𝒔𝒆𝒓 : arayüz kayma rijitliği
+
+                                 Bağlantı elemanı tipi                                         𝑲𝒔𝒆𝒓
+
+               Çubuk Kamalar
+               Toleranslı veya toleranssız bulonlar *
+               Vidalar
+               Çiviler (önceden delik açılmış)
+               Vidalar ve çiviler (önceden delik açılmamış)
+
+
+               Tel zımbalar
+
+
+               TS EN 912’ye göre tip A kesilmiş halka bağlayıcıları
+               TS EN 912’ye göre tip B kayma levha bağlayıcıları
+
+
+       Tablo 4.2.a Ahşap esaslı levha-ahşap ve ahşap-ahşap birleşimlerinde bağlantı elemanları ve bağlayıcılar için N/mm cinsinden
+                                                         𝑲𝒔𝒆𝒓 formülleri tablosu
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar
+
+
+                                 Bağlantı elemanı tipi                                        𝑲𝒔𝒆𝒓
+
+               Dişli levha bağlayıcılar:
+
+               TS EN 912’ye göre tip C1 ila tip C9 bağlayıcılar
+               TS EN 912’ye göre tip C10 ila tip C11 bağlayıcılar
+
+
+
+
+                 𝑲𝒔𝒆𝒓 : arayüz kayma rijitliği
+
+
+
+        Tablo 4.2.a Devamı Ahşap esaslı levha-ahşap ve ahşap-ahşap birleşimlerinde bağlantı elemanları ve bağlayıcılar için N/mm
+                                                   cinsinden 𝑲𝒔𝒆𝒓 formülleri tablosu
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar
+
+     Birleştirilen elemanlar birbirinden farklı özellikte ise:
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar
+
+     İlgili 𝛄𝒊 değerleri Denk.(4.47) ile hesaplanıp Denk.(4.48) kullanılarak etkin atalet momenti ( I𝒚,𝒆𝒕 ) bulunur ve etkin narinlik oranları
+     Denk.(4.50-51) yardımı ile hesaplanır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.1. Aralıksız Yapma Enkesitli Kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+
+               Yapma enkesiti oluşturan dikmeler arasında yatay doğrultuda mesafe bulunması halinde, hesaplama yöntemi aşağıda
+ açıklanmaktadır.
+
+ Genel Varsayımlar
+
+ 1) Şekil 4.23'te gösterilen kolonlar, parçaları takoz veya kuşaklarla (ara bağlantı elemanlarıyla) aralıklı olarak bağlanan çok parçalı yapma
+    enkesitli kolonlar olarak kabul edilir. Bağlantılar çivi, yapıştırma veya bulon kullanılarak yapılabilir.
+ 2) 2) Enkesit iki, üç veya dört özdeş parçadan oluşur; daha fazla yan yana parçanın birliktekullanıldığı çok parçalı yapma enkesitli kolonlar
+    için bilimsel esaslara dayalı farklı yönetmeliklerce kabul görmüş hesap yöntemleri kullanılabilir.
+ 3) 3) Aralıklı yapma enkesitli kolonlar, her iki eksene göre simetrik olmalıdır.
+ 4) 4) Ara bağlantı elemanlarının arasında kalan bölümlerin sayısı en az üç olacaktır. Enkesiti oluşturan düşey elemanlar (dikmeler) boyuna
+    doğrultuda en az uçlarda ve % noktalarında birbirine bağlanacaktır.
+ 5) 5) Dikmeler arasındaki serbest mesafe olan a, takozlu kolonlar için parça kalınlığının (b mesafesi) üç katından, kuşaklı kolonlar için parça
+    kalınlığının 6 katından fazla olamaz.
+ 6) Takozların uzunluğu olan l𝟐 mesafesi l𝟐 ≤ 1.5a mesafe koşulunu sağlayacaktır.
+ 7) Her bir kayma düzleminde bağlayıcılığa sahip en az dört çivi veya iki bulon kullanılacaktır. Çivilenmiş bağlantı yerleri için kolonun
+    boyuna doğrultusu yönünde her bir uçta arka arkaya en az dört çivi bulunacaktır; aynı yönde en az iki bulon uygulanacaktır.
+ 8) Kuşaklar l𝟐 ≥ 2a koşulunu sağlayacaktır,
+ 9) Eksenel kuvvetin çok parçalı yapma enkesitli kolonun ağırlık merkezinden etkimesi gerekmektedir, eksentrisite ve moment oluşmasına
+    izin verilmez
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+                                                            10) x-ekseni etrafında kolon burkulması için (Şekil 4.23) yük taşıma kapasitesi,
+                                                                tüm elemanların yük taşıma kapasitelerinin toplamı olarak alınmalıdır.
+
+                                                            11) y-ekseni etrafında yapma enkesitli kolonun narinliği Denk. (4.63) ile
+                                                                hesaplanacaktır:
+
+                                                                                                                          Denk. (4.63)
+
+
+                                                            λ: kolondaki aynı uzunluğa, aynı alana (A) ve aynı atalet momentine ( I𝒚 ) sahip
+                                                            dikmelerin toplam narinlik oranıdır, bütün dikmelerin beraber çalıştığı varsayımı
+                                                            ile Denk. (4.64) kullanılarak hesaplanır.
+
+
+
+
+ Şekil 4.23 Aralıklı Yapma Enkesitli Kolonlar (soldakiler
+               takozlu, sağdakiler kuşaklı)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.2. Birbirine takoz ya da kuşakla bağlı dikmelerden oluşan aralıklı yapma enkesitli kolonlar
+
+
+
+
+                               Şekil 4.24 Yapma Enkesitli Kolonların Kesme Kuvvetleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.3. Kafes tipi yapma enkesitli kolonlar
+                                                   Kuvvet taşıma kapasitesi
+
+
+
+
+     Şekil 4.25 Kafes Tipi Yapma Enkesitli Kolon
+                  (a) V-tipi, (b) N-tipi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.3. Kafes tipi yapma enkesitli kolonlar
+
+
+
+     Diyagonal elemanlar ve onların dikmelerle
+     bağlantıları Denk. 4.74 ile verilen kesme
+     kuvvetinin dikkate alınarak tasarlanır
+
+
+
+
+                                                 Denk. (4.74)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.3. Kafes tipi yapma enkesitli kolonlar
+
+
+
+
+ Şekil 4.26 Diyagonal Elemanlar ve Birleşimlerine Etkiyen Kuvvetlerin
+        Kafes Tipi Yapma Enkesitli Kolonlar Üzerinde Gösterimi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.1.4. Yapma Enkesitli Kolonlarda Birleşik Etkiler (Eğilme Momenti Ve Eksenel Kuvvetler)
+
+
+
+
+                    Dikmeler arasında (temas olmayan) mesafe bulunan 'Aralıklı yapma enkesitli kolonlar' ve 'Kafes tipi yapma enkesitli
+    kolonlar' için sadece eksenel kuvvete göre tasarım yapılır. Bu tür yapma enkesitli kolonlara eğilme momentinin etkimesi halinde,
+    bu Esaslar kapsamındaki formüllerin kullanılmasına izin verilmez. Ancak detaylı sonlu eleman modelleri ile yapma enkesitli
+    kolonun tüm elemanlarının ve birleşimlerinin iç kuvvetleri güvenle taşıyabildiği ve yerel ve genel burkulma sınır durumlarının
+    kritik olmadığının detaylı olarak gösterilmesi durumunda eğilme momenti etkisi sınırlı durumlarda dikkate alınabilir ve kritik
+    durumlarda birebir ölçekli deneylerle desteklenmelidir.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.2. Mekanik Yolla Birleştirilmiş Kirişler ( Parçaları Mekanik Yöntemle Birleştirilen Çok Parçalı Yapma Enkesitli Kirişler)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.2. Mekanik Yolla Birleştirilmiş Kirişler ( Parçaları Mekanik Yöntemle Birleştirilen Çok Parçalı Yapma Enkesitli Kirişler)
+
+                                                           Etkin eğilme rijitliği
+
+
+
+
+  Şekil 4.27 Yapma Kiriş İçin Kesit Görünümü ve
+             Eğilme Gerilmesi Dağılımı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.2. Mekanik Yolla Birleştirilmiş Kirişler ( Parçaları Mekanik Yöntemle Birleştirilen Çok Parçalı Yapma Enkesitli Kirişler)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.2. Mekanik Yolla Birleştirilmiş Kirişler ( Parçaları Mekanik Yöntemle Birleştirilen Çok Parçalı Yapma Enkesitli Kirişler)
+
+
+
+
+                                                                              Bağlantılarına gelen kuvvet Denk.(4.93)’e göre belirlenir:
+
+
+                                                                                                                            Denk.(4.93)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3. Tutkallı Lamine Ahşap
+
+  Tutkallı lamine ahşap, ahşap elemanların liflerinin birbirine paralel olarak
+  konumlandırılıp her bir parçanın tutkal kullanılarak yapıştırılmasıyla oluşturulur.
+
+4.8.3.1. Kapsam
+
+
+
+
+                                                                            Şekil 4.28 Tutkallı Masif Ahşap Ürünlerinin Şematik Gösterimi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3. Tutkallı Lamine Ahşap
+
+  Tutkallı lamine ahşap, ahşap elemanların liflerinin birbirine paralel olarak
+  konumlandırılıp her bir parçanın tutkal kullanılarak yapıştırılmasıyla oluşturulur.
+
+4.8.3.1. Kapsam
+
+
+
+
+                                                                            Şekil 4.28 Tutkallı Masif Ahşap Ürünlerinin Şematik Gösterimi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.1. Kapsam
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.1. Kapsam
+
+
+
+
+ Şekil 4.29 Yatay ve Düşey Tutkallı Lamine Ahşap (Tutkallı   Şekil 4.30 Tutkallı Lamine Ahşap a) homojen b)
+       Lamine Ahşap) Yerleşim ve Birleşim Örnekleri                              kompozit
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+
+ Dikdörtgen levhaların özellikleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+
+ Parmakgeçmeli Birleşimlerin Dayanımı
+
+
+
+
+                                      Şekil 4.31 Yüzden Parmakgeçmeli Birleşim (a) ve
+                                            Kenardan Parmakgeçmeli Birleşim (b)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+
+ Tutkallı lamine ahşap kirişini oluşturan enkesit parçalarının yerleşim planı ve dayanım sınıfları
+
+
+
+
+                                    Şekil 4.32 Kompozit Tutkallı Lamine Ahşabın Kiriş
+                                                 Yerleşiminin Gösterimi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.2. Tutkallı lamine ahşabın laminasyon özellikleri ve standart kiriş yerleşimlerinin karakteristik değerleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.3. Levhaların ve parmakgeçmeli birleşimlerin özellikleri ve enkesit yerleşimleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.4. Tutkallı lamine ahşabın tam ölçekli deneyleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.5. Tutkallı lamine ahşabın deneylerden elde edilen dayanım, rijitlik ve yoğunluk özellikleri
+
+
+
+
+  Şekil 4.33 Yeniden Biçilmiş Tutkallı
+        Lamine Ahşabın Enkesiti
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.6. Tutkallı masif ahşabın mekanik dayanımı
+
+
+
+
+                                                   Şekil 4.34 İki ve Beş Katmanlı Tutkallı
+                                                          Masif Ahşabın Gösterimi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.7. Tutkallı masif ahşabın laminasyon özelliklerinin sınıflandırılması
+
+ Parmakgeçmeli Birleşimlerin Dayanımı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.8. Tutkallı masif ahşap ile tam ölçekli deneyleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.9. Tutkallı masif ahşabın deneylerden elde edilen dayanım, rijitlik ve yoğunluk özellikleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.8.3.10. Geniş parmakgeçmeli tutkallı lamine ahşabın mekanik dayanımı için ilave gereklilikler
+
+
+
+
+4.8.3.11. Blok tutkallı lamine ahşabın mekanik dayanımı için ek gereklilik
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9. Hafif Çerçeve Duvar Sistemleri
+
+
+
+
+                                      Şekil 4.66 Tipik Perde Duvar Bileşenleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.1. Ahşap Çerçeve
+
+     a) Ahşap çerçeve, yatayda üst ve alt ahşap başlık kirişleri arasında, merkezden merkeze 625 mm'yi aşmayan ahşap
+        dikmelerden oluşur. Ahşap çerçeveelemanlarında; kenar dikmeler (tek parça ise) ve başlık kirişlerinin en kesit
+        boyutları nominal olarak en az 100 mm kalınlığında ve minimum 100 mm genişliğinde, ara dikmelerin ve ara kuşak
+        kirişlerinin enkesit boyutlarının ise nominal olarak en az 50 mm kalınlığında ve 100 mm genişliğinde olması
+        gerekmektedir. Ahşap çerçeve elemanları minimum C16 dayanım sınıfında olmalıdır.
+
+     b) b) Başlık kirişleri ve dikmeler arasındaķi birleşim, en az 3.1 mm çapında ve dikmeye en az 45 mm gömülme
+        derinliğine sahip minimum iki adet çividen oluşmalıdır.)
+
+4.9.2. Ahşap Esaslı Panel Kaplamaa
+
+     a) Paneller TS EN 13986 +Al'e uygun olmalıdır.
+
+     b) Panellerin kayma gerilmeleri etkisinde burkulması aşağıdaki durumun sağlanması durumunda ihmal edilir.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.3. Ahşap Perdelerin Genel Düzeni
+
+
+
+
+                                       Şekil 4.67 Perde Duvar Bölümleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.3. Ahşap Perdelerin Genel Düzeni
+
+ Yatay Yükler Etkisinde Perde Duvarlar İçin Tasarım Esasları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.4. Yöntem I
+
+
+
+
+   Şekil 4.68 Şematik Örnek Birleşim Detayı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.4. Yöntem I
+
+
+
+
+                  Şekil 4.69 a) Perde duvara b) Çerçeveye c) Kaplama paneline etkiyen yükler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+
+
+
+
+                                  Şekil 4.70 Şematik örnek birleşim detayı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+
+ Duvar Diyaframlarının Tasarım Yatay Yük Dayanımı
+
+
+ Duvar diyaframlarının tasarım yatay yük dayanımı 𝑭𝒊𝒗 , 𝑹𝒅 aşağıdaki şekilde hesaplanır:
+
+ 𝑭𝒊𝒗 , 𝑹𝒅 = 𝑲𝒃𝒐ş𝒍𝒖𝒌 . 𝑲𝒊𝒘 , 𝑭𝒑,𝒅,𝒕 . L      Denk. (4.221.b)
+
+
+ L             Perde diyaframın boyu
+ 𝑭𝒑,𝒅,𝒕        Panel çevresi birleşim elemanlarının birim uzunluğu boyunca tasarım kesme kuvvetli
+               kapasiteleri toplamı, (kN/m)
+ 𝑲𝒊𝒘           Duvar uzunluğu, düşey yük ve ankraj düzenlerini hesaba katan katsayı
+ 𝑲𝒃𝒐ş𝒍𝒖𝒌       Çerçeveli boşlukların etkisini dikkate alan katsayı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+
+
+
+
+        Şekil 4.71 Perde Duvarın Alt Başlık Kirişi
+       Tarafından Alttaki Yapıya İletilen Kuvvetler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+
+
+
+
+         Şekil 4.72 Tasarım Denge (stabilite) ve Kararsızlık
+             (destabilite) Momentlerinin Hesaplanması
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.9.5. Yöntem II
+
+ Perde duvarlarda birden fazla panelin bulunması durumu
+
+
+
+
+   Şekil 4.73 Perde Duvarların Duvar Panellerine Bölünmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.10. Döşeme Tasarımı
+
+
+
+
+                        Şekil 4.74 Hafif Çerçeve Döşeme Örnek Plan Görünümü ve
+                                      Döşemeyi Oluşturan Elemanlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.10.1. Diyafram Kabulleriyle İlgili Tanımlar
+
+
+
+
+                                                  Şekil 4.75 Diyafram Varsayımını
+                                                   Doğrulanmasında Kullanılacak
+                                                Eşdeğer Yatay Yük, Yerdeğiştirme ve
+                                                               Öteleme
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.10.1. Diyafram Kabulleriyle İlgili Tanımlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.10.2. Hafif Çerçeve Döşeme Sistemlerinin Tasarımı
+
+
+
+
+                                                      Şekil 4.76 (1) Enine Bağlantı Elemanının (takoz) Döşeme
+                                                       Kirişine Eğik Çivilenmesi, (2) Takoz, (3) Kaplamanın
+                                                                         Takoza Çivilenmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.10.2. Hafif Çerçeve Döşeme Sistemlerinin Tasarımı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+                   Bu bölümde, ahşap binalarda karbon çeliğinden veya paslanmaz çelikten imal edilen bağlantı elemanları
+  kullanılarak yapılan birleşimlerin tasarım esasları yer almaktadır. Tutkallı taşıyıcı eleman birleşimleri ve geleneksel
+  geçmeli/kavelalı eleman birleşimleri, bu bölüm ve Esasların kapsamı dışında olup bu birleşimlerin kullanılması durumunda
+  ilgili standartlara uyulması gerekmektedir. Birleşimdeki elemanlar arasında, yük aktarımını sağlayan bağlantı elemanı tipine
+  göre metal bağlantı elemanları, iki ana gruba ayrılabilir:
+
+  i)   Mil tipi bağlantı elemanları: bu tarz bağlantı elemanları eksenel kuvvet (çekme/basınç) ve/veya kesme etkisine maruz
+       kalarak, bir ahşap elemandan diğer elemana yük aktarmaktadırlar. Çiviler, vidalar, bulonlar ve çubuk kamalar bu gruba
+       dahildir. Diğer bağlantı elemanları: bu tarz bağlantı elemanları bir yüzey boyunca bir ahşap elemanından diğer elemana
+       yük aktarımını sağlamaktadırlar. Dişli plakalar, kayma plakası ve delikli metal plaka bu gruba dahildir.
+
+  ii) Özellikle metal bağlantı elemanlarının bulunduğu birleşimler, korozyon oluşacak ortamda kullanılacak ise bağlantı
+      elemanları koruma amacıyla galvaniz veya benzeri kaplama (epoksi, antipas vb) yapılmalıdır.
+
+  Bağlantı elemanlarının gereklilikleri
+
+                 Bu bölümde kuralların verilmemesi ve tanımlama yapılmaması durumunda, birleşimlerin karakteristik yük
+  taşıma kapasitesi ve rijitliği TS EN 1075, TS EN 1380, TS EN 1381 ve TS 5190 EN 26891 standartlarına göre belirtilen
+  deneylerle belirlenecektir. İlgili standartların hem çekme hem de basınç deneylerini tanımlaması durumunda, karakteristik yük
+  taşıma kapasitesinin belirlenmesi için gerçekleştirilecek deneylerin sadece çekme için yapılması yeterlidir.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+
+
+
+                                Şekil 4.77 Yükleme Durumuna Bağlı Olarak Farklılık
+                                              Gösteren Birleşim Tipleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+  Birleşim tipleri
+
+  Birleşimi oluşturan bağlantı elemanının yükleme durumuna bağlı olarak, birleşimler iki tipe ayrılabilir:
+  i) Tip 1 birleşimler: bu tür birleşimlerde, bağlantı elemanları eksenine dik olarak yüklenmiş durumdadır ve kesme kuvveti
+       etkisine maruz kalmaktadır (Şekil 4.77 a).
+  ii) Tip 2 birleşimler: bu tür birleşimlerde, bağlantı elemanları eksenel olarak yüklenmiş durumdadır ve eksenel kuvvet
+       etkisine maruz kalmaktadır (Şekil 4.77 b).
+
+                Kesme ve eksenel kuvvet etkileri, bağlantı elemanlarının tiplerine göre ayrı başlıklar altında ve farklı
+  bölümlerde verilen tasarım kurallarında, detaylı olarak yer almaktadır.
+
+  Birleşim tasarımı yapılırken dikkat edilmesi gereken hususlar
+
+                   Her bir bağlantı elemanına etki edecek tasarım kuvvetinin, bu bölümde verilen tasarım kuralları doğrultusunda,
+  bağlantı elemanı kapasite değerini aşmaması gerekmektedir.
+                   Birleşimi oluşturan ahşap elemanlarının herhangi birine etkiyen kuvvetin etkin hattı, birleşimdeki bir grup
+  bağlantı elemanının ağırlık merkezinden geçmiyor ise dışmerkezlik etkisi dikkate alınacak ve oluşacak dışmerkezlik
+  momentlerinden kaynaklanan gerilmeler ve dönmeler hesaba katılacaktır.
+                   Birleşime etkiyen kuvvet veya kuvvetler, birden fazla bağlantı eleman tipi tarafından karşılanıyorsa, göreli
+  rijitlikler dikkate alınmalıdır. Örneğin bir birleşimde çivi ve bulon birlikte kullanılırsa, bu iki bağlantı elemanının rijitlik
+  farkından dolayı farklı davranış göstereceği göz önüne alınmalıdır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+
+
+
+        Şekil 4.78 Birleşimdeki Eğik Kesme Etkisi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Etkin net enkesit alanı
+
+                  Birleşimi oluşturan ahşap elemanlarda delikler, çentikler, oyuklar oluşturulduğu için ilgili ahşap elemanların
+  yük taşıma kapasiteleri, alan kaybından dolayı azalmaktadır. Bu sebeple, birleşimdeki ahşap elemanların dayanımı
+  hesaplanırken, kesit alanı kayıpları göz önünde bulundurularak etkin net enkesit alanı kullanılmalıdır. Böyle durumlarda etkin
+  net enkesit alanı, ilgili ahşap elemanın brüt enkesit alanından, aynı enkesitteki bağlantı elemanları için açılan boşluk alanları
+  (veya kullanılan mil tipi bağlantı elemanları, birbirine mil çapının 4 katından daha yakın ise bu bölgedeki tüm boşluk alanları)
+  çıkartılarak belirlenmelidir. Ayrıca aşağıdaki unsurlara dikkat edilmelidir:
+
+  i)   Çivili ve vidalı birleşimler: Çapı 5mm'den küçük olan ve önceden delik açılmadan uygulanan çiviler ve vidalar için etkin
+       net enkesit alanı, brüt enkesit alanı olarak kullanılabilir. Diğer durumlar için boşluk alanlarının çıkarıldığı etkin net
+       enkesit alanı kullanılmalıdır. Etkin net enkesit alanı, brüt alanın 0.8 katından büyük olamaz.
+
+
+  ii) Bulonlu ve çubuk kamalı birleşimler: Her zaman boşluk alanlarının çıkartıldığı etkin net enkesit alanı kullanılmalıdır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Bağlantı elemanlarının yerleşim aralıkları ile ilgili kurallar
+
+                  Ahşap elemanın yarılmaması için birleşimdeki bağlantı elemanlarının uygun aralıklarla yerleştirilmesi, ayrıca
+  bu bölümde verilen aralık sınırlarının önemle uygulanması gerekmektedir. Şekil 4.79'da dikkate alınması ve uygulanması
+  gereken aralıklar gösterilmektedir. Mil tipi bağlantı elemanı ile kenar ve uca olan mesafeleri a𝟑 ve a𝟒 'ü tanımlanırken, ilgili
+  uç/kenar için yüklü veya yüksüz tanımlaması yapılmaktadır. Birleşimde, ahşap eleman üzerindeki bağlantı elemanına etkiyen
+  kuvvet, ilgili uca/kenara doğru ise yüklü uç/kenar, ters tarafa doğru ise yüksüz uç/kenar olarak adlandırılır.
+
+
+
+
+                              Şekil 4.79 Mil Tipi Bağlantı Elemanlarının Aralıklarının Ölçeksiz Gösterimi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Mil tipi bağlantı elemanları üzerinde çoklu kesme etkisi
+
+                 Metal mil tipi bağlantı elemanları en az iki
+  ahşap elemanı birleştirmek ve genellikle yatay (mil eksenine
+  dik) kesme kuvvetlerini karşılamak üzere tasarlanırlar. Ancak
+  bazı durumlarda bağlantı elemanına eksenel kuvvet etkisi
+  gelecek şekilde zorlamalara veya hem yatay kesme kuvvetine
+  hem de eksenel kuvvete maruz kalabilirler.
+
+                  Mil tipi bağlantı elemanları, türleri, boyutları ve
+  birleşimdeki ahşap elemanların konfigürasyonuna göre tek
+  düzlemde kesme (tek etkili), çift düzlemde kesme (çift etkili)
+  veya çoklu kesme etkisine maruz kalabilmektedirler. Örneğin,
+  Şekil 4.80 a ve b şekilleri tek etkili kesme (her bir bağlantı
+  elemanı başına bir kesme düzlemi), Şekil 4.80 c ise çift etkili
+                                                                        Şekil 4.80 Tek Etkili Kesme (a ve b) çift etkili kesme (c)
+  kesme (her bir bağlantı elemanı başına iki kesme düzlemi)
+  etkisindedirler.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Birden çok bağlantı elemanı ve türü kullanılan birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Birden çok bağlantı elemanı ve türü kullanılan birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Birden çok bağlantı elemanı ve türü kullanılan birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Mil tipi bağlantı elemanlarının eksene dik yük taşıma kapasitesi
+
+                   Mil tipi birleşimlerin yük taşıma kapasitesini ve davranışını en çok etkileyen üç parametre aşağıdaki
+  gibi sıralanır. Bu temel değerler hesaplanıp, bunların farklı ve eşzamanlı gerçekleşme durumlarından türetilmiş
+  denklemler kullanılarak, birleşim kapasitesi belirlenir. (Tablo 4.20)
+
+  i) Ahşap veya ahşap esaslı malzeme üzerinde gömülme yatağının ezilme dayanımı
+  ii) Milin yerinden çıkma, çekilme dayanımı
+  iii) Milin eğilme dayanımı veya akma momenti
+
+                 Bunların dışında, bağlantı elemanı ve bağlanan malzemeler arasındaki sürtünme etkisi (milin akması
+  durumunda ahşap elemanların doğrudan temasına ilişkin sürtünmede artış) ve milin aktığı durumlarda geçerlilik
+  kazanan ip etkisi de kapasiteyi ve davranışı etkileyen diğer unsurlardır. Bu parametreler de farklı eşzamanlı
+  gerçekleşme durumlarına göre birleşim hesap kapasitesi denklemlerinde yer almaktadırlar.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Mil gömülme yatağının ezilme dayanımı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Milin yerinden çıkma, çekilme dayanımı
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Ahşap-ahşap ve panel-ahşap birleşimlerde göçme modları için bağlantı elemanının karakteristik yük taşıma kapasitesi, 𝑭𝒗,𝑹𝒌
+
+
+
+
+                Tek etkili kesme durumundaki birleşim
+  (2 ahşap elemandan oluşan birleşim) için
+
+  i)   Eleman 1: daha ince veya yumuşak ahşap eleman
+
+  ii) Eleman 2: daha kalın veya sert ahşap eleman
+
+                Çift etkili kesme durumundaki birleşimi
+  (3 ahşap elemandan oluşan birleşim) için
+
+  i)   Eleman 1: yan elemanlar (daha ince veya yumuşak
+       elemanlar)
+
+  ii) Eleman 2: orta eleman (daha kalın veya sert
+      eleman)
+                                                                                Şekil 4.81 Eleman Notasyonları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Ahşap-ahşap ve panel-ahşap birleşimlerde göçme modları için bağlantı elemanının karakteristik yük taşıma kapasitesi, 𝑭𝒗,𝑹𝒌
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Ahşap-ahşap ve panel-ahşap birleşimlerde göçme modları için bağlantı elemanının karakteristik yük taşıma kapasitesi, 𝑭𝒗,𝑹𝒌
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Çelik-ahşap birleşimlerde göçme modları için bağlantı elemanının karakteristik yük taşıma kapasitesi, 𝑭𝒗,𝑹𝒌
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Çelik-ahşap birleşimlerde göçme modları için bağlantı elemanının karakteristik yük taşıma kapasitesi, 𝑭𝒗,𝑹𝒌
+
+
+
+
+              PLASTİSİTE TEORİSİNİN UYGULANMASI ÜZERİNE DÜŞÜNCELER - PROF. K. W. JOHANSEN ÇEVİREN : GÜNAY ÖZMEN
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+
+
+
+                                       Wood-to-Wood Connection - The Rope Effect
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Liflerin doğrultusuna göre açılı olarak yüklenen birleşimler
+
+
+
+
+                                                                   Şekil 4.82 Lif doğrultusuna belirli bir açıyla etkiyen
+                                                                 yükleme durumu ve bağlantı elemanında yarılma etkisi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11. Birleşimlerin Tasarım Esasları
+
+  Değişen birleşim kuvvetleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1. Çivili Birleşimler
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+ Eleman notasyonları
+
+                 Bir birleşimde bağlantı elemanı, 2 veya
+ daha fazla elemanı birleştirebilir. Bağlantı elemanının
+ beklenen performansını göstermesi için uygun gömülme
+ derinliğini sağlamak, birleşimin güvenliği için son derece
+ önemlidir.
+
+ a) Tek etkili kesme durumu çiviler için çivi başının
+    gömülme derinliği 𝒕𝟏 , çivi sivri ucunun gömülme
+    derinliği ise 𝒕𝟐 olarak gösterilecektir (Şekil 4.83 a).
+
+ b) Çift etkili kesme durumu : çiviler için çivi başının
+    gömülme derinliği ve çivi sivri ucunun gömülme
+    derinliği değerlerinden küçük olanı 𝒕𝟏 , orta elemanının   Şekil 4.83 Çivili Birleşimde Kesme Etkisi Durumuna
+    kalınlığı ise 𝒕𝟐 'dir (Şekil 4.83 b).                                    Göre Gömülme Derinliği
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1. Çivili Birleşimler
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+
+
+
+    Şekil 4.84 Bindirmeli çiviler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1. Çivili Birleşimler
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1. Çivili Birleşimler
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+                 Denk. (4.254)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1. Çivili Birleşimler
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+
+
+
+                             Şekil 4.85 Liflere Paralel Doğrultudaki Çivilerin ≥ 1d mesafeyle
+                                              şaşırtmalı olarak düzenlenmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+4.11.1.1.1. Çivili ahşap-ahşap birleşimleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+4.11.1.1.1. Çivili ahşap-ahşap birleşimleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+4.11.1.1.1. Çivili ahşap-ahşap birleşimleri
+
+
+
+
+                           Şekil 4.86 Çiviler İçin Aralık ve Ahşap Elemanının Ucuna Kenarına Olan Mesafeler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+4.11.1.1.1. Çivili ahşap-ahşap birleşimleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+4.11.1.1.2. Çivili panel-ahşap birleşimleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.1. Eksene dik olarak yüklenen çiviler
+
+4.11.1.1.3. Çivili çelik-ahşap birleşimleri
+
+              En küçük enine ve boyuna mesafeleri için Tablo 4.22'te verilen ifadeler geçerlidir ancak en küçük çivi aralıkları için kullanılacak
+değerler, Tablo 4.22'den elde edilen değerlerin 0.7 katı olacaktır.
+
+
+4.11.1.2. Eksenel olarak yüklenen çiviler
+
+                Düz gövdeli çiviler kalıcı veya uzun süreli eksenel yükleri taşımak için kullanılmamalıdır. Bu tip yükleme durumları için TS EN
+14592'de özellikleri belirtilen dişli/yivli çivilerin kullanılması zorunludur. Dişli/yivli çiviler için sadece işlem görmüş kısmın eksenel yük
+taşıyabildiği kabul edilmelidir. Ahşap elemanların uç kısmına (liflere dik doğrultuda) uygulanan çivilerin eksenel yük taşıma kabiliyeti olmadığı
+kabul edilmelidir.
+                Dik çivi uygulamaları (Şekil 4.87.a) ve eğik çivi uygulamaları (Şekil 4.87.b) için karakteristik çekilme kapasitesi, 𝑭𝒂𝒙,𝑹𝒌 ,
+Denk.(4.258.a)'dan ve Denk.(4.258.b) den elde edilen değerlerin en küçük olanı olarak alınmalıdır.
+                TS EN 14592'de tarif edilen düz gövdeli çiviler için Denk.(4.258.a), belirtilen düz gövdeli çiviler dışındaki çiviler için
+Denk.(4.258.b) kullanılmalıdır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.2. Eksenel olarak yüklenen çiviler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.2. Eksenel olarak yüklenen çiviler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.2. Eksenel olarak yüklenen çiviler
+
+
+
+
+              Şekil 4.87 Eksenel Yük Taşıyan Çiviler a) Liflere dik Doğrultuda Çivi Uygulaması b) Eğik Çivi Uygulaması
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.1.3. Bileşik olarak yatay ve eksenel yük taşıyan çiviler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.2. Zımbalı Birleşimler
+
+
+
+
+                              Şekil 4.88 Zımba Kolunun Dikdörtgen Enkesiti
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.2. Zımbalı Birleşimler
+
+
+
+
+         Şekil 4.89 Zımba Boyutları ve Aralık Tanımları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.2. Zımbalı Birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.3. Vidalı Birleşimler
+
+4.11.3.1. Yatay olarak yüklenen vidalar
+
+
+
+
+4.11.3.1. Eksenel olarak yüklenen vidalar
+
+Eksenel olarak yüklenen vidaların yük taşıma kapasitesini değerlendirirken aşağıdaki göçme modları tahkik edilmelidir:
+
+i)     Vidanın dişli tarafının çekilme kapasitesi
+ii)    Çelik plakalarla kullanılan vidalar için vida başının yırtılma kapasitesi (vidanın çekme dayanımından büyük olmalıdır)
+iii)   Vida başının çekmede gömülme dayanımı
+iv)    Vidanın çekme dayanım
+v)     Basınç etkisi varlığında vidanın burkulması
+vi)    Çelik plakalarla kullanılan vidalar için vida grubunun çevresindeki tam veya kısmi blok kopma türü göçme
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.3. Vidalı Birleşimler
+
+4.11.3.1. Yatay olarak yüklenen vidalar
+
+
+
+
+Şekil 4.90 Vidalar için Aralık ve Ahşap Elemanın Ucuna Kenarına Olan
+ Mesafeler (a) Tek Eksende Açılı Durum, (b) İki Eksende Açılı Durum
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.3. Vidalı Birleşimler
+
+4.11.3.1. Yatay olarak yüklenen vidalar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.4. Vidalı Birleşimler
+
+4.11.4.1. Eksene dik olarak yüklenen bulonlar
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.3. Vidalı Birleşimler
+
+4.11.3.3. Bileşik olarak yatay ve eksenel yük taşıyan vidalar
+
+               Bileşik olarak yatay ve eksenel yük taşıyan vidalı birleşimler için Denk.(4.260.b)’de yer alan ifadenin sağlanması
+ gerekmektedir.
+
+4.11.4. Bulonlu Birleşimler
+
+                 Birleşimlerde kullanılacak bulonlar için en küçük çap 6mm, en büyük çap ise 30mm olmalıdır. Kullanılacak
+  bulonların kalite sınıfı 4.6, 4.8, 5.6 veya 8.8 olmalıdır.
+
+                 Birleşimdeki ahşap elemanda bulonlar için açılacak delik çapı, bulon çapın 1mm fazlasından daha büyük
+  olmamalıdır. Çelik plakada ise delik çapı için üst sınır, bulon çapının 2mm fazlası veya bulon çapının 1.1 katı değerlerinden büyük
+  olanı olarak seçilmelidir.
+
+                Kenar uzunluğu veya çapı en az bulon çapının 3 katı, kalınlığı ise bulon çapının 0.3 katı olan pullar kullanılmalıdır.
+
+                 Somunlar, birleşimdeki elemanların birbirine tam ve oynamaz biçimde bağlanmış olacak şekilde sıkılmalıdır. Nem
+  oranının değişiminin, ahşap elemanlarda boyut değişimine sebep olabileceği durum ve şartlarda, yüzeyler tamamlanmadan önce
+  somunların kontrol edilmesi ve ihtiyaç halinde tekrar sıkılması gerekmektedir
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.4. Bulonlu Birleşimler
+
+4.11.4.1. Eksene dik olarak yüklenen bulonlar
+
+4.11.4.1.1. Bulonlu ahşap-ahşap birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.4.1. Eksene dik olarak yüklenen bulonlar
+
+4.11.4.1.1. Bulonlu ahşap-ahşap birleşimler
+
+
+
+
+         Denk. (4.269.c)
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.4.1. Eksene dik olarak yüklenen bulonlar
+
+4.11.4.1.1. Bulonlu ahşap-ahşap birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.4.1. Eksene dik olarak yüklenen bulonlar
+
+4.11.4.1.2. Bulonlu panel-ahşap birleşimler
+
+
+
+
+4.11.4.1.3. Bulonlu çelik-ahşap birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.4. Bulonlu Birleşimler
+
+4.11.4.2. Eksenel yük taşıyan bulonlar
+
+              Bulonların eksenel yük taşıma kapasitesi ve çekilme kapasitesi aşağıdaki en küçüğü olarak alınmalıdır:
+i) Bolunun çekme kapasitesi (bulon diş dibi çapı kullanılacak)
+ii) Kullanılan pulun veya çelik-ahşap birleşimler için çelik plakanın düzleme dik dayanımı
+
+               Pulun düzlemine dik dayanımı, temas yüzeyi için basınç dayanımının 3 katı (3.0 𝒇𝒄,𝟗𝟎,𝒌 ) kabul edilerek hesaplanmalıdır.
+Her bir bulon için çelik plakanın düzlemine dik dayanımı, yuvarlak pulun düzlemine dik dayanımından büyük olmaması gerekmektedir.
+Bu karşılaştırmada pulun çapı, plaka kalınlığının 12 katı ve bulon çapının 4 katı değerlerinden küçük olanı olarak alınmalıdır.
+
+
+
+4.11.5. Çubuk Kamalı Birleşimler
+
+                Ahşap binaların tasarımında bu Esaslar kapsamında kullanılacak çubuk kamalar, sadece metal mil tipi bağlantı elemanlarıdır.
+Ahşap çubuk kamalar kapsam dışındadır. Çubuk kamaların tasarımında, Tablo 4.25 hariç Bölüm 4.11.4.1'de yatay olarak yüklenen bulonlar
+için verilen kurallar geçerlidir. Dayanım hesaplarında ip etkisi hesaba katılmayacaktır.
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.5. Çubuk Kamalı Birleşimler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.1. Plaka geometrisi
+
+
+
+
+        Şekil 4.91 𝑭𝑬𝒅 Kuvveti 𝑴𝑬𝒅 Momenti
+      Etkiyen Delikli Metal Plakanın Geometrisi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.2. Plaka dayanım özellikleri
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.3. Plaka ankraj dayanımları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.4. Birleşim kapasitesinin tahkiki
+
+   Plaka ankraj kapasitesinin belirlenmesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.4. Birleşim kapasitesinin tahkiki
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.4. Birleşim kapasitesinin tahkiki
+
+
+
+
+   Plaka kapasitesi
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.6. Delikli Metal Plakalar ile Yapılan Birleşimler
+
+4.11.6.4. Birleşim kapasitesinin tahkiki
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.7. Kesilmiş Halka ve Kayma Plakası Bağlantı Elemanları
+
+
+
+
+                                                              Şekil 4.92 a) Kesilmiş Halka Bağlantı Elemanı, b) Kayma
+                                                                    Plakası Bağlantı Elemanı, c) Kesit Görünümü
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.7. Kesilmiş Halka ve Kayma Plakası Bağlantı Elemanları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.7. Kesilmiş Halka ve Kayma Plakası Bağlantı Elemanları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.7. Kesilmiş Halka ve Kayma Plakası Bağlantı Elemanları
+
+
+
+
+                                                              Şekil 4.93 Kesilmiş Halka ve Kayma Levhası
+                                                              Bağlantı Elemanları için Azaltılmış Mesafeler
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.8. Dişli Plaka Bağlantı Elemanları
+
+
+
+
+                                          Şekil 4.94 a) Dişli Plaka Bağlantı Elemanı b) Dişli
+                                            Plaka Bağlantı Kullanılan Şematik Birleşim
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.8. Dişli Plaka Bağlantı Elemanları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.11.8. Dişli Plaka Bağlantı Elemanları
+BÖLÜM 4 - DAYANIMA GÖRE TASARIM
+
+4.12. Temellerin Tasarım Esasları
+
+                 Ahşap binalarda temellerin, yapıdan aktarılacak olan yatay ve düşey yüklere dayanacak ve bu yükleri zemine
+   uygun biçimde aktaracak şekilde yapılması gerekmektedir. Ahşap bina temel tasarımı bu Esasların kapsamı dışındadır.
+   Betonarme temeller ile ilgili hesap ve detaylar için TS 500 ve TBDY'de verilen ilgili kurallara uyulacaktır. Betonarme dışında
+   farklı malzeme ve tekniklerle yapılacak temeller için ilgili standartlar kullanılacaktır.
+
+                   Uygunluğu deneysel olarak gösterilen özel bir işlem görmeyen ahşap malzeme kullanımında tüm durumlar için
+   ahşap yapı elemanlarının doğrudan zemin ile teması engellenecektir. Betonarme temellerin kullanılması durumunda, ahşap yapı
+   elemanlarının bağlantısı, aşağıda verilen kurallara uyularak yuvalı/soketli bağlantı veya doğrudan temas ile yapılır. Temel üst
+   kotu ile doğal zemin kotunun aynı veya çok yakın (farkın 150 mm'den az olması) olduğu uygulamalarda çelik/kompozit
+   yuvalar/soketler kullanılması durumunda, ahşap yapı elemanının beton yüzeyi ile teması kesilmiş olmalı, beton içerisine gömülü
+   çelik ankrajlar kullanılarak ahşap malzemeyi tutan yuva/soket sabitlenmelidir. Bu durumda ahşap elemanın temele yakın ucu,
+   temel yüzünden 150 mm uzakta kalacak biçimde sabitlenmeli, yüzeyden süprüntü malzemenin akışı söz konusu olabilecek
+   durumda bu mesafe artırılmalıdır. Yuvalı/soketli bağlantılarda yuvanın/soketin alt kısmında, ahşap malzeme içerisinden
+   çıkabilecek nemin veya soket/yuva içerisine girebilecek suyun kolayca akıp uzaklaşmasını sağlayabilecek delikler bulunmalıdır.
+   Betonarme bodrum katı veya subasman imalatı vb. gibi doğal zeminden yukarı kotta ilk ahşap taşıyıcı elemanın bulunması
+   durumlarında, doğrudan temas ile betonarme elemana birleşen ahşap taşıyıcı eleman imalatlarında, kapiler su emmeyi
+   sınırlayacak biçimde beton yüzeyi ile ahşap malzeme arasında bariyer görevi görecek, suyun geçişini engelleyici yalıtım
+   malzemeleri kullanılmalıdır.
+       BÖLÜM 5
+
+KULLANILABİLİRLİK SINIR
+ DURUMU İÇİN TASARIM
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+5.1. Kirişlerin Sehimi için Sınır Değerler
+
+    Bir yapı elemanının sehimi iki aşamada gerçekleşir;
+
+    i.   Yükleme uygulandığı anda ani sehim, (𝑾𝒂𝒏𝒊 ) eylemlerin karakteristik yük birleşimi için hesaplanmalıdır. Hesaplamalarda uygun
+         elastisite modülü ve kayma modülünün ortalama değerleri alınacaktır.
+
+    ii. Zamana bağlı şekil değiştirmeler sonucu oluşan ani sehim gerçekleştikten sonra; sünme (𝑾𝒔ü𝒏𝒎𝒆) eylemlerin yarı kalıcı yük
+         birleşimi için hesaplanmalıdır.
+
+
+
+
+     𝑾𝒏𝒊𝒉𝒂𝒊 = 𝑾𝒂𝒏𝒊 + 𝑾𝒔ü𝒏𝒎𝒆
+
+           Denk. (5.1)
+
+
+
+
+                                           Şekil 5.1 Nihai sehimin şematik olarak gösterimi
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+5.1. Kirişlerin Sehimi için Sınır Değerler
+
+
+
+                                                                             Ters sehim uygulanması durumunda, net sehim;
+
+                                                                             𝑾𝒏𝒆𝒕,𝒏𝒊𝒉𝒂𝒊 = 𝑾𝒂𝒏𝒊 + 𝑾𝒔ü𝒏𝒎𝒆 - 𝑾𝒕 = 𝑾𝒏𝒊𝒉𝒂𝒊 - 𝑾𝒕
+
+
+                                                                                             Denk. (5.2)
+                      Şekil 5.2 Sünmenin bileşenleri
+
+
+   𝑾𝒕          yüklenmemiş durumdaki ters sehim (uygulanması durumunda),
+
+  𝑾𝒂𝒏𝒊         ilgili yük birleşiminin kalıcı yükleri altındaki ani sehimi
+
+  𝑾𝒔ü𝒏𝒎𝒆       uzun süreli kalıcı yükler (sünme) altında sehim
+
+  𝑾𝒏𝒊𝒉𝒂𝒊       nihai sehim
+
+  𝑾𝒏𝒆𝒕,𝒏𝒊𝒉𝒂𝒊   net nihai sehim
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.1. Kirişlerin Sehimi için Sınır Değerler
+
+   1) KSD gereksinimlerine ve performansına uygun olması gereken, üç farklı yük birleşimi (Denk. Ek-1A.1, Ek1A.2, Ek-1A.3)
+      kullanılmalıdır. Esaslar kapsamında KSD için yük birleşimlerinin kullanımı açısından geri dönüşümlü ve geri dönüşümsüz durumlar
+      arasında ayrım yapılır. Gerekli durum için yük birleşimleri Bölüm 1.7’den alınacaktır.
+
+   2) Aynı sünme özelliklerine sahip eleman, bileşen ve bağlantılardan oluşan yapılar için yük ile şekildeğiştirme arasında doğrusal bir ilişki
+      olduğu varsayılarak, şekildeğiştirme (𝑾𝒏𝒊𝒉𝒂𝒊 ) aşağıdaki gibi kullanılır;
+                                                                               n değişken yük için nihai koşul:
+   Bir eleman veya bağlantı üzerinde kalıcı yükle (G) için:
+                                                                               𝑾𝒏𝒊𝒉𝒂𝒊 = 𝑾𝒏𝒊𝒉𝒂𝒊,𝑮 + 𝑾𝒏𝒊𝒉𝒂𝒊,𝑸𝟏 + σ𝒏𝒊=𝟐 𝑾𝒏𝒊𝒉𝒂𝒊,𝑸,𝒊           (5.6)
+   𝑾𝒏𝒊𝒉𝒂𝒊,𝑮 = 𝑾𝒂𝒏𝒊,𝑮 + 𝑾𝒔ü𝒏𝒎𝒆,𝑮 = 𝑾𝒂𝒏𝒊,𝑮 ( 1+𝒌𝒅𝒆𝒇 )           (5.3)
+
+   Eleman veya bağlantı üzerindeki başlıca hareketli yük (𝑸𝟏 ) için:           𝑾𝒂𝒏𝒊,𝑮 , 𝑾𝒂𝒏𝒊,𝑸𝟏 , 𝑾𝒂𝒏𝒊,𝑸,𝒊 sırasıyla G, 𝑸𝟏 , 𝑸𝒊 etkileri için yükün
+                                                                               uygulandığı anda elastik olarak oluşan (ani) sehimdir.
+   𝑾𝒏𝒊𝒉𝒂𝒊,𝑸𝟏 = 𝑾𝒂𝒏𝒊,𝑸𝟏 + 𝑾𝒔ü𝒏𝒎𝒆,𝑸𝟏 = 𝑾𝒂𝒏𝒊,𝑸𝟏 ( 1+ 𝝍𝟐,𝟏 𝒌𝒅𝒆𝒇 )          (5.4)
+                                                                               𝝍𝟐,𝟏 , 𝝍𝟐,𝒊 değişken etkilerin yarı-kalıcı değeri için katsayılar
+   i elemanı veya i bağlantısı üzerine etki eden hareketli yük (𝑸𝒊 ) için:
+                                                                               𝝍𝟎,𝒊 değişken etkilerin birleşim değeri için katsayılar
+   𝑾𝒏𝒊𝒉𝒂𝒊,𝑸,𝒊 = 𝑾𝒂𝒏𝒊,𝑸,𝒊 + 𝑾𝒔ü𝒏𝒎𝒆,𝑸,𝒊 = 𝑾𝒂𝒏𝒊,𝑸,𝒊 ( 𝝍𝟎,𝒊 + 𝝍𝟐,𝒊 𝒌𝒅𝒆𝒇 ) (5.5)
+                                                                               𝒌𝒅𝒆𝒇 nem ve yük süresi ve zamanla şekildeğiştirmelerdeki artışı
+                                                                               dikkate alan sünme katsayısı
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.1. Kirişlerin Sehimi için Sınır Değerler
+
+                  Kalıcı yükleme altında, elastik gerilme değerlerinin belirlenen sınır değerlerin üzerine çıkması durumunda, sabit yükler altında
+   yerdeğiştirmelerin arttığı ve üçüncül aşamada göçme seviyesine ulaştığı bilinmektedir (Şekil 5.3). Malzeme özellikleri, nem miktarı ve
+   değişimi gibi faktörlere göre sünme etkisinin farklılık göstereceği, ama deneysel araştırmanın gerekli görülmediği durumlarda; Tablo 5.1’deki
+   yerdeğiştirme sınırları, çevresel nem etkilerini de içeren 𝒌𝒅𝒆𝒇 değişkenini de içermesi sebebiyle sünme kaynaklı göçmenin engellenmesi
+   amacıyla da dolaylı yaklaşık sonuçlar verir.
+
+
+
+                               𝑾𝒂𝒏𝒊             𝑾𝒏𝒆𝒕,𝒏𝒊𝒉𝒂𝒊              𝑾𝒏𝒊𝒉𝒂𝒊
+
+   Basit mesnetli      l/400                 l/300              l/200
+   kiriş
+   Konsol kiriş        l/200                 l/150              l/120
+
+   Sürekli kiriş       l/700 - l/450         l/500 - l/350      l/425 - l/225
+
+
+
+
+           Tablo 5.1 Kiriş sehimi için izin verilen sınır değerler                            Şekil 5.3 Sünmenin aşamaları ve sınırları
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.2. Kat Ötelemesi için Sınır Değerler
+
+                  Katlar arası yatay öteleme sınırları, rüzgar yüklemesi kontrolü için etkilerin yük katsayısı 1.0 ile çarpılarak alınan Bölüm 1.7
+   kullanılarak hesaplanan kat ve toplam bina ötelemeleri H/300 değerini geçmemelidir.
+
+5.3. Birleşim Yeri Kayması
+
+                 Bağlantılar için servis yükü altında kesme düzlemi ve bağlantı elemanı başına kayma rijitliği 𝑲𝒔𝒆𝒓 değeri 4.8.1 Yapma
+   Enkesitli Kolonlar bölümündeki Tablo 4.2 a’da bulunan formüller kullanılarak hesaplanmalıdır.
+
+                  Bağlantılarda ani şekildeğiştirme 𝑾𝒂𝒏𝒊 = 𝑭𝒅.𝒌𝒔𝒅 / 𝑲𝒔𝒆𝒓 + 𝒅𝒃𝒐ş𝒍𝒖𝒌 formülü ile hesaplanır. Genellikle çivi ve vida gibi tam
+   oturan bağlantılarda 𝒅𝒃𝒐ş𝒍𝒖𝒌 sıfır olarak alınabilir.
+
+                  Birleşimde ilerleyen zamanda oluşacak kayma miktarını hesaplamak için 𝑾𝒏𝒊𝒉𝒂𝒊 = 𝑭𝒅.𝒌𝒔𝒅 / 𝑲𝒔𝒆𝒓,𝒏𝒊𝒉𝒂𝒊 + 𝒅𝒃𝒐ş𝒍𝒖𝒌 kullanılır.
+
+5.4. Titreşim
+
+                   Bir eleman, bileşen veya yapı üzerinde kabul edilebilir yüklerin yapının işlevini bozabilecek veya kullanıcılarda kabul
+   edilemez rahatsızlıklara neden olabilecek titreşimlere neden olmaması sağlanmalıdır. Titreşim seviyesi, eleman bileşen veya yapıdan
+   beklenen rijitlik ve modal sönüm oranı dikkate alınarak ölçümlerle veya hesaplanarak belirlenmelidir. Döşemeler için diğer değerlerin daha
+   uygun olduğu kanıtlanmadıkça, sönüm oranı %1 olarak kabul edilmelidir.
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.4. Titreşim
+
+
+5.4.1. Makinelerden Kaynaklanan Titreşimler
+
+   𝒅𝒅 = 𝒅𝒔 / (2ζ)                                      Denk. (5.7.a)
+
+   𝒗𝒅 = 𝒅𝒅 ω < 0.48 mm/s , 𝒇𝒎𝒂𝒌𝒊𝒏𝒂 ≥ 10Hz              Denk. (5.7.b)
+
+   𝒂𝒅 =𝒗𝒅 ω < 30 mm/sfdsfsd , 𝒇𝒎𝒂𝒌𝒊𝒏𝒂 ≥ 10Hz           Denk. (5.7.c)
+
+
+5.4.2. Döşemelerde Titreşim
+
+   𝒘
+     ≤ a (mm/kN)       Denk. (5.8)
+   𝑭
+
+   w yük dağılımını hesaba katarak, döşemenin herhangi bir noktasında uygulanan F düşey statik toplam kuvvetinin (kN) neden olduğu
+   minimum anlık düşey sehim, (mm)
+
+   a w/F için esneklik sınır değeri (birim yük altında ahşap döşemenin sehiminin tasarım sınırıdır), (mm/kN)
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.4. Titreşim
+
+
+5.4.2. Döşemelerde Titreşim
+
+
+            𝒇
+     v ≤ b( 𝟏 ζ -1) (mNs²)     Denk. (5.9)
+
+    v Döşemenin maksimum tepki veren noktasında
+    uygulanan 1 Ns’lik bir birim darbenin neden olduğu
+    düşey döşeme titreşim hızının maksimum başlangıç
+    değerine karşılık gelen birim darbe hızı tepkisi ( ilk 40
+    Hz içinde kalan döşeme frekanslarına ait modlar
+    dikkate alınması yeterlidir)
+    b binalarda insanlar tarafından tolere edilebilir v
+    seviyesini tanımlamada kullanılan ampirik bir
+    parametredir.
+                                                                Şekil 5.4 a ve b arasındaki ilişkiler ve tavsiye edilen aralık yönü (1)
+    ζ döşeme modal sönüm oranı
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.4. Titreşim
+
+                                                                     Denk. (5.11)
+5.4.2. Döşemelerde Titreşim
+
+
+         π      (EI)L
+    𝒇𝟏 = 𝟐𝑳²                 Denk. (5.10)                                           Denk. (5.12)
+                   𝒎
+
+
+  m         birim alan başına gelen ortalama kütle değeri, (kg/m²)
+  L        döşeme boyu ( döşeme kirişlerine paralel yön), (m)
+  (EI)L kiriş doğrultusuna dik olan eksen etrafında (döşemenin
+  kuvvetli doğrultusunda) döşemenin birim genişlik için eğilme
+  rijitliği (Nm²/m)
+BÖLÜM 5 - KULLANILABİLİRLİK SINIR DURUMU İÇİN TASARIM
+
+
+5.5. Nem Oranları Değişiklikleri ve Yüksek Sıcaklıktan Kaynaklanan Şekil Değiştirmeler
+
+
+                    Taşıyıcı elemanlarda sünme eğer uzun süre yüksek nem ve uzun süre düşük nem arasında değişiklikler
+     şeklinde seyrediyorsa (örneğin mevsimsel olarak büyük nem farklılıkları), şekildeğiştirmelerdeki kalıcı artış göz önünde
+     bulundurulmalıdır.
+
+
+
+
+                                            Şekil 5.5 Örnek nem değişimi davranışı
+TEŞEKKÜRLER
+
