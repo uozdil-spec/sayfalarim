@@ -23,7 +23,7 @@ async def main():
         await ev(pg,f"binaBuild(Object.assign({base},{{sys:'E21',ymal:'ygaz',yt:''}}));closeModal(false);true")
         r=await ev(pg,"""(()=>{const E=doc.entities,K=bldDoc().k.find(k=>k.kot===0);katSet(K.id);
           /* 1) bir lentoyu sil  2) bir pencereyi köşeye kaydır  3) 3,5 m boşluk  4) kapı yanındaki düşey hatılı sil */
-          const lns=E.filter(e=>e.ar&&e.ar.k==='lento'&&e.kat===K.id);const L0=lns[0],w0=byId(L0.ar.wid);doc.entities=doc.entities.filter(e=>e!==L0);wallRebuild(w0);
+          S.lenAuto=false;const lns=E.filter(e=>e.ar&&e.ar.k==='lento'&&e.kat===K.id);const L0=lns[0],w0=byId(L0.ar.wid);doc.entities=doc.entities.filter(e=>e!==L0);wallRebuild(w0);
           const w1=E.find(e=>e.ar&&e.ar.k==='duvar'&&e.kat===K.id&&e!==w0&&(e.ar.ac||[]).some(o=>o.k==='pencere'));const o1=w1.ar.ac.find(o=>o.k==='pencere');o1.s=stCm(o1.w)/2+stCm(50);wallRebuild(w1);
           const w2=E.find(e=>e.ar&&e.ar.k==='duvar'&&e.kat===K.id&&e!==w0&&e!==w1&&(e.ar.ac||[]).some(o=>o.k==='pencere'));const o2=w2.ar.ac.find(o=>o.k==='pencere');o2.w=350;wallRebuild(w2);
           const dh=E.filter(e=>e.st&&e.st.tip==='hatil'&&e.st.k==='kolon'&&e.kat===K.id&&/DH\\d9/.test(e.ad||''));doc.entities=doc.entities.filter(e=>!dh.includes(e));
