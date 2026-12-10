@@ -1,9 +1,5 @@
 /* Kafes Dövüşü · çevrimdışı açılış: önce ağ, yavaş ya da yoksa son kopya. */
-<<<<<<< HEAD
 const C = 'kafes-20261211-0013';
-=======
-const C = 'kafes-20261211-0012';
->>>>>>> e259766 (Gizli Kelime: ipucu anlamları yarım kalmasın (kesik sözlük tanımları tamamlandı))
 self.addEventListener('install', function () { self.skipWaiting(); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return k !== C && k.indexOf('kafes-') === 0; }).map(function (k) { return caches.delete(k); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
