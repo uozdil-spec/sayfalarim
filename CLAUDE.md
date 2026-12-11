@@ -45,7 +45,7 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 ### BEKLEYEN İŞLER (sırayla; yeni oturum BURADAN başlar, 28.11.2026)
 
 #### >>> YENİ OTURUM — BURADAN BAŞLA (son güncelleme 28.11.2026 21:10, commit eab31eb sonrası)
-Durum: İnşaat çalışma alanı 8 adımlık plan + sonuç diyagramları + fiziksel model (çakışmasız) + Yeni bina sihirbazı bitti. Claude artifact son sürüm 1797021301-5453 (yayınlamadan önce get_artifact ile güncel base_version al).
+Durum: İnşaat çalışma alanı 8 adımlık plan + sonuç diyagramları + fiziksel model (çakışmasız) + Yeni bina sihirbazı bitti. Claude artifact son sürüm 1797021642-1a42 (yayınlamadan önce get_artifact ile güncel base_version al).
 Kullanıcıdan BEKLENEN geri bildirim: Yeni bina ekranını deneyecek. Önce onun söylediklerini düzelt.
 Kullanıcının kalıcı kuralları (inşaat): elemanlar üst üste binmez (öncelik kolon > perde > kiriş > döşeme; perde boyunca kiriş perdenin üstünde); DIŞ AKSLARDA kolon, kiriş, döşeme, duvar aksı geçmez (çıkma/konsol ayrı durum); TEKİL TEMEL varsayılan kolon ortalı, aksın dışına taşabilir (kullanıcı 28.11 21:11 'yönetmeliğe göre'); seçenek S.str.temel.kh 'aks' = kenar/köşe temeli hizalı (sihirbaz + temel aracı paneli); TBDY 16.8.5 denetimi: bağ kirişi iki doğrultu (ZA hariç, ≥150 mm döşeme yerine geçer 16.8.5.5), en az 300×300 (16.8.5.4) — binaInfo + regCheck (st.tip 'bag'), YON.tbdy.bagMin/bagDos; t124; renkler rakipler gibi (kolon kırmızı, kiriş yeşil, perde mor, döşeme açık mavi, temel kahve, bağ kirişi koyu kahve, zemin döşemesi bej, duvar tuğla) ve ayarlardan değişir; 2B çizerken ⧉ 3B penceresi; her yönetmelik değeri ayrı tabloda, web'den doğrulanmış, en yeni sürüm.
 SIRADAKİ İŞ ADAYLARI (kullanıcıya sor, önerilen sıra):
