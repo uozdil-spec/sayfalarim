@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2153">
+<meta name="surum" content="20261211-2252">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2153" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2153" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2153">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2153">
+<link rel="icon" href="ikon.svg?v=20261211-2252" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2252" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2252">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2252">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2153"></script>
+<script async src="../sayac.js?v=20261211-2252"></script>
 </head>
 <body>
 <div id="app">
@@ -8088,16 +8088,16 @@ YON_AH.kn={kereste:5,lamine:6.5,lvl:4.5};
 function ahKv(h,hef,x,i,kn){const a=hef/h;if(!(h>0&&a>0&&a<1))return NaN;const den=Math.sqrt(h)*(Math.sqrt(a*(1-a))+.8*(x/h)*Math.sqrt(1/a-a*a));return Math.min(1,kn*(1+1.1*Math.pow(i||0,1.5)/Math.sqrt(h))/den);}
 /* çentik bilgi kartı: kaynaklar yan yana, hiçbiri sessizce uygulanmaz; onay e.ah.cn.src'de tutulur */
 function ahNotchRows(h,dn,mal,tens){/* h,dn cm; dn = çentik derinliği; hef=h-dn */const hef=h-dn,r=[];
- r.push({k:'TR Esaslar 2024',v:null,n:TRE('Uç çentiği kesme azaltması kuralı bulunamadı; uygulanmaz','No end-notch shear rule found; not applied')});
- if(!tens)r.push({k:'EN 1995-1-1 6.5.1(2)',v:1,n:TRE('Çentik basınç yüzünde: gerilme yığılması ihmal edilir (kv=1)','Notch on compression face: stress concentration neglected (kv=1)')});
- else{const kv=ahKv(h*10,hef*10,0,0,YON_AH.kn[mal]||5);r.push({k:'EN 1995-1-1 6.5.2',v:kv,n:TRE('kv, i=0 ve x=0 (çentik mesnet yüzünde); formül Metsä Kerto el kitabı (Denk 37, EN 1995-1-1 alıntısı) ve Serrano/CompWood ile aynı; resmî EN PDF sayfası okunmadı','kv for i=0, x=0 (notch at support face); formula matches Metsä Kerto manual (Eq. 37, quoting EN 1995-1-1) and Serrano/CompWood; official EN PDF page not read')});
-  r.push({k:'NDS 3.4.3.2(a) (ABD)',v:Math.pow(hef/h,2),n:TRE('Vr\'=(2/3)F\'v·b·dn·(dn/d)² ; Denk 3.4-3; WoodWorks NDS 2018 sunumu ve bir mühendislik yazısıyla aynı; resmî NDS PDF sayfası okunmadı','Vr\'=(2/3)F\'v·b·dn·(dn/d)^2 ; Eq. 3.4-3; matches WoodWorks NDS 2018 slides and an engineering article; official NDS PDF page not read')});
-  r.push({k:'APA S560 (ABD, lamine)',v:hef/h,n:TRE('fv=3V/(2b·dn)·(d/dn) — eski biçim; NDS 2001 sonrası kare terimiyle değişti','fv=3V/(2b·dn)·(d/dn) — older form; changed with squared term after NDS 2001')});
+ r.push({k:'TR Esaslar 2024 (YERLİ)',v:null,n:TRE('Yönetmelikte yok: uç çentiği kesme azaltması kuralı bulunamadı. Kuralsız sonuç: azaltma çarpanı 1,000 (kalan kesit hef ile kesme gerilmesi hesaplanır, çentik etkisi eklenmez)','Not in the regulation: no end-notch shear reduction rule found. Unreduced result: factor 1.000 (shear stress on remaining section hef, no notch effect added)')});
+ if(!tens)r.push({y:1,k:'EN 1995-1-1 6.5.1(2)',v:1,n:TRE('Çentik basınç yüzünde: gerilme yığılması ihmal edilir (kv=1)','Notch on compression face: stress concentration neglected (kv=1)')});
+ else{const kv=ahKv(h*10,hef*10,0,0,YON_AH.kn[mal]||5);r.push({y:1,k:'EN 1995-1-1 6.5.2',v:kv,n:TRE('kv, i=0 ve x=0 (çentik mesnet yüzünde); formül Metsä Kerto el kitabı (Denk 37, EN 1995-1-1 alıntısı) ve Serrano/CompWood ile aynı; resmî EN PDF sayfası okunmadı','kv for i=0, x=0 (notch at support face); formula matches Metsä Kerto manual (Eq. 37, quoting EN 1995-1-1) and Serrano/CompWood; official EN PDF page not read')});
+  r.push({y:1,k:'NDS 3.4.3.2(a) (ABD)',v:Math.pow(hef/h,2),n:TRE('Vr\'=(2/3)F\'v·b·dn·(dn/d)² ; Denk 3.4-3; WoodWorks NDS 2018 sunumu ve bir mühendislik yazısıyla aynı; resmî NDS PDF sayfası okunmadı','Vr\'=(2/3)F\'v·b·dn·(dn/d)^2 ; Eq. 3.4-3; matches WoodWorks NDS 2018 slides and an engineering article; official NDS PDF page not read')});
+  r.push({y:1,k:'APA S560 (ABD, lamine)',v:hef/h,n:TRE('fv=3V/(2b·dn)·(d/dn) — eski biçim; NDS 2001 sonrası kare terimiyle değişti','fv=3V/(2b·dn)·(d/dn) — older form; changed with squared term after NDS 2001')});
   if(mal==='lamine'){const lim=Math.min(.1*h,7.62);r.push({k:'APA/NDS lamine sınırı',v:dn<=lim?1:0,n:TRE('Çekme yüzü uç çentiği ≤ min(0,1d; 3 in = 7,62 cm) = '+lim.toFixed(1)+' cm — '+(dn<=lim?'sağlanıyor':'AŞILIYOR'),'Tension-face end notch ≤ min(0.1d; 3 in = 7.62 cm) = '+lim.toFixed(1)+' cm — '+(dn<=lim?'OK':'EXCEEDED'))});}}
  return r;}
 function ahNotchCard(e){const a=e.ah;if(!a||a.k==='ust'&&0)return null;a.cn=a.cn||{dn:0,tens:true,src:''};const c=a.cn,w=el('div');w.style.cssText='font-size:12px';
  const dI=el('input',{type:'number',step:'any',min:0,value:c.dn});dI.style.width='4em';const fS=el('select');fS.innerHTML='<option value="1">'+TRE('alt (çekme) yüz','bottom (tension)')+'</option><option value="0">'+TRE('üst (basınç) yüz','top (compression)')+'</option>';fS.value=c.tens?'1':'0';
- const draw=()=>{const old=w.querySelector('.ncT');if(old)old.remove();const t=el('div');t.className='ncT';if(c.dn>0&&c.dn<a.h){const rows=ahNotchRows(a.h,c.dn,a.mal,c.tens);t.innerHTML='<table style="width:100%;border-collapse:collapse">'+rows.map(r=>'<tr><td style="border-top:1px solid #8884;padding:2px"><b>'+r.k+'</b></td><td style="border-top:1px solid #8884;padding:2px;text-align:right">'+(r.v==null?'—':(+r.v).toFixed(3))+'</td></tr><tr><td colspan=2 style="opacity:.8;padding:0 2px 3px">'+r.n+'</td></tr>').join('')+'</table>'+'<div style="margin:4px 0">'+TRE('Onay: hangi kaynak uygulansın?','Approval: which source to apply?')+'</div>';
+ const draw=()=>{const old=w.querySelector('.ncT');if(old)old.remove();const t=el('div');t.className='ncT';if(c.dn>0&&c.dn<a.h){const rows=ahNotchRows(a.h,c.dn,a.mal,c.tens);t.innerHTML='<table style="width:100%;border-collapse:collapse">'+rows.map(r=>'<tr><td style="border-top:1px solid #8884;padding:2px"><b>'+r.k+'</b>'+(r.y?' <span style="color:#c60;font-weight:700">'+TRE('YABANCI STANDART','FOREIGN STANDARD')+'</span>':'')+'</td><td style="border-top:1px solid #8884;padding:2px;text-align:right">'+(r.v==null?'—':(+r.v).toFixed(3))+'</td></tr><tr><td colspan=2 style="opacity:.8;padding:0 2px 3px">'+(r.y?TRE('Neden yabancı: Esaslar 2024 çentikli uçta kesme azaltması vermiyor; güvenlik için yabancı kural bilgi olarak gösterilir. Yerli sonuç yukarıdaki YERLİ satırında. ','Why foreign: Esaslar 2024 gives no end-notch shear reduction; the foreign rule is shown for safety information. Domestic result is in the DOMESTIC row above. '):'')+r.n+'</td></tr>').join('')+'</table>'+'<div style="margin:4px 0">'+TRE('Onay: hangi kaynak uygulansın?','Approval: which source to apply?')+'</div>';
   const sel=el('select');sel.innerHTML='<option value="">'+TRE('Hiçbiri (denetlenmedi uyarısı)','None (not-checked warning)')+'</option>'+rows.filter(r=>r.v!=null).map(r=>'<option value="'+r.k+'">'+r.k+'</option>').join('')+'<option value="min">'+TRE('En elverişsiz (en küçük) olan','Most unfavourable (smallest)')+'</option>';sel.value=c.src||'';sel.onchange=()=>{c.src=sel.value;uiProps();};t.append(sel);const note=el('div');note.style.cssText='opacity:.8;margin-top:3px';note.textContent=TRE('Seçilen kural Kesit denetimi kartındaki çentikli uç kesmesine uygulanır; seçilmezse çentikli uç denetlenmez.','The chosen rule is applied to the notched-end shear row in the Section check card; if none is chosen the notched end is not checked.');t.append(note);}w.append(t);};
  dI.onchange=()=>{c.dn=+dI.value||0;draw();uiProps();};fS.onchange=()=>{c.tens=fS.value==='1';draw();uiProps();};
  const l=el('div');l.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap';l.append(document.createTextNode(TRE('Çentik derinliği (cm)','Notch depth (cm)')),dI,fS);w.append(l);draw();return w;}
