@@ -18,7 +18,7 @@ async def main():
         r=await ev(pg,"(()=>{const a=doc.entities.filter(e=>e.ah);const g=k=>a.filter(e=>e.ah.k===k);const v=k=>g(k).reduce((s,e)=>s+okVol(e),0)*um()**3;return {n:a.length,ust:g('ust').length,dik:g('dik').length,cap:g('cap').length,vu:v('ust'),vd:v('dik'),vc:v('cap'),zmax:Math.max(...g('ust').map(e=>occBB(e).z[1]))*um()}})()")
         rise=3*math.tan(math.radians(30)); lu=3/math.cos(math.radians(30)); ld=rise; lc=math.hypot(1.5,rise/2)
         chk('3 makas: 6 üst başlık, 3 dikme, 6 çapraz',r['ust']==6 and r['dik']==3 and r['cap']==6,r)
-        chk('üst başlık hacmi = 6·.08·.16·boy',abs(r['vu']-6*.08*.16*lu)<1e-4,(round(r['vu'],5),round(6*.08*.16*lu,5)))
+        chk('üst başlık hacmi = tam boy − uç kesimleri (≤%2)',0.98*6*.08*.16*lu<r['vu']<6*.08*.16*lu,(round(r['vu'],5),round(6*.08*.16*lu,5)))
         chk('dikme hacmi',abs(r['vd']-3*.05*.10*ld)<1e-4,(round(r['vd'],5),round(3*.05*.10*ld,5)))
         chk('çapraz hacmi',abs(r['vc']-6*.05*.10*lc)<1e-4,(round(r['vc'],5),round(6*.05*.10*lc,5)))
         chk('mahya üstü yaklaşık 2.5+rise (+ kesit payı)',abs(r['zmax']-(2.5+rise))<0.12,round(r['zmax'],3))

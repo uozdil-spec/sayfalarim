@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-1923">
+<meta name="surum" content="20261211-1930">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-1923" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-1923" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-1923">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-1923">
+<link rel="icon" href="ikon.svg?v=20261211-1930" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-1930" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-1930">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-1930">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-1923"></script>
+<script async src="../sayac.js?v=20261211-1930"></script>
 </head>
 <body>
 <div id="app">
@@ -8053,7 +8053,11 @@ function ahPlan(c){const M=[],L=+c.L,W=+c.W,H=+c.H;if(!(L>0&&W>0&&H>0))return M;
     const cn=Math.max(1,Math.floor(L*100/Math.max(10,+c.cit||50)));for(let i=0;i<=cn;i++){const x=L*i/cn;M.push({k:'tali',b:kt[0],h:kt[1],A:[x,-.15,zt+kt[1]/100],B:[x,W+.15,zt+kt[1]/100],dir:'y'});}}
   return M;}
 function ahEnt(m,c){const u=1/um(),[ad,tr,en,col]=AHN[m.k],ly=cubLayer(TRE(tr,en),col),b=m.b/100*u,h=m.h/100*u;let e;
-  if(m.k==='ust'||m.k==='dik'||m.k==='cap'){const A=m.A.map(v=>v*u),B=m.B.map(v=>v*u),X=Math.abs(B[0]-A[0])>=Math.abs(B[1]-A[1])&&Math.abs(B[0]-A[0])>1e-9,sx=X?h:b,sy=X?b:h,K=OK;e=occEnt(occSolid(tfAlong(K,L=>K.translate(K.makeBox(sx,sy,L),-sx/2,-sy/2,0),A,B)),ly,null);if(!e)return null;e.l=ly;}
+  if(m.k==='ust'||m.k==='dik'||m.k==='cap'){const A=m.A.map(v=>v*u),B=m.B.map(v=>v*u),X=Math.abs(B[0]-A[0])>=Math.abs(B[1]-A[1])&&Math.abs(B[0]-A[0])>1e-9,sx=X?h:b,sy=X?b:h,K=OK;let sol=occSolid(tfAlong(K,L=>K.translate(K.makeBox(sx,sy,L),-sx/2,-sy/2,0),A,B));
+    if(m.k==='ust'&&c.tur==='makas'){const G=3*(c.W||10)*u,bx=(x0,y0,z0,dx,dy,dz)=>K.translate(K.makeBox(dx,dy,dz),x0,y0,z0),xm=Math.min(A[0],B[0])-G/2,yr=B[1],low=A[1]<B[1];
+      /* topuk: kirişin üstünde yatay kesim; mahya: dikey (şakül) kesim — marangoz gösterimi */
+      try{sol=K.cut(sol,bx(xm,-G,A[2]-G,G*2,G*3,G));sol=K.cut(sol,low?bx(xm,yr,-G,G*2,G,G*3):bx(xm,yr-G,-G,G*2,G,G*3));}catch(er){}}
+    e=occEnt(sol,ly,null);if(!e)return null;e.l=ly;}
   else if(m.k==='kolon')e={t:'box',p:[m.A[0]*u,m.A[1]*u,m.A[2]*u],sx:b,sy:h,sz:(m.B[2]-m.A[2])*u,rot:0};
   else if(m.dir==='x'){const len=Math.abs(m.B[0]-m.A[0])*u;e={t:'box',p:[(m.A[0]+m.B[0])/2*u,m.A[1]*u,(m.A[2]-m.h/100)*u],sx:len,sy:b,sz:h,rot:0};}
   else{const len=Math.abs(m.B[1]-m.A[1])*u;e={t:'box',p:[m.A[0]*u,(m.A[1]+m.B[1])/2*u,(m.A[2]-m.h/100)*u],sx:b,sy:len,sz:h,rot:0};}
