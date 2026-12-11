@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2015">
+<meta name="surum" content="20261211-2019">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2015" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2015" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2015">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2015">
+<link rel="icon" href="ikon.svg?v=20261211-2019" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2019" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2019">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2019">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2015"></script>
+<script async src="../sayac.js?v=20261211-2019"></script>
 </head>
 <body>
 <div id="app">
@@ -7106,7 +7106,7 @@ function rcAllFlat(R,kat,o){const y=yukDoc(),T=YON.ts500,mU=um(),out=[],all=doc.
       let pr=null,sk=null;const all=[];for(const s of secs){const p0=temPunch(Nt,pd,s.cx,s.cy,s.d,s.a,m,0,0),ex=p0.Vpd>0?Mx/p0.Vpd:0,ey=p0.Vpd>0?My/p0.Vpd:0,q2=temPunch(Nt,pd,s.cx,s.cy,s.d,s.a,m,ex,ey);q2.k=s.k;q2.d=s.d;all.push(q2);if(!pr||q2.Vpd/Math.max(q2.Vpr,1e-9)>pr.Vpd/Math.max(pr.Vpr,1e-9)){pr=q2;sk=s;}}
       const typ=a.filter(v=>v===big).length===4?'ic':a.filter(v=>v===big).length===3?'kenar':'kose';
       const zr={ad:c.e.ad||'',e:c.e,kind:'zim',typ,A,Nu:Nt,Vpd:pr.Vpd,Vpr:pr.Vpr,up:pr.up,g:pr.g,d:pr.d,h:h/10,w:[],ok:all.every(x=>x.ok),sec:pr.k,secs:all};
-      if(typ!=='ic')zr.w.push(TRE('Kenar/köşe kolon: TS 500 Denk 8.24 yalnız plak kenarında/köşesinde olmayan kolon içindir; burada γ için Denk 8.22 (η, Wm) uygulanmadı ve Şekil 8.5 iki seçeneğin küçüğü denetlenmedi — sonuç doğrulanmadı','Edge/corner column: TS 500 Eq. 8.24 is valid only for interior columns; Eq. 8.22 (η, Wm) and the smaller of the two Fig. 8.5 options were not applied — result not verified'));
+      if(typ!=='ic')zr.w.push(TRE('Kenar/köşe kolon: γ Denk 8.22–8.23 ile (Wm çevre üzerinde sayısal), kontrol çevresi Şekil 8.5 iki seçeneğin küçüğü; iki doğrultu gerilmeleri toplandı, e çevre ağırlık merkezine göre güvenli tarafta artırıldı (standart Wm ve eksen işaretini yazmıyor) — hesap yazılı kurallara göre, sonuç bağımsız doğrulanmalı','Edge/corner column: TS 500 Eq. 8.24 is valid only for interior columns; Eq. 8.22 (η, Wm) and the smaller of the two Fig. 8.5 options were not applied — result not verified'));
       if(cap.tb){const T2=YON.ts500,A0=capAuto(c.e);if(A0){if(to<T2.tbT*A0.h*10-1e-6)zr.w.push(TRE('Tabla kalınlığı < h/2 (TS 500 11.4.4)','Drop thickness < h/2 (TS 500 11.4.4)'));const need=Math.max(A0.lx*T2.tbL,T2.tbL4*to/10),need2=Math.max(A0.ly*T2.tbL,T2.tbL4*to/10);if((+cap.tb.st.ax||0)<need-1e-6||(+cap.tb.st.ay||0)<need2-1e-6)zr.w.push(TRE('Tabla boyu < max(l/6, 4·to) (TS 500 11.4.4)','Drop length < max(l/6, 4·to) (TS 500 11.4.4)'));}}
       if(cap.bs){const A0=capAuto(c.e);if(A0&&(+cap.bs.st.c||0)>Math.min(A0.lx,A0.ly)*YON.ts500.tbC+1e-6)zr.w.push(TRE('Başlık çıkıntısı > l/10 (TS 500 Şekil 11.3)','Capital projection > l/10 (TS 500 Fig. 11.3)'));}if(!pr.ok)zr.w.push(TRE('Zımbalama yetersiz: Vpd '+fmt(+pr.Vpd.toFixed(0))+' > Vpr '+fmt(+pr.Vpr.toFixed(0))+' kN — kalınlığı artırın, tabla/başlık ekleyin','Punching fails: Vpd > Vpr — thicken slab, add drop panel'));if(typ!=='ic')zr.w.push(TRE('Kenar/köşe kolon: Denk 8.24 yaklaşık kullanıldı','Edge/corner column: Eq. 8.24 used approximately'));out.push(zr);}}
   return out.filter(r=>kat==null||r.e.kat===kat);}
@@ -7265,7 +7265,20 @@ function rcAllStrip(R,kat,o){const T=YON.ts500,mU=um(),Z=fndSoil(o),sem=Z.sem,fe
     if(H/1000<(Lw/Math.max(mine.length,1))/T.temLsp-1e-9)w.push(TRE('Kalınlık, kolonlar arası açıklığın 1/10’undan az (TS 500 10.4.2)','Thickness below 1/10 of column spacing (TS 500 10.4.2)'));
     out.push(res);}
   out.sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr',{numeric:true}));return out;}
-function temPunch(Nu,q,cx,cy,d,a,m,ex,ey){const dd=d/1000,hp=dd/2,bx=cx+Math.min(hp,a[0])+Math.min(hp,a[1]),by=cy+Math.min(hp,a[2])+Math.min(hp,a[3]),up=(a[0]>=hp?by:0)+(a[1]>=hp?by:0)+(a[2]>=hp?bx:0)+(a[3]>=hp?bx:0),Vpd=Math.max(0,Nu-q*bx*by),g=1/(1+1.5*(ex+ey)/Math.sqrt(Math.max(bx*by,1e-4))),Vpr=up>0?g*m.fctd*1000*up*dd:0;return {Vpd,Vpr,up,g,ok:up>0&&Vpd<=Vpr+1e-9};}
+/* TS 500 8.3.1: kontrol çevresi d/2; kenar/köşede Şekil 8.5 iki seçenekten küçük up (tam çevre | serbest kenara dik bacaklı U);
+   γ: iç kolonda Denk 8.24, kenar/köşede Denk 8.22–8.23 (η, Wm=∫|x−xg|dl çevre üzerinde; iki doğrultu gerilmeleri toplanır, e ağırlık merkezi kaymasıyla artırılır) */
+function temPunch(Nu,q,cx,cy,d,a,m,ex,ey){const dd=d/1000,hp=dd/2,big=Math.min(8,3*dd),free=[0,1,2,3].filter(i=>a[i]<big),ch=free.filter(i=>a[i]>=hp-1e-12);let best=null;
+  for(let k=0;k<(1<<ch.length);k++){const ext=[false,false,false,false];free.forEach(i=>{if(a[i]<hp-1e-12)ext[i]=true;});ch.forEach((i,n)=>{if(k>>n&1)ext[i]=true;});
+    const dist=i=>ext[i]?a[i]:hp,e0=dist(0),e1=dist(1),e2=dist(2),e3=dist(3),bx=cx+e0+e1,by=cy+e2+e3,up=(ext[0]?0:by)+(ext[1]?0:by)+(ext[2]?0:bx)+(ext[3]?0:bx);
+    if(up>0&&(!best||up<best.up-1e-12))best={ext,e0,e1,e2,e3,bx,by,up};}
+  if(!best)return {Vpd:Math.max(0,Nu),Vpr:0,up:0,g:1,ok:false};
+  const {ext,e0,e1,e2,e3,bx,by,up}=best,Vpd=Math.max(0,Nu-q*bx*by),interior=free.length===0;let g;
+  if(interior)g=1/(1+1.5*(ex+ey)/Math.sqrt(Math.max(bx*by,1e-4)));
+  else{const xl=-(cx/2+e0),xr=cx/2+e1,yb=-(cy/2+e2),yt=cy/2+e3,seg=[];if(!ext[0])seg.push(['v',xl,by,(yb+yt)/2]);if(!ext[1])seg.push(['v',xr,by,(yb+yt)/2]);if(!ext[2])seg.push(['h',yb,bx,(xl+xr)/2]);if(!ext[3])seg.push(['h',yt,bx,(xl+xr)/2]);
+    const cg=ax=>{let s1=0;for(const t of seg)s1+=t[2]*(t[0]===ax?t[1]:t[3]);return s1/up;},xg=cg('v'),yg=cg('h');
+    const wm=(ax,g0,lo,hi)=>{let w=0;for(const t of seg){if(t[0]===ax)w+=t[2]*Math.abs(t[1]-g0);else w+=((g0-lo)**2+(hi-g0)**2)/2;}return w;};
+    const Wx=wm('v',xg,xl,xr),Wy=wm('h',yg,yb,yt),eta=(b1,b2)=>1/(1+Math.sqrt(b2/b1)),fx=Wx>1e-12?eta(bx,by)*(ex+Math.abs(xg))*up*dd/Wx:0,fy=Wy>1e-12?eta(by,bx)*(ey+Math.abs(yg))*up*dd/Wy:0;g=1/(1+fx+fy);}
+  const Vpr=g*m.fctd*1000*up*dd;return {Vpd,Vpr,up,g,ok:Vpd<=Vpr+1e-9,bx,by,eda:!interior};}
 function rcAllRaft(R,kat,o){const T=YON.ts500,mU=um(),Z=fndSoil(o),sem=Z.sem,out=[],cols=temKolList(R);
   for(const e of doc.entities){if(!(e.st&&e.st.k==='temel'&&e.st.tip==='radye'))continue;if((!o||o.zm!=='rijit')&&Z.ks){out.push(rcRaftFE(R,e,o,cols));continue;}const w=[],res={ad:e.ad||'',e,w,kind:'radye',ok:false},P=(e.pts||[]).map(p=>[p[0]*mU,p[1]*mU]);if(P.length<3){w.push(TRE('Şekil okunamadı','Shape not readable'));out.push(res);continue;}
     const xs=P.map(p=>p[0]),ys=P.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),W=x1-x0,Hh=y1-y0,H=e.h*mU*1000,A=W*Hh,m=rcMat(e.st.bc||'C30',e.st.sc||'B420C');Object.assign(res,{W,Hh,H,m,A,vol:A*H/1000});
