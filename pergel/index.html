@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2318">
+<meta name="surum" content="20261211-2320">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2318" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2318" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2318">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2318">
+<link rel="icon" href="ikon.svg?v=20261211-2320" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2320" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2320">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2320">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2318"></script>
+<script async src="../sayac.js?v=20261211-2320"></script>
 </head>
 <body>
 <div id="app">
@@ -10380,6 +10380,12 @@ function insQ(ents){const u2=um()*um(),u3=u2*um(),I=new Map(),add=(ty,f)=>{let r
     add(nm,r=>{r.n++;r.area+=A;r.vol+=v*u3;const z=(INSPOZ.duvar[e.ar.tip]||{})[+e.ar.t];if(z)r.pz=z;});add(tr('İç sıva (duvar, iki yüz)','Interior plaster (walls, both faces)'),r=>r.area+=2*A);add(tr('İç boya (duvar, iki yüz)','Interior paint (walls, both faces)'),r=>r.area+=2*A);
     for(const o of e.ar.ac||[]){const nm2=(o.k==='kapi'?tr('Kapı ','Door '):tr('Pencere ','Window '))+o.w+'/'+o.h;add(nm2,r=>{r.n++;r.area+=o.w*o.h/1e4;});}}
   return [...I.values()];}
+/* ahşap metrajı: kesit/malzeme başına adet, orta hat boyu, gerçek (OCC) hacim ve ağırlık (ρort, Esaslar Tablo 2.2/4.8) */
+function ahRows(ents){const lay=TRE('Ahşap','Timber'),by=new Map(),KN={kiris:'Kiriş',tali:'Tali kiriş',ust:'Üst başlık',kolon:'Kolon',dik:'Dikme',cap:'Çapraz'};
+  for(const e of ents){const a=e.ah,m=ahMat(a.mal,a.sn),nm=(KN[a.k]||a.k||TRE('Ahşap eleman','Timber member'))+' '+(a.mal==='lamine'?'':'')+(a.sn||'')+' '+(+a.b)+'×'+(+a.h)+' cm',q=entQty(e);
+    let r=by.get(nm);if(!r)by.set(nm,r={type:nm,n:0,len:0,area:0,vol:0,ton:0,key:lay+'\u0001'+nm,et:'ahq',layer:lay});
+    r.n++;r.len+=a.len||0;r.vol+=q.vol;if(m)r.ton+=q.vol*m.ro/1000;}
+  return [...by.values()];}
 function insRows(ents){const lay=TRE('İnşaat','Structure');return insQ(ents).map(r=>Object.assign(r,{key:lay+'\u0001'+r.type,et:'insq',layer:lay}));}
 /* per-storey table + totals, with the way to the take-off / estimate window */
 function showInsQ(){const B=bldDoc(),ks=B.k.slice().sort((a,c)=>a.kot-c.kot),E=doc.entities.filter(e=>(e.st||e.ar)&&layerOn(e));if(!E.length){toast(TRE('Henüz taşıyıcı ya da duvar yok','No members or walls yet'),4000);return;}
@@ -10392,8 +10398,8 @@ function showInsQ(){const B=bldDoc(),ks=B.k.slice().sort((a,c)=>a.kot-c.kot),E=d
     [{label:TRE('Metraj / keşif penceresi','Take-off / estimate'),fn:()=>{closeModal(false);showTakeoff();}},{label:L('ok'),val:true,pri:true}]);}
 function takeoffRows(onlySel){
   const list=doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&e.t!=='axg'&&e.t!=='axl'&&e.t!=='spot'&&e.t!=='slope'&&(!onlySel||sel.has(e.id));}),by=new Map();
-  const insL=list.filter(e=>e.st||e.ar);if(insL.length){for(const r of insRows(insL))by.set(r.key,r);}
-  for(const e of list){if(e.st||e.ar)continue;if(e.slk!=null&&e.t==='bank')continue;if(e.t==='mesh'&&(e.gr||e.sl)){const ly=LM.get(e.l);for(const [ty,q] of (e.gr?gradeTake(e):bankTake(e))){const k=ly.name+'\u0001'+ty;let r=by.get(k);if(!r)by.set(k,r={key:k,et:'grade',layer:ly.name,type:ty,n:0,len:0,area:0,vol:0});r.n++;r.area+=q.area;r.vol+=q.vol;}continue;}
+  const insL=list.filter(e=>e.st||e.ar);if(insL.length){for(const r of insRows(insL))by.set(r.key,r);}const ahL=list.filter(e=>e.ah&&!e.st&&!e.ar);if(ahL.length){for(const r of ahRows(ahL))by.set(r.key,r);}
+  for(const e of list){if(e.st||e.ar||(e.ah&&e.ah.len))continue;if(e.slk!=null&&e.t==='bank')continue;if(e.t==='mesh'&&(e.gr||e.sl)){const ly=LM.get(e.l);for(const [ty,q] of (e.gr?gradeTake(e):bankTake(e))){const k=ly.name+'\u0001'+ty;let r=by.get(k);if(!r)by.set(k,r={key:k,et:'grade',layer:ly.name,type:ty,n:0,len:0,area:0,vol:0});r.n++;r.area+=q.area;r.vol+=q.vol;}continue;}
     const ly=LM.get(e.l),ty=e.t==='ins'?((doc.blocks&&doc.blocks[e.b]||{}).name||L('e_ins'))+(e.sp?' – '+e.sp:'')+(e.sz?' – '+szText(e.sz):''):e.t==='prefab'?((I18N[S.lang].names||{})[e.k]||e.k):isPipe(e)?pipeName(e):e.t==='valve'?L('e_valve')+' '+(e.dn||'1"'):e.t==='ctrl'?L('ctLbl',e.n||4):e.t==='bank'?L('mtBank'):e.t==='poly'&&e.closed?L('mtClosed'):e.t==='spk'?L('spk_'+e.k)+' · R '+fmt(+(e.r*um()).toFixed(2))+' m':L(e.t==='mesh'&&e.br?'e_solid':'e_'+e.t),k=ly.name+'\u0001'+ty;let r=by.get(k);if(!r)by.set(k,r={key:k,et:e.t,layer:ly.name,type:ty,n:0,len:0,area:0,vol:0});
     const q=entQty(e);r.n++;r.len+=q.len;r.area+=q.area;r.vol+=q.vol;
     /* a fill drawn from an outline that is itself listed on the same layer is shown, but its area is not added again to the totals */
