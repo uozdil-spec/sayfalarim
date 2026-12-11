@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-1903">
+<meta name="surum" content="20261211-1918">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-1903" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-1903" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-1903">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-1903">
+<link rel="icon" href="ikon.svg?v=20261211-1918" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-1918" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-1918">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-1918">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-1903"></script>
+<script async src="../sayac.js?v=20261211-1918"></script>
 </head>
 <body>
 <div id="app">
@@ -5357,6 +5357,7 @@ function uiProps(){if(isRO()){const pr=$('#props');if(pr)pr.innerHTML='';return;
   num(L('z'),()=>getZ(e),v=>xfEnt(e,{k:'m',d:[0,0,v-getZ(e)]}));
   if(e.ar&&e.ar.k==='duvar'){const sp=el('span');sp.textContent=(DUVT[e.ar.tip]||['',''])[S.lang==='tr'?0:1]+' · '+e.ar.t+' cm'+(e.kat!=null&&katOf(e.kat)?' · '+katOf(e.kat).ad:'');row(L('arWl'),sp);
     (e.ar.ac||[]).forEach((o,i)=>{const w=el('span');w.innerHTML=`${esc(o.ad||'')} ${esc(L('t_'+o.k))} ${o.w}×${o.h}${o.p?' / '+o.p:''} `;const x=el('button',{type:'button',className:'btn'});x.textContent='×';x.onclick=()=>{pushUndo();e.ar.ac.splice(i,1);wallRebuild(e);dirty();rebuildAll();uiProps();};w.append(x);row(i?'':L('arOpn'),w);});}
+  if(e.ah&&e.ah.cl&&list.length===1){for(const idx of [0,1]){const w=el('span');w.style.cssText='display:flex;gap:4px';const ins=[0,1,2].map(k=>{const i=el('input',{type:'number',step:'any',value:fmt(+e.ah.cl[idx][k].toFixed(4))});i.style.width='4.4em';return i;});ins.forEach(i=>{i.onchange=()=>{if(!ahMove(e,idx,ins.map(q=>+q.value)))uiProps();};w.append(i);});row(TRE('Uç ','End ')+(idx?'B':'A')+' x,y,z (m)',w);}ro(TRE('Boy (m)','Length (m)'),fmt(+e.ah.len.toFixed(3)));}
   if(e.st){const sp=el('span');sp.textContent=L('t_'+e.st.k)+(e.st.tip?' · '+L({kirisli:'stDk',asmolen:'stDa',kaset:'stDa2',kirissiz:'stDz',tekil:'stTt',surekli:'stTs',radye:'stTr',kazikli:'stTk',tabla:'tbTa',baslik:'tbBs',daire:'stKd',kare:'stKk'}[e.st.tip]||'stTip'):'')+(e.kat!=null&&katOf(e.kat)?' · '+katOf(e.kat).ad:'');row(L('stEl'),sp);
     const ia=el('input',{type:'text',value:e.ad||''});ia.onchange=()=>{pushUndo();if(ia.value.trim())e.ad=ia.value.trim();touch(e);uiTree&&uiTree();};row(L('stAd'),ia);
     const sb=el('select');sb.innerHTML=BETON.map(x=>`<option${x===e.st.bc?' selected':''}>${x}</option>`).join('');sb.onchange=()=>{pushUndo();e.st.bc=sb.value;touch(e);};const ss=el('select');ss.innerHTML=CELIK.map(x=>`<option${x===e.st.sc?' selected':''}>${x}</option>`).join('');ss.onchange=()=>{pushUndo();e.st.sc=ss.value;touch(e);};const w=el('span');w.append(sb,' ',ss);row(L('stBc'),w);
@@ -8056,7 +8057,13 @@ function ahEnt(m,c){const u=1/um(),[ad,tr,en,col]=AHN[m.k],ly=cubLayer(TRE(tr,en
   else if(m.k==='kolon')e={t:'box',p:[m.A[0]*u,m.A[1]*u,m.A[2]*u],sx:b,sy:h,sz:(m.B[2]-m.A[2])*u,rot:0};
   else if(m.dir==='x'){const len=Math.abs(m.B[0]-m.A[0])*u;e={t:'box',p:[(m.A[0]+m.B[0])/2*u,m.A[1]*u,(m.A[2]-m.h/100)*u],sx:len,sy:b,sz:h,rot:0};}
   else{const len=Math.abs(m.B[1]-m.A[1])*u;e={t:'box',p:[m.A[0]*u,(m.A[1]+m.B[1])/2*u,(m.A[2]-m.h/100)*u],sx:b,sy:len,sz:h,rot:0};}
-  Object.assign(e,{l:ly,mat:'wood',ah:{k:m.k,b:m.b,h:m.h,mal:c.mal,sn:c.sn,len:Math.hypot(m.B[0]-m.A[0],m.B[1]-m.A[1],m.B[2]-m.A[2])}});return e;}
+  Object.assign(e,{l:ly,mat:'wood',ah:{k:m.k,b:m.b,h:m.h,mal:c.mal,sn:c.sn,len:Math.hypot(m.B[0]-m.A[0],m.B[1]-m.A[1],m.B[2]-m.A[2]),cl:(m.dir?[[m.A[0],m.A[1],m.A[2]-m.h/200],[m.B[0],m.B[1],m.B[2]-m.h/200]]:[m.A.slice(),m.B.slice()])}});return e;}
+/* uç taşıma: eksen uçları (m) yazılır; eleman eksenine göre yeniden kurulur (aynı ad, katman, kesit) */
+function ahMove(e,idx,pos){if(!okNeed()||!e.ah||!e.ah.cl)return false;const a=e.ah,cl=[a.cl[0].slice(),a.cl[1].slice()];cl[idx]=pos.map(Number);if(cl[idx].some(v=>!isFinite(v)))return false;const len=Math.hypot(cl[1][0]-cl[0][0],cl[1][1]-cl[0][1],cl[1][2]-cl[0][2]);if(len<.02){toast(TRE('Eleman çok kısa kalıyor','Member would be too short'),4000);return false;}
+  const u=1/um(),b=a.b/100*u,h=a.h/100*u,A=cl[0].map(v=>v*u),B=cl[1].map(v=>v*u),X=Math.abs(B[0]-A[0])>=Math.abs(B[1]-A[1])&&Math.abs(B[0]-A[0])>1e-9,sx=X?h:b,sy=X?b:h,K=OK;
+  const n=occEnt(occSolid(tfAlong(K,L=>K.translate(K.makeBox(sx,sy,L),-sx/2,-sy/2,0),A,B)),e.l,null);if(!n)return false;Object.assign(n,{l:e.l,mat:'wood',ad:e.ad,ah:Object.assign({},a,{cl,len})});
+  pushUndo();removeIds([e.id]);addEnt(n);n.ad=e.ad;sel=new Set([n.id]);selChanged();dirty();uiProps();requestRender();return true;}
+
 function ahBuild(c){if(!okNeed())return 0;const M=ahPlan(c);if(!M.length){toast(TRE('Ölçüler ya da kesitler geçersiz (kesit örn. 12x12)','Invalid sizes or sections (e.g. 12x12)'),5000);return 0;}
   const list=M.map(m=>ahEnt(m,c)).filter(Boolean),cnt={};commit(list);for(const e of list){const a=AHN[e.ah.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}dirty();requestRender();zoomFit(true);return list.length;}
 function ahList(){const g={};for(const e of doc.entities){if(!e.ah)continue;const a=e.ah,key=a.k+'|'+a.b+'x'+a.h+'|'+a.sn;const r=g[key]||(g[key]={k:a.k,ks:a.b+'×'+a.h,sn:a.sn,n:0,L:0,V:0});r.n++;const lm=a.len;r.L+=lm;r.V+=lm*a.b/100*a.h/100;}return Object.values(g);}
