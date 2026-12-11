@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2147">
+<meta name="surum" content="20261211-2149">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2147" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2147" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2147">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2147">
+<link rel="icon" href="ikon.svg?v=20261211-2149" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2149" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2149">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2149">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2147"></script>
+<script async src="../sayac.js?v=20261211-2149"></script>
 </head>
 <body>
 <div id="app">
@@ -8098,8 +8098,8 @@ function ahNotchRows(h,dn,mal,tens){/* h,dn cm; dn = çentik derinliği; hef=h-d
 function ahNotchCard(e){const a=e.ah;if(!a||a.k==='ust'&&0)return null;a.cn=a.cn||{dn:0,tens:true,src:''};const c=a.cn,w=el('div');w.style.cssText='font-size:12px';
  const dI=el('input',{type:'number',step:'any',min:0,value:c.dn});dI.style.width='4em';const fS=el('select');fS.innerHTML='<option value="1">'+TRE('alt (çekme) yüz','bottom (tension)')+'</option><option value="0">'+TRE('üst (basınç) yüz','top (compression)')+'</option>';fS.value=c.tens?'1':'0';
  const draw=()=>{const old=w.querySelector('.ncT');if(old)old.remove();const t=el('div');t.className='ncT';if(c.dn>0&&c.dn<a.h){const rows=ahNotchRows(a.h,c.dn,a.mal,c.tens);t.innerHTML='<table style="width:100%;border-collapse:collapse">'+rows.map(r=>'<tr><td style="border-top:1px solid #8884;padding:2px"><b>'+r.k+'</b></td><td style="border-top:1px solid #8884;padding:2px;text-align:right">'+(r.v==null?'—':(+r.v).toFixed(3))+'</td></tr><tr><td colspan=2 style="opacity:.8;padding:0 2px 3px">'+r.n+'</td></tr>').join('')+'</table>'+'<div style="margin:4px 0">'+TRE('Onay: hangi kaynak uygulansın?','Approval: which source to apply?')+'</div>';
-  const sel=el('select');sel.innerHTML='<option value="">'+TRE('Hiçbiri (denetlenmedi uyarısı)','None (not-checked warning)')+'</option>'+rows.filter(r=>r.v!=null).map(r=>'<option value="'+r.k+'">'+r.k+'</option>').join('')+'<option value="min">'+TRE('En elverişsiz (en küçük) olan','Most unfavourable (smallest)')+'</option>';sel.value=c.src||'';sel.onchange=()=>{c.src=sel.value;};t.append(sel);const note=el('div');note.style.cssText='opacity:.8;margin-top:3px';note.textContent=TRE('Seçim kaydedilir; kesme denetimi henüz bağlanmadı, bağlanınca yalnız onaylı kural kullanılacak.','Choice is stored; the shear check is not wired yet and will use only the approved rule.');t.append(note);}w.append(t);};
- dI.onchange=()=>{c.dn=+dI.value||0;draw();};fS.onchange=()=>{c.tens=fS.value==='1';draw();};
+  const sel=el('select');sel.innerHTML='<option value="">'+TRE('Hiçbiri (denetlenmedi uyarısı)','None (not-checked warning)')+'</option>'+rows.filter(r=>r.v!=null).map(r=>'<option value="'+r.k+'">'+r.k+'</option>').join('')+'<option value="min">'+TRE('En elverişsiz (en küçük) olan','Most unfavourable (smallest)')+'</option>';sel.value=c.src||'';sel.onchange=()=>{c.src=sel.value;uiProps();};t.append(sel);const note=el('div');note.style.cssText='opacity:.8;margin-top:3px';note.textContent=TRE('Seçilen kural Kesit denetimi kartındaki çentikli uç kesmesine uygulanır; seçilmezse çentikli uç denetlenmez.','The chosen rule is applied to the notched-end shear row in the Section check card; if none is chosen the notched end is not checked.');t.append(note);}w.append(t);};
+ dI.onchange=()=>{c.dn=+dI.value||0;draw();uiProps();};fS.onchange=()=>{c.tens=fS.value==='1';draw();uiProps();};
  const l=el('div');l.style.cssText='display:flex;gap:6px;align-items:center;flex-wrap:wrap';l.append(document.createTextNode(TRE('Çentik derinliği (cm)','Notch depth (cm)')),dI,fS);w.append(l);draw();return w;}
 /* ===== Ahşap kesit denetimi — Esaslar 2024 (RG 24.03.2024): Tablo 2.2 (C sınıfları), Tablo 4.8 (GL h), Tablo 1.3/1.4/1.6, Denk 1.2, 2.1, 2.2, 4.3–4.9, 4.27 — hepsi sayfa görüntüsünden okundu ===== */
 /* Tablo 2.2: C14–C50 [fm,k, fv,k, E0,05 (GPa), ρk, ρort] ; Tablo 4.8: GL20h–32h [fm,g,k, fv,g,k, E0,g,05 (MPa), G g,05 (MPa), ρg,k, ρg,ort] */
@@ -8137,16 +8137,22 @@ function ahBeam(o){const m=ahMat(o.mal,o.sn);if(!m)return {err:TRE('Bu malzeme/s
     const lam=Math.sqrt(m.fm/syb),cyb=lam<=.75?1:lam<=1.4?1.56-.75*lam:1/(lam*lam);
     r.syb=syb;r.lam=lam;r.cyb=cyb;r.rows.push({k:TRE('Yanal burkulma (Denk 4.5)','Lateral buckling (Eq 4.5)'),v:smd/(cyb*fmd),d:'σyb = '+(+syb.toFixed(2))+' MPa ; λYB = '+(+lam.toFixed(3))+' ; CYB = '+(+cyb.toFixed(3))});}
   else r.rows.push({k:TRE('Yanal burkulma (Denk 4.5)','Lateral buckling (Eq 4.5)'),v:null,d:TRE('Basınç lifi boyunca yanal destekli kabul edildi (CYB = 1)','Compression edge assumed fully braced (CYB = 1)')});
+  const cn2=o.notch;if(cn2&&cn2.dn>0&&cn2.dn<h){const nr=ahNotchRows(h,cn2.dn,o.mal,cn2.tens),hef=h-cn2.dn,tn=1.5*Vd*1e3/(YON_AH.cC*b*hef*100);r.hef=hef;r.tn=tn;
+    const okr=nr.filter(x=>x.v!=null&&x.k.indexOf('lamine sınırı')<0),lim=nr.find(x=>x.k.indexOf('lamine sınırı')>=0);
+    let f=null,ad='';if(cn2.src==='min'){const m2=okr.reduce((a,x)=>!a||x.v<a.v?x:a,null);if(m2){f=m2.v;ad=m2.k;}}else if(cn2.src){const x=okr.find(y=>y.k===cn2.src);if(x){f=x.v;ad=x.k;}}
+    if(f==null)r.rows.push({k:TRE('Kesme — çentikli uç','Shear — notched end'),v:null,d:TRE('Çentik tanımlı ama onaylı kural seçilmedi: DENETLENMEDİ','Notch defined but no rule approved: NOT CHECKED')});
+    else r.rows.push({k:TRE('Kesme — çentikli uç ('+ad+')','Shear — notched end ('+ad+')'),v:tn/(f*fvd),d:'τ = 1,5·Vd/(Cç·b·hef) = '+(+tn.toFixed(3))+' MPa ; hef = '+(+hef.toFixed(1))+' cm ; kapasite çarpanı = '+(+f.toFixed(3))+' × fv,d = '+(+(f*fvd).toFixed(3))+' MPa'});
+    if(lim&&lim.v===0)r.rows.push({k:TRE('Lamine çekme yüzü çentik sınırı','Glulam tension-face notch limit'),v:2,d:lim.n});}
   r.ok=r.rows.every(x=>x.v==null||x.v<=1+1e-9);return r;}
 function ahChkCard(e){const a=e.ah;if(!a||!(a.k==='kiris'||a.k==='tali'||a.k==='ust')||!a.len)return null;a.hs=a.hs||{g:0,q:0,nem:'az',sure:'kalici',Le:0};const c=a.hs,w=el('div');w.style.cssText='font-size:12px';
   const inp=(k,l,st)=>{const i=el('input',{type:'number',step:'any',min:0,value:c[k]});i.style.width='4.2em';i.onchange=()=>{c[k]=+i.value||0;draw();};const d=el('label');d.style.cssText='display:inline-flex;gap:3px;align-items:center;margin:2px 6px 2px 0';d.append(document.createTextNode(l),i);return d;};
   const sel=(k,l,opts)=>{const s=el('select');s.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');s.value=c[k];s.onchange=()=>{c[k]=s.value;draw();};const d=el('label');d.style.cssText='display:inline-flex;gap:3px;align-items:center;margin:2px 6px 2px 0';d.append(document.createTextNode(l),s);return d;};
   const box=el('div');box.append(inp('g',TRE('g (kN/m)','g (kN/m)')),inp('q',TRE('q (kN/m)','q (kN/m)')),sel('nem',TRE('Nem','Moisture'),[['az','KS1 (≤%12)'],['orta','KS2 (%12–20)'],['cok','KS3 (>%20)']]),sel('sure',TRE('Yük süresi','Load duration'),[['kalici',TRE('Kalıcı','Permanent')],['orta',TRE('Orta süreli','Medium')],['anlik',TRE('Anlık','Instant')]]),inp('Le',TRE('Yanal destek Le (m, 0=tam)','Lateral Le (m, 0=full)')));
   const out=el('div');w.append(box,out);
-  const draw=()=>{const r=ahBeam({mal:a.mal,sn:a.sn,b:a.b,h:a.h,L:a.len,g:c.g,q:c.q,nem:c.nem,sure:c.sure,Le:c.Le});
+  const draw=()=>{const r=ahBeam({mal:a.mal,sn:a.sn,b:a.b,h:a.h,L:a.len,g:c.g,q:c.q,nem:c.nem,sure:c.sure,Le:c.Le,notch:a.cn});
     if(r.err){out.innerHTML='<div style="opacity:.8">'+r.err+'</div>';return;}
     out.innerHTML='<table style="width:100%;border-collapse:collapse">'+r.rows.map(x=>'<tr><td style="border-top:1px solid #8884;padding:2px">'+x.k+'</td><td style="border-top:1px solid #8884;padding:2px;text-align:right;color:'+(x.v==null?'inherit':x.v<=1?'#2a8a3a':'#c0392b')+'"><b>'+(x.v==null?'—':(+x.v.toFixed(3)))+'</b></td></tr>'+(x.d?'<tr><td colspan=2 style="opacity:.75;padding:0 2px 3px">'+x.d+'</td></tr>':'')).join('')+'</table>'
-      +'<div style="opacity:.8;margin-top:3px">'+TRE('Basit mesnetli, düzgün yayılı yük; Md = wd·L²/8, mesnette Vd = wd·(L/2 − h) (Şekil 4.8). wd = '+YON_AH.kom.g+'·(g + öz ağırlık) + '+YON_AH.kom.q+'·q; öz ağırlık ρort ile = '+(+r.sw.toFixed(3))+' kN/m. fd = CN·CY·CB·fk/γM; CN = '+r.cn+', CY = '+r.cy+', CB = '+(+r.cb.toFixed(3))+', γM = '+r.gm+'. Yük birleşimi Esaslar 1.7 (1)–(3): tek değişken yük (hareketli, kar ya da rüzgâr); çok değişkenli ve deprem birleşimleri bu denetimde yok. UYARI: çentik kuralı bu denetime bağlı değil.','Simply supported, uniform load; Md = wd·L²/8, support shear Vd = wd·(L/2 − h). wd = '+YON_AH.kom.g+'·(g + self weight) + '+YON_AH.kom.q+'·q; self weight with ρmean = '+(+r.sw.toFixed(3))+' kN/m. fd = CN·CY·CB·fk/γM. Load combination per Esaslar 1.7 (1)–(3): one variable load (live, snow or wind); multi-variable and seismic combinations are not covered. WARNING: notch rule is not wired into this check.')+'</div>';};
+      +'<div style="opacity:.8;margin-top:3px">'+TRE('Basit mesnetli, düzgün yayılı yük; Md = wd·L²/8, mesnette Vd = wd·(L/2 − h) (Şekil 4.8). wd = '+YON_AH.kom.g+'·(g + öz ağırlık) + '+YON_AH.kom.q+'·q; öz ağırlık ρort ile = '+(+r.sw.toFixed(3))+' kN/m. fd = CN·CY·CB·fk/γM; CN = '+r.cn+', CY = '+r.cy+', CB = '+(+r.cb.toFixed(3))+', γM = '+r.gm+'. Yük birleşimi Esaslar 1.7 (1)–(3): tek değişken yük (hareketli, kar ya da rüzgâr); çok değişkenli ve deprem birleşimleri bu denetimde yok. Çentik: yalnız Çentik kartında onaylanan kural uygulanır (τ = 1,5·Vd/(Cç·b·hef) kapasite çarpanıyla karşılaştırılır; NDS/APA için de Cç korunur, yani güvenli yönde).','Simply supported, uniform load; Md = wd·L²/8, support shear Vd = wd·(L/2 − h). wd = '+YON_AH.kom.g+'·(g + self weight) + '+YON_AH.kom.q+'·q; self weight with ρmean = '+(+r.sw.toFixed(3))+' kN/m. fd = CN·CY·CB·fk/γM. Load combination per Esaslar 1.7 (1)–(3): one variable load (live, snow or wind); multi-variable and seismic combinations are not covered. Notch: only the rule approved in the Notch card is applied (τ = 1.5·Vd/(Cç·b·hef) vs. capacity factor; Cç kept for NDS/APA too, i.e. conservative).')+'</div>';};
   draw();return w;}
 function ahCutInfo(e){const a=e.ah;if(!a||!a.kes||!a.cl)return null;const [A,B]=a.cl,dy=Math.hypot(B[0]-A[0],B[1]-A[1]),dz=Math.abs(B[2]-A[2]),al=Math.atan2(dz,dy);if(al<1e-6||al>Math.PI/2-1e-6)return null;const h=a.h/100,b=a.b/100;return {al:al*180/Math.PI,seat:h/Math.sin(al),plumb:h/Math.cos(al),lost:b*.5*(h/2)**2*(1/Math.tan(al)+Math.tan(al))};}
 /* birleşim kartı: üst başlığın topuk ucu (yan görünüş, ölçekli) — kesim çizgisi α eğimiyle, ölçüler ahCutInfo'dan */
