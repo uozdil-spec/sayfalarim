@@ -157,3 +157,4 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - 11.12.2026: Çentik kartında EC5/NDS/APA satırlarına 'YABANCI STANDART' etiketi + neden; TR satırı 'YERLİ — yönetmelikte yok, kuralsız sonuç 1,000'. t213/t214 geçti. Kalan yabancı etiketler: Bowles ks, TS EN 1536 kazık pas payı, Hetényi, EC2/AISC anıları.
 - 11.12.2026: Bowles ks öneri notuna YABANCI STANDART + neden + yerli (yönetmelikte yok) eklendi (zemHtml). Kalan: TS EN 1536 kazık pas payı, Hetényi, EC2/AISC.
 - 11.12.2026: Kazık alt bölge donatısı/pas payı (TS EN 1536) satırına YABANCI STANDART + neden + yerli (yönetmelikte yok; kuralsız = çekme donatısı) eklendi (pileRow). Kalan: Hetényi, EC2/AISC anıları.
+- 11.12.2026: Hetényi notu (yabancı/klasik çözüm + neden + yerli) ve kazık notuna EC2 9.8.5 eklendi. Yabancı standart etiketi PROGRAMDA TAMAM (AISC yalnız .s2k dışa aktarım başlığı, hesap değil). Yeni yabancı kural eklenirse aynı kalıp.
