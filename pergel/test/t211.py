@@ -23,6 +23,11 @@ async def main():
         import re
         pts=[tuple(map(float,q.split(','))) for q in re.search(r'<polygon points="([^"]+)"',svg).group(1).split()]
         chk('kesim kenarı yatay (iki köşe aynı y)',abs(pts[0][1]-pts[1][1])<0.06,pts[:2])
+        sv2=await ev(pg,"ahCutSvg(doc.entities.find(x=>x.ah&&x.ah.k==='ust'))")
+        import re as _re
+        allp=[tuple(map(float,q.split(','))) for q in _re.findall(r'<polygon points="([^"]+)"',sv2)[1].split()]
+        # mahya poligonu: son iki köşe (kesim kenarı) aynı x (dikey)
+        chk('mahya kesim kenarı dikey (iki köşe aynı x)',abs(allp[2][0]-allp[3][0])<0.06,allp)
         await pg.screenshot(path='/home/claude/work/kart.png')
         chk('hata kaydı boş',not errs,errs[:3])
         await b.close()

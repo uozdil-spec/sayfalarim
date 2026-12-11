@@ -145,3 +145,4 @@ KAZIK KISA (λL<π) YAPILDI (11.12.2026; t209): kzHead — uzun kazıkta Hetény
 ZIMBALAMA: Denk 8.23 b2≥0,7b1 koşulu kontrol edilir; sağlanmazsa 'denetlenmedi' uyarısı (t208). KALAN zımbalama: boşluk (5d) kuralı.
 AHŞAP KESİM BİLGİSİ (11.12.2026; t210): Özellikler'de ahCutInfo — eğim, topuk yatay kesim boyu h/sinα, mahya şakül boyu h/cosα, kesimle giden hacim b·½(h/2)²(cotα+tanα) — OCC hacim farkıyla 1e-9 aynı. KALAN: birleşim kartı SVG (çizim), çentik/gönye kesimleri.
 AHŞAP BİRLEŞİM KARTI (11.12.2026; t211): ahCutSvg — topuk ucu yan görünüş, ölçekli, ölçüler ahCutInfo; Özellikler'de 'Birleşim kartı'. KALAN: mahya ucu çizimi, çentik/gönye/bindirme kesimleri, kartta çivi/bulon.
+AHŞAP KART: mahya ucu çizimi eklendi (ahRidgeSvg; kesim kenarı dikey, t211). KALAN: çentik/gönye/bindirme, kartta çivi/bulon.
