@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2253">
+<meta name="surum" content="20261211-2256">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2253" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2253" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2253">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2253">
+<link rel="icon" href="ikon.svg?v=20261211-2256" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2256" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2256">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2256">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2253"></script>
+<script async src="../sayac.js?v=20261211-2256"></script>
 </head>
 <body>
 <div id="app">
@@ -7508,7 +7508,7 @@ function kzReinf(g,res,m,hi){const Tb=YON.tbdy,U=YON.uyg,out=[];
     const w=[];if(!pick){w.push(TRE('Kazık '+k+': gereken donatı sığmıyor (net aralık < 100 mm) — çapı büyütün','Pile '+k+': required bars do not fit — enlarge the pile'));out.push({k,w,fail:true});continue;}
     const n2=Math.max(sq?4:U.kzN2min,Math.ceil(A2/pick.a-1e-9)),Nmax=Tb.kzNk*m.fcd*Ac/1e3;
     if(Pmax>Nmax+1e-9)w.push(TRE('Kazık '+k+': basınç '+fmt(+Pmax.toFixed(0))+' kN > 0,9·fcd·Ac = '+fmt(+Nmax.toFixed(0))+' kN (TS 500 7.4.1)','Pile '+k+': compression exceeds 0.9·fcd·Ac'));
-    out.push({k,D:D/10,L:L/1000,sq,Ac,Lt,rho1,A1,A2,bar:pick,n2,sp:{ph:sph,s:Tb.kzSs,s0:Tb.kzSs0,L0:Tb.kzS0k*D},Pmax,Pmin,Nmax,w,n:idx.length});}
+    out.push({k,D:D/10,L:L/1000,sq,Ac,Lt,rho1,A1,A2,Ten,bar:pick,n2,sp:{ph:sph,s:Tb.kzSs,s0:Tb.kzSs0,L0:Tb.kzS0k*D},Pmax,Pmin,Nmax,w,n:idx.length});}
   return out;}
 function kzCapDesign(g,res,m){const T=YON.ts500,mU=um(),e=g.e,col=doc.entities.find(q=>q.id===e.st.col),H=e.sz*mU*1000,a=(e.rot||0)*RAD,ca=Math.cos(a),sa=Math.sin(a),cx=e.p[0],cy=e.p[1];
   const loc=(x,y)=>{const dx=(x-cx)*mU,dy=(y-cy)*mU;return [dx*ca+dy*sa,-dx*sa+dy*ca];},Bx=e.sx*mU,By=e.sy*mU,P=g.piles.map(k=>{const c=k.t==='cyl'?k.c:k.p;return loc(c[0],c[1]);}),D=+g.piles[0].st.D/100;
@@ -7646,7 +7646,7 @@ function showDonati(){if(isYigma(yukDoc().sys)){showYigma();return;}const B=bldD
     const pileRow=(r,i)=>hd0(i)+`<b>${esc(r.ad)}</b> ${esc(r.raft?TRE('kazıklı radye','piled raft'):TRE('kazık başlığı','pile cap'))} · ${r.n} ${esc(TRE('kazık','piles'))}${r.rows?` · ${esc(TRE('kazık yükü','pile load'))} ${f1(r.Pmin)} … ${f1(r.Pmax)} kN · ${esc(TRE('yanal','lateral'))} ${f1(r.Hmax)} kN`:''}
       ${r.keys?r.keys.map(k=>{const C=r.cap[k];return `<div class="muted">${esc(k)} m: Qtv ${C.Qtv!=null?f1(C.Qtv):'—'} · Qtc ${C.Qtc!=null?f1(C.Qtc):'—'} · Qty ${C.Qty!=null?f1(C.Qty):'—'} kN${C.how?' ('+esc(C.how)+')':''}</div>`;}).join(''):''}
       ${r.cd?`<div>${esc(TRE('Başlık','Cap'))} ${fmt(+r.cd.Bx.toFixed(2))}×${fmt(+r.cd.By.toFixed(2))}×${fmt(+(r.cd.H/1000).toFixed(2))} m · ${esc(TRE('alt','bottom'))} ${r.cd.dir.map(q=>q.bar&&!q.bar.fail?'Ø'+q.bar.ph+'/'+q.bar.s:'—').join(' + ')}${r.cd.top&&!r.cd.top.fail?' · '+esc(TRE('üst','top'))+' Ø'+r.cd.top.ph+'/'+r.cd.top.s:''}</div><div class="muted">M ${r.cd.dir.map(q=>f1(q.M)).join(' / ')} kNm · V ${r.cd.dir.map(q=>f1(q.V)+'≤'+f1(q.Vcr)).join(' / ')} kN · ${esc(TRE('zımbalama kolon','punching column'))} ${f1(r.cd.pc.Vpd)}/${f1(r.cd.pc.Vpr)} · ${esc(TRE('kazık','pile'))} ${r.cd.pp?f1(r.cd.pp.Vpd)+'/'+f1(r.cd.pp.Vpr):'—'} kN</div>`:''}
-      ${(r.pr||[]).filter(q=>!q.fail).map(q=>`<div>${esc(q.k)} m: ${esc(TRE('üst','top'))} ${fmt(+(q.Lt/1000).toFixed(2))} m ${q.bar.n}Ø${q.bar.ph} (ρ ≥ ${fmt(q.rho1*100)}%) · ${esc(TRE('alt','below'))} ${q.n2}Ø${q.bar.ph} · ${esc(TRE('spiral','spiral'))} Ø${q.sp.ph}/${q.sp.s0}–${q.sp.s}</div>`).join('')}
+      ${(r.pr||[]).filter(q=>!q.fail).map(q=>`<div>${esc(q.k)} m: ${esc(TRE('üst','top'))} ${fmt(+(q.Lt/1000).toFixed(2))} m ${q.bar.n}Ø${q.bar.ph} (ρ ≥ ${fmt(q.rho1*100)}%) · ${esc(TRE('alt','below'))} ${q.n2}Ø${q.bar.ph} · ${esc(TRE('spiral','spiral'))} Ø${q.sp.ph}/${q.sp.s0}–${q.sp.s}</div>`).join('')}${(r.pr||[]).some(q=>!q.fail)?`<div class="muted" style="font-size:11px"><b style="color:#c60">${esc(TRE('YABANCI STANDART','FOREIGN STANDARD'))}</b> ${esc(TRE('TS EN 1536 7.5.2 (alt bölge en az boyuna donatı) ve 75 mm pas payı. Neden: TBDY 16.10.2.3 yalnız üst bölgeyi (%1/%0,8) ve spirali verir, alt bölge ve pas payı için değer vermez. YERLİ sonuç (alt bölge): yönetmelikte yok — kuralsız sonuç yalnız çekme için gereken donatı: ','TS EN 1536 7.5.2 (minimum longitudinal steel, lower zone) and 75 mm cover. Why: TBDY 16.10.2.3 gives only the upper zone (1%/0.8%) and spiral, nothing for the lower zone or cover. DOMESTIC result (lower zone): not in the regulation — unreduced result is only the steel required for tension: '))}${(r.pr||[]).filter(q=>!q.fail).map(q=>esc(q.k)+' m: '+fmt(Math.round(q.Ten||0))+' mm² '+esc(TRE('(yabancı','(foreign'))+' '+fmt(Math.round(q.A2))+' mm²)').join(' · ')}</div>`:''}
       ${r.lat&&r.lat.p?r.lat.p.map(p=>`<div class="muted">${esc(p.k)} m ${esc(TRE('yanal','lateral'))}: βG ${fmt(+p.bg.toFixed(2))} · λL ${fmt(+p.lamL.toFixed(1))} · ${esc(TRE('başta','head'))} M ${f1(p.w.Md)} ≤ Mr ${f1(p.w.Mr)} kNm (N ${f1(p.w.N)}, ${esc(p.w.c)})${p.Mk?' · '+esc(TRE('kinematik','kinematic'))+' '+f1(p.Mk):''} · V ${f1(p.Vmax)} ≤ ${f1(p.Vr)} kN · y0 ${fmt(+p.w.y0.toFixed(1))} mm</div>`).join(''):''}${r.worst&&r.worst.u>=0?`<div class="muted">${esc(TRE('en elverişsiz','governing'))}: ${esc(r.worst.ad)} · ${esc(r.worst.c)} · ${esc(TRE('oran','ratio'))} ${fmt(+r.worst.u.toFixed(2))} ${r.worst.u<=1?'✓':'✗'}</div>`:''}${wrn(r)}</div></div>`;
     const footRow=(r,i)=>{if(r.kind==='kazik')return pileRow(r,i);if(r.kind==='bag')return tieRow(r,i);if(r.kind==='surekli')return stripRow(r,i);if(r.kind==='radye')return raftRow(r,i);const hd=`<div class="ckR" style="align-items:flex-start;border-bottom:1px solid var(--bd,#8884);padding:6px 0"><button type="button" class="btn" data-i="${i}">⤢</button><div style="flex:1;min-width:0">`,wr=(r.w||[]).map(x=>`<div class="muted" style="color:#e67e22">⚠ ${esc(x)}</div>`).join('');
       if(!r.bB||!r.bL)return hd+`<b>${esc(r.ad)}</b> ${wr}</div></div>`;const bar=b=>b&&!b.fail?`Ø${b.ph}/${b.s}`:'—',c=r.chk||{};
