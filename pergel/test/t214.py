@@ -46,9 +46,10 @@ async def main():
         k=await ev(pg,"(()=>{const e=doc.entities.find(x=>x.ah&&x.ah.k==='kiris');if(!e)return 'yok';const c=ahChkCard(e);return c&&c.textContent.includes('Eğilme')?1:c?c.textContent.slice(0,80):0})()")
         chk('Özellikler kartı çizilir',k==1,k)
         # --- çentik bağlantısı (t214b): onaysız → denetlenmedi; EC5/NDS/min → elle
-        n=await ev(pg,"(()=>{const base={mal:'kereste',sn:'C24',b:10,h:20,L:4,g:1,q:.5,nem:'az',sure:'kalici',Le:0};const a=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:''}}));const e=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:'EN 1995-1-1 6.5.2'}}));const nd=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:'NDS 3.4.3.2(a) (ABD)'}}));const mn=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:'min'}}));const co=ahBeam(Object.assign({},base,{notch:{dn:5,tens:false,src:'EN 1995-1-1 6.5.1(2)'}}));const l=r=>r.rows[r.rows.length-1];return {a:l(a).v,e:l(e).v,nd:l(nd).v,mn:l(mn).v,co:l(co).v,Vd:e.Vd,fvd:e.fvd,kv:ahKv(200,150,0,0,5),hef:e.hef}})()")
+        n=await ev(pg,"(()=>{const base={mal:'kereste',sn:'C24',b:10,h:20,L:4,g:1,q:.5,nem:'az',sure:'kalici',Le:0};const a=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:''}}));const e=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:'EN 1995-1-1 6.5.2'}}));const nd=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:'NDS 3.4.3.2(a) (ABD)'}}));const mn=ahBeam(Object.assign({},base,{notch:{dn:5,tens:true,src:'min'}}));const co=ahBeam(Object.assign({},base,{notch:{dn:5,tens:false,src:'EN 1995-1-1 6.5.1(2)'}}));const l=r=>r.rows.find(x=>x.k.indexOf('çentikli uç')>=0&&x.k.indexOf('YERLİ')<0);const yer=e.rows.find(x=>x.k.indexOf('YERLİ')>=0);return {yer:yer.v,a:l(a).v,e:l(e).v,nd:l(nd).v,mn:l(mn).v,co:l(co).v,Vd:e.Vd,fvd:e.fvd,kv:ahKv(200,150,0,0,5),hef:e.hef}})()")
         Vd=n['Vd'];fvd=n['fvd'];tn=1.5*Vd*1e3/(.67*100*150)
         kv=5/(math.sqrt(200)*(math.sqrt(.75*.25)))
+        chk('yerli (Esaslar) satırı = τ/fvd, yabancı etiketli satır var',abs(n['yer']-tn/fvd)<1e-9,n['yer'])
         chk('onaysız çentik → denetlenmedi (v=null)',n['a'] is None,n)
         chk('EC5 kv ile çentikli uç elle',abs(n['kv']-min(1,kv))<1e-12 and abs(n['e']-tn/(min(1,kv)*fvd))<1e-9,(n['e'],tn/(min(1,kv)*fvd)))
         chk('NDS (dn/d)² elle',abs(n['nd']-tn/((150/200)**2*fvd))<1e-9,n['nd'])

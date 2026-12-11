@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2149">
+<meta name="surum" content="20261211-2153">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2149" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2149" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2149">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2149">
+<link rel="icon" href="ikon.svg?v=20261211-2153" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2153" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2153">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2153">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2149"></script>
+<script async src="../sayac.js?v=20261211-2153"></script>
 </head>
 <body>
 <div id="app">
@@ -8141,7 +8141,8 @@ function ahBeam(o){const m=ahMat(o.mal,o.sn);if(!m)return {err:TRE('Bu malzeme/s
     const okr=nr.filter(x=>x.v!=null&&x.k.indexOf('lamine sınırı')<0),lim=nr.find(x=>x.k.indexOf('lamine sınırı')>=0);
     let f=null,ad='';if(cn2.src==='min'){const m2=okr.reduce((a,x)=>!a||x.v<a.v?x:a,null);if(m2){f=m2.v;ad=m2.k;}}else if(cn2.src){const x=okr.find(y=>y.k===cn2.src);if(x){f=x.v;ad=x.k;}}
     if(f==null)r.rows.push({k:TRE('Kesme — çentikli uç','Shear — notched end'),v:null,d:TRE('Çentik tanımlı ama onaylı kural seçilmedi: DENETLENMEDİ','Notch defined but no rule approved: NOT CHECKED')});
-    else r.rows.push({k:TRE('Kesme — çentikli uç ('+ad+')','Shear — notched end ('+ad+')'),v:tn/(f*fvd),d:'τ = 1,5·Vd/(Cç·b·hef) = '+(+tn.toFixed(3))+' MPa ; hef = '+(+hef.toFixed(1))+' cm ; kapasite çarpanı = '+(+f.toFixed(3))+' × fv,d = '+(+(f*fvd).toFixed(3))+' MPa'});
+    else r.rows.push({k:TRE('Kesme — çentikli uç ('+ad+') — YABANCI STANDART','Shear — notched end ('+ad+') — FOREIGN STANDARD'),v:tn/(f*fvd),d:TRE('Neden yabancı: Esaslar 2024 (Bölüm 4.4) çentikli uçta kesme azaltması vermiyor; boşluğu doldurmak için seçtiğiniz kural kullanıldı. ','Why foreign: Esaslar 2024 (Sec. 4.4) gives no notched-end shear reduction; the rule you chose fills the gap. ')+'τ = 1,5·Vd/(Cç·b·hef) = '+(+tn.toFixed(3))+' MPa ; hef = '+(+hef.toFixed(1))+' cm ; kapasite çarpanı = '+(+f.toFixed(3))+' × fv,d = '+(+(f*fvd).toFixed(3))+' MPa'});
+    r.rows.push({k:TRE('Kesme — çentikli uç — YERLİ (Esaslar 2024)','Shear — notched end — DOMESTIC (Esaslar 2024)'),v:tn/fvd,d:TRE('Esaslar kalan kesitle Denk 4.27\'yi verir, çentik azaltması (kv) tanımlamaz: yalnız hef ile τ/fv,d; çentik gerilme yığılması hesaba katılmaz. Yabancı kuralla fark = ','Esaslar gives Eq. 4.27 with the remaining section only and defines no notch reduction (kv): τ/fv,d with hef; stress concentration not included. Difference to foreign rule = ')+(f==null?'—':(+(tn/(f*fvd)-tn/fvd).toFixed(3)))});
     if(lim&&lim.v===0)r.rows.push({k:TRE('Lamine çekme yüzü çentik sınırı','Glulam tension-face notch limit'),v:2,d:lim.n});}
   r.ok=r.rows.every(x=>x.v==null||x.v<=1+1e-9);return r;}
 function ahChkCard(e){const a=e.ah;if(!a||!(a.k==='kiris'||a.k==='tali'||a.k==='ust')||!a.len)return null;a.hs=a.hs||{g:0,q:0,nem:'az',sure:'kalici',Le:0};const c=a.hs,w=el('div');w.style.cssText='font-size:12px';
