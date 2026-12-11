@@ -36,6 +36,9 @@ async def main():
         # köşe
         r=await R("[.05,9,.05,9]")
         chk('köşe: iki kenar U, up = bx+by',abs(r['up']-((.4+.05+.1)+(.4+.05+.1)))<1e-9,r)
+        r=await R("[.05,9,9,9]",.1,0)
+        r2=await ev(pg,"temPunch(500,10,.8,.2,200,[.05,9,9,9],{fctd:1},.1,0)")
+        chk('η koşulu b2<0,7·b1 işaretlenir',r['v7'] is True and r2['v7'] is False,(r['v7'],r2['v7']))
         chk('hata kaydı boş',not errs,errs[:3])
         await b.close()
     print('SONUÇ:', 'GEÇTİ' if ok else 'KALDI')
