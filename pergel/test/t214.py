@@ -16,7 +16,7 @@ async def main():
         await ev(pg,"closeModal(false);true")
         # --- masif C24 10x20, L=4, g=1, q=.5, KS1 kalıcı, yanal destek yok → tam
         r=await ev(pg,"(()=>{const r=ahBeam({mal:'kereste',sn:'C24',b:10,h:20,L:4,g:1,q:.5,nem:'az',sure:'kalici',Le:0});return {sw:r.sw,wd:r.wd,Md:r.Md,Vd:r.Vd,smd:r.smd,fmd:r.fmd,fvd:r.fvd,tau:r.tau,cb:r.cb,v:r.rows.map(x=>x.v)}})()")
-        sw=420*9.81/1000*.1*.2; wd=1.4*(1+sw)+1.6*.5; Md=wd*16/8; Vd=wd*(2-.2)
+        sw=420*9.81/1000*.1*.2; wd=1.35*(1+sw)+1.5*.5; Md=wd*16/8; Vd=wd*(2-.2)
         smd=Md*1e6/(100*200*200/6); cb=min((150/200)**.2,1.3) if 200<150 else 1
         fmd=.6/1.3*24; fvd=.6/1.3*4; tau=1.5*Vd*1e3/(.67*100*200)
         chk('öz ağırlık, wd, Md, Vd elle',abs(r['sw']-sw)<1e-12 and abs(r['wd']-wd)<1e-12 and abs(r['Md']-Md)<1e-12 and abs(r['Vd']-Vd)<1e-12,r)
