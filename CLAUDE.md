@@ -32,6 +32,7 @@ OTOMATİK HATA AVI (kullanıcı: "bu tip hataları sen söylemeden de düzeltebi
  - Hesap: hacim/alan/debi gibi sayıları formülle karşılaştır; tutmuyorsa düzelt.
  - Ayarlar: yeni eklenen her ayar "Varsayılana dön"e ve kılavuza eklensin.
 
+KALICI KURAL (kullanıcı 11.12.2026): TÜM hesap ve sonuçlar gerçek formül + gerçek geometriden (OCC) çıkar; 'yaklaşık' sonuç kabul edilemez. Yaklaşım zorunluysa sonuçta açıkça uyarı + kalan işe yazılır, sessiz yaklaşım YOK. Her yeni hesap elle/formülle doğrulanır.
 - Tek dosya: `pergel/index.html` (three.js r128; DWG için `pergel/dwg/`). Kaynak ile yayın aynı dosyadır; düzenleme doğrudan bu dosyada yapılır.
 - Her değişiklikten sonra: `python3 damga.py`, commit, push. Kullanıcıya kısa, Türkçe, teknik olmayan özet.
 - Büyük işlerde önce plan sun, onay al. Küçük adımlarla ilerle; her adımı tarayıcıda dene.
