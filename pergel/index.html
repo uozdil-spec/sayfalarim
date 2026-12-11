@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261211-2309">
+<meta name="surum" content="20261211-2316">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261211-2309" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261211-2309" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2309">
-<link rel="manifest" href="manifest.webmanifest?v=20261211-2309">
+<link rel="icon" href="ikon.svg?v=20261211-2316" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261211-2316" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261211-2316">
+<link rel="manifest" href="manifest.webmanifest?v=20261211-2316">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261211-2309"></script>
+<script async src="../sayac.js?v=20261211-2316"></script>
 </head>
 <body>
 <div id="app">
@@ -8121,12 +8121,12 @@ function ahCB(mal,hmm){if(mal==='lamine')return hmm<600?Math.min(Math.pow(600/hm
 /* dikdörtgen burulma sabiti (kesin seri): It = h·b³/3 · [1 − 192/π⁵ · b/h · Σ tanh(nπh/2b)/n⁵], n=1,3,5… (b ≤ h) */
 function ahIt(b,h){if(b>h)[b,h]=[h,b];let sm=0;for(let n=1;n<400;n+=2)sm+=Math.tanh(n*Math.PI*h/(2*b))/Math.pow(n,5);return h*b*b*b/3*(1-192/Math.pow(Math.PI,5)*(b/h)*sm);}
 /* tek açıklıklı basit mesnetli kiriş, düzgün yayılı yük: b,h cm; L m; g,q kN/m; Le m (0 = yanal tam destekli) */
-function ahBeam(o){const m=ahMat(o.mal,o.sn);if(!m)return {err:TRE('Bu malzeme/sınıf için Esaslar tablosu girilmedi (LVL vb.)','No Esaslar table entered for this material/class')};
+function ahBeam1(o){const m=ahMat(o.mal,o.sn);if(!m)return {err:TRE('Bu malzeme/sınıf için Esaslar tablosu girilmedi (LVL vb.)','No Esaslar table entered for this material/class')};
   const b=o.b,h=o.h,L=o.L;if(!(b>0&&h>0&&L>0))return {err:TRE('Ölçü/boy eksik','Size/length missing')};
   const cn=YON_AH.cN[o.nem||'az'],cy=YON_AH.cY[o.sure||'kalici'],gm=YON_AH.gam[o.mal],cb=ahCB(o.mal,h*10),ce=YON_AH.cE;
   const sw=m.ro*9.81/1000*(b/100)*(h/100);                       /* öz ağırlık kN/m (ρort) */
-  const wd=YON_AH.kom.g*((+o.g||0)+sw)+YON_AH.kom.q*(+o.q||0);
-  const Md=wd*L*L/8,Vd=wd*Math.max(0,L/2-h/100);              /* kN·m ; mesnet yüzünden h uzakta (Şekil 4.8) */
+  const wd=o.cm?o.cm.kg*((+o.g||0)+sw)+o.cm.ex:YON_AH.kom.g*((+o.g||0)+sw)+YON_AH.kom.q*(+o.q||0);
+  const Md=Math.abs(wd)*L*L/8,Vd=Math.abs(wd)*Math.max(0,L/2-h/100);              /* kN·m ; mesnet yüzünden h uzakta (Şekil 4.8) */
   const W=b*h*h/6*1e3,smd=Md*1e6/W;                            /* mm³, MPa  (b,h cm → mm³: b·h²/6·10³) */
   const fmd=cn*cy*cb/gm*m.fm,fvd=cn*cy/gm*m.fv,tau=1.5*Vd*1e3/(YON_AH.cC*b*h*100);
   const r={m,cn,cy,gm,cb,sw,wd,Md,Vd,smd,fmd,fvd,tau,rows:[]};
@@ -8147,12 +8147,48 @@ function ahBeam(o){const m=ahMat(o.mal,o.sn);if(!m)return {err:TRE('Bu malzeme/s
     if(f!=null)r.rows.push({k:TRE('Kesme — çentikli uç ('+ad+') — YABANCI STANDART (karşılaştırma)','Shear — notched end ('+ad+') — FOREIGN STANDARD (comparison)'),v:tn/(f*fvd),d:TRE('Neden yabancı: yerli kural (Denk 4.29) yalnız he/h oranını kullanır; seçtiğiniz yabancı kural çentik geometrisini (konum, eğim, kare terim) ayrıca hesaba katar ve daha elverişsiz olabilir, bilgi/güvenlik karşılaştırması için gösterilir. Yerli sonuç yukarıdaki satırdadır; fark = ','Why foreign: the domestic rule (Eq. 4.29) uses only the ratio he/h; the foreign rule you chose also accounts for notch geometry (position, slope, squared term) and can be more severe — shown for safety comparison. Domestic result is the row above; difference = ')+(+(tn/(f*fvd)-tn/(fdom*fvd)).toFixed(3))+' ; τ = 1,5·Vd/(Cç·b·hef) = '+(+tn.toFixed(3))+' MPa ; kapasite çarpanı = '+(+f.toFixed(3))});
     if(lim&&lim.v===0)r.rows.push({k:TRE('Lamine çekme yüzü çentik sınırı','Glulam tension-face notch limit'),v:2,d:lim.n});}
   r.ok=r.rows.every(x=>x.v==null||x.v<=1+1e-9);return r;}
-function ahChkCard(e){const a=e.ah;if(!a||!(a.k==='kiris'||a.k==='tali'||a.k==='ust')||!a.len)return null;a.hs=a.hs||{g:0,q:0,nem:'az',sure:'kalici',Le:0};const c=a.hs,w=el('div');w.style.cssText='font-size:12px';
+/* ===== Yük birleşimleri (Esaslar 1.7 (1)–(9), KSD (1)–(6)), sehim (Bölüm 5.1, Denk 5.1–5.6, Tablo 1.7 kdef, Tablo 5.1, Tablo Ek-1A.3 ψ2) — sayfa görüntüsünden okundu ===== */
+YON_AH.ort={mas:{C14:[7,.44],C16:[8,.5],C18:[9,.56],C20:[9.5,.59],C22:[10,.63],C24:[11,.69],C27:[11.5,.72],C30:[12,.75],C35:[13,.81],C40:[14,.88],C45:[15,.94],C50:[16,1]},glh:{GL20h:[8.4,.65],GL22h:[10.5,.65],GL24h:[11.5,.65],GL26h:[12.1,.65],GL28h:[12.6,.65],GL30h:[13.6,.65],GL32h:[14.2,.65]}};   /* E0,ort, G_ort (GPa) — Tablo 2.2 / 4.8 */
+YON_AH.kdef={az:.6,orta:.8,cok:2};                                 /* Tablo 1.7 (masif + tutkallı lamine) */
+YON_AH.psi2={A:.3,B:.3,C:.6,D:.6,E:.8,F:.6,G:.3,H:0,kar_hi:.2,kar_lo:0,ruzgar:0};   /* Tablo Ek-1A.3 */
+YON_AH.sehimLim={ani:400,net:300,nihai:200};                       /* Tablo 5.1 basit mesnetli: L/400, L/300, L/200 */
+YON_AH.kappaV=1.2;                                                 /* dikdörtgen kesit kesme şekil katsayısı (mekanik, Timoshenko 6/5) */
+function ahBeam(o){const g=+o.g||0,q=+o.q||0,S=+o.s||0,W=+o.w||0,hQ=q>0,hS=S>0,hW=W!==0,n=(hQ?1:0)+(hS?1:0)+(hW?1:0);
+  const cs=[];const add=(ad,kg,kq,ks,kw)=>cs.push({ad,kg,ex:kq*q+ks*S+kw*W,dur:(kw&&hW)?'anlik':(ks&&hS)?'orta':'kalici'});
+  if(hQ||n===0)add('(1) 1,35G + 1,5Q',1.35,1.5,0,0);
+  if(hS)add('(2) 1,35G + 1,5S',1.35,0,1.5,0);
+  if(hW){add('(3) 1,35G + 1,5W',1.35,0,0,1.5);add('(4) 0,9G + 1,5W',.9,0,0,1.5);}
+  if(hQ&&hS){add('(5) 1,35G + 1,5Q + 1,05S',1.35,1.5,1.05,0);add('(6) 1,35G + 1,05Q + 1,5S',1.35,1.05,1.5,0);}
+  if(hW&&n>=2){add('(7) 1,35G + 1,5Q + 1,05S + 1,05W',1.35,1.5,1.05,1.05);add('(8) 1,35G + 1,05Q + 1,5S + 1,05W',1.35,1.05,1.5,1.05);add('(9) 1,35G + 1,05Q + 1,05S + 1,5W',1.35,1.05,1.05,1.5);}
+  let best=null,all=[];
+  for(const c of cs){const r=ahBeam1(Object.assign({},o,{cm:{kg:c.kg,ex:c.ex},sure:c.dur}));if(r.err)return r;r.cmb=c.ad;r.dur=c.dur;all.push(r);if(!best||Math.abs(r.wd)>Math.abs(best.wd))best=r;}
+  const R=best;R.rows=R.rows.map(x=>Object.assign({},x));
+  for(let i=0;i<R.rows.length;i++){let gv=null,gc=null;for(const r of all){const v=r.rows[i]&&r.rows[i].v;if(v!=null&&(gv==null||v>gv)){gv=v;gc=r;}}
+    if(gc){R.rows[i].v=gv;if(gc!==best||all.length>1)R.rows[i].d=(R.rows[i].d?R.rows[i].d+' ; ':'')+TRE('belirleyici: ','governing: ')+gc.cmb+' (CY '+gc.cy+')';
+      /* belirleyici birleşimin satır ayrıntısı */ if(gc!==best&&gc.rows[i].d)R.rows[i].d=gc.rows[i].d+' ; '+TRE('belirleyici: ','governing: ')+gc.cmb+' (CY '+gc.cy+')';}}
+  R.combos=all.map(r=>({ad:r.cmb,wd:r.wd,dur:r.dur}));
+  /* ---- kullanılabilirlik: sehim ---- */
+  const ort=(o.mal==='lamine'?YON_AH.ort.glh:YON_AH.ort.mas)[o.sn],b=o.b,h=o.h,L=o.L;
+  if(ort&&b>0&&h>0&&L>0){const E=ort[0]*1000,G=ort[1]*1000,Ix=b*10*Math.pow(h*10,3)/12,A=b*h*100,Lmm=L*1000,kd=YON_AH.kdef[o.nem||'az'];
+    const sw=R.sw,Gk=g+sw;const wu=(qq)=>5*qq*Math.pow(Lmm,4)/(384*E*Ix)+YON_AH.kappaV*qq*Lmm*Lmm/(8*G*A);   /* qq kN/m = N/mm → mm */
+    const p2={Q:YON_AH.psi2[o.kat||'A']||0,S:(o.kar==='hi'?YON_AH.psi2.kar_hi:YON_AH.psi2.kar_lo),W:YON_AH.psi2.ruzgar};
+    const sc=[];const adds=(ad,f)=>sc.push({ad,f});   /* f: {Q,S,W} katsayı; lead = 1 katsayılı olan */
+    if(hQ||n===0)adds('(1) G + Q',{Q:1,S:0,W:0});if(hS)adds('(2) G + S',{Q:0,S:1,W:0});if(hW)adds('(3) G + W',{Q:0,S:0,W:1});
+    if(n>=2){adds('(4) G + Q + 0,7S + 0,7W',{Q:1,S:.7,W:.7});adds('(5) G + 0,7Q + S + 0,7W',{Q:.7,S:1,W:.7});adds('(6) G + 0,7Q + 0,7S + W',{Q:.7,S:.7,W:1});}
+    const ld={Q:q,S:S,W:W};let aniM=0,nihM=0,aniC='',nihC='';
+    for(const c of sc){let ani=wu(Gk),nih=wu(Gk)*(1+kd);for(const k of ['Q','S','W']){if(!c.f[k])continue;const wk=wu(ld[k]);ani+=c.f[k]*wk;nih+=wk*(c.f[k]===1?(1+p2[k]*kd):(c.f[k]+p2[k]*kd));}
+      if(Math.abs(ani)>aniM){aniM=Math.abs(ani);aniC=c.ad;}if(Math.abs(nih)>nihM){nihM=Math.abs(nih);nihC=c.ad;}}
+    const wc=+o.wc||0;R.wAni=aniM;R.wNih=nihM;R.kdef=kd;
+    R.rows.push({k:TRE('Sehim — ani (Tablo 5.1: L/400)','Deflection — instantaneous (Table 5.1: L/400)'),v:aniM/(Lmm/YON_AH.sehimLim.ani),d:'wani = '+(+aniM.toFixed(2))+' mm ; '+aniC+' ; E0,ort = '+(+ort[0])+' GPa, G_ort = '+(+ort[1])+' GPa (eğilme + kesme sehimi)'});
+    R.rows.push({k:TRE('Sehim — nihai (Denk 5.1, L/200)','Deflection — final (Eq. 5.1, L/200)'),v:nihM/(Lmm/YON_AH.sehimLim.nihai),d:'wnihai = '+(+nihM.toFixed(2))+' mm ; kdef = '+kd+' (Tablo 1.7) ; '+nihC+' ; ψ2: Q '+p2.Q+', S '+p2.S+', W '+p2.W+' (Tablo Ek-1A.3)'});
+    if(wc>0)R.rows.push({k:TRE('Sehim — net nihai (Denk 5.2, L/300)','Deflection — net final (Eq. 5.2, L/300)'),v:Math.max(0,nihM-wc)/(Lmm/YON_AH.sehimLim.net),d:'wnet = wnihai − wc = '+(+(nihM-wc).toFixed(2))+' mm (ters sehim wc = '+wc+' mm)'});}
+  R.ok=R.rows.every(x=>x.v==null||x.v<=1+1e-9);return R;}
+function ahChkCard(e){const a=e.ah;if(!a||!(a.k==='kiris'||a.k==='tali'||a.k==='ust')||!a.len)return null;a.hs=a.hs||{g:0,q:0,s:0,w:0,kat:'A',kar:'lo',wc:0,nem:'az',sure:'kalici',Le:0};const c=a.hs,w=el('div');w.style.cssText='font-size:12px';
   const inp=(k,l,st)=>{const i=el('input',{type:'number',step:'any',min:0,value:c[k]});i.style.width='4.2em';i.onchange=()=>{c[k]=+i.value||0;draw();};const d=el('label');d.style.cssText='display:inline-flex;gap:3px;align-items:center;margin:2px 6px 2px 0';d.append(document.createTextNode(l),i);return d;};
   const sel=(k,l,opts)=>{const s=el('select');s.innerHTML=opts.map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');s.value=c[k];s.onchange=()=>{c[k]=s.value;draw();};const d=el('label');d.style.cssText='display:inline-flex;gap:3px;align-items:center;margin:2px 6px 2px 0';d.append(document.createTextNode(l),s);return d;};
-  const box=el('div');box.append(inp('g',TRE('g (kN/m)','g (kN/m)')),inp('q',TRE('q (kN/m)','q (kN/m)')),sel('nem',TRE('Nem','Moisture'),[['az','KS1 (≤%12)'],['orta','KS2 (%12–20)'],['cok','KS3 (>%20)']]),sel('sure',TRE('Yük süresi','Load duration'),[['kalici',TRE('Kalıcı','Permanent')],['orta',TRE('Orta süreli','Medium')],['anlik',TRE('Anlık','Instant')]]),inp('Le',TRE('Yanal destek Le (m, 0=tam)','Lateral Le (m, 0=full)')));
+  const box=el('div');box.append(inp('g',TRE('g (kN/m)','g (kN/m)')),inp('q',TRE('q hareketli (kN/m)','q live (kN/m)')),inp('s',TRE('kar S (kN/m)','snow S (kN/m)')),inp('w',TRE('rüzgâr W (kN/m, + aşağı)','wind W (kN/m, + down)')),sel('kat',TRE('Hareketli kategori','Live category'),[['A','A/B konut-ofis'],['B','B ofis'],['C','C kongre'],['D','D alışveriş'],['E','E depo'],['F','F trafik ≤30 kN'],['G','G trafik 30–160 kN'],['H','H çatı']]),sel('kar',TRE('Kar bölgesi kotu','Snow site altitude'),[['lo','≤ 1000 m'],['hi','> 1000 m']]),inp('wc',TRE('ters sehim wc (mm)','camber wc (mm)')),sel('nem',TRE('Nem','Moisture'),[['az','KS1 (≤%12)'],['orta','KS2 (%12–20)'],['cok','KS3 (>%20)']]),inp('Le',TRE('Yanal destek Le (m, 0=tam)','Lateral Le (m, 0=full)')));
   const out=el('div');w.append(box,out);
-  const draw=()=>{const r=ahBeam({mal:a.mal,sn:a.sn,b:a.b,h:a.h,L:a.len,g:c.g,q:c.q,nem:c.nem,sure:c.sure,Le:c.Le,notch:a.cn});
+  const draw=()=>{const r=ahBeam({mal:a.mal,sn:a.sn,b:a.b,h:a.h,L:a.len,g:c.g,q:c.q,s:c.s,w:c.w,kat:c.kat,kar:c.kar,wc:c.wc,nem:c.nem,Le:c.Le,notch:a.cn});
     if(r.err){out.innerHTML='<div style="opacity:.8">'+r.err+'</div>';return;}
     out.innerHTML='<table style="width:100%;border-collapse:collapse">'+r.rows.map(x=>'<tr><td style="border-top:1px solid #8884;padding:2px">'+x.k+'</td><td style="border-top:1px solid #8884;padding:2px;text-align:right;color:'+(x.v==null?'inherit':x.v<=1?'#2a8a3a':'#c0392b')+'"><b>'+(x.v==null?'—':(+x.v.toFixed(3)))+'</b></td></tr>'+(x.d?'<tr><td colspan=2 style="opacity:.75;padding:0 2px 3px">'+x.d+'</td></tr>':'')).join('')+'</table>'
       +'<div style="opacity:.8;margin-top:3px">'+TRE('Basit mesnetli, düzgün yayılı yük; Md = wd·L²/8, mesnette Vd = wd·(L/2 − h) (Şekil 4.8). wd = '+YON_AH.kom.g+'·(g + öz ağırlık) + '+YON_AH.kom.q+'·q; öz ağırlık ρort ile = '+(+r.sw.toFixed(3))+' kN/m. fd = CN·CY·CB·fk/γM; CN = '+r.cn+', CY = '+r.cy+', CB = '+(+r.cb.toFixed(3))+', γM = '+r.gm+'. Yük birleşimi Esaslar 1.7 (1)–(3): tek değişken yük (hareketli, kar ya da rüzgâr); çok değişkenli ve deprem birleşimleri bu denetimde yok. Çentik: yalnız Çentik kartında onaylanan kural uygulanır (τ = 1,5·Vd/(Cç·b·hef) kapasite çarpanıyla karşılaştırılır; NDS/APA için de Cç korunur, yani güvenli yönde).','Simply supported, uniform load; Md = wd·L²/8, support shear Vd = wd·(L/2 − h). wd = '+YON_AH.kom.g+'·(g + self weight) + '+YON_AH.kom.q+'·q; self weight with ρmean = '+(+r.sw.toFixed(3))+' kN/m. fd = CN·CY·CB·fk/γM. Load combination per Esaslar 1.7 (1)–(3): one variable load (live, snow or wind); multi-variable and seismic combinations are not covered. Notch: only the rule approved in the Notch card is applied (τ = 1.5·Vd/(Cç·b·hef) vs. capacity factor; Cç kept for NDS/APA too, i.e. conservative).')+'</div>';};
