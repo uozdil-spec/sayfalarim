@@ -21,9 +21,9 @@ async def main():
             # portal: 6x4, H2.6, aralık 2 -> 4 aks, kolon 12x12, kiriş 8x16, tali 5x10
             await ev(pg,"document.querySelector('#modal .acts button').click();true");await pg.wait_for_timeout(1500)
             r=await ev(pg,"(()=>{const a=doc.entities.filter(e=>e.ah);const g=k=>a.filter(e=>e.ah.k===k);return {n:a.length,k:g('kolon').length,b:g('kiris').length,t:g('tali').length,vol:a.reduce((s,e)=>s+okVol(e),0)*um()**3}})()")
-            chk(f'{w}: portal: 8 kolon, 4 kiriş, 6 tali parçası (aynı seviye)',r['k']==8 and r['b']==4 and r['t']==6,r)
+            chk(f'{w}: portal: 8 kolon, 4 kiriş, 2 sürekli tali (yarım geçme)',r['k']==8 and r['b']==4 and r['t']==2,r)
             # hacim: kolon 8*.12*.12*(2.6-.16)  + kiris 4*.08*.16*4 + tali 2*.05*.10*6
-            beklenen=8*.12*.12*(2.6-.16)+4*.08*.16*4+2*.05*.10*(6-3*.08)
+            beklenen=8*.12*.12*(2.6-.16)+4*.08*.16*4.12+2*.05*.10*6.08-8*.08*.05*.10
             chk(f'{w}: hacim formülle aynı',abs(r['vol']-beklenen)<1e-4,(round(r['vol'],5),round(beklenen,5)))
             bb=await ev(pg,"(()=>{const e=doc.entities.find(q=>q.ah&&q.ah.k==='kiris');const x=occBB(e);return [x.P.map(p=>p.map(v=>+(v*um()).toFixed(3))),x.z.map(v=>+(v*um()).toFixed(3))]})()")
             chk(f'{w}: ilk kirişin üstü z=2.6 ve alt 2.44',abs(bb[1][1]-2.6)<1e-3 and abs(bb[1][0]-2.44)<1e-3,bb)
