@@ -1,0 +1,4510 @@
+=== p-001.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :3
+
+HAFİF ÇELİK BİNALARIN TASARIM,
+HESAP VE YAPIM ESASLARI
+=== p-002.png
+Sayfa :4 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+İÇİNDEKİLER
+7
+13 DENEYE DAYALI TASARIM. means
+
+4 YAPISAL ELEMANLARIN TASARIM ESASLARI eeekeeeeeeenmreere erener
+
+SİMGELER
+
+I GENELESASLAR...
+
+12  İLGİLİSTANDARD VE YÖNETMELİKLER
+
+2 MALZEME
+
+3  ENKESİTKOŞULLARI....
+
+41  GENELHÜKÜMLER
+
+42 TASARIMESASLARI
+
+42.1 Sinir Durumlar eee eerreresesssseerrmeeressassasasasassnsssssssssasassamar sarsan
+422 Yük ve Dayanım Katsayıları ile Tasarım (YDK'T)..memssameesrmerrenmssemsnse.
+442  Kayıpsız Enkesitte Akma Sınır DULUMU......maeeeemimeeireeseeesaamsasss
+4.5.1 Genel Esaslar —eeeeeemeeenneneereeruereererrerrereemeeeereressrsarsansssansas
+
+453 — Akma ve Genel Burkulma ile Birlikte Yerel Burkulma Sınır Durumu ....
+
+43 YÜKLER VE YÜK BİRLEŞİMLERİ
+43.1 o Yük ve Dayanım Katsayıları ile Tasarım (YDK'T) için Yük Birleşimleri
+44 EKSENEL ÇEKME KUVVETİ ETKİSİ. ..emeereeresmeeeeeesereremsasaesa
+
+44.1 — Genel Esaslar.......meeeeeeeeeeeeeerssssssssssereeeeeereeerrerersesssssermreeeeesassassasasesase
+
+443 Net Enkesitte Kırılma Sınır Durumu
+
+45 EKSENEL BASINÇ KUVVETİ ETKİSİ
+
+45.2 o Akma ve Genel Burkulma Sınır Durumu
+
+454  Distorsiyonel Burkulma Sınır Durumu
+=== p-003.png
+4.6.1 o Genel Esaslar
+
+4.62 — Akma ve Genel Burkulma Sınır Durumu
+
+463 Akma ve Genel Burkulma ile Birlikte Yerel Burkulma Sınır Durumu
+
+47 KESME KUVVETİ ETKİSİ
+
+4.7.1 o Genel Esaslar
+
+48 BİLEŞİKETKİLER
+
+4.8.1 Eğilme Momenti ve Eksenel Kuvvet Etkisi
+
+48.2 — Eğilme Momenti ve Kesme Kuvveti Etkisi
+
+4.83 — Eğilme Momenti ve Gövdede Buruşma Etkisi
+
+49 ELEMANLARIN ETKİN GENİŞLİKLERİ.
+
+49.1  Rijitleştirilmiş Enkesit Parçalarının Etkin Genişliği
+
+492  Rijitleştirilmemiş Enkesit Parçalarının Etkin Genişliği
+
+493 Kenar Rijitleştiricilere (Tırak) Sahip Enkesit Parçalarının Etkin Genişliği
+
+410.1 Genel Hükümler
+
+4.10.2 Nümerik Çözümler......eeeeeeeeeereeemr
+
+4.103 Analitik Çözümler. ....eeemeeeeersrreeriserseresseesmesesmssare asasını
+
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :5
+
+4.6 EĞİLME MOMENTİ ETKİSİ
+4.64 — Distorsiyonel Burkulma Sınır Durumu... eee.
+
+472  Kayıpsız Gövde Enkesitine Sahip Elemanlarda Kesme Kuvveti Dayanımı..........
+410 o ELEMANLARIN ELASTİK BURKULMA ANALİZİ..
+
+411 — DİYAFRAM ETKİSİNİN ÇERÇEVE ANALİZİNDE MODELLEMESİ...
+
+5 o STABİLİTE TASARIMI
+
+6 PANELLERİNTASARIMI............ emre aeraeseseresesseseessnsassasısameee
+
+7  DÖŞEMETASARIMI
+=== p-004.png
+Sayfa: 6 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+TA GENEL İLKELER mere
+72 YÜKLER VE YÜK BİRLEŞİMLERİ erener
+74 TAŞIMA KAPASİTESİ VE EĞİLME TASARIMI menemen
+
+7.6 BAĞLANTILAR VE KESME TRANSFERİ, mermere
+
+85 VİDA UÇ TİPLERİ bem
+
+9. TEMEL VE ANKRAJ TASARIMI... emer sssesmusssssesesessaseessssunsasaoesss
+
+75  SEHİMSINIRLARI VE TİTREŞİM...
+
+8 BİRLEŞİM TASARIMI
+
+8.1 O GENELESASLAR
+
+82.1 o Minimum Vida Aralığı ve Eleman Kenarına Minimum Uzeklik........................
+822 KesmeKuvvetiEtkisi...........eeeeeeeeeeeeeeeeeeeerereeerreaasammaserererrrrr
+82.3 Çekme Kuvveti BEKİSİ....eeeeeeeeererererserereeerererremesssessesassassasesrmsassaanz
+
+83  BULONLUBİRLEŞİMLER
+
+8.3.1 Minimum Bulon Aralığı ve Eleman Kenarına Minimum Uzaklık
+
+8.3.2. Bulon Deliği Ezilme Dayanımı
+
+833  Bulonda Çekme ve Kesme Kuvveti Dayanımı .......s.s.v..vv.ssssaeneuseearaemrusassesun
+
+84 KIRILMA SINIR DURUMLARI ..eeeemeeeemeressrerereerss seren
+8.4.1 Kesme Kırılması Sınır DUCUMU eee reeeersasesessassssassasanez
+8.4.2 Çekme Kırılması Sınır Durumu... eee sss
+
+843 Blok Kesme Yırtılması Sınır Durumu...
+
+9.1 TEMEL TASARIMI
+
+9.2 ANKRAJTASARIMI
+=== p-005.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :
+
+10 İMALAT VE MONTAJ meme
+10. ELEMANLARDA AÇILACAK DELİKLER İÇİN KURALLAR» marn
+
+102 GEÇİCİ STABİLİTE VE MONTAJ EMNİYETİ ESASLARI...
+
+12.155 Kat Adedi ve Kullanım Sınırları...
+
+1217 Fabrika Üretimi ve Kalite Kontrol...
+
+12.1.8 Taşıma ve Yerinde Montaj .....ceeeeeeeseeereers serseri
+
+103 İMALAT VE MONTAJ KONTROL LİSTESİ.
+
+11 YANGIN TASARIMI
+
+İLİ GEREKLİLİKLER mir eeenasssan
+112 — YAPISAL DAYANIMIN BELİRLENMESİ VE PERFORMANS ANALİZİ......
+113 YÜKSEK SICAKLIKTA MEKANİK VE TERMAL ÖZELLİKLER. mmm
+1 Gİ
+1132 Gerilme-Şekil Değiştirme İlişkisinin Sıcaklıkla DEĞİŞİMİ vercen.
+
+114 BİRLEŞİM ELEMANLARI m
+
+12 MODÜLER VE HİBRİT SİSTEMLER emme
+12.1 MODÜLER YAPILAR meeeeeeeeeeeeeesenessseremsamaasrumsasusarsasasasssassunna
+
+12.1.1 Kapsam ve Tanımlar .....eeeeerseeeeermserrmesasasn.
+
+12.12 Birleşimlerin Dayanımı ve Tasarımı ......eevvsesesseererssserrreissesasssmemasasssssasasan
+
+12.13 Yapısal Sistem Gereklilikleri
+
+12.14 Stabilite ve Yanal Yük Taşıma ........eeeeeeeeeeeeeeererrermeeeereererereerereemmerrssasssmenı
+
+12.1.6 Yangın, Ses ve Isı Yalıtımı
+
+12.2 (HİBRİT YAPILAR...
+
+12.2.1 Kapsam ve Tanımlar
+
+122.2 Yapısal Uyumluluk ve Etkileşim.
+
+=== p-006.png
+Sayfa :8 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+13 YALITIM UYGULAMA ESASLARI eee seserseseremnenseenasusennansa
+13.1 ISI YALITIM ESASLARI eme eeeeeeeeeeeeerreereesssnsassrmesa saanen
+13.2 SUYALITIMESASLARI. .eeeeeeeeeerreerseeerissseserseeerensssssessaeusasssmesssseees
+
+133 O SES YALITIM ESASLARI
+
+134 o TESİSAT VE ELEKTRİK DONATILARI İLE İLİŞKİLİ YALITIM KURALLARI
+110
+
+BİLGİLENDİRME EKİ A - HAFİF ÇELİK BİNALARIN TASARIMINA İLİŞKİN İLKELER.......
+A.1.2 Hafif Çelik Elemanların Tasarım Metodolojisi ...... s.s.s
+BİLGİLENDİRME EKİ B - DÖŞEME TASARIMI...
+C.1.1 Kendinden delme uçlu Vida.......sseceereoevrsssreerereeresssrrerersssssrsrrssssarerenasassassa sane
+C.2 Betonarme içine gömülü ankrajlar ve çekme kuvveti aktarma elemanları bağlantıları.
+C.4 Sonradan Yerleştirilen Kimyasal Ankraj Sistemleri...
+
+EK 1 -KOROZYON DEĞERLERİNE GÖRE SINIFLANDIRMA
+
+A.L İLKELER
+
+A.I.1 Hafif Çelik Elemanların Tasarımı... .eevvssssesssssersereesesarrs sarsar
+
+A 13 Hafif Çelik Yapı Sistemlerinin Tanımları
+
+Şekil B.1: Döşeme sistemi (Örnek)
+BİLGİLENDİRME EKİ C - BAĞLANTI ANKRAJ MEKANİZMALARI
+
+C.I Vida uç tipler...
+
+C.1.2 Kendinden delici vida.
+
+C.3 Sonradan yerleştirilen mekanik ankraj sistemleri
+
+C.5 Bağlantı Göçme Mekanizmaları
+
+BİLGİLENDİRME EKİ D— YALITIM UYGULAMA ESASLARI
+=== p-007.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :9
+
+SİMGELER
+B x-ekseni etrafında eğilmeli-burulmalı burkulma için katsayı (boyutsuz)
+8 Yayınım katsayısı (boyutsuz|
+T sıcaklığındaki verilen gerilme (/7)'ye karşılık gelen şekil değiştirme
+ii fboyutsuz|
+ğ Dayanım katsayısı (boyutsuz)
+A Narinlik katsayısı fboyutsuz|
+u Poisson otanı |boyutsuz|
+y y-ekseni etrafında eğilmeli-burulmalı burkulma için katsayı (boyutsuz|
+p Yerel azaltma katsayısı (boyutsuz!
+
+p (Bölüm 12) Çeliğin yoğunluğu (kg/m)
+o Stefan-Bolizmann sabiti (boyutsuz)
+
+Gövde boyunca gerilme değişimi. / ve /ş gövdenin her iki ucundaki
+
+b kayıpsız enkesit için hesaplanacak gerilme değişimi (boyutsuz)
+y 1/81 fil (mutlak değer) (boyutsuz)
+
+Başlık ve kenar rijitleştiricideki gerilme oranı. (; başlık ve kenar
+Ye cijitleştiricideki maksimum basinç gerilmesini, /, başlığın ağırlık
+
+merkezindeki gerilme (boyutsuz)
+=== p-008.png
+Sayfa: 10 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+da Çeliğin sıcaklığı PC)
+
+Gövde levhasını dikdörtgen panellere bölen düşey ara rijitlik
+
+“ levhaları/elemanları arasındaki net uzaklık (mm)
+Enine rijitleştirilmiş gövde kesitine sahip elemanlarda rijitlik elemanları
+
+a arası mesafe veya enine rijitleştirilmemiş gövde kesitine sahip elemanlarda
+kesitin sonundan boşluğun merkezine kadar olan mesafenin iki katı (mm)
+
+Aş Diş açılmamış bulon gövdesi karakteristik enkesit alanı (mm?)
+
+A; Etkin net enkesit alanı (mm)
+
+Aç Başlık enkesit alanı (mm?)
+
+Aş Kayıpsız enkesit alanı (mm?)
+
+An Net enkesit alanı (mm?)
+
+Any Kesme kırılması için net alan (yük doğrultusunda) (mm?)
+
+Ay Kayıpsız gövde enkesit alanı mm?)
+
+b Etkin genişlik (mm)
+
+b Başlık genişliği (mm)
+
+b,, b, (Bölüm 8)  Korniyerin bağlanmayan ve bağlanan kolunun dıştan dışa genişliği (mm)
+
+b,b; Etkin genişlik parçaları mm)
+be, by fyerine fi dikkate alınarak hesaplanan etkin genişlik (mm)
+bp Dıştan dışa başlık genişliği mm)
+
+b; Basinç başlığının dıştan dışa genişliği (mm)
+=== p-009.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa: 11
+
+by Bölüm 8) Dıştan dışa gövde yüksekliği (mm)
+
+c Kenar rijitleştiricinin uzunluğu (mm)
+Hi Çeliğin özgül ısı kapasitesi (J/kgK|J
+
+C Ezilme katsayısı (boyutsuz|
+
+Ci Moment düzeltme katsayısı (boyutsuz)
+
+1 (Eğilme momentinin, enkesitin ağırlık merkezine göre kayma merkezi
+
+tarafında basınç etkisi oluşturması durumunda) veya -| (Eğilme
+
+G momentinin, enkesitin ağırlık merkezine göre kayma metkezi tarafında
+çekme etkisi oluşturması durumunda) (boyutsuz|
+
+Cw Çarpılma sabiti (boyutsuz)
+
+Cif Başlık çarpılma sabiti (boyutsuz)
+
+D Dayanım fazlalığı katsayısı
+
+d Karakteristik bulon çapı (mm)
+
+d', Rijitleştiricinin etkin genişliği Imm|
+
+dp, Boşluk yüksekliği (nm)
+
+dı (Bölüm 8| Delik çapı Imm|
+
+d; Rijitleştiricinin azaltılmış etkin genişliği (mm)
+di Karakteristik vida çapı (mm)
+dıy Pul veya vida başı çapının büyük olanı |(mm|
+
+E Çelik elastisite modülü (Nhmm?|
+=== p-010.png
+Sayfa: 12 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+E (Bölüm 4) Deprem etkisi
+
+Er T sicaklığındaki elastisite modülü (N/mm?)
+F Akışkan madde basınç yükü
+li Enkesit parçasındaki basınç gerilmesi (N/mm?)
+
+Eikin kesit dikkate alınarak hesaplanan gerilmeler (Şekil 4.4). /i ve £ nin
+
+İla basınç olması durumunda fi > 5 IN/mm?)
+
+İcg Başlığın ağırlık merkezindeki gerilme (N/mm?|
+
+fi Dikkate alınan elemanda hesaplanan basınç gerilmesi (N/mm?)
+Yük ve Dayanım Katsayıları ile Tasarım (YDKT) yük birleşimleri altında
+
+İrv bulonun karakteristik gövde alanındaki en büyük kayma gerilmesi
+INnm>)
+
+fr T sıcaklığındaki akma gerilmesi (Nmm?|
+
+” Fwye - genel, Fer - yerel veya Fera - distorsiyonel burkulma için elastik
+
+burkulma gerilmesi (N/mm?)
+
+Pegi Yerel elastik burkulma gerilmesi (N/m?)
+
+Ere Kritik elastik genel burkulma gerilmesi (Nmm?)
+
+Er Kritik eğilmeli burkulma gerilmesi (N/mm?|
+
+Pt Bulonun karakteristik çekme gerilmesi dayanımı (N/mm?)
+
+Fy Kesme kuvveti etkisi dikkate alınarak elde edilen azaltılmış karakteristik
+
+çekme gerilmesi dayanımı (N/mm?)
+
+Ew Bulonun karakteristik kayma gerilmesi dayanımı (N/mm)
+=== p-011.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 13
+
+E, Çelik karakteristik çekme dayanımı (N/mm?)|
+
+Pan Vida başı ile temas eden elemanın karakteristik çekme dayanımı (N/mm?|
+E Vida başı ile temas etmeyen elemanın karakteristik çekme dayanımı
+Wi Nm?)
+
+BE Çelik karakteristik akma gerilmesi (N/mm?J
+
+Ardışık iki deliğin merkezleri arasında, kuvvete dik doğrultudaki aralık
+
+: üm)
+
+G Çelik kayma modülü (N/mm?|
+
+G Sabit yük
+
+h Gövde yüksekliği (mm)
+
+hç Konveksiyon katsayısı (W/m?K)
+
+ho Gövdenin dıştan dışa yüksekliği (mm)
+
+H Yatay zemin basıncı, zemin suyu basıncı veya yığılmış madde basıncı
+
+ni Kayma merkezine göre hesaplanan polar atalet yarıçapı (mm)
+
+! Her bir enkesit parçasının rijitleştirilmiş bir eleman gibi davranmasını
+N sağlayacak şekilde rijitlik elemanının yeterli atalet momenti (mm)
+
+! Rijitlik elemanının esas elemana paralel asal ekseni etrafındaki
+* azaltılmamış atalet momenti (mm#)
+
+Ii x- eksenine göre atalet momenti (mm)
+
+İç Başlığın x-ekseni etrafindaki atalet momenti (mm?)
+
+İyi Başlığın atalet momentleri çarpımı (mm)
+=== p-012.png
+Sayfa: 14 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+m y- eksenine göre atalet momenti Imm'|
+Ig Başlığın y-ekseni etrafindaki atalet momenti (mm*|
+j Asimetri katsayısı (boyutsuz|
+J Burulma sabiti (mm*)
+NN Başlık burulma sabiti (mm)
+K Etkin (veya eşdeğer) burkulma boyu katsayısı (boyutsuz)
+x-ekseni etrafında eğilmeli burkulma durumunda burkulma boyu katsayısı
+k (boyutsuz)
+K y-ekseni etrafında eğilmeli burkulma durumunda burkulma boyu katsayısı
+(boyutsuz)
+K Burulmalı burkulma durumunda burkulma boyu katsayısı (boyutsuz|
+k Plak burkulma katsayısı /boyutsuz|
+Kafe Başlığın başlık/gövde birleşimine sağladığı elastik dönme rijitliği
+Kowe Gövdenin başlık/gövde birleşimine sağladığı elastik dönme rijitliği
+K Sürekli dönme rijitliği (kaplama, panel, rijitleştirici trafından
+M başlık/gövde birleşimine sağlanan dönme rijitliği)
+İş fg Başlığın başlık/gövde birleşiminden talep ettiği geometrik dönme rijitliği
+İrowg Gövdenin başlık/gövde birleşiminden talep ettiği geometrik dönme rijitliği
+kp Kesme burkulması katsayısı (boyutsuz)
+
+I Yük doğrultusundaki etkin birleşim uzunluğu (mm)
+=== p-013.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 15
+
+Icra Distorsiyonel burkulma için kritik tutulu olmayan boy (mm)
+
+Ta Tea ve Lm den küçük olanı (mm)
+
+Lp Boşluk genişliği (mm)
+
+Im Distorsiyonel burkulmaya karşı tutulu olmayan boy (mm)
+
+I; x-ekseni etrafında burkulma durumunda tutulu olmayan boy Jmm)
+W y-ekseni etrafında burkulma durumunda tutulu olmayan boy (mm|
+L Burulmalı burkulma durumunda tutulu olmayan boy (m)
+
+Mf Düzeltme katsayısı (boyutsuz|
+
+Mere - genel (yanal-burulmalı), Mere - yerel veya Meni - distorsiyonel
+
+M,
+Wi burkulma durumu için burkulma momenti (Nm)
+
+Merğ Ktitik elastik distorsiyonel burkulma momenti (Nm)
+
+M Genel burkulma durumunda elastik burkulma momenti dayanımlarının en
+ii küçüğü (Nm)
+
+Meri Kritik elastik yerel burkulma momenti Nm|
+
+Mg Tasarım eğilme momenti dayanımı (Nm)
+
+Mâ Tasarım eğilme momenti dayanımı (Nm)
+
+MM Basınç bölgesinde burkulma dikkate alınarak hesaplanan geometrik
+ie eksenler (x ve/veya y) etrafindaki tasarım eğilme momenti dayanımı |Nm|
+
+Çekme bölgesinde akma dikkate alınarak hesaplanan geometrik eksenler
+Müze» Müyt
+
+(x ve/veya y) etrafındaki tasarım eğilme momenti dayanımı Nm)
+
+Mı Karakteristik eğilme momenti dayanımı (Nm)
+=== p-014.png
+Sayfa: 16 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Distorsiyonel burkulma sınır durumu için karakteristik eğilme momenti
+
+M,
+nd dayanımı (Nm)
+N Akma ve yanal burulmalı burkulma sınır durumu için karakteristik eğilme
+"e momenti dayanımı Nm)
+M Akma ve genel burkulma (yanal burulmalı burkulma) ile birlikte yerel
+" burkulma sınır durumu için karakteristik eğilme momenti dayanımı (Nm|
+M, Elastik eğilme momenti dayanımı (Nm)
+M Gerekli eğilme momenti dayanımı (Nm|
+Akma ve yanal burulmalı burkulma sınır durumu için karakteristik eğilme
+Mne momenti dayanımı ve elastik eğilme momenti dayanımından küçük olanı
+Nm)
+iü Geometrik eksenler (x ve/veya y) etrafında gerekli eğilme momenti
+“> dayanımı (Nm)
+Ip Kayma düzlemi sayısı (boyutsuz|
+p İç dikmelerde vida aralığı mm)
+Pbirleşim Birleşime etki eden eksenel kuvvet (N|
+Parbirleşim Tasarım eksenel kuvvet dayanımı (NJ
+Pere- genel (eğilme, burulma veya eğilmeli burulmalı) burkulma, P-- yerel
+Pir burkulma veya Pır«- distorsiyonel burkulma sınır durumu için elastik
+burkulma kuvveti dayanımı (basınç etkisinde) (N|
+Pera Kritik elastik distorsiyonel burkulma yükü (NJ
+p Genel burkulma durumunda elastik burkulma kuvveti dayanımlarının en
+cre
+
+küçüğü NJ
+=== p-015.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa: 17
+
+Peri Kritik elastik yerel burkulma yükü (N|
+Pi Tasarım eksenel basınç kuvveti dayanımı (NJ
+
+x-ekseni etrafında eğilmeli burkulma sınır durumunda elastik eksenel
+
+Fax ,
+basınç kuvveti dayanımı (NJ
+p y-ekseni etrafında eğilmeli burkulma sınır durumunda elastik eksenel
+> basınç kuvveti dayanımı (NJ
+Burulmalı burkulma sınır durumunda elastik eksenel basınç kuvveti
+P ez
+dayanımı NJ
+Pı Karakteristik eksenel basınç kuvveti dayanımı (N|
+Pna Distorsiyonel burkulma karakteristik eksenel basınç kuvveti dayanımı |N|
+p Akma ve genel burkulma (eğilmeli, burulmalı veya eğilmeli burulmalı)
+” sınır durumu için karakteristik eksenel basınç kuvveti dayanımı /NJ
+Akma ve genel burkulma (eğilmeli, burulmalı veya eğilmeli burulmalı) ile
+Pul birlikte yerel burkulma sınır durumu için karakteristik eksenel basınç
+kuvveti dayanımı (NJ
+Pus Yan yatma sınır durumu için karakteristik dayanım (NJ
+Pasa ve Pns3 Ezilme sınır durumu için karakteristik dayanım /NJ
+P Gerekli eksenel basınç kuvveti dayanımı (NJ
+0 Hareketli yük
+O, Çatı hareketli yükü
+
+Tp Profil iç büküm yarıçapı (mm)
+=== p-016.png
+Sayfa : 18 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+R Yağmur yükü
+
+R fBölüm 1) Taşıyıcı sistem davranış katsayısı |(Boyutsuz|
+
+Ra Karakteristik dayanım (NJ
+
+Rı, YDKT yük birleşimleri altında hesaplanan gerekli dayanım (NJ
+s Kenar dikmelerde vida aralığı (mm)
+
+Sbulon Bulonların merkezleri arasındaki mesafe mm|
+
+Ardışık iki deliğin merkezleri arasında, kuvvet doğrultusundaki aralık
+
+s (Bölüm 8J
+lm)
+Ss Kar yükü
+En dış lifte basınç gerilmesinin #y'e ulaşmasına karşı gelen etkin elastik
+Seç N poem 3
+kesit modülü (mm?)
+En dış lifte çekme gerilmesinin #y'ye ulaşmasına karşı gelen etkin elastik
+Set pi pe 3
+kesit modülü (mm)J
+Sr Kayıpsız enkesitte elastik kesit modülü (mm?)J
+ç Kayıpsız enkesitte basınç bölgesinde akmanın başlamasına karşı gelen
+pe elastik kesit modülü fn?)
+Sie Uç basınç lifine göre referans alınmış elastik kayıpsız kesit modülü (mm)
+Kayıpsız enkesitte en dış lifte çekme durumuna karşı gelen elastik kesit
+Se la ei
+modülü (mm)
+t Et kalınlığı mm)
+
+yi Vida başı ile temas eden elemanın et kalınlığı (mm)
+=== p-017.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 19
+
+İz Vida başı ile temas etmeyen elemanın et kalınlığı (mm)
+
+İç Vida başı veya pul ile temasta olmayan sacın et kalınlığı (mm)
+
+İş Kaplama panelinin çelik kalınlığı (mm)
+
+T Sıcaklık değişmesi ve/veya mesnet çökmesi etkileri
+
+Ta Tasarım eksenel çekme kuvveti dayanımı (N|
+
+Tm Ortam-çelik arasındaki ortalama mutlak sıcaklık P'C|
+
+Tu Karakteristik eksenel çekme kuvveti dayanımı (N|
+
+T Gerekli eksenel çekme kuvveti dayanımı (NJ
+
+Us Gerilme düzensizliği etki katsayısı (boyutsuz|
+
+Vpo Rüzgâr hızı temel değeri (m/s)
+
+V birleşim Birleşime etki eden kesme kuvveti (N|
+
+Vabirleşim Tasarım kesme kuvveti dayanımı (NJ
+
+Ver Kesme elastik burkulma kuvveti INJ
+
+” Sadece düz gövde parçası dikkate alınarak hesaplanan elastik kesme
+Wi burkulması dayanımı (N| i
+
+Va Tasarım kesme kuvveti dayanımı (NJ
+
+h Karakteristik kesme kuvveti dayanımı (NJ
+
+W Akma sınır durumunda kesme kuvveti dayanımı (N|
+
+7 Eğilme momenti ve kesme kuvveti etkisindeki elemanlarda gerekli kesme
+
+kuvveti dayanımı (NJ
+=== p-018.png
+Sayfa :20 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Xo Yo Kayma merkezinin ağırlık merkezine göre koordinatları mm)
+
+Başlığın ağırlık merkezinden başlığın kayma merkezine olan x-mesafesi
+
+Tof
+Imm)
+Yof Başlığın ağırlık merkezinden başlığın merkezine olan y-mesafesi (mm)
+Başlığın ağırlık merkezinden başlık/gövde birleşim noktasına olan x-
+b
+w mesafesi (mm|
+Ni Birleşim etki alanı ağırlık merkezinin birleşim düzlemine dik uzaklığı
+Xx
+(dışmerkezlik etkisi) (mm)
+Başlığın ağırlık merkezinden başlık/gövde birleşim noktasına olan y-
+yaf N
+mesafesi (mm)
+W Düz genişlik (mm)
+
+w (Bölüm 4.11) o Eşdeğer çubuğun genişliği (mm)
+
+W Rüzgâr yükü
+=== p-019.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :21
+
+1 GENEL ESASLAR
+
+Bu bölümde hafif çelik binaların tasarım, hesap ve yapım esaslarının kapsamı açıklanmaktadır.
+
+11 KAPSAM
+
+Bu Yönetmelik, çelik sac, şerit veya plakadan soğuk şekillendirilmiş yapı elemanlarının ve yapı
+sistemlerinin, kullanım amaçlarına uygun olarak, yeterli güvenlikle tasarımına ve yapımına ilişkin
+yöntem, kural ve koşulları içermektedir. Yönetmelik, ön üretimli (prefabrik), hibrit (karma),
+modüler ve profille yerinde yapım binaların tasarımını kapsamaktadır.
+
+Yorulma etkilerinin hesaplanması bu Yönetmeliğin kapsamı dışındadır.
+
+Deprem etkisi altında inşa edilecek hafif çelik ve hibrit (karma) bina taşıyıcı sistemlerinin depreme
+dayanıklı olarak tasarımında, "Türkiye Bina Deprem Yönetmeliği (TBDY)" kurallarına ek olarak,
+bu Yönetmelikte belirtilen kural ve koşullara uyulacaktır.
+
+Bilgilendirme Eki olarak adlandırılan ekler, Yönetmeliğin ilgili bölümlerinin daha iyi anlaşılması
+
+ve uygulanmasına yönelik olarak bilgi verme amacı ile düzenlenmiştir.
+
+12 İLGİLİ STANDARD VE YÖNETMELİKLER
+
+Bu Yönetmelik, soğuk şekillendirilmiş çelik elemanlarla oluşturulan hafif çelik bina taşıyıcı
+sistemlerinin tasarımına yönelik olarak hazırlanmıştır. Deprem tasarımına ilişkin hususlar ise,
+Türkiye Bina Deprem Yönetmeliği (TBDY) Bölüm 10'da belirtilen hesap kuralları ile TS 498
+Standardı'nda öngörülen yüklere ek olarak bu Yönetmelik doğrultusunda değerlendirilecektir. Bu
+Yönetmelikte, tarih belirtilerek veya belirtilmeksizin diğer standard ve/veya dokümanlara atıf
+yapılmaktadır. Bu atıflar metin içerisinde uygun yerlerde belirtilmiş ve Tablo 1.1'de verilmiştir.
+Tarih belirtilen atıflarda daha sonra yapılan tadil veya revizyonlar, atıf yapan bu Yönetmelikte de
+tadil veya revizyon yapılması şartı ile uygulanacaktır. Atıf yapılan standard ve/veya dokümanın
+tarihinin Tablo 1.1”de belirtilmemesi halinde en son baskısı kullanılacaktır.
+=== p-020.png
+Sayfa : 22 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Tablo 1.1: Yönetmelikte atıf yapılan standardlar
+
+Standart Başlık
+
+ACİ318 Building Code Reguirements for Structural Concrete (Yapısal Betona İlişkin Bina
+Yönetmelik Şartları)
+
+ASL 240:2020 North American Standard for Cold-formed Sise Structural Framing (Soğuk
+Şekillendirilmiş Çelik Yapısal Taşıyıcı Sistemlere İlişkin Kuzey Amerika Standardı)
+North American Specification for The Design of Cold-Formed Steel Structural Members
+
+AJSI $100:2020 (Soğuk Şekillendirilmiş Çelik Yapısal Elemanların Tasarımına İlişkin Kuzey Amerika
+Standardı)
+
+ASİNZS 4600:2018 Australian/New Zealand Standard - Cold-formed steel structures (Avustralya/Yeni
+
+Zelanda Standardı - Soğuk Şekillendirilmiş Çelik Yapılar)
+
+Standard Specification for Steel Tapping Serews for Cold-Formed Steel Framing
+ASTM C1513 Connections (Soğuk Şekillendirilmiş Çelik Taşıyıcı Sistem Birleşimlerinde Kullanılan
+Kendinden Delme Uçlu Çelik Vidalar İçin Standart Şartnamesi)
+
+British Standard for Structural Use of Steelwork in Building (Binalarda Çelik Yapı
+
+BS 5950
+Elemanlarının Yapısal Kullanımına İlişkin Britanya Standardı)
+
+TS 498 Yapı Elemanlarının Boyutlandırılmasında Alınacak Yüklerin Hesap Değerleri
+
+TS EN 10025 Sıcak Haddelenmiş Yapı Çelikleri - Teknik Teslim Şartları
+
+TSEN 10346 Sıcak Daldırmayla Sürekli Olarak Kaplanmış Çelik Yassı Mamuller - Teknik Teslim
+Şartları
+
+TSEN 193691 Ahşap esaslı levhalar - Yapısal amaçlı tasarım için karakteristik değerler - Bölüm 1: Osb,
+yonga levhalar ve lif levhalar
+
+TSEN 123692 Ahşap Esaslı Levhalar - Yapısal Amaçlı Tasarım için Karakteristik Değerler - Bölüm 2:
+Kontrplak
+
+TSEN 123693 Ahşap Esaslı Levhalar - Yapısal Amaçlı Tasarım için Karakteristik Değerler - Bölüm 3:
+Masif Ahşap Levhalar i
+
+TSEN 1990 Yapı Tasarım Esasları
+
+TSEN 1991-1-3 Yapılar Üzerindeki Etkiler - Bölüm 1-3: Genel Etkiler - Kar Yükleri
+
+TSEN 1991-1-4 Yapılar Üzerindeki Etkiler - Bölüm 1-3: Genel Etkiler - Rüzgar Yükleri
+
+=== p-021.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 23
+
+Standart Başlık
+
+Beton yapılarının tasarımı - Bölüm 4: Betonda kullanılan sabitleme tertibatlarının
+
+TSEN 1992-4
+tasarımı
+
+Design of Steel Structures - General Rules - Structural Fire Design (Çelik Yapıların
+
+TSEN 1993-1-2
+Tasarımı - Genel Kurallar - Yapısal Yangın Tasarımı)
+
+Çelik Yapıların Projelendirilmesi - Bölüm 1-3: Genel Kurallar - Soğukta
+
+TSEN 1993-13 .
+Biçimlendirilmiş İnce Ölçülü Elemanlar ve Sacla Kaplama için
+
+TSEN 145664A1 Alçı levha sistemlerinde kullanılan mekanik bağlantı elemanları - Tarifler, gerekler ve
+deney yöntemleri
+
+TSENİSO 129442 Boyalar ve vernikler - Çelik yapıların koruyucu boya sistemleriyle korozyona karşı
+korunması - Bölüm 2: Çevrenin sınıflandırılması
+
+TSEN1S0 1461 Demir ve Çelikten İmal Edilmiş Malzemeler Üzerine Sıcak Daldırmayla Yapılan
+
+Galvaniz Kaplamalar - Özellikler ve Deney Metotları
+
+Bağlama Elemanlarının Mekanik Özellikleri - Karbon Çeliği ve Alaşımlı Çelikten İmal
+Edilmiş - Bölüm 1: Civata, Vida ve Saplamalar
+
+TSEN 1SO 898-1
+
+Hafif çelik yapı elemanları ve hibrit (karma) yapıların tasarımına ilişkin bu Yönetmelik'te veya
+ilgili Türk standardlarına yer almayan tasarım kuralları için öncelikle Tablo 1.1'de verilen
+kaynaklarla beraber öncelik ulusal kaynaklar olmak üzere ulusal/uluslararası geçerliliği kabul
+edilen eşdeğer diğer standardlar, Yönetmelikler vb. teknik kural dokümanları, bu Yönetmelik”te
+öngörülen ilkeleri ve asgari güvenlik seviyesini sağlayacak şekilde kullanılacaktır.
+
+13 DENEYE DAYALI TASARIM
+
+Yeterli hesap modellerinin bulunmadığı, çok sayıda benzer bileşenin kullanıldığı durumlarda veya
+tasarımda kullanılan varsayımların doğrulanması amacıyla yapılacak deneysel çalışmalarda TS
+EN 1990 Ek D'de verilen esaslar veya eşdeğer uluslararası standardlar esas alınacaktır.
+Belgelendirme ise, malzeme ve işçilik koşulları bakımından Türk Standartları ile Çevre, Şehircilik
+ve İklim Değişikliği Bakanlığı Genel Teknik Şartnamesi'ne, 10.7.2013 tarihli ve 28703 sayılı
+Resmi Gazete'de yayımlanan “Yapı Malzemeleri Yönetmeliği”ne ve 26.6.2009 tarihli ve 27270
+sayılı Resmi Gazete'de yayımlanan “Yapı Malzemelerinin Tabi Olacağı Kriterler Hakkında
+Yönetmelik” kurallarına uygun olacaktır.
+=== p-022.png
+Sayfa :24 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+2 MALZEME
+
+Soğuk şekillendirilmiş çelik elemanların imalatında TS EN 10346 standardına uygun çelik yassı
+mamuller kullanılacaktır. Kullanılacak çelik sacların et kalınlığı 0,45 mm ile 4 mm arasında olacak
+ve elemanlar şekillendirme makinelerinde bükülerek üretilecektir.
+
+Hafif çelik bina imalatında DX51D, DXS2D, DX53D, DX54D, DX55D, DX56D ve DK57D türü
+çelikler taşıyıcı dikmelerde kullanılmayacaktır.
+
+Kullanılması gereken durumlarda sıcak haddelenmiş çelik, TS EN 10025 uyarınca belirlenmiş
+malzemelerden olacaktır.
+
+Soğuk şekillendirilmiş çelik elemanların malzeme özellikleri aşağıdaki minimum koşulları
+sağlayacaktır.
+
+(a) Minimum akma gerilmesi 250 MPa olacaktır.
+(b) Kopma dayanımının akma gerilmesine oranı en az 1.08 olacaktır.
+
+(e) Kopma birim uzama oranı minimum 9610 olan malzemeler normal sünek malzeme, kopma
+birim uzama oranı minimum 9016 olan malzemeler yüksek sünek malzeme olarak kabul
+
+edilecektir.
+
+(d) Normal sünek malzemeler sadece aşık, cephe kuşakları ve taşıyıcı olmayan dikmelerde
+kullanılabilirler. Bu elemanlarda minimum akma gerilmesi 220 MPa olabilir.
+
+(e) Bu koşulların tamamının sağlandığı deneylerle kontrol edilecektir. Deney sonuçları tasarım
+
+raporuna eklenecektir.
+
+(8) Galvaniz kaplama, atmosferik korozyona karşı koruma amacıyla, Ek 1 Tablo 1'de yer alan
+İllerin Korozyon Değerlerine Göre Sınıflandırma tablosu dikkate alınarak çinko kaplama
+miktarına sahip olacak şekilde veya korozyon direnci bakımından buna eşdeğer yüksek dirençli
+alaşımlar (ZAM, AZ, ZA vb.) TS EN ISO 1461 standardına uygun olacaktır. Ayrıca suyun ve
+toprağın sebep olduğu korozyon gerilmeleri veya endüstriden kaynaklanan korozyon
+gerilmelerinin taşıyıcı sisteme etki etmesi durumunda ortam yüksek korozyon kabul edilecektir.
+=== p-023.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 25
+
+(e) Birleşimlerde matkap uçlu vidalar ve/veya bulonlar kullanılacaktır. Bu vidalar, ASTM C1513
+veya eşdeğeri standardlar uyarınca yapılan deneylerde Tablo 2.1'de verilen minimum tork
+
+dayanımı, Rockwell yüzey sertliği ve Rockwell çekirdek sertliği değerlerini sağlayacaktır.
+
+Tablo 2.1: Matkap uçlu vidalar için koşullar
+
+Minimum Minimum
+Uluslararası | Vida Çapı | Minimum Tork
+Rockwell Yüzey Rockwell
+No, (mm) Dayanımı (Nm) .
+Sertliği Çekirdek Sertliği
+6 33 21
+8 42 47
+10 48 69 c50 c32
+2 55 10.4
+4” 63 16.9
+
+(h) Sahada açılan deliklerin veya kesim sonucu zarar gören galvanizli yüzeylerin korozyona karşı
+korunması amacıyla, açılan delik ve çevresi yüzeyler, çinko esaslı sprey boya veya galvaniz.
+tamir boyası ile en az iki kat olacak şekilde kaplanacaktır.
+
+(i) Vida imalatçısı tarafından sağlanan vidanın karakteristik çekme ve kesme kuvveti dayanımları
+deneyle doğrulanacak ve belgelenecektir.
+=== p-024.png
+Sayfa : 26 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+3 ENKESİT KOŞULLARI
+
+Süneklik düzeyi yüksek sistemlerde (deprem etkilerinin tamamının vidalı ve/veya bulonlu, yapısal
+kullanıma uygun OSB (yönlendirilmiş yonga levha), kontrplak (plywood) veya çelik sac kaplamalı
+duvar panelleriyle karşılandığı hafif çelik binalar) ve süneklik düzeyi sınırlı sistemlerde (deprem
+etkilerinin tamamının çaprazlı paneller veya alçı levha kullanılan kaplamalı panellerle karşılandığı
+hafif çelik binalar) kullanılacak profillerin sağlaması gereken enkesit koşulları aşağıda verilmiştir.
+
+Yatay yükler altında birden fazla panel tipinin taşıyıcı olarak birlikte kullanıldığı durumlarda,
+sistemin genel sünekliği, sünekliği daha düşük olan panel tipine göre belirlenecektir.
+
+Soğuk şekillendirilmiş profillerden oluşan elemanlarda başlık genişliği/başlık et kalınlığı, gövde
+yüksekliğilgövde et kalınlığı ve kenar rijilleştirici uzunluğu/kenar rijitleştirici et kalınlığı
+
+oranlarına ilişkin sınır değerler Tablo 3.1'de verilmiştir.
+
+Tablo 3.1'de verilen koşulların yanında, kenar rijitleştiricilerin etkin katkısının sağlanması için
+
+aşağıdaki koşullara da uyulacaktır.
+0.20<c/b <0.60
+0.10 <d/b <0.30
+
+c/b < 0.20 veya d/b < 0.10 olması durumunda kenar rijitleştiricilerin katkısı gözardı
+edilecektir (c > 0 veya d - 0 olarak alınacaktır).
+
+c/b > 0.60 veya d/b > 0.30 olması durumunda efkin enkesit özellikleri Bölüm 4.9 ve
+Bölüm 4.10 uyarınca hesaplanacak ve Bölüm 1.3 uyarınca deneyle doğrulanacaktır.
+
+Profillerin iç büküm yarıçapları 7, < 5t ve 7, < O.1b olması durumunda, bunların enkesit
+özelliklerine etkisi, 7, > O alınarak gözardı edilecektir.
+Profillerin minimum başlık genişliği aşağıdaki sınır değerleri sağlayacaktır.
+
+(a) C ve/veya Y profillere bağlanacak kaplamaların vidalanabilmesini sağlamak için başlık
+genişliği minimum 30 mm olacaktır (Şekil 3.1).
+
+(b) U profillerde başlık genişliği minimum 20 mm olacaktır (Şekil 3.1).
+=== p-025.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 27
+
+Tablo 3.1: Enkesit Koşulları
+
+ENKESİT ÖZELLİKLERİ Sınır Değerler
+—— —
+! di <50
+— ——
+i si a sİ dt < 60
+İmla ct 50
+—2 —2—,
+—. b/t<90
+, 2 10 v2 et < 60
+— dis 50
+— a —İ
+E dt < 500
+pon e—
+h,/1 < 500.Sin€e)
+, hş / h; 45 <0<M
+1 Lİ m7
+1 m | Ji
+CProfil O Sigma Profil U Profil Z Profil Omega Profil
+
+Şekil 3.1: Profil çeşitleri
+=== p-026.png
+Sayfa : 28 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+4 YAPISAL ELEMANLARIN TASARIM ESASLARI
+
+Bu bölüm, soğuk şekillendirilmiş çelik yapısal elemanların montajlarının ve sistemlerinin analiz,
+boyutlandırma ve tasarımına ilişkin genel gereklilikleri açıklamaktadır.
+
+Basınç kuvveti ve/veya eğilme momenti etkisindeki hafif çelik elemanların tasarımında,
+aşağıda belirtilen iki temel tasarım yönteminden biri seçilecektir.
+
+(1) Etkin Genişlik Yöntemi (EGY)
+
+(2) Doğrudan Dayanım Yöntemi (DDY)
+Doğrudan Dayanım Yönteminde genel, yerel ve distorsiyonel (kesit şekil değiştirmesine bağlı)
+burkulma modları ayrı ayrı kontrol edilerek bu değerlerden küçük olanı dayanım hesaplanmasında
+kullanılacaktır. Yapısal elemanların tasarım esaslarının ayrıntıları Bilgilendirme Eki A'da
+
+verilmiştir.
+41 GENELHÜKÜMLER
+
+Soğuk şekillendirilmiş yapısal elemanlar ve bağlantılarının tasarımı, hafif çelik yapıların
+
+öngörülen davranışı ve yapısal analiz sırasında yapılan varsayımlar ile uyumlu olacaktır.
+
+42 TASARIM ESASLARI
+
+Hafif çelik yapı elemanlarının ve birleşimlerin tasarımı aşağıda esasları verilen YDKT yöntemi
+uygulanarak gerçekleştirilecektir. Elemanların ve birleşimlerin gerekli dayanımı, ayrıntıları
+Bölüm 4.3”te verilen yük birleşimleri altında hesaplanacaktır.
+
+42.1 Sınır Durumlar
+
+Hafif çelik yapı elemanları ve birleşimlerinin tasarımı, yapının işletme ömrü boyunca öngörülen
+tüm fonksiyonları belirli bir güvenlik altında yerine getirebilecek düzeyde dayanım, kararlılık
+(stabilite) verijitliğe sahip olacak şekilde, dayanım ve kullanılabilirlik sınır durumları esas alınarak
+gerçekleştirilecektir.
+
+Dayanım sınır durumu, dayanım veya stabilite yetersizliği nedeniyle bölgesel veya tümüyle göçme
+
+oluşumunu tanımlar. Buna karşılık kullanılabilirlik sınır durumu, yapıdan beklenen fonksiyonları
+=== p-027.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 29
+
+engelleyen sınır değerlerin ötesindeki yer değiştirmeler, sehim ve döşeme titreşimleriyle
+
+tanımlanır.
+4.2.2 Yük ve Dayanım Katsayıları ile Tasarım (YDKT)
+
+YDKT, tüm yapısal elemanlar için, tasarım dayanımı pA,'nin bu tasarım yöntemi için öngörülen
+ve Bölüm 4.3.1”de verilen YDKT yük birleşimleri altında hesaplanan gerekli dayanım, A, değerine
+eşit veya daha büyük olması prensibine dayanmaktadır.
+
+Buna göre, tasarım aşağıda verilen koşula uygun olarak gerçekleştirilecektir.
+Ru SpRn
+
+Buradaki terimler aşağıda açıklanmıştır:
+
+R, o < YDKT yük birleşimleri altında hesaplanan gerekli dayanım,
+
+Rı : Karakteristik dayanım,
+
+4 : Dayanım katsayısı,
+
+$R. — : Tasarım dayanımı,
+
+43 YÜKLER VE YÜK BİRLEŞİMLERİ
+
+Yapı sistemlerinin tasarımında esas alınan karakteristik yük değerleri, TS 498'e uygun olarak
+belirlenecektir. Kar yükleri için TS EN 1991-1-3'te ve rüzgâr yükleri için TS EN 1991-1-4'te
+verilen koşullar göz önüne alınacaktır. Deprem etkisi (E)'nin ayrıntılı tanımı için TBDY koşulları
+esas alınacaktır.
+
+Rüzgâr hızının temel değeri (Vp,o) 28 m/s (100 km/h)'den ve binanın ana taşıyıcı sistemine, diş
+cephe kaplamalarına, rüzgâra maruz yapısal ve yapısal olmayan elemanlara etki eden karakteristik
+
+rüzgâr yükleri 0.5 KN/m?'den az olmayacaktır.
+
+Gerekli dayanımı belirlemek için karakteristik yüklere uygulanacak yük birleşimleri Bölüm
+4.3.10'de verilmiştir.
+
+Bu yük birleşimlerinde yer alan yükler aşağıda tanımlanmıştır:
+
+G: Sabit yük,
+=== p-028.png
+Sayfa :30 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+O : Hareketli yük,
+
+Or: Çatı hareketli yükü,
+
+$:Kar yükü,
+
+R : Yağmur yükü,
+
+W : Rüzgâr yükü,
+
+E : Deptem etkisi,
+
+F: Akışkan madde basınç yükü,
+
+T: Sıcaklık değişmesi ve/veya mesnet çökmesi etkileri,
+
+H: Yatay zemin basıncı, zemin suyu basıncı veya yığılmış madde basıncı.
+43.1 Yük ve Dayanım Katsayıları ile Tasarım (YDKT) için Yük Birleşimleri
+
+Bu tasarım yönteminde gerekli dayanım, A,, aşağıdaki yük birleşimleri ile belirlenecektir:
+(D14G
+(2a) 1.2G * 1.6(Or veya S veya R)
+(20) 11.264160 *0.5(O, veya S veya R)
+(3)12G*1.6(O, veya S veya R) * (0 veya 0.87)
+(01261100 * 0.5(O, veya $ veya R) * 1.6W
+(5712641004 0.254 1.0£
+(6)0.9G116W
+(9) 0.9G*10E
+
+(a) F akışkan madde basınç yükünün mevcut olması halinde, (1) - (4) numaralı birleşimlerde bu
+yük G yükünün katsayısı ile birleşime girecektir.
+
+(b) H yatay kuvvetinin mevcut olması halinde, bu etki yük etkilerini artıracak yönde ise 1.6
+katsayısı ile, yük etkilerini azaltacak yönde ise 0.9 katsayısı ile birleşime girecektir. yatay
+kuvvetinin deprem etkisini içeren yük birleşimlerine katkısı, TBDY kapsamında
+değerlendirilecektir.
+=== p-029.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :31
+
+(e) T sıcaklık değişmesi ve/veya mesnet çökmesi etkilerinin mevcut olması halinde, bu etkiler yük
+eikilerini artıracak yönde ise 1.0 katsayısı ile tüm birleşimlere dahil edilecektir.
+
+44 EKSENEL ÇEKME KUVVETİ ETKİSİ
+
+Eksenel çekme kuvveti etkisindeki elemanların tasarımı bu bölümde belirtilen kurallara göre
+yapılacaktır.
+
+44.1 Genel Esaslar
+
+Eksenel çekme kuvveti etkisindeki elemanlar için, fasarım eksenel çekme kuvveti dayanımı, $T,,
+Bölüm 4.4.2'ye ve 4.4.3”e göre hesaplanacak dayanımların en küçüğü olarak alınacaktır. Burada,
+karakteristik eksenel çekme kuvveti dayanımı ifadeleri ve dayanım katsayıları Bölüm 4.4.2'de ve
+4.4.3'te verilmiştir.
+
+Ayrıca, tasarım eksenel çekme kuvveti dayanımı, Bölüm 8 - BİRLEŞİM TASARIMI'na göre
+
+hesaplanan birleşim dayanımı ile sınırlandırılacaktır.
+4.4.2 Kayıpsız Enkesitte Akma Sınır Durumu
+
+Eksenel çekme kuvveti etkisindeki elemanlarda akma sınır durumu için karakteristik eksenel
+çekme kuvveti dayanımı, T,, kayıpsız enkesit alanı kullanılarak Denk. (4.4.1) ile hesaplanacaktır.
+
+BA, (4.4.1)
+hd, > 0.90
+Aş : Kayıpsız enkesit alanı
+Fy : Çelik karakteristik akma gerilmesi
+fy : Akma sınır durumunda dayanım katsayısı
+
+443 Net Enkesitte Kırılma Sınır Durumu
+
+Eksenel çekme kuvveti etkisindeki elemanlarda kırılma sınır durumu için karakteristik eksenel
+çekme kuvveti dayanımı, T., net enkesit alanı kullanılarak Denk. (4.4.2) ile hesaplanacaktır.
+
+Tn > An (4.4.2)
+=== p-030.png
+Sayfa :32 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+hd; < 0.75
+
+An : Net enkesit alanı
+
+E, : Çelik karakteristik çekme dayanımı
+
+dr : Kırılma sınır durumunda dayanım katsayısı
+
+45 EKSENEL BASINÇ KUVVETİ ETKİSİ
+
+Eksenel basınç kuvveti etkisindeki elemanların tasarımı bu bölümde belirtilen kurallara göre
+yapılacaktır.
+
+4.5.1 Genel Esaslar
+
+Eksenel basınç kuvveti etkisindeki elemanlar için, karakteristik eksenel basınç kuvveti dayanımı,
+P,, uygun sınır durumlar dikkate alınarak Bölüm 4.5.2 - 4.5.4'e göre hesaplanacak dayanımların
+en küçüğü olarak alınacaktır. Tasarım eksenel basınç kuvveti dayanımı, &,E,, tüm basınç
+elemanlarında
+
+db, x 0.85
+olmak üzere, bu bölümde tanımlanan kurallara uygun olarak hesaplanacaktır.
+fe : Eksenel basınç kuvveti etkisi için dayanım katsayısı
+Dışmerkez olarak yüklenen elemanlar, eğilme momenti ve eksenel basınç küvvetinin ortak etkisi
+altında Bölüm 4.8'e göre boyutlandırılacaktır.
+
+4.5.2 Akma ve Genel Burkulma Sınır Durumu
+
+Akma ve genel burkulma (eğilmeli, burulmalı veya eğilmeli burulmalı) sınır durumu için
+karakteristik eksenel basınç kuvveti dayanımı, P,e, bu bölümde belirtilen yöntemlere göre
+hesaplanacaktır.
+
+Png > Agi (4.5.1)
+Aş : Kayıpsız enkesit alanı
+
+Fn : Burkulma gerilmesi
+=== p-031.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :33
+
+Burada burkulma gerilmesi £, Denk. (4.5.2) veya Denk. (4.5.3) ile hesaplanacaktır.
+Aç S 1.5 için
+
+Kx(0658X')R, 4.52)
+
+Aç > 1.5 için
+
+0.877
+Ez Es (4.5.3)
+
+c
+
+Burada 4, Denk. (4.5.4) ile ifade edilmektedir.
+
+AZ ( b ) (4.5.4)
+© Fçre ii
+Fore : Ktitik elastik genel burkulma gerilmesi (Bölüm 4.10.3.1.1)
+Fy : Çelik karakteristik akma gerilmesi
+
+4.53 Akma ve Genel Burkulma ile Birlikte Yerel Burkulma Sınır Durumu
+
+Akma ve genel burkulma (eğilmeli, burulmalı veya eğilmeli burulmalı) ile birlikte yerel burkulma
+sınır durumu için karakteristik eksenel basınç kuvveti dayanımı, Pni, Bölüm 4.5.3.1'de verilen etkin
+
+genişlik yöntemi veya Bölüm 4.5.3.2'de verilen doğrudan dayanım yöntemi ile hesaplanacaktır.
+
+4.53.1 Etkin genişlik yöntemi
+
+Etkin genişlik yönteminde yerel burkulma için karakteristik eksenel basınç kuvveti dayanımı, Prı,
+Denk. (4.5.5) ile hesaplanacaktır.
+
+Pay > Açfy S Pie (4.5.5)
+A, : Etkin enkesit alanı
+E, : Bölüm 4.5.2'ye göre hesaplanan burkulma gerilmesi
+Pre : Bölüm 4.5.2'ye göre hesaplanan akma ve genel burkulma sınır durumu için
+
+karakteristik eksenel basınç kuvveti dayanımı
+=== p-032.png
+Sayfa :34 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Etkin enkesit alanı, 4., enkesiti oluşturan her bir elemanın kalınlığı ile etkin genişliğinin
+çarpımlarının toplamı ile belirlenir. Tüm elemanların etkin genişliğiburkulma gerilmesi, Fn, esas
+
+alınarak Bölüm 4.9'a göre hesaplanacaktır.
+
+4.53.2 Doğrudan dayanım yöntemi
+
+Doğrudan dayanım yönteminde yerel burkulma için karakteristik eksenel basınç kuvveti dayanımı,
+Pnı, aşağıdaki şekilde hesaplanacaktır.
+
+A, S 0.776 için
+Pnı S Pane (4.5:6)
+A,> 0.776 için
+P, 04 P 04
+Pu hı -0155z) e be 457)
+Pae Pe
+
+Burada /, Denk, (4.5.8) ile ifade edilmektedir.
+
+P
+az ÇE) (4.5.8)
+Peri
+Pre : Bölüm 4.5.2'ye göre hesaplanan genel burkulma dayanımı
+Pen : Kritik elastik yerel burkulma yükü (Bölüm 4.10.3.2.1)
+
+4.5.4 Distorsiyonel Burkulma Sınır Durumu
+
+Distorsiyonel burkulma sınır durumu için karakteristik eksenel basınç kuvveti dayanımı, Pna, bu
+bölümde belirtilen yöntemlere göre hesaplanacaktır. Bu bölümdeki ifadeler, başlıkları kenar
+rijitleştiricilere sahip 1, Z, C, U, Omega ve ara rijitleştiricilere sahip açık enkesitli elemanlar için
+geçerlidir.
+Ag S 0.561 için
+
+Png > Fy (4.5.9)
+
+Ag > 0.561 için
+=== p-033.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :35
+
+P.X*S1/p. x06
+Png > İ1- vas) (2) B (4.5.10)
+p 5
+Burada
+p
+> İG) 45.11)
+P, crd.
+P,> KAg (4.5.12)
+Ag : Kayıpsız enkesit alanı
+F, : Çelik karakteristik akma gerilmesi
+Peri : Kritik elastik distorsiyonel burkulma yükü (Bölüm 4.10.3.3.1)
+
+4.6 EĞİLME MOMENTİ ETKİSİ
+
+Bir asal eksen etrafında eğilmeye maruz elemanların, yalnızca bir asal eksen etrafında eğilmeye
+karşı tutulu (yanal burulmalı burkulmaya uğramayan) elemanların veya asal ekseni gövde
+
+ekseninden geçen ya da ona dik olan Z-kesitli elemanların tasarımı bu bölümde belirtilen kurallara
+
+göre yapılacaktır.
+4.6.1 Genel Esaslar
+
+Eğilme momenti etkisindeki elemanlar için karakteristik eğilme momenti dayanımı, M., uygun
+sınır durumlar dikkate alınarak Bölüm 4.6.2 - 4.6.4'e göre hesaplanacak dayanımların en küçüğü
+
+olarak alınacaktır. Tasarım eğilme momenti dayanımı, gp M,, tüm eğilme elemanlarında
+dp — 0.90
+olmak üzere, bu bölümde tanımlanan kurallara uygun olarak hesaplanacaktır.
+
+b : Eğilme momenti etkisi için dayanım katsayısı
+4.62 Akma ve Genel Burkulma Sınır Durumu
+
+Akma ve genel burkulma (yanal burulmalı burkulma) sınır durumu için ilk akma anına karşı gelen
+karakteristik elastik eğilme momenti dayanımı, Mue, Denk. (4.6.1) ile hesaplanacaktır.
+=== p-034.png
+Sayfa :36 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Me > Sey S My (4.6.1)
+Sie : En uç basınç lifi dikkate alınarak hesaplanan kayıpsız enkesitte elastik kesit
+modülü
+Mne : Akma ve yanal burulmalı burkulma sınır durumu için karakteristik eğilme
+momenti dayanımı
+M, SR, (4.6.2)
+Fy : Çelik karakteristik akma gerilmesi
+5 : Kayıpsız enkesitte elastik kesit modülü
+My, : Elastik eğilme momenti dayanımı
+
+Burkulma gerilmesi, #,, aşağıdaki şekilde hesaplanacaktır.
+
+Eye > 2.78, için
+
+Ez (4.6.3)
+278K, > Ey, > 0.56E, için
+KR, (5) E U — e) (4.6.4)
+Eçre S 0.56F, için
+FE — Eye (4.6:5)
+Fore : Kritik elastik yanal burulmalı burkulma gerilmesi (Bölüm 4.10.3.1.1)
+
+4.6.3 Akma ve Genel Burkulma ile Birlikte Yerel Burkulma Sınır Durumu
+
+Akma ve genel burkulma (yanal burulmalı burkulma) ile birlikte yerel burkulma sınır durumu için
+karakteristik eğilme momenti dayanımı, Mu, bu bölümde belirtilen yöntemlere göre
+hesaplanacaktır. Yerel burkulma-genel burkulma veya yerel burkulma-akma etkileşiminden dolayı
+tasarım eğilme momenti dayanımında oluşacak olası dayanım azalması kontrol edilecektir. Bu
+dayanım azalması Bölüm 4.6.3.1?de verilen etkin genişlik yöntemi veya Bölüm 4.6.3.2'de verilen
+doğrudan dayanım yöntemi ile dikkate alınacaktır.
+=== p-035.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :37
+
+dp < 0.90
+
+4.63.1 Etkin genişlik yöntemi
+
+Etkin genişlik yönteminde yerel burkulma için karakteristik eğilme momenti dayanımı, Mu,
+aşağıdaki şekilde hesaplanacaktır.
+
+Many > Seç Setly (4.6.6)
+E, : Bölüm 4.6.2'ye göre hesaplanan burkulma gerilmesi
+HK : Çelik karakteristik akma gerilmesi
+Sec En dış lifte basınç gerilmesinin #,'e ulaşmasına karşı gelen etkin elastik kesit
+modülü
+Set « En dış lifte çekme gerilmesinin #y*ye ulaşmasına karşı gelen etkin elastik kesit
+modülü
+
+Seç ve Se, kesiti oluşturan her bir elemanın etkin genişliğinden belirlenmelidir. Tüm elemanların
+
+etkin genişliği, en uç lifteki basınç gerilmesinin #,'e eşit olması durumu için belirlenir.
+
+Etkin enkesit alanı, 4., enkesiti oluşturan her bir elemanın kalınlığı ile etkin genişliğinin
+çarpımlarının toplamı ile belirlenir. Tüm elemanların etkin genişliği, burkulma gerilmesi, Fn, esas
+
+alınarak Bölüm 4.9'a göre hesaplanacaktır.
+
+4.6.3.2 Doğrudan dayanım yöntemi
+
+Doğrudan dayanım yönteminde yerel burkulma için karakteristik eğilme momenti dayanımı, Mı,
+aşağıdaki şekilde hesaplanacaktır.
+
+Ay, S 0.776 için
+Muy > Mn (4.6.7)
+A,> 0.776 için
+04 04
+M, Mey
+May > |1— 0.15 GE) GE) Üne (4.6.8)
+Mne 'ne
+
+Burada 4, Denk. (4.6.9) ile ifade edilmektedir.
+=== p-036.png
+Sayfa :38 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+(e) 46)
+Me > minfMhe; My)
+Mre : Bölüm 4.6.2'de verilen yanal burulmalı burkulma sınır durumu için karakteristik
+eğilme momenti dayanımı
+M : Bölüm 4.6.2'ye göre hesaplanan elastik eğilme momenti dayanımı
+Men : Kritik elastik yerel burkulma momenti (Bölüm 4.10.3.2.2)
+
+4.6.4 Distorsiyonel Burkulma Sınır Durumu
+
+Distorsiyonel burkulma sınır durumu için karakteristik eğilme momenti dayanımı, Mpa, bu
+bölümde belirtilen yöntemlere göre hesaplanacaktır. Bu bölümdeki ifadeler, başlıkları kenar
+rijitleştiricilere sahip 1, Z, C, U, Omega ve ara rijitleştiricilere sahip açık enkesitli elemanlar için
+
+geçerlidir.
+Ag S 0.673 için
+Mng > My (4.6.10)
+Ag > 0.673 için
+Mpa <»1 0.22 () (e) MW (4.6.11)
+Burada
+pm ( My ) (4.6.12)
+Mera
+Mer : Kritik elastik distorsiyonel burkulma momenti (Bölüm 4.10.3.3.2)
+
+M : Bölüm 4.6.2'ye göre hesaplanan elastik eğilme momenti dayanımı
+=== p-037.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa :39
+
+47 KESME KUVVETİ ETKİSİ
+4/71 Genel Esaslar
+
+Karakteristik kesme kuvveti dayanımı, V,, uygun sınır durumlar dikkate alınarak bu bölüme göre
+hesaplanacaktır. i
+
+4.72 Kayıpsız Gövde Enkesitine Sahip Elemanlarda Kesme Kuvveti Dayanımı
+
+Kayıpsız gövde enkesitine sahip eğilme elemanlarında karakteristik kesme kuvveti dayanımı, Vn,
+bu bölümde verilen esaslarla hesaplanacaktır. Tasarım kesme kuvveti dayanımı, ©,Vr,
+
+d, 090
+
+olmak üzere, bu bölümde tanımlanan kurallara uygun olarak hesaplanacaktır.
+
+472.1 Gövde Rijitlik Levhalarına Sahip Olmayan Eğilme Elemanları
+
+Gövde rijitlik levhalarına sahip olmayan eğilme elemanlarında karakteristik kesme kuvveti
+dayanımı aşağıdaki şekilde hesaplanacaktır.
+
+A, S 0.587 için
+WU 4.7.1)
+A, > 0.587 için
+AN y 065
+YWZ | — 0.25 (2) (e) 4 (4.7.2)
+Burada
+W
+Ay İN (4.7.3)
+Ver
+W : Akma sınır durumunda kesme kuvveti dayanımı
+W > 0.GAyR, 4.7.4)
+Ây : Gövde enkesit alanı
+
+Ay > ht (4.7.5)
+=== p-038.png
+Sayfa : 40 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+h : Düz gövde yüksekliği
+
+t : Gövde kalınlığı
+
+W : Çelik karakteristik akma gerilmesi
+
+Ver : Sadece düz gövde parçası dikkate alınarak Bölüm 4.7.2.3'e göre hesaplanan
+
+elastik kesme burkulması dayanımı
+
+47.22 Gövde Rijitlik Levhalarma Sahip Eğilme Elemanları
+
+Gövde rijitlik levhalarına sahip olan eğilme elemanlarında aşağıda verilen koşulların sağlanması
+
+durumunda bu bölümde verilen karakteristik kesme kuvveti dayanımı kullanılacaktır.
+(a) Gövde rijitlik levhaları gerekli dayanım ve rijitlik koşullarını sağlayacaktır,
+(b) Gövde rijitlik levhaları ara mesafesi gövde yüksekliğinin iki katını aşmayacaktır,
+
+(e) Gövderijitlik levhaları ara mesafesinin gövde yüksekliğinden büyük olması durumunda
+
+başlıklar distorsiyonel burkulmaya izin verilmeyecektir,
+
+(d) Kesme açıklığının her iki ucu gövde yüksekliği boyunca gövde rijitlik levhalarına veya
+
+mesnet elemanına bağlanacaktır.
+A, S 0.776 için
+b, <W (4.7.6)
+Ay > 0.776 için
+v5 | —0.15 Gi) (8 W 4.7.7)
+Burada
+Ver : Sadece düz gövde parçası dikkate alınarak Bölüm 4.7.2.3'e göre hesaplanan
+
+elastik kesme burkulması dayanımı
+=== p-039.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE
+
+Sayfa :
+
+41
+
+Dıştan Plakalı Dıştan Plakalı
+Ara Bağlantı Uç Bağlantı
+
+İçten Plakalı İçten Plakalı
+
+Ara Bağlantı Uç Bağlantı
+
+Şekil 4.1: Farklı türde gövde enine rijitlik levhaları
+
+Şekil 4.2: Gövde enine rijitlik elemanları arasındaki mesafe
+
+4.723 Gövde Elastik Kesme Burkulması Dayanımı
+
+Gövde elastik kesme burkulması dayanımı, V.,, Denk. (4.7.8) ile hesaplanacaktır.
+
+Ver & Ayfer
+Ây : Gövde enkesit alanı, Denk 4.7.5
+Fer : Kesmede elastik burkulma gerilmesi
+m Ek,
+
+Aİ
+
+h
+20)
+E : Çelik elastisite Modülü
+
+k : (a) veya (b)'ye göre hesaplanan kesme burkulması katsayısı
+
+(4.7.8)
+
+(4.7.9)
+=== p-040.png
+Sayfa : 42 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+(a) Rijitlik levhalarının kullanılmadığı durumlarda,
+k, 25.34
+
+(b) Yeterli dayanım ve rijitliğe sahip levhaların kullanıldığı durumlarda,
+
+ajh <1için
+5.34
+
+ky Ham (4.7.10)
+
+afh>1için
+4.00
+k,s5344—— .7.
+
+y 5344 aj (4.7.11)
+
+a : Gövde levhasını dikdörtgen panellere bölen düşey ara rijitlik levhaları/elemanları
+arasındaki net uzaklık.
+
+ni : Poisson oranı (Çelik için 0.3)
+
+48 BİLEŞİKETKİLER
+4.8.1 Eğilme Momenti ve Eksenel Kuvvet Etkisi
+
+4.8.1.1 Eğilme Momenti ve Eksenel Çekme Kuvveti Etkisi
+
+Geometrik eksenleri (x ve/veya y) etrafında eğilme etkisindeki elemanlarda eğilme momenti ve
+eksenel çekme kuvveti etkileşimi Denk. (4.8.1) ve Denk. (4.8.2) ile sınırlandırılacaktır.
+
+MM İ i
+— — 4—<10 4.8.1
+Man Möy Ta (8.1)
+MM T
+——1—-—<10 4.8.2
+Mü Miy Ta 82)
+Burada
+M,, My : Geometrik eksenler (x ve/veya y) etrafında gerekli eğilme momenti dayanımı
+
+T : Gerekli eksenel çekme kuvveti dayanımı
+=== p-041.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 43
+
+Müw, Man : Çekme bölgesinde akma dikkate alınarak hesaplanan geometrik eksenler (
+
+ve/veya y) etrafındaki tasarım eğilme momenti dayanımı
+Mar — dp$pe (4.8.3)
+iy X 0.9
+Fy : Çelik karakteristik akma gerilmesi
+Mis, Miy : Basınç bölgesinde burkulma dikkate alınarak hesaplanan geometrik eksenler (
+ve/veya y) etrafındaki tasarım eğilme momenti dayanımı
+
+Sı : Kayıpsız enkesitte en dış lifte çekme durumuna karşı gelen elastik kesit modülü
+
+Ta : Tasarım eksenel çekme kuvveti dayanımı
+
+4.8.1.2 Eğilme Momenti ve Eksenel Basınç Kuvveti Etkisi
+Geometrik eksenleri (x ve/veya y) etrafında eğilme etkisindeki elemanlarda eğilme momenti, ve
+eksenel basınç kuvveti etkileşimi Denk. (4.8.4) ile sınırlandırılacaktır.
+
+BM, Ny,
+—4—1— <10 4.8.4)
+Pa Mix May «
+
+Tek simetri eksenli rijitleştirilmemiş komiyer kesitlerinin #, gerilme düzeyinde yerel burkulmaya
+maruz kalmaması durumunda, yalnızca My gerekli eğilme momenti dayanımı olarak alınacaktır.
+Ancak, diğer koriyer kesitleri veya tek simetri eksenli rijitleştirilmemiş komiyerler #, gerilme
+düzeyinde yerel burkulmaya maruz kalıyorsa, M, yalnızca artırılmış yükler nedeniyle oluşan
+
+gerekli eğilme momenti dayanımı veya artırılmış yükler nedeniyle oluşan gerekli eğilme momenti
+
+dayanımı * PL/1000 olarak alınacaktır. Bu iki değerden daha düşük olan kullanılacaktır.
+P : Gerekli eksenel basınç kuvveti dayanımı,
+Pi : Tasarım eksenel basınç kuvveti dayanımı,
+
+M,, M, : Geometrik eksenler (x ve/veya y) etrafında gerekli eğilme momenti dayanımı.
+=== p-042.png
+Sayfa : 44 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+4.8.2 Eğilme Momenti ve Kesme Kuvveti Etkisi
+Eğilme momenti ve kesme kuvveti etkisindeki elemanlarda gerekli eğilme momenti dayanımı, M,
+ve gerekli kesme kuvveti dayanımı, V, sırasıyla M, ve Ya değerlerini aşmayacaktır.
+
+Kesme rijitleştiricileri bulunmayan kirişlerde ayrıca eğilme momenti ve kesme kuvveti etkileşimi
+Denk. (4.8.5) ile sınırlandırılacaktır
+
+ÇE) a) sie (4.8.5
+Mâ Va) 8.5)
+
+Kesme rijitleştiricileri bulunan kirişlerde M/Mgy, > 0.5 ve Ü/Vg > 0.7 olması durumunda ayrıca
+eğilme momenti ve kesme kuvveti etkileşimi Denk. (4.8.6) ile sınırlandırılacaktır.
+
+0.6 çe) * () <13 (4.8.6)
+Mao) Na,
+M : Gerekli eğilme momenti dayanımı,
+7 : Gerekli kesme kuvveti dayanımı,
+Mg : Bölüm 4.6'ya göre hesaplanan tasarım eğilme momenti dayanımı,
+Va : Tasarım kesme kuvveti dayanımı,
+Mio : Tasarım eğilme momenti dayanımı, aşağıdaki şekilde belirlenmelidir
+
+(a) Gövde rijitlik levhaları bulunmayan elemanlarda £, - A, ve M,, > M, dikkate
+
+alınarak Bölüm 4.6.3”e göre hesaplanan tasarım eğilme momenti dayanımı,
+
+(b) Gövde rijitlik levhaları bulunan elemanlarda (1) ve (2) ile hesaplanan
+
+dayanımların küçüğü,
+
+()E,—E, ve My, < M, dikkate alınarak Bölüm 4.6.3'e göre hesaplanan
+
+tasarım eğilme momenti dayanımı
+(2) Bölüm 4.6.4'e göre hesaplanan tasarım eğilme momenti dayanımı
+E, : Kritik eğilmeli burkulma gerilmesi,
+
+B : Çelik karakteristik akma gerilmesi,
+=== p-043.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 45
+
+Me : Bölüm 4.6.2'de verilen karakteristik eğilme momenti dayanımı,
+
+M : Bölüm 4.6.2'ye göre hesaplanan elastik eğilme momenti dayanımı.
+4.8.3 Eğilme Momenti ve Gövdede Buruşma Etkisi
+
+Eğilme momenti ve gövdede buruşma etkisindeki takviyesiz düz gövde enkesitine sahip
+elemanlarda gerekli eğilme momenti dayanımı, Ü, ve tekil yük veya gerekli kesme mesnet tepkisi
+
+dayanımı, Ö, sırasıyla M < May, ve P < P, koşulları sağlanacaktır.
+
+49 ELEMANLARIN ETKİN GENİŞLİKLERİ
+Bu bölüm basınç etkisine maruz hafif çelik enkesit parçalarının etkin genişliklerini aşağıdaki üç
+durum için ele almaktadır.
+
+4.9.1 Rijitleştirilmiş enkesit parçalarının etkin genişliği
+
+4.9.2 Rijitleştirilmemiş enkesit parçalarının etkin genişliği
+
+4.9.3 Kenar rijitleştiricisine (tırnak) sahip enkesit parçalarının etkin genişliği
+49.1 Rijitleştirilmiş Enkesit Parçalarının Etkin Genişliği
+
+49.11 Düzgün Basınç Etkisindeki Rijitleştirilmiş Enkesit Parçalarının Etkin Genişliği
+Dayanım hesaplamalarında, efkin genişlik, b, aşağıdaki şekilde hesaplanacaktır:
+b-pw (4.9.1)
+
+Burada;
+w : Düz genişlik (Şekil 4.3)
+p : Yerel azaltma katsayısı
+A Ss 0.673için
+pz1l
+
+A > 0.673 için
+=== p-044.png
+Sayfa : 46 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+1)
+pl 4.9.2)
+A
+A : Narinlik katsayısı
+f
+Az Ş— 4.9.3
+F erl « )
+f : Enkesit parçasındaki basınç gerilmesi, aşağıdaki şekilde hesaplanacaktır:
+
+Eğilme elemanları için basınç gerilmesi, f, en dış basınç lifinde #r veya en dış çekme lifinde Fy
+dikkate alınarak hesaplanır.
+
+Basınç elemanları için basınç gerilmesi, /, Bölüm 4.5.2'ye göre hesaplanan Fr gerilmesine eşit
+olarak alınacaktır.
+
+Feri : Yerel elastik burkulma gerilmesi
+ME (ty)
+Farı > Er) m) (4.9.4)
+Burada;
+k : Plak burkulma katsayısı
+
+>4 (Her iki uzun kenarından rijitleştirilmiş enkesit parçaları için)
+E : Çelik elastisite Modülü
+t : Düzgün basınç etkisindeki rijitleştirilmiş enkesit parçasının et kalınlığı
+
+Kullanılabilirlik sınır durumlarında etkin genişlik, b4, güvenli tarafta kalan yaklaşımla dayanım
+hesaplamalarındaki / yerine fa dikkate alınarak hesaplanacaktır.
+
+ba <pw (4.9.5)
+
+fa : Dikkate alınan elemanda hesaplanan basınç gerilmesi
+
+Şekil 4.3: Düzgün basınç gerilmesi etkisindeki rijitleştirilmişenkesit parçası
+=== p-045.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 47
+
+49.12 Değişken Gerilme Etkisindeki Rijitleştirilmiş Enkesit Parçalarının Etkin Genişliği
+Bu bölümde aşağıdaki tanımlamalar kullanılacaktır.
+
+bı O : Şekil 4.4'detanımlanan etkin genişlik
+
+bı — : Şekil 44'de tanımlanan etkin genişlik
+
+b. — <fyerinefi dikkate alınarak Bölüm 4.9.1.1'e göre hesaplanan etkin genişlik
+
+bo — : Şekil 4.4'de tanımlanan basınç başlığının dıştan dışa genişliği
+
+A. “Etkin kesit dikkate alınarak hesaplanan gerilmeler (Şekil 4.4). fi ve fp nin basınç
+
+olması durumunda fi 2.4
+h, © : Şekil 44'de tanımlanan gövdenin dıştan dışa yüksekliği
+k : Plak burkulma katsayısı
+vw <İA/fil (mutlak değer) 49.6)
+Dayanım hesaplamalarında, etkin genişlik, b, (1) ve (2) durumları dikkate alınarak hesaplanacaktır,
+
+(1) Değişken gerilme etkisindeki gövde enkesit parçalarında etkin genişlikler ve plak burkulma
+katsayısı, Şekil 4.4(a)'da gösterildiği üzere fi basınç, (2 çekme gerilmesi olarak dikkate alınarak
+aşağıdaki şekilde hesaplanacaktır,
+
+kz442(14y))42(14y) (4.9.7)
+ho/b, <4 için
+be
+b, -——— 4.9.8
+1 Ziy) (4.9.8)
+a b;
+y> 0236 için b, 7 (4.9.9)
+ys0.236 için b; -b,—b, (4.9.10)
+
+Ayrıca brtbz etkin genişliğe göre hesaplanmış gövde enkesit parçası basınç bölgesi genişliğini
+aşmamalıdır.
+
+hg/b, > 4 için
+=== p-046.png
+Sayfa : 48 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+be
+
+bı — Giy 4. 9. 11)
+be
+b; — diy) — bı 4. 9. 12)
+
+(0) Değişken gerilme etkisindeki diğer rijitleştirilmiş enkesit parçalarında etkin genişlikler ve plak
+burkulma katsayısı, Şekil 4.4(b)'de gösterildiği üzere. fi ve / basınç gerilmesi olarak dikkate
+alınarak aşağıdaki şekilde hesaplanacaktır,
+
+k>442(1-y)9 42(1-yw) (49.13)
+be
+b, ——— 4.9.14
+1 By) ( )
+b —b,—bı (4.9.15)
+fı (Basınç) fı (Basınç) Zn
+we — N
+©
+Ja(Gekme) — fa(Basaç) EE
+Değişken gerilme altında Değişken gerilme altında diğer
+gövde enkesit parçasi rijitleştirilmiş enkesit parçaları
+(a) ©)
+
+Şekil 4.4: Değişken gerilme altındaki gövde ve diğer rijitleştirilmiş enkesit parçaları
+
+Şekil 4.5: Değişken gerilme altındaki gövde ve diğer rijitleştirilmiş enkesit parçalarının dıştan
+dışa genişlikleri
+=== p-047.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 49
+
+fan ve faz, kullanılabilirlik hesaplamalarında dikkate alınan yük etkisi altında hesaplanan fi ve
+gerilmeleri olup, kullanılabilirlik hesaplamalarında etkin genişlik fi ve £ yerine fı ve /f&2
+kullanılarak hesaplanacaktır.
+
+492 Rijitleştirilmemiş Enkesit Parçalarının Etkin Genişliği
+
+492.1 Düzgün Basınç Etkisindeki Rijitleştirilmemiş Enkesit Parçalarının Etkin Genişliği
+
+Dayanım hesaplamalarında, etkin genişlik, b, Bölüm 4.9.1.1 uyarınca hesaplanacaktır. Ancak
+burkulma katsayısı, 4, 0.43 olarak dikkate alınacaktır ve enkesit parçasının karakteristik genişliği
+
+Şekil 4.6 uyarınca dikkate alınacaktır.
+
+Şekil 4.6: Düzgün basınç etkisindeki rijitleştirilmemiş enkesit parçaları
+
+Kullanılabilirlik sınır durumlarında etkin genişlik, 24, Bölüm 4.9.1.1 uyarınca hesaplanacaktır.
+Ancak burkulma katsayısı, £, 0.43 olarak dikkate alınacaktır ve / yerine /4 kullanılacaktır.
+
+492.2 Değişken Gerilme Etkisindeki Rijitleştirilmemiş Enkesit Parçalarının ve Kenar i
+
+Rijitleştiricilerin Etkin Genişliği
+
+Bu bölümde aşağıdaki tanımlamalar kullanılacaktır.
+
+b :Desteklenen kenardan itibaren ölçülen etkin genişlik. Bölüm 4.9.1 uyarınca
+hesaplanacaktır. Ancak / etkin enkesit parçasındaki maksimum basınç gerilmesi
+olarak dikkate alınacak, k ve p bu bölüm uyarınca hesaplanacak ve dikkate
+alınacaktır.
+
+b.  < Rijitleştirilmemiş enkesit parçasının dıştan dışa genişliği. (Şekil 4.9)
+
+Af: Hesaplanan gerilmeler (Şekil 4.7, Şekil 4.8 ve Şekil 4.9). fi ve fp'nin basınç
+
+olması durumunda fi >
+=== p-048.png
+Sayfa: 50 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+hm : Rijitleştirilmemiş enkesit parçasının dıştan dışa genişliği (Şekil 4.9)
+k o <Plak burkulma katsayısı
+
+i : Et kalınlığı
+
+w : Rijitleştirilmemiş enkesit parçasının düz genişliği, w < 60
+
+y  :(/fil (mutlak değer)
+
+A : Bölüm 4.9.1.1'de tanımlanan narinlik katsayısı, / etkin enkesit parçasındaki
+
+maksimum basınç gerilmesi olarak dikkate alınacaktır
+
+p : Azaltma katsayısı, bu bölümde tanımlanmayan durumlar için Bölüm 4.9.1.1
+
+T EN Basınç)
+5
+—- fa Basınç)
+
+Li
+
+(a) İç bükey kenar rijitleştirici (b) Dış bükey kenar rijitleştirici
+
+Şekil 4.7: Değişken gerilme etkisindeki rijitleştirilmemiş enkesit parçaları
+
+çy-f Basınç)
+7
+LÂL falçeime)
+
+(a) Basınç etkisindeki desteklenmeyen kenar (b) basınç etkisindeki desteklenen kenar
+
+— İf Basınç)
+
+41 fa (Çekme)
+
+Şekil 4.8: Uzun doğrultudaki bir kenarı çekme diğer kenarı basınç etkisinde değişken gerilme
+
+altındaki rijitleştirilmemiş enkesit parçaları
+=== p-049.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 51
+
+Dayanım hesaplamalarında, etkin genişlik, b, Bölüm 4.9.1.1 uyarınca hesaplanacaktır. Ancak f
+efkin enkesit parçasındaki maksimum basınç gerilmesi olarak dikkate alınacaktır, plak burkulma
+katsayısı, £, aksi belirtilmedikçe bu bölüm uyarınca belirlenecektir. fı basınç, /3 çekme durumunda
+Bölüm 4.9.1.1deki p bu bölüm uyarınca belirlenecektir.
+
+(I)A ve £ gerilmelerinin her ikisinin de basınç olması durumunda (Şekil 4.7), plak burkulma
+katsayısı, £, Denk. (4.9.16) veya Denk. (4.9.17) ile hesaplanacaktır:
+
+Gerilmenin desteklenmeyen kenara doğru azalması durumunda (Şekil 4.7(a)):
+
+- 22 4.9,16
+ y4034 4.9.16)
+Gerilmenin desteklenmeyen kenara doğru artması durumunda (Şekil 4.7(b):
+k-0.57— 0.21y 4 0.07y7 (4.9.17)
+
+(0) A gerilmesinin basınç, f gerilmesinin çekme olması durumunda (Şekil 4.8), plak burkulma
+katsayısı, £, ve azaltma katsayısı, p, aşağıdaki şekilde hesaplanacaktır:
+
+Basınç gerilmesinin desteklenmeyen kenarda olması durumunda (Şekil 4.8(a):
+
+AS 0.673(1 * y) için
+ps1
+1> 0.673(1 4 y)
+( 0.22(1 * v)
+mn wn
+p>(14w-— — (4.9.18)
+k 0.574 0.21y 4 0.07y7 (4.9.19)
+
+Basınç gerilmesinin desteklenen kenarda olması durumunda (Şekil 4.8(b):
+y<1 için
+
+1S 0.673 -p21
+
+4-12) 920)
+1>0673-p> d-w-— tw
+
+k-1745y 4 171y2 49.21
+v
+=== p-050.png
+Sayfa: 52 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+y>1 için
+
+Lp Basınç)
+ri fa Çekme)
+
+(a) Basınç etkisindeki desteklenmeyen kenar (o(| (6) basınç etkisindeki desteklenen kenar
+Şekil 4,9: Değişken gerilme etkisindeki rijitleştirilmemiş enkesit parçaları
+Rijitleştirilmemiş U-Enkesitli elemanların rijitleştirilmemiş enkesit parçalarında etkin genişlik, b,
+
+alternatif olarak aşağıdaki şekilde hesaplanacaktır:
+
+Desteklenmeyen kenarda basınç, desteklenen kenarda çekme olması durumunda (Şekil 4.9(a));
+
+AS 0.856 için
+
+bw (4.9.22)
+A > 0.856 için
+bpw (4.9.23)
+Burada
+p0925/v4 (4.9.24)
+k > 0.145(b,/hç) 4 1.256 (4.9.25)
+01 < (b,/h,) < 10
+
+Desteklenen kenarda basınç, desteklenmeyen kenarda çekme olması durumunda (Şekil 4.9(b))
+etkin genişlik, b, Bölüm 4.9.1.2'ye göre hesaplanacaktır.
+
+Kullanılabilirlik sınır durumlarında etkin genişlik, ba, hesabında /i ve f gerilmelerinin yerine fi
+ve fi gerilmeleri kullanılacaktır. / ve fo gerilmeleri kullanılabilirlik sınır durumu
+hesaplamalarında dikkate alınan yükleme altında Şekil 4.7, Şekil 4.8 ve Şekil 49'de hesaplanan
+fi ve fa gerilmeleridir.
+=== p-051.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 53
+
+49.3 Kenar Rijitleştiricilere (Tırnak) Sahip Enkesit Parçalarının Etkin Genişliği
+
+Dayanım hesaplamalarında,
+w/t < 0.3285 için
+
+I, <0 (Kenarrijitleştiriciye gerek yoktur)
+
+b-w (4.9.26)
+w N
+bı bı — 7 (Şekil 4. 10) (4.9.27)
+dd; (4.9.28)
+wjt > 0.328$ için
+b
+b İğ, Gekil4.10) (49.29)
+bı -b—b, (Şekil4.10) (4.9.30)
+d.zdiR; (4.9.31)
+Burada
+E
+$- aj (4.9.32)
+E : Çelik elastisite modülü
+İf : Basınç başlığındaki gerilme
+w : Başlık parçasının düz genişliği (Şekil 4.10)
+t : Et kalınlığı
+k : Her bir enkesit parçasının rijitleştirilmiş bir eleman gibi davranmasını sağlayacak
+
+şekilde rijitlik elemanının yeterli atalet momenti
+
+v 3 w
+1, - 3994* k - sn <e Gi , (4.9.33)
+
+b : Etkin genişlik
+=== p-052.png
+Sayfa: 54 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+bı, bz : Etkin genişlik parçaları (Şekil 4.10)
+ds : Rijitleştiricinin azaltılmış etkin genişliği (Şekil 4.10)
+d'; : Bölüm 4.9.2'ye göre hesaplanan, kenar rijitleştiricinin etkin genişliği (Şekil 4.10)
+İş
+Rı—s1 (4.9.34)
+Ta
+bk : Rijitlik elemanının esas elemana paralel asal ekseni etrafındaki azaltılmamış atâlet
+momenti.
+(d3tsin?0 )
+2 — 7 — (4.9.35)
+Tablo 4.1: Kenar rijitleştiriciye sahip elemanlarda burkulma katsayısı, £
+Basit kenar rijitleştirici (1409 > 9 > 409)
+Diw <0.25 0.25<Dw<08
+3.57(R)" 40.43 <4 (4.82 - 5D/w) (R)" 4-043 <4
+W
+nz 0582 -E >1 (4.9.36)
+e 45)3 ii
+
+i NY
+
+f (Başlıktaki
+
+—. basınç gerilmesi)
+ki) “Ten
+N jileyiricideki
+Ş basınç gerilmesi)
+İl aslen...
+
+Şekil 4.10: Kenar rijitleştiriciye sahip elemanlar
+=== p-053.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 55
+
+Kullanılabilirlik sınır durumlarında etkin genişlik, b4, hesabında / gerilmesi yerine fa gerilmesi
+kullanılacaktır.
+
+4.10 ELEMANLARIN ELASTİK BURKULMA ANALİZİ
+
+Eleman dayanımlarının belirlenmesinde kullanılan elastik burkulma gerilmeleri (kuvvetleri veya
+
+momentleri) uygun sınır durumlar dikkate alınarak bu bölüme göre hesaplanacaktır.
+
+Soğuk şekillendirilmiş ince cidarlı çelik elemanlarda, genel, yerel ve distorsiyonel elastik
+burkulma sınır durumları bulunmaktadır. Genel burkulma sınır durumu, eksenel yük etkisindeki
+elemanlar için eğilmeli, burulmalı veya eğilmeli-burulmalı burkulma sınır durumunu; eğilme
+momenti etkisindeki elemanlar için ise yanal burulmalı-burkulma sınır durumu içermektedir. Bu
+bölümde, tasarım sürecinde kullanılmak üzere söz konusu üç burkulma sınır durumu için elastik
+
+burkulma gerilmelerine ait ifadeler verilmektedir.
+4.10.1 Genel Hükümler
+
+Bölüm 4.5 - 4.8'de verilen tasarım esaslarında kullanılmak üzere gerekli olan elastik burkulma
+gerilmeleri veya elastik burkulma gerilmesi bileşenleri (kuvvet veya momentler), Bölüm 4.10.2
+uyarınca Nümerik Çözümler veya Bölüm 4.103 uyarınca Analitik Çözümler kullanılarak
+
+hesaplanacaktır.
+
+Basınç kuvveti etkisinde, genel, yerel ve distorsiyonel burkulma sınır durumu için kuvvet ve
+
+gerilme dönüşümü, Yönetmelikte açıkça etkin alan kullanılması gerektirmedikçe, kayıpsız alan
+
+esas alınarak hesaplanabilir.
+
+Fer < Ager (4.10.1)
+Bu denklemde,
+Per : Pore genel (eğilme, burulma veya eğilmeli burulmalı) burkulma, P«- yerel
+
+burkulma veya Pcw- distorsiyonel burkulma sınır durumu için elastik burkulma
+
+kuvveti dayanımı (basınç etkisinde)
+
+Fer : Eze- genel burkulma, Fxe- yerel burkulma veya Fxr- distorsiyonel burkulma için
+
+elastik burkulma gerilmesi (basınç etkisinde)
+=== p-054.png
+Sayfa : 56 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Âş : Kayıpsız enkesit alanı
+
+Eğilme momenti etkisinde, genel, yerel ve distorsiyonel burkulma sınır durumu için moment ve
+gerilme dönüşümünde, Yönetmelikte açıkça etkin elastik kesit modülü kullanılması
+gerektirmedikçe en dışta yer alan basınç lifine göre hesaplanan kayıpsız elastik kesit modülü esas
+
+alınarak hesaplanabilir.
+
+Mor > See (4.10.2)
+Burada:
+Mer 3 Mere genel. (yanal burulmalı) burkulma, Meş- yerel burkulma veya Mw
+
+distorsiyonel burkulma sınır durumu için burkulma momenti dayanımı
+
+Fer : Fere- genel burkulma, Fc» yerel burkulma veya Frrg - distorsiyonel burkulma sınır
+durumu için en uç basınç lifi dikkate alınarak hesaplanan elastik burkulma gerilmesi
+
+Sk : En uç basinç lifi dikkate alınarak hesaplanan kayıpsız enkesitte elastik kesit
+modülü
+
+Kesme kuvveti etkisinde, burkulma kuvveti ile gerilme arasındaki dönüşüm, Yönetmelikte açıkça
+etkin gövde alanı (net veya etkin alan) kullanılması gerektirmedikçe, kayıpsız gövde alanı
+
+kullanılarak hesaplanabilir.
+Ver > Ayber (4.10.3)
+Burada:
+Ver : Elastik kesme burkulması dayanımı
+For : Kesmede elastik burkulma gerilmesi
+Ay : Kayıpsız gövde alanı
+
+4.10.2 Nümerik Çözümler
+Burkulma sınır durum hesaplamaları için uygun bir nümerik elastik burkulma çözümü
+kullanılacaktır. Bu çözüm yöntemleri arasında;
+
+(a) Kesitin şeritlerle ayrıştırıldığı sonlu şerit yöntemi,
+
+(b) Levha veya kabuk sonlu elemanlar ile kesitin ayrıştırıldığı sonlu elemanlar yöntemi,
+=== p-055.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 57
+
+(e) Genelleştirilmiş kiriş teorisi ile yerel ve distorsiyonel burkulma için uygun kesit
+modlarının eklendiği analizler yer alır.
+Yerel burkulma için, plak eğilmesinin ve kesit şekil değiştirmesinin elastik burkulma üzerindeki
+etkisi dikkate alınacaktır.
+Distorsiyonel burkulma için, plak eğilmesi ve kesit şekil değiştirmesi ile birlikte, boyuna şekil
+değiştirmelerden kaynaklanan bozulmaların etkisi dikkate alınacaktır.
+Kesme burkulması (yerel veya distorsiyonel burkulmanın özel bir durumu ya da her ikisinin
+birleşimi), levhada kesme ve boyuna gerilmelerinin, plak eğilmesi ve kesit şekil değiştirmesi
+üzerindeki etkisi dikkate alınacaktır.
+
+Genel burkulma için, eğilme ve burulma etkileşimi (eğilmeli burulmalı burkulma veya yanal
+
+burulmalı burkulma), özellikle çift simetrik olmayan kesitler için dikkate alınacaktır.
+4.103 Analitik Çözümler
+
+Bu bölümde açıklanan analitik çözümler, verilen sınır koşulları ve kesit geometrileri için
+kullanılmasına izin verilen çözümlerdir. Farklı sınır koşulları veya kesit geometrileri için, Bölüm
+
+4.10.2'de belirtilen sayısal analiz yöntemleri kullanılmalıdır.
+
+4,10.3.1 Genel Burkulma
+
+Soğuk şekillendirilmiş ince cidarlı çelik yapı elemanları için genel burkulma kuvvetleri ve
+momentleri, bu bölüme uygun olarak analitik şekilde hesaplanabilir. Bu bölüm ve alt bölümlerinde
+kullanılan değişkenler aşağıda belirtilmiştir:
+
+Pex : ekseni etrafında eğilmeli burkulma sınır durumunda elastik eksenel basınç
+kuvveti dayanımı
+
+p, Ek 4.10.4
+
+RY ci.18)
+
+Pay : yeekseni etrafında eğilmeli burkulma sınır durumunda elastik eksenel basınç
+kuvveti dayanımı
+
+mEl,
+(4.10.5)
+
+Pp, x——>
+ Çeçiy)
+=== p-056.png
+Sayfa : 58 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Pe : Burulmalı burkulma sınır durumunda elastik eksenel basınç kuvveti dayanımı
+P,- zo Hi) (4.10.6)
+B <x-ekseni etrafında eğilmeli-burulmalı burkulma için katsayı
+p-1- Ç (Es 4.10:7)
+iç) Ml
+Y : y-ekseni etrafında eğilmeli-burulmalı burkulma için katsayı
+Yo)? (Kale)?
+yz1- Ç) (Ez) (4.10.8)
+j : Asimetri katsayısı
+1 3 2
+EE asla a) (4.10.9)
+A A
+E : Çelik elastisite modülü
+G : Çelik kayma modülü
+A : Kayıpsız enkesit alanı
+Cw : Çarpılma sabiti
+Gyz | (w — )dA (4.10.10)
+A
+w : kayma merkezine göre burulma koordinatı
+W : w değerinin kesit alanı üzerindeki ortalama değeri
+k - x-eksenine göre atalet momenti
+b :y-eksenine göre atalet momenti
+J : Burulma sabiti
+K -x-ekseni etrafında eğilmeli burkulma durumunda burkulma boyu katsayısı
+
+Kk, : y-ekseni etrafında eğilmeli burkulma durumunda burkulma boyu katsayısı
+=== p-057.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 59
+
+K : Burulmalı burkulma durumunda burkulma boyu katsayısı
+k x-ekseni etrafında burkulma durumunda tutulu olmayan boy
+W :y-ekseni etrafında burkulma durumunda tutulu olmayan boy
+k : Burulmalı burkulma durumunda tutulu olmayan boy
+
+Xoş Yo : Kayma merkezinin ağırlık merkezine göre koordinatları
+
+De : Kayma merkezine göre hesaplanan polar atalet yarıçapı.
+
+iL,
+iş — tini (410.11)
+
+G : Moment düzeltme katsayısı (ÇYTHYE Bölüm 9.1 uyarınca belirlenecektir)
+4.10.3.1.1 Eksenel Basınç Kuvveti Etkisindeki Elemanlarda Genel Burkulma (Fcre, Pcre)
+
+Eksenel basınç kuvveti etkisindeki elemanlarda elastik genel burkulma gerilmesi aşağıdaki şekilde
+hesaplanacaktır.
+
+P
+Ey, (4.10.12)
+Ag
+Pero : Bölüm 4.10.3.1.11 - 4.10.3.1.1.4'e göre uygun sınır durumları dikkate alınarak
+hesaplanan genel burkulma durumunda elastik burkulma kuvveti dayanımlarının en
+küçüğü.
+İş : Kayıpsız enkesit alanı
+4.10.3.1.1.1 Eğilmeli burkulma sınır durumu
+
+Çift simetri eksenli enkesitler, kapalı enkesitler veya burulmalı ya da eğilmeli-burulmalı
+burkulmaya maruz kalmayan diğer enkesitler için, elastik eğilme burkulma dayanımı, Pare,
+aşağıdaki şekilde hesaplanacaktır.
+
+72El
+
+Tere “eyi (4.10.13)
+=== p-058.png
+Sayfa : 60 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Pye eleman için en küçük eğilmeli burkulma dayanımı olarak alınacaktır. Mesnet yönlerinin
+elemanın asal eksenleri ile çakışmaması halinde, en büyük burkulma boyu dikkate alınarak zayıf
+asal eksen etrafında eğilmeli burkulma dayanımı ayrıca kontrol edilecektir.
+
+4,103.1.1.2 Eğilmeli-burulmalı burkulmaya maruz tek simetri eksenli enkesitler
+
+Eğilme-burulmalı burkulmaya maruz kalan tek simetri eksenli kesitler için, elastik burkulma
+dayanımı, Pere, Bölüm 4.10.3.1.1.1'e göre hesaplanan P.re ile x-ekseni simetri ekseni olmak üzere
+aşağıdaki şekilde hesaplanan değerlerin küçüğü olarak alınacaktır (x ekseni simetri eksenidir).
+1
+
+Pre lr tL ABER| (410.14)
+Yerel burkulmaya maruz olmayan tek simetri eksenli korniyer enkesitler için elastik burkulma
+dayanımı, Pwye, Bölüm 4.10.3.1.1.luyarınca hesaplanacaktır.
+4.10.3.1.1.3 Burulmalı burkulmaya maruz çift simetri eksenli ve noktasal simetri eksenli
+
+enkesitler
+
+Burulmalı burkulmaya maruz olmayan uğrayan çift simetri eksenli ve noktasal simetri eksenli
+enkesitler için, Pre, Bölüm 4.10.3.1de tanımlanan P,. ve Bölüm 4.10.3.1.1.1 uyarınca hesaplanan
+Pers değerlerinden küçüğü olarak alınacaktır.
+
+4.10.3.1.1.4 Simetri eksenine sahip olmayan enkesitler
+
+Simetri ekseni bulunmayan enkesitlerde genel burkulma sınır durumu için Denk (4.10.15), Denk
+(4.1015) ile elde edilen P.r, ve Denk (4.10.16)'nın çözümünden elde edilecek en küçük pozitif
+Pre değerlerinden en küçüğü, elastik burkulma dayanımı, Pore, olarak alınacaktır. x ve y eksenleri
+birbirine dik merkez eksenlerdir.
+
+N —
+Ezra > yil t Ez) —Ye RE)? mi ABEPaz) (410.15)
+
+1
+Erg > zl» t Pa) ii Fey *R)E— AYR hz (4.10.16)
+=== p-059.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 6l
+
+xoN? (KalN”
+(Pre > Pr (Ere > Ppy Bire > Paz) © Prg (Eye © Pry) Ğ) ÇE)
+o ff
+
+2 2
+Ye 2 Kıl; XoYo Kal;
+—Epe (Paye — Pp) G) (ği Ki yiz) Kir
+
+ere — Paz) Py <0 (4.10.17)
+Burada;
+2,
+m (4.10.18)
+(Erp)
+EL
+Yy ——35 (4.10.19)
+(Eriş)
+n2EL,
+ay  —Z (4.10.20)
+(Eyle)
+Kip : Bileşik eğilmeli burkulma için burkulma boyu, Kı/x ve KyLy'den küçük olanı
+
+4.10.3.1.2 Eğilme Momenti Etkisindeki Elemanlarda Genel Burkulma (Fyre, Mere)
+
+Eğilme momenti etkisindeki elemanlarda elastik genel burkulma gerilmesi aşağıdaki şekilde
+
+hesaplanacaktır.
+M
+Eye —— (4.10.21)
+Seç
+Mere : Bölüm 4.10.3.1.2.1 - 4.10.3.1.2.3'e göre uygun sınır durumları dikkate alınarak
+hesaplanan genel burkulma durumunda elastik burkulma momenti dayanımlarının
+en küçüğü
+Se : En uç basınç lifi dikkate alınarak hesaplanan kayıpsız enkesitte elastik kesit
+modülü
+
+4.10.3.1.2.1 Simetri ekseni etrafında eğilme etkisindeki enkesitler
+
+Simetri ekseni x-ekseni olmak üzere, x-ekseni etrafında eğilme momenti etkisindeki tek veya çift
+simetri eksenli enkesitler için elastik genel(yanal-burulmalı) burkulma momenti dayanımı, Mere,
+
+aşağıdaki şekilde hesaplanacaktır.
+=== p-060.png
+Sayfa : 62 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Mere > Cio Peybaz (4.10.22)
+
+Çift simetri eksenli T-enkesitler için x-ekseni etrafında eğilme etkisinde aşağıdaki Denk. (4.10.23)
+kullanılacaktır.
+
+Cyr?Edi,
+2
+26)
+
+(4.10.23)
+
+cre “
+
+d : Enkesit yüksekliği
+4.10.3.1.2.2 Simetri ekseni olmayan asal ekseni etrafında eğilme etkisindeki enkesitler
+
+Simetri ekseni x-ekseni olmak üzere, simetri eksenine dik olan y-ekseni etrafında eğilme momenti
+etkisindeki tek simetri eksenli enkesitler ve simetri ekseni olmayan asal ekseni(y-ekseni) etrafında
+eğilme etkisindeki kesitler için elastik genel(yanal-burulmalı) burkulma momenti dayanımı, Mere,
+aşağıdaki şekilde hesaplanacaktır.
+
+P,
+Mere > Cpfex| Celil # |? * İn 7 (4.10.24)
+ex
+
+Go > HI (Eğilme momentini, enkesitin ağırlık merkezine göre kayma merkezi tarafında
+basınç etkisi oluşturması durumunda)
+
+—-1 (Eğilme momentinin, enkesitin ağırlık merkezine göre kayma merkezi tarafında çekme
+
+etkisi oluşturması durumunda)
+4.10.3.1.2.3 Noktasal simetri eksenli enkesitler
+
+Gövdeye dik ve ağırlık merkezi üzerinden geçen x-ekseni etrafında eğilen noktasal simetri eksenli
+Z-enkesitler için elastik genel(yanal-burulmalı) burkulma momenti dayanımı, Mere, aşağıdaki
+şekilde hesaplanacaktır.
+
+Ci,
+Mere > — Feyfez (410.25)
+
+veya
+Cyr?Edi,
+e” z
+KEyly)
+
+cr
+
+(4.10.26)
+=== p-061.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 63
+
+4.10.3.2 Yerel Burkulma Sınır Durumu
+
+Soğuk şekillendirilmiş ince cidarlı çelik yapı elemanları için yerel burkulma kuvvetleri ve
+
+momentleri, bu bölüme uygun olarak analitik şekilde hesaplanacaktır.
+4.10.3.2.1 Eksenel Basınç Kuvveti Etkisindeki Elemanlarda Yerel Burkulma (Feri, Peri)
+
+Eksenel basınç kuvveti etkisindeki elemanlarda elastik yerel burkulma kuvveti dayanımı, Peri,
+aşağıdaki şekilde hesaplanacaktır.
+
+Peri > FerAg (4.10.27)
+
+Az : Kayıpsız enkesit alanı
+Feri : Enkesit parçalarının elastik yerel burkulma gerilmelerinden en küçük olanı
+
+Feri >k İDİ (4.10.28)
+k : Plak burkulma katsayısı
+E : Çelik elastisite modülü
+t : Et kalınlığı
+p : Poisson oranı
+w : Enkesit parçasının düz genişliği
+
+4.10.3.2.2 Eğilme Momenti Etkisindeki Elemanlarda Yerel Burkulma (Fn, Meri)
+
+Eğilme momenti etkisindeki elemanlarda elastik yerel burkulma momenti dayanımı, Men,
+
+aşağıdaki şekilde hesaplanacaktır.
+
+Mera > SpçEeri (4.10.29)
+Se : En uç basınç lifi dikkate alınarak hesaplanan kayıpsız enkesitte elastik kesit
+modülü
+Feri : Enkesit parçalarının elastik yerel burkulma gerilmelerinden en elverişsiz olanı
+Denk. 4.10.28)
+
+Yerel burkulma momenti dayanımının hesabında ilk adımda, tüm enkesit parçaları için (örneğin,
+başlık, gövde, tırnak vs.) yerel burkulma gerilmesi belirlenecektir. Ardından, enkesit parçalarında
+=== p-062.png
+Sayfa : 64 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+hesaplanan yerel burkulma gerilmeleri uç basınç lifine lineer olarak taşındığında en düşük gerilme
+
+düzeyini veren durum için enkesitin yerel burkulma momenti ya da gerilmesi belirlenecektir.
+
+4.10.33 Distorsiyonel Burkulma Sınır Durumu
+
+Soğuk şekillendirilmiş ince cidarlı çelik yapı elemanları için distorsiyonel burkulma kuvvetleri ve
+momentleri, bu bölüme uygun olarak analitik şekilde hesaplanabilir, Basit kenar rijitleştiricisine
+sahip enkesitler için geometrik özellikler Tablo 4.2'de verilmiştir. Rijitleştiricilerin farklı
+şekillerde teşkil edilmesine de izin verilir. Bu bölümde mevcut olmayan durumlar için Nimerik
+
+Yöntem kullanılacaktır.
+
+Tablo 4.2: Basit kenar rijitleştiricisine sahip enkesitler için geometrik özellikler.
+
+b
+
+DU pa
+pi Mi
+<İ
+| 2
+OR N
+Aç -(b td) Aç—(btdt
+1, 1 1,1
+k 500 #zd8 Yy zçbE kçde
+HEDE kabi bd ş di) 2 t(02b? 4 4bd3 — 4bd3cos?(8) 4 t2bd 4 d* — d*cos?(0))
+© 12(b Xd) y 12(b Kd)
+ML ÜRE) 1, e (btk kdb3 4 630 c0s(0) 4d3bcos?(0) 4 d*cos”(6)),.
+Mb kd) ZğNi 12(b kd)
+pe ii tbdsin(0)(b * dcos(0))
+b ka) lr “—— öz)
+Cg <0 Cyp s0
+pm » b? —d”cos(0)
+Zed) teka)
+4, 724 2db) (02 4 2db 4 dZcos(6))
+Met) Aaa
+—& —dsin(0)
+
+Yar “Yer zag | Yar dar “şa
+
+=== p-063.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 65
+
+Verilen ölçüler enkesit parçalarının geometrik eksenlerinden geçen parça uzunluklarıdır. Köşe büküm çapları
+dikkate alınmamıştır. Büküm çapları dikkate alınarak daha hassas hesaplamalar yapılabilir.
+Af : Başlık enkesit alanı
+
+t : Et kalınlığı
+
+g : Başlık burulma sabiti
+
+İş : Başlığın x-ekseni etrafindaki atalet momenti
+
+Wy : Başlığın y-ekseni etrafındaki atalet momenti
+
+İf : Başlığın atalet momentleri çarpımı
+
+Cr < Başlık çarpılma sabiti
+
+Kaf : Başlığın ağırlık merkezinden başlığın kayma merkezine olan x-mesafesi
+
+Yaf : Başlığın ağırlık merkezinden başlığın merkezine olan y-mesafesi
+
+b : Başlığın ağırlık merkezinden başlık/gövde birleşim noktasına olan x-mesafesi
+Yar : Başlığın ağırlık merkezinden başlık/gövde birleşim noktasına olan y-mesafesi
+
+4.10.3.3.1 Eksenel Basınç Kuvveti Etkisindeki Elemanlarda Distorsiyonel Burkulma (Fx,
+Peri)
+
+Eksenel basınç kuvveti etkisindeki kenar rijitleştiricili ve eşit uzunluklu başlıklara sahip açık
+enkesitli elemanlarda elastik distorsiyonel burkulma kuvveti dayanımı, Pera, aşağıdaki şekilde
+
+hesaplanacaktır.
+Pera > Âglicra (4.10.30)
+Burada;
+İz : Kayıpsız enkesit alanı
+Ford : Elastik distorsiyonel burkulma gerilmesi
+
+Başlıkları dönmeye karşı tutulu olmayan C- ve Z- enkesitli elemanlarda (1)-(6)'da verilen şartların
+sağlanması durumunda, distorsiyonel burkulma gerilmesi, Fera, güvenli tarafta kalan yaklaşımla
+
+Denk, (4.10.29) ile hesaplanacaktır.
+(1) 50 < ht <200
+(0) 25 <bli< 100
+0)625<D/t1<50
+(4)459<0<909
+()2<ho/b, <8
+
+(6) 0.04 < Dsin(8/b <05
+=== p-064.png
+Sayfa : 66 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+D < Dıştan dışa tırnak genişliği
+bo : Dıştan dışa başlık genişliği
+ho : Dıştan dışa gövde yüksekliği
+i : Et kalınlığı
+Erg zle) (4.10.31)
+12(1 —p2) Xb,
+
+a 1
+
+ka 005 <01 (Ez Ni <8 (410.32)
+E : Elastisite modülü
+p : Poisson oranı
+
+Alternatif olarak, distorsiyonel burkulma gerilmesi, Fera, bütün kesitler için Denk 4.10.33 ile
+
+hesaplanabilir.
+Köye * Kyme HK.
+eg e e (4.10.33)
+koya * Köwg
+Ky fe : Başlığın başlık/gövde birleşimine sağladığı elastik dönme rijitliği
+Kk -() EC 4 Eh, Yİ ii Ya (4.10.34)
+yfe “ Lg wi xf of — hf hr İyr Lg Jr idi
+Kowe : Gövdenin başlık/gövde birleşimine sağladığı elastik dönme rijitliği
+Tove < Li p (4.10.35)
+pe 12(1— pi) Vag ©
+ho : Dıştan dışa gövde yüksekliği
+i : Et kalınlığı
+
+4 : Poisson oranı
+=== p-065.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 67
+
+ke : Sürekli dönme rijitliği (kaplama, panel, rijitleştirici tarafından başlık/gövde
+birleşimine sağlanan dönme rijitliği). İki başlığın dönme rijitlikleri birbirinden
+farklı ise küçük olanı kullanılacaktır. Güvenli tarafta kalan yaklaşımla kş -0
+alınabilir,
+İy fg : Başlığın başlık / gövde birleşiminden talep ettiği geometrik dönme rijitliği
+N LAN la İf 2/ler)
+ryfg Çi ep $$ Ar İse 4 — Zyopltoş — ap) W Hor - np) ir (4.10.36)
+İng : Gövdenin başlık / gövde birleşiminden talep ettiği geometrik dönme rijitliği
+N m2 thi
+İgvg > im mi (410.37)
+Wi > Leave Em den küçük olanı.
+14
+61 p>) af, Bat
+Lg < Th, —— İC Hİ - —-—— 4.10,
+crd “TU | B TK Wİ aof Kır) erlır ( 38)
+İm :Distorsiyonel burkulmaya karşı tutulu olmayan boy, Başlığın sürekli tutulu olması
+
+halinde Zp > Zer alınabilir
+4.103.332 Eğilme Momenti Etkisindeki Elemanlarda Distorsiyonel Burkulma (Fera, Meni)
+
+Eğilme momenti etkisindeki tek gövdeye sahip ve kenar rijitleştiricili başlıklara sahip açık
+enkesitli elemanlarda elastik distorsiyonel burkulma momenti dayanımı, Meya, aşağıdaki şekilde
+hesaplanacaktır.
+
+Mera > SpeFera (410.39)
+
+Basınç başlığı dönmeye karşı tutulu olmayan C- ve Z- enkesitli elemanlarda (1)-(6)'da verilen
+şartların sağlanması durumunda, Distorsiyonel Burkulma Gerilmesi, Fer, güvenli tarafta kalan
+yaklaşımla Denk 4.10.40 ile hesaplanacaktır.
+
+(0)50<h/1<200
+(925 <bult < 100
+
+6)625<Dİ1<S0
+=== p-066.png
+Sayfa : 68 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+(4)459 <0 <90*
+926,8
+(6) 0.04 < Dsin(0Ybo < 0.5
+D : Dıştan dışa tırnak genişliği
+bo : Dıştan dışa başlık genişliği
+he : Dıştan dışa gövde yüksekliği
+Li : Et kalınlığı
+ME (ty
+Fera > Bka BÜ ç) (41040)
+B 1
+boD sin 0”
+ka 05<06( 5 —) <8 (41041)
+0
+E : Elastisite modülü
+p : Poisson oranı
+
+Alternatif olarak, distorsiyonel Burkulma Gerilmesi, Ara, bütün kesitler için Denk. (4.10.42) ile
+
+hesaplanabilir.
+Burada;
+Ford : Elastik distorsiyonel burkulma gerilmesi
+Köye t kowe HK
+Eg ge (4.10.42)
+korg t kğwg
+B : Moment dağılımını dikkate alan katsayı. Güvenli tarafta kalan yaklaşımla $ > |
+alınabilir.
+Lg 0.7 M, 07
+B-10<1104 2 ( Li n) <13 (4.10.43)
+Li M;
+
+la 2 Lea ve m den küçük olanı.
+=== p-067.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 69
+
+Teri : Denk. (4.10.44) veya Denk. (4.10.49) ile hesaplanan distorsiyonel burkulma için
+kritik tutulu olmayan boy
+In : Distorsiyonel burkulmaya karşı tutulu olmayan boy. Başlığın sürekli tutulu olması
+
+halinde Zy * Zerg alınabilir
+
+Mı, Mı : sırasıyla küçük ve büyük eğilme momentlerini göstermektedir. Mı/M büyüklüğü
+çift eğrilikli eğilmede pozitif, tek eğrilikli eğilmede ise negatif olarak alınacaktır
+
+: Sürekli dönme rijitliği (kaplama, panel, rijitleştirici tarafından başlık/gövde
+birleşimine sağlanan dönme rijitliği). İki başlığın dönme rijitlikleri birbirinden
+farklı ise küçük olanı kullanılacaktır. Güvenli tarafta kalan yaklaşımla kp -0
+alınabilir.
+
+(e) Gövdeye dik eksen etrafında eğilme durumu için;
+
+St : Başlık/gövde birleşimindeki (40'nun ölçüldüğü nokta) basınç lifi dikkate alınarak
+hesaplanan kayıpsız enkesitte elastik kesit modülü
+
+1
+
+KL) 20. Er), 1
+içi) Gur * İypltap — Kap) m 175 (4.10.44)
+
+Bh
+Ky fe : Denk. (4.10.34) ile hesaplanan başlığın başlık/gövde birleşimine sağladığı elastik
+dönme rijitliği
+Kywe : Gövdenin başlık/gövde birleşimine sağladığı elastik dönme rijitliği
+
+Kyme pl | 4) al) (4.10.45)
+
+: Başlığın başlık / gövde birleşiminden talep ettiği geometrik dönme rijitliği
+
+kafa
+
+> LA 1,
+Korg Ç) rt fr o Ayarla - Xar) İl (410.46)
+
+kowg : Gövdenin başlık / gövde birleşiminden talep ettiği geometrik dönme rijitliği
+=== p-068.png
+Sayfa: 70 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+11104 810(1-£,) ENİ , pi yl
+
+kong < Ç NE (410.47)
+
+png iz) 240 mh). , (hg ii
+4204-28 mi )* G )
+
+Öw : Gövde boyunca gerilme değişimi. /; ve /> gövdenin her iki ucundaki kayıpsız
+
+enkesit için hesaplanacak gerilme değerleridir. /; > /2, basınçta pozitif, çekmede
+negatif olarak dikkate alınacaktır. (Örn: Tamamen simetrik eğilme etkisinde / —
+a)
+
+ &-h)
+f
+
+(b) Gövdenin çekme etkisinde olduğu gövdeye paralel eksen etrafında eğilme durumu için;
+
+(4.10.48)
+
+Sw
+
+St : Başlık ve rijitleştiricideki en uç basınç lifi dikkate alınarak hesaplanan kayıpsız
+enkesitte elastik kesit modülü
+
+1
+
+By 1”
+El ta (4.10.49)
+
+61-4) 2
+Leg > Kh, a Cup # İalitor — np) |1—
+e
+
+kafe : Denk. (410.34) ile hesaplanan başlığın başlık/gövde birleşimine sağladığı elastik
+dönme rijitliği
+Kpwe : Gövdenin başlık/gövde birleşimine sağladığı elastik dönme rijitliği
+— zu Iymha? 1 peh”
+kowe - LE) 5 Gi) | * 5 m 1 İT ) | (4.10.50)
+İy fg : Başlığın başlık / gövde birleşiminden talep ettiği geometrik dönme rijitliği
+
+- LA I, LA
+kofg - Ç) is Hg tAp İs #vap — ZYap( top Sar) Gal Yt ©) İyry(4.10.51)
+
+kpwg : Gövdenin başlık / gövde birleşiminden talep ettiği geometrik dönme rijitliği
+
+kpwg <0
+=== p-069.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 71
+
+1,
+h,-35 Etap (4.10.52)
+f
+
+& : Başlık ve kenar rijitleştirici boyunca gerilme değişimi. f başlık ve kenar
+rijitleştiricideki maksimum basınç gerilmesini, /2 başlık/gövde birleşim
+noktasındaki gerilmeyi ifade etmektedir, basınçta pozitif, çekmede negatif olarak
+dikkate alınacaktır. Gerilmeler kayıpsız enkesit dikkate alınarak hesaplanacaktır.
+
+-f)
+
+ni (4.10.53)
+
+>
+
+Yr : Başlık ve kenar rijitleştiricideki gerilme oranı. /; başlık ve kenar rijitleştiricideki
+maksimum basınç gerilmesini, fg başlığın ağırlık merkezindeki gerilmeyi ifade
+etmektedir, basınçta pozitif, çekmede negatif olarak dikkate alınacaktır. Gerilmeler
+kayıpsız enkesit dikkate alınarak hesaplanacaktır.
+
+fa
+ya i
+Şekil 4.11, gövdenin çekme etkisinde olduğu ve bu etki sonucu gövdeye paralel eksen etrafında
+
+(4.10.54)
+
+oluşan eğilme durumunda, başlıktaki gerilme dağılımını göstermektedir. Başlık/gövde birleşim
+noktasında çekme (6) gerilmesi ve rijitleştirilmiş başlık uç noktasında basınç (f7) gerilmesi
+etkisiyle doğrusal bir gerilme dağılımı gösterilmektedir. Başlığın rijitleştirilmiş kısmının kayma
+merkezi ile başlık ağırlık merkezi arasındaki mesafe (x) ve başlık/gövde birleşimi ile kayma
+merkezi arasındaki mesafe (x4y) kullanılarak, rijitleştirici boyunca gerilme karakteristiği olan Ör ve
+yr oranları tanımlanmaktadır.
+=== p-070.png
+Sayfa : 72 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Tarafsız eksen
+Vo h hı
+h (Basınç)
+Gama | İ Rijitleştirilmiş başlığın
+Başlık/gövde kayma merkezi
+birleşimi pm
+
+Şekil 4.11: Gövdenin çekme etkisinde olduğu gövdeye paralel eksen etrafında eğilme durumu
+için başlıktaki gerilme dağılımı '
+
+411 DİYAFRAM ETKİSİNİN ÇERÇEVE ANALİZİNDE MODELLEMESİ
+
+Kaplama malzemelerinin yapısal rijitliğe etkisi Şekil 4.12'de gösterildiği gibi kabuk eleman ve
+birleşim noktalarında yay olarak veya eşdeğer çubuk yaklaşımı ile hesaba katılacaktır.
+
+Şekil 4.12: Paneller için çekme altında moment almayan eşdeğer bir çekme çubuk elemanı
+=== p-071.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 73
+
+5 STABİLİTE TASARIMI
+
+Sistem stabilitesi, yapının bütünü ve onu oluşturan her bir yapısal eleman için ayrı ayrı
+sağlanacaktır.
+
+Yapının ve elemanlarının stabilitesi değerlendirilirken aşağıdaki etkiler göz önünde
+bulundurulacaktır. Yapısal stabilite tasarımı, fiktif yükler N; - 0.004 Y; dikkate alınarak
+ÇYTHYE-2018 Bölüm 6 uyarınca yapılacaktır.
+
+(a) Eğilme, kesme ve eksenel kuvvet etkileriyle oluşan eleman deformasyonları ile birlikte
+
+yapı yer değiştirmelerine katkı sağlayan tüm eleman ve bağlantı deformasyonları,
+(b) İkinci mertebe etkiler (P-A ve P-6 etkileri dahil),
+(c) Geometrik başlangıç kusurları,
+
+(d) Artık gerilmeler ve kesit içerisindeki kısmi akma etkileri dahil olmak üzere elastik
+
+olmayan davranışlara bağlı rijitlik azalmaları,
+
+(e) Kesit şekil değiştirmeleri ile yerel ve distorsiyonel burkulma kaynaklı rijitlik
+azalmaları,
+
+(6) Sistem, eleman ve bağlantıların rijitlik ve dayanım değerlerindeki belirsizlikler.
+Yukarıda belirtilen tüm yüke bağlı etkiler, YDKT esas alınarak değerlendirilecektir.
+
+Alternatif olarak, C kesitleri ve Z kesitleri, gövdede düzlem içinde yüklenmiş kirişler olarak
+kullanıldığında burulmalarını sınırlamak amacıyla yalnızca şu durumlarda uygulanmalıdır.
+(0 Bağlı başlığın yanal ötelenmesini etkili bir şekilde sınırlayacak şekilde hiçbir başlığın
+döşeme veya kaplama malzemesine bağlanmamış olması durumunda,
+(2) Sadece üst başlık böyle bir bağlantıya sahipse, her iki başlık, döşeme veya kaplama
+malzemelerine bağlı ve bu bağlantılar bağlı başlığın yanal ötelenmesini etkili bir şekilde
+
+sınırlıyorsa,
+
+ek stabilite bağlantısı gerekli değildir.
+=== p-072.png
+Sayfa : 74 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+6 PANELLERİN TASARIMI
+
+Tipik bir panel Şekil 6.1'de verilmiştir.
+
+2
+bp
+v ! mm Panel Üst Başlığı
+g LI 1 LI TE e. Lari
+| TAL Kaplama bağlantılar, kenar
+ij | İİ) Kaplama bağantlam,iç
+
+, LL (E
+PA
+
+Panel Alt ve Üst Başlığı Kesiti
+m 1
+
+| 4 kesim Ti
+panel 2 İç Dikme Kesitleri
+
+ma, İL Kadim TEX
+N, | |, TET
+
+cg Kenar dikm e kesitleri
+|. . | | (Tek veya çift ökme )
+W İN Çekme kuvveti aktarma elemanı
+e .
+sta01020a0202050405050500 Va8. 0s. N 22021 -
+Bl a ÜNİ mn
+BİREYLE ÜSRİERKYENE NESRİN si vi
+li Panel Alt Başlığı | m İl
+Çekme (T) Kesme Kuvveti an
+Basınç (C)
+
+Şekil 6.1: Kaplamalı Panel Sistemleri
+
+Kaplamanın taşıyıcı olarak kabul edilebilmesi için, on büyük dikme aralığı “cg” 625 mm olacaktır
+(Şekil 6.1).
+
+Hafif çelik panel sistemlerinin tasarımı; Yönetmelik Bölüm 4 - YAPISAL ELEMANLARIN
+TASARIM ESASLARI ve Bölüm 8 - BİRLEŞİM TASARIMI bölümleri uyarınca yapılacaktır.
+Hesaplamalarda basınç, eğilme, kesme ve birleşim elemanlarının dayanımı ilgili bölümler
+uyarınca değerlendirilecektir. Panellerin yatay yük taşıma kapasitesi TBDY 2018 Bölüm 10
+hükümlerine göre yapılacaktır.
+=== p-073.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 75
+
+Taşıyıcı dikmeler, et kalınlığı en az 0.9 mm, gövde yüksekliği en az 70 mm olan C-veya X-
+enkesitli elemanlardan oluşacaktır ve bu elemanların kenar rijitleştirici genişliği en az 9 mm
+olacaktır.
+
+Bina yüksekliği 10.5 m'nin üzerinde olması durumunda, tüm taşıyıcı dikmelerde etki kapasite
+oranı en fazla 0.90 olacaktır.
+
+Prefabrik panel sistemlerde yer alan ara dikmeler taşıyıcı nitelikte olmadığı durumda, bu sistemler
+sınırlı sünek sistem olarak değerlendirilecektir.
+
+Panel alt ve üst başlığı, et kalınlığı en az 0.8 mm olan U- veya C-enkesitli elemanlardan oluşacaktır
+(Şekil 6.1).
+
+Yukarıda belirtilen enkesitler dışındaki enkesitlerle üretilen taşıyıcı dikme ve başlık elemanlarının
+hesap yükünü güvenli olarak taşıdığının deneysel veya analitik olarak gösterilmesi gerekmektedir.
+
+Yalnızca tam kat yüksekliğindeki taşıyıcı panel bölümlerinin kesme kuvveti karşılama
+kapasitesine sahip olduğu kabul edilecektir. Her taşıyıcı panel bölümü için, kenar dikmelerde
+çekme kuvveti aktarma ankrajları kullanılacaktır. (Şekil 6.2).
+
+in jk ,
+
+| aklar Kaplama ki çiz |
+ç i Kapı ap) Pencere aplama o |
+| /X | j ; li
+Wa | NX
+; : li i y Kİ
+! | | ! ! ! !
+Çekme Kuvveti Çekme Kuvveti
+Aktarma Ankrajları Aktarma Ankrajları
+
+Şekil 6.2: Panellerin Ankrajlanması
+
+Toplam taşıma kapasitesinde genişliği / > 30 cm olan ve yükseklik/genişlik oranı h/l<4
+koşulunu sağlayan panellerin katkısı dikkate alınacaktır. Yükseklik/genişlik oranı 2 <h/l s4
+aralığında olan panellerin birim boya ait kayma dayanımı 21/h oranı ile çarpılarak elde edilecektir.
+(Şekil 6.3)
+=== p-074.png
+Sayfa : 76 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Li T
+Li * Tr i
+—
+
+ap li e MEDİ
+
+T T T
+
+Şekil 6.3: Taşıyıcı Paneller
+
+Panellerin yatay yükler altında taşıyıcı özellikte olması için; (a) yönlendirilmiş yonga levha (OSB),
+kontrplak (plywood), alçı levha ve çelik sac gibi kaplamalar (b) çapraz elemanlar kullanılacaktır.
+
+Çapraz elemanlar panel üst ve alt başlık elemanları arasında sürekli ve tek eleman olarak
+yerleştirilecektir. Çapraz elemanların uçları başlık elemanları ile birlikte dikme elemanlarına da
+
+bağlanacaktır (Şekil 6.4).
+
+Alİ Başlık
+Şekil 6.4: Çaprazlı Paneller
+
+Panellerin yatay yük taşıma kapasiteleri TBDY uyarınca yapılacaktır. Bu kapsamda, her iki
+doğrultuda her kata etki eden yatay yük, o kattaki etkin panel uzunluğuna bölünerek TBDY Bölüm
+10'da tanımlanan birim yatay yük taşıma kapasitesine göre tasarlanacaktır. Etkin panel uzunlukları
+dikkate alınarak dış merkezlikten kaynaklı ilave yatay kesme kuvvetleri hesaplanacaktır. Bununla
+birlikte, panel sistemleri Bölüm 4.11 - DİYAFRAM ETKİSİNİN ÇERÇEVE ANALİZİNDE
+MODELLEMESİ esasına göre tasarlanıyorsa, çapraz elemanlardan elde edilen eksenel kuvvetler
+=== p-075.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 77
+
+kullanılarak yatay yük hesaplanabilir ve birim metredeki taşıma kapasitesi bu değerlere göre
+kontrol edilecektir.
+
+Dikme elemanlarının burkulma boyunun kısaltılması için kuşak kullanılacaktır. Hafif çelik duvar
+taşıyıcı sistemlerinde, dikmelerin stabilitesini sağlamak amacıyla kuşakların uygun şekilde
+bağlanması esastır. Şekil 6.5'te gösterildiği üzere, kuşaklar duvar dikmeleri ile iki farklı yöntemle
+birleştirilebilir. Birinci yöntemde, kuşak uçları dikmeye doğru bükülerek kesit başlığı içine
+vidalanır. Bağlantı uygun vidalarla sağlanır; kuşağın uç kısmı kesilerek dikmeye döndürülüp
+sabitlenir (Şekil 6.5(a). İkinci yöntemde ise, kuşağın gövdesi genişliğinde kesilir ve kesit
+başlığına doğru kıvrılan kulakçıklar, dikmenin kesit başlıklarına vidalanır (Şekil 6.5(b). Her iki
+yöntemde de bağlantı noktalarının doğru yerleştirilmesi ve kuşakların taşıyıcı sistemle
+bütünleşmesi, sistemin yatay rijitliğini ve burkulma güvenliğini artırır. Kuşak uygulamalarında
+aşağıdaki geometrik ve yapısal kriterlere uyulması zorunludur.
+
+(a) Dikme elemanının yökseklik/derinlik oranının 50'den büyük olması durumunda, burkulma
+güvenliğinin sağlanması amacıyla profil yüksekliğinin ortasında en az bir adet kuşak
+uygulanacaktır.
+
+(b) Kuşak bağlantılarında kullanılan kulakçık boyu, kullanılan vidanın karakteristik çapı d
+olmak üzere en az 6d olacaktır.
+
+(e) Bağlantı bölgelerinde kenar mesafesi on az 1.5d, vida aralığı ise en az 3d olarak
+
+düzenlenecektir.
+
+(0) Kuşak elemanlarının gövde stabilitesini sağlayabilmesi için malzeme et kalınlığı 0.8
+
+mm'den az olmayacaktır.
+
+(e) Bağlantının güvenli olarak yapılabilmesi için kuşağın bağlandığı başlık genişliği en az 34
+olacaktır.
+
+(6) Her bir bağlantı noktasında en az iki adet No. $ veya üst sınıf vida kullanılması zorunludur.
+
+Bu kapsamda 4, kullanılan vidanın karakteristik çapını ifade etmekte olup, tüm kenar mesafesi ve
+
+vidalama kriterleri bu çap esas alınarak belirlenecektir.
+=== p-076.png
+Sayfa : 78 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+İs
+
+(a) ©
+Şekil 6.5: Dikmelerin kuşaklarla birleştirilmesi
+
+Birbirine dik iki taşıyıcı duvarın tipik bağlantı detayı Şekil 6.6'da verilmiştir. Bu birleşim örnek
+olarak verilmiştir. Alternatif kesit geometrilerine sahip profillerin kullanımı mümkündür.
+
+dk TEİT
+
+—— —
+
+Şekil 6.6: Dış duvara dik duvar birleşimi
+
+Taşıyıcı duvarların tipik köşe bağlantı detayı Şekil 6.7'de verilmiştir.
+
+Şekil 6.7: Köşe bağlantı detayı
+=== p-077.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 79
+
+Taşıyıcı duvarların tipik döşeme bağlantı detayı Şekil 6.8'de verilmiştir.
+
+Şekil 6.8: Taşıyıcı duvar bağlantısı
+
+Ayrıca, hafif çelik duvar panellerine sabitlenecek, mutfak dolabı, vestiyer vb. donatıların yüklerini
+taşıyacak şekilde tasarlanacaktır. Dolap hizalarında “güçlendirilmiş duvar şeridi” için ek çelik
+profil, ahşap/OSB takviye levhası veya benzeri taşıyıcı düzenleme yapılacaktır. Duvara asılı dolap
+yükleri en az 0,5 KN/m yatay çizgisel yük olarak dikkate alınacaktır. Ayrıca, dikme eksenine olan
+eksantirisiteden kaynaklı eğilme etkisi hesaplarda göz önüne alınacaktır. Mimari detayların
+gerektirdiği durumlarda ve bağlantı noktalarında, ilgili duvar/panel bölgelerinde gerekli yerlerde
+ek çelik profil ile güçlendirme yapılacaktır.
+=== p-078.png
+Sayfa : 80 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+7 DÖŞEME TASARIMI
+
+71 GENELİLKELER
+
+Döşemeler; kullanım amacı, taşıyacağı yük sınıfı ve maruz kalacağı çevresel koşullar dikkate
+alınarak taşıma kapasitesi ve servis performansını sağlayacak şekilde tasarlanacaktır. Yapının
+genel stabilitesini sağlamak adına, yatay yüklerin (rüzgâr, deprem vb.) döşemeler üzerinden rijit
+diyafram etkisi ile aktarılması sağlanacaktır.
+
+Bu yapı elemanları birlikte çalışarak döşeme sistemine hem düşey yük taşıma kapasitesi hem de
+rijit diyaftam davranışı sayesinde yatay yük transferi sağlar.
+
+Taşıyıcı döşeme elemanlarının seçimi ve tasarımı Bölüm 4.5 ve Bölüm 4.8 arasındaki yük aktarım
+kapasitesi (eğilme ve kesme) performans kriterleri dikkate alınacaktır. Ayrıca, sehim, yangın
+dayanımı, korozyon dayanımı, bağlantı bütünlüğü ve montaj kolaylığı kriterleri de göz önünde
+bulundurulacaktır.
+
+Döşeme sisteminin duvarlarla birleşiminde platform ve balon iskelet sistemi kullanılabilir. Balon
+iskelet kullanılması durumunda döşeme kirişinden dikmeye yük aktarımında eksantirisiteden
+kaynaklı eğilme etkisi dikme hesaplarında dikkate alınacaktır. Döşeme sistemi ile ilgili ayrıntılar
+Bilgilendirme Eki B'de verilmiştir.
+
+72 YÜKLER VE YÜK BİRLEŞİMLERİ
+
+Döşeme sistemleri Bölüm 4.3'te belirtilen yükler ve yük birleşimlerine uygun şekilde
+boyutlandırılacaktır. Ayrıca, deprem etkisi altında diyafram davranışları için yatay yük bileşenleri
+analiz edilecektir. i
+
+73 MALZEME ÖZELLİKLERİ
+
+Döşeme sistemlerinde kullanılan soğuk şekillendirilmiş çelik profillerin Bölüm 2'deki minimum
+kriterleri sağlaması gerekmektedir. Kullanılan bu profillerin malzeme dayanımı (#,, #,) ve kopma
+birim uzama oranı üretici tarafından belgelenecek ve bu Yönetmelikte belirtilen kriterlere uygun
+olacaktır. Ayrıca, Bölüm 2'de belirtilen yüzey koruması (galvaniz, boya, epoksi) çevre koşullarına
+ve korozyon riskine uygun seçilecektir.
+=== p-079.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 81
+
+74 TAŞIMA KAPASİTESİ VE EĞİLME TASARIMI
+
+Döşeme elemanlarının taşıma kapasitesi hesaplanırken eğilme momenti (444), kesme kuvveti (V,)
+ve yerel burkulma kapasiteleri hesaplanacaktır. Geniş açıklıklarda sehim ve titreşim açısından ara
+destek veya burkulma önleyici elemanlar kullanılacaktır. Şekil 7.1te gösterildiği üzere, döşeme
+kirişlerinin uç bölgelerinde oluşabilecek yerel gövde buruşmasına karşı mukavemeti artırmak
+(yerel burkulmayı önlemek, kesme dayanımını artırmak ve sisteme ilave rijitlik kazandırmak)
+amacıyla, gövde ara rijitleştirici levhalar kullanılacaktır. Gövde yüksekliği fazla olan veya kesme
+gerilmesinin yüksek olduğu elemanlarda uygulanacaktır. Gövde ara rijitleştirici levhaların
+
+kullanımına ilişkin minimum kriterler aşağıda verilmiştir:
+
+(1) Gövde yüksekliği/kalınlığı oranı (4/)>180 olan elemanlarda gövde ara rijitleştirici
+bulunacaktır.
+
+(2) Elemanda oluşan kesme gerilmesi, gövdenin tasarım kesme dayanımının 9680”ini aşıyorsa,
+
+gövde ara rijitleştirici kullanımı zorunludur.
+
+Gövde ara rijitleştirici levhaların et kalınlığı, en az gövde elemanının kalınlığı kadar olacaktır. Bu
+levhalar, gövdeye cıvata bağlantısı ile monte edilecektir. Rijitleştiriciler arası mesafe, aşağıdaki
+
+değerlerden hangisi küçükse o esas alınarak belirlenecektir:
+s < 4h veyas < 500 mm
+
+Ayrıca, gövde ara rijitleştiricinin minimum genişliği 2 cm olacaktır.
+
+Gövde Ara
+Rijitleştirici
+Levha
+
+Dö
+Dikme Kirişi
+
+Şekil 7.1: Gövde ara rijitleştirici levha
+=== p-080.png
+Sayfa : 82 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Döşemeler, depremden dolayı kendi düzlemlerinde oluşan kuvvetleri yatay yük taşıyıcı (YYT)
+panellere güvenli olarak aktaracak şekilde hesaplanacaktır (Şekil 7.2). Hafif çelik yapılarda
+döşeme sistemi, kirişler ve şekillendirilmiş çelik sac (trapez), aışap veya çimento esaslı elemanlar
+ile oluşturulabilir. Döşemelerin deprem kuvvetlerinin yatay yük taşıyıcı sisteme güvenle
+
+aktarılmasını sağlayacak düzeyde rijit olması için gerekli önlemler alınacaktır.
+Döşeme kaplamasının diyaftam görevini yerine getirebilmesi için gerekli koşullar aşağıda
+verilmiştir.
+
+(a) Döşemelerin deprem etkileri altında boyutlandırılmasında, TBDY'de verilen D dayanım
+fazlalığı katsayısı uygulanacaktır.
+
+(b) Diyafram kuvvetlerinin, uygun bağlantılarla (vida, bulon) yatay yük taşıyıcı düşey
+panellere, döşeme kirişlerine ve başlık elemanlarına güvenle aktarıldığı hesapla
+gösterilecektir.
+
+() Diyafram davranışından dolayı oluşan başlık kuvvetlerinin taşınabilmesi için, gerekli olan
+durumlarda boyuna aktarma elemanları kullanılacaktır.
+
+(d) Döşemelerde açılacak boşluklar için, boşluk alanı döşeme alanının *63'ünü aşmadığı
+sürece, ayrıca bir hesap yapılmasına gerek yoktur. 903 sınırının aşılması durumunda,
+döşeme elemanı kabuk eleman olarak modellenmelidir. Bu durumda yük aktarım
+
+mekanizmasının gösterilmesi gerekmektedir.
+
+(e) Döşeme kirişlerinin mesnetlendirilmesinde, minimum oturma mesafesi 40 mm olacaktır.
+
+Yatay Yük
+
+O
+
+©
+
+5 | d ?
+
+& | | : Kk m
+ei | | >
+
+> İS Lei >
+
+> . Kaplama |
+
+Başlık
+L |
+
+Şekil 7.2: Yük aktarım mekanizması
+=== p-081.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 83
+
+75 SEHİMSINIRLARI VE TİTREŞİM
+
+Kısa ve uzun vadeli sehimler, kullanım amacına uygun olarak Tablo 7.1'e göre kontrol edilecektir.
+Sehim kontrollerinde, ÇYTHYE-2018 Bölüm 15.0de tanımlanan yük birleşimleri esas
+alınacaktır.
+
+Tablo 7.1: Maksimum sehim sınırları
+
+Eleman / Kullanım Durumu Maksimum Sehim Sınırı
+Genel kullanım (döşeme, kiriş vb.) L/200
+Sadece hareketli yük altında L/250
+Dolgu duvarları veya kırılgan kaplama taşıyan L/300
+Süneklik göstermeyen elemanlara oturan döşeme L/360
+Tek katlı yapılarda dikme başı yatay ötelenme H/300
+Çok katlı yapılarda her kat yüksekliği için Kat yüksekliği / 300
+Çatı kirişleri (yalıtımsız, kırılgan olmayan) L250
+Çatı kirişleri (kırılgan kaplama taşıyan) 1/300
+
+Bina kullanım amacına bağlı olarak döşemelerde oluşabilecek titreşimlerin kullanıcı konforunu
+olumsuz etkilememesi amacıyla gerekli titreşim performans koşullarının sağlanması esastır. Bu
+kapsamda, döşeme sistemi sonlu eleman modeli ile analiz edilecek ve döşeme doğal titreşim
+frekansının en az 8 Hz olması sağlanacaktır. Ayrıca, döşemeyi taşıyan kirişlerin açıklık/derinlik
+oranı 18'den büyük olmayacaktır. Bu koşulların sağlanamadığı durumlarda, titreşimin
+sınırlandırılması amacıyla kiriş aralıkları 40 cm'den az olacak şekilde düzenlenecek ve kirişler
+arasında en az iki adet köprü elemanı kullanılacaktır. Trapez sac kaplamanın kullanıldığı döşeme
+
+sistemlerinde ise, trapez sac en fazla 15 cm aralıklarla kirişlere vidalanacaktır.
+=== p-082.png
+Sayfa : 84 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Döşeme titreşimlerinin sınırlandırılması amacıyla, döşeme kaplaması altına akustik yalıtım keçesi,
+
+kauçuk levha veya viskoelastik tabaka yerleştirilebilir ve ara rijitleştirici levhalar kullanılabilir.
+
+7.6 BAĞLANTILAR VE KESME TRANSFERİ
+
+Döşeme elemanlarının birbiriyle ve ana taşıyıcılarla olan bağlantıları (vida, bulon) kesme ve
+moment aktarımını sağlayacak şekilde Bölüm 8'e göre tasarlanacaktır. Kaplama elemanları
+(irapez sac, OSB, kontrplak) ile çelik profiller arasındaki bağlantı detayları, kesme kuvveti
+aktarımı açısından detaylandırılacaktır. Blokaj ve çapraz bağlama elemanları, Şekil 7.3'da
+gösterildiği üzere döşeme sistemine rijitlik kazandıracaktır. Ek olarak, en üst kaplamada çatı altı
+stabilitenin sağlanması için gerekli rijitliğin; çapraz elemanlar veya ilave kirişler kullanılarak
+
+sağlanması zorunludur.
+
+Çapraz Bağlantı
+Elemanları
+
+Şekil 7.3: Çapraz bağlantı elemanları ve blokaj elemanı
+
+Sehimin artmasına ve çatı elemanlarının zorlanmasına karşı, rakımı 400 metreden yüksek yerlerde
+çatı yükü hesabında TS 498 standardında yer alan kar yüklerine ilaveten buz yükleri de dikkate
+alınacaktır.
+=== p-083.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 85
+
+8 BİRLEŞİM TASARIMI
+
+Soğuk şekillendirilmiş çelik elemanların birleşimlerinde birleşim araçları ve birleştirilen
+elemanların tasarımı birleşim bölgeleri dikkate alınarak bu bölümde belirtilen kurallara göre vidalı
+
+ve/veya bulonlu birleşimlerle yapılacaktır.
+
+8.1 GENELESASLAR
+
+Birleşimlerin tasarım dayanımı, $P,, bu bölümde tanımlanan kurallara uygun olarak
+
+hesaplanacaktır.
+0) : Dayanım katsayısı
+P, : Gerekli sınır durumlar dikkate alınarak hesaplanan karakteristik dayanım
+
+Eksenel yüklü elemanların eksenlerinin ortak bir noktada kesişmemesi halinde, dışmerkezlik etkisi
+
+göz önüne alınacaktır.
+
+8.2 VİDALIBİRLEŞİMLER
+
+Vidalı birleşimlerin #asarım dayanımı, P.,
+h-055
+olmak üzere, bu bölümde tanımlanan kurallara uygun olarak hesaplanacaktır.
+Kaplamalı Panel Sistemler”in birleşimlerinde aşağıdaki sınırlamalara uyulacaktır:
+(a) Kenar dikmelerde vida aralığı en çok s - 200 mm olacaktır.
+(b) İç dikmelerde vida aralığı en çok p > 300 mm olacaktır.
+(0) Kayma panelinin kenarları boyunca vidaların konar mesafesi en az 10 mm olacaktır.
+
+(4) Paneli oluşturan sac elemanların birleşiminde kullanılacak vidanın boyu en az
+2iğikme # 10 mm olacaktır. Ayrıca vidalar, vida başının temas etmediği sacın içine en az
+
+3 vida adımı girecektir.
+=== p-084.png
+Sayfa : 86 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+(e) Kaplama malzemesinin panele birleşiminde kullanılacak vidanın boyu en a2 İyaplama *
+Atğikme * 10 mm olacaktır. Ayrıca vidalar, vida başının temas etmediği sacın içine en az
+
+3 vida adımı girecektir.
+8.2.1 Minimum Vida Aralığı ve Eleman Kenarma Minimum Uzaklık
+
+Vidaların merkezleri arasındaki mesafe, s veya p, vida çapının 3 katından az olmayacaktır (5/p >
+
+3d).
+
+Eleman kenarına olan mesafe /., vida çapının 1.5 katından az olmayacaktır. /, > 1.5d,
+8.2.2 Kesme Kuvveti Etkisi
+
+Vida için karakteristik kesme kuvveti dayanımı, Pns, aşağıdaki şekilde hesaplanacaktır,
+tft, S1Diçin
+Pps > min(Pnsı Pasa Pass) (8.2.1)
+tft, > 2.5 için
+Pı < min(Pysz Pasa) (8.2.2)
+10St/t, <2.5için
+doğrusal enterpolasyon yapılacaktır.
+
+Past : Yan yatma sınır durumu için karakteristik dayanım
+
+Pas < 42 İğdsha (8.2.3)
+
+Pnsz VE Pn3 — : Ezilme sınır durumu için karakteristik dayanım
+
+Png > 2.7t,dy Piya (8.2.4)
+Pasa > 27t3dyFyz (8.2.5)
+a : Vida başı ile temas eden elemanın et kalınlığı
+b : Vida başı ile temas etmeyen elemanın et kalınlığı
+
+d : Karakteristik vida çapı
+=== p-085.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 87
+
+Fu : Vida başı ile temas eden elemanın karakteristik çekme dayanımı
+Fur : Vida başı ile temas etmeyen elemanın karakteristik çekme dayanımı
+
+Vidanın yan yatma durumunun engellendiği çift kayma düzlemine sahip birleşimlerde yan yatma
+
+sınır durumu ihmal edilebilir.
+
+Vida gövdesinde kesme kırılması için karakteristik kesme kuvveti dayanımı, Pm, üretici
+tarafından belirtilen dayanım olarak dikkate alınacaktır. Bu sınır durum için dayanım katsayısı, p,
+0.5 olarak dikkate alınacaktır. '
+
+Pms : Üretici tarafından yayınlanan vida gövdesinde kesme kırılması için karakteristik
+
+kesme kuvveti dayanımı
+8.23 Çekme Kuvveti Etkisi
+
+Sacdan vida başını karakteristik çekip-çıkarma dayanımı Denk. (8.2.6) ile hesaplanacaktır:
+Prov > 150, diya (8. 2. 6)
+
+Sacdan vida ucunu karakteristik çekip-çıkarma dayanımı Denk. (8.2.7) ile hesaplanacaktır:
+
+Pngt — 0.B5t, dyFuz (8.2:7)
+du : Pul veya vida başı çapının büyük olanı
+iç : Vida başı veya pul ile temasta olmayan sacın et kalınlığı
+
+Burada, d,,, 13 mm”den büyük, kullanılan pul kalınlığı 1.3 mm'den küçük olmayacaktır.
+
+Vidada çekme sınır durumu için karakteristik çekme kuvveti dayanımı, Pns, üretici tarafından
+belirtilen dayanım olarak dikkate alınacaktır. Bu sınır durum için dayanım katsayısı, 4, 0.5 olarak
+dikkate alınacaktır.
+
+Pnts : Üretici tarafından yayınlanan vidada çekme sınır durumu için karakteristik çekme
+
+kuvveti dayanımı
+
+83 BULONLUBİRLEŞİMLER
+
+Bu bölümde verilen tasarım esasları, birleştirilen ince parça kalınlığının 4 mm'den daha ince
+
+olduğu soğuk şekillendirilmiş çelik yapısal elemanlar için kullanılan çelik-çelik bulonlu
+=== p-086.png
+Sayfa : 88 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+bağlantılar için geçerlidir. Birleştirilen ince parçanın kalınlığı 4 mm veya daha kalın olan bulonlu
+bağlantılar için ÇYTHYE-2018 kullanılacaktır.
+
+Bu Yönetmelikte belirtilen esaslar Tablo 8.4”te verilen bulon sınıfları için geçerlidir.
+Bağlantı türüne ve kullanılan bulonlara uygun somunlar ve pullar kullanılacaktır. Bulonun her iki
+
+tarafında (baş ve somun altında) pul kullanılacaktır.
+
+Tablo 8.1: Karakteristik Bulon Deliği Boyutları
+
+Karakteristik Standart Büyük Kısa Oval Delik | Uzun Oval Delik
+Bulon Çapı, | Dairesel Delik | Dairesel Delik (Genişlik X (Genişlik X
+d Çapı, dı Çapı, dı Uzunluk) Uzunluk)
+Inn) Im) Tmm)| Imm)| Im)
+d<2 dl d*2 (d41)x(dt6) (d*1x025d)
+12<d<20 d*2 dt4 (d42)x(dt6) (d42)x (2.54)
+20<dS<24 d*2 d*6 (d442)x(d*8) (d*2)x(02.5d
+d-24 21 30 21x32 27x60
+d>24 d*3 d*8 (d443)x(d*10) | (d43)x(2.5d)
+
+Bulonlar için maksimum delik boyutları Tablo 8.1?de verilmiştir. Kısa oval deliklerin kullanılması
+halinde yük doğrultusuna dik şekilde konumlandırılacaktır. Montaj amaçlı uzun oval delikler
+kullanılabilir, ancak bu bulonlar dayanım hesaplarında dikkate alınmayacaktır.
+
+Kolon ayakları taban levhalarının temele ankrajı için daha büyük bulon deliklerinin kullanılmasına
+izin verilir. Ancak bu durumda, büyük delik bölgelerini tam olarak kaplayan boyutlarda levha
+pulların kullanılması ve bunların taban levhasına kaynaklanarak teşkil edilmesi sağlanacaktır.
+
+Bulonlu birleşimlerin #asarım dayanımı, $P., bu bölümde tanımlanan kurallara uygun olarak
+hesaplanacaktır.
+
+8.3.1 Minimum Bulon Aralığı ve Eleman Kenarına Minimum Uzaklık
+
+Bulonların merkezleri arasındaki mesafe, Söwor, vida çapının 3 katından az olmayacaktır (Söon >
+
+3d).
+=== p-087.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 89
+
+Eleman kenarına olan mesafe /,, bulon çapının 1.5 katından az olmayacaktır. /, > 1.54
+
+Büyük dairesel delik veya oval delik kullanılması durumunda, delik kenarı ile en yakın diğer delik
+kenarı arasındaki mesafe bulon çapının 2 katından az olmayacak, delik kenarı ile eleman kenarı
+
+arasındaki mesafe bulon çapından az olmayacaktır.
+8.3.2 Bulon Deliği Ezilme Dayanımı
+
+Bulon deliğinin karakteristik ezilme dayanımı, Pp, Denk (8.3.1) ile hesaplanacaktır. Bu bölümde
+
+verilmeyen durumlar için dayanım deneysel çalışma ile belirlenecektir.
+
+Pp > CmedtF, (8.3.1)
+0) -0.60
+C : Ezilme katsayısı, Tablo 8.2'den alınacaktır.
+M : Düzeltme katsayısı, Tablo 8.3'ten alınacaktır.
+d : Karakteristik bulon çapı
+t : Levha kalınlığı
+Fı : Birleştirilen eleman malzemesinin karakteristik çekme dayanımı
+
+Tablo 8.2: Ezilme Katsayısı, C
+
+Standart Dairesel Delik Çapma Büyük Dairesel Delik veya Kısa
+
+Sahip Birleşimlerde Oval Deliğe Sahip Birleşimlerde
+ll. Bulon Çapının Bulon Çapının
+Birleştirilen | © Birleştirilen Birleştirilen
+Parçanın Elemanın Cc Elemanın C
+Sam * | Kalınlığına Oranı, Kalınlığına Oranı,
+mm
+d/t d/t
+dit<10 3 d/t<7 3
+
+0.6S1<5 10Sd/1<22 4-01(4/0) 7S<dI1s18 1414(d/0)
+
+d/1>22 1.8 d11>18 1.8
+
+=== p-088.png
+Sayfa: 90 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Tablo 8.3: Düzeltme Katsayısı, #r
+
+Birleşim Tipi m
+Standart dairesel bulon deliği kullanılarak oluşturulan tek kayma düzlemine
+sahip birleşimlerde ve çift kayma düzlemine sahip birleşimlerin dış 1.00
+levhalarında.
+
+Yük doğrultusuna dik kısa oval delik kullanılarak oluşturulan tek kayma
+düzlemine sahip birleşimlerde ve çift kayma düzlemine sahip birleşimleri dış 0.55
+levhalarında.
+
+Standart dairesel bulon deliği kullanılarak oluşturulan çift kayma düzlemine
+AN 133
+sahip birleşimlerin iç levhasında
+
+Yük doğrultusuna dik kısa oval delik kullanılarak oluşturulan çift kayma 090
+düzlemine sahip birleşimlerin iç levhasında ğ
+
+8.3.3 Bulonda Çekme ve Kesme Kuvveti Dayanımı
+
+Kesme kuvveti etkisindeki bulonun #arakteristik kesme kuvveti dayanımı, Pr, Denk. (8.3.2) ile
+
+hesaplanacaktır.
+Pay > Ng fypAp (8.3.2)
+ij -0.75
+Ay : Diş açılmamış bulon gövdesi karakteristik enkesit alanı
+Fm > Tablo 8.4te verilen bulonun karakteristik kayma gerilmesi dayanımı
+Tp : Kayma düzlemi sayısı
+
+Çekme kuvveti etkisindeki bulonun karakteristik çekme kuvveti dayanımı, Pr, Denk. (8.3.3) ile
+
+hesaplanacaktır.
+
+Png > FnşAp (8.3.3)
+4 -0.75
+Aş * Diş açılmamış bulon gövdesi karakteristik enkesit alanı
+
+Fu : Tablo 8.4'te verilen bulonun karakteristik çekme gerilmesi dayanımı
+=== p-089.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 9l
+
+Çekme ve kesme kuvveti etkisindeki bulonun karakteristik çekme kuvveti dayanımı, P'n, Denk.
+(8.3.4) ile hesaplanacaktır.
+
+Pip > EA 8.3.4)
+Fn : Kesme kuvveti etkisi dikkate alınarak elde edilen azaltılmış karakteristik çekme
+gerilmesi dayanımı
+rl Png
+Fur > 13Pn mi İn S Fat (8.3. 5)
+hi
+Fn : Tablo 8.4”te verilen bulonun karakteristik çekme gerilmesi dayanımı
+Fm : Tablo 8.4”te verilen bulonun karakteristik kayma gerilmesi dayanımı
+İm : YDKT yük birleşimleri altında bulonun karakteristik gövde alanındaki en büyük
+kayma gerilmesi
+
+Tablo 8.4: Bulon Malzemesi Karakteristik Gerilme Dayanımları
+
+Karakteristik Çekme Karakteristik Kayma
+Bulon Sınıfı Gerilmesi Dayanımı, Fn Gerilmesi Dayanımı, Fu»
+
+(MPaj IMPa|
+
+46 300 180
+
+48 300 180
+
+56 375 225
+
+5.8 375 25
+
+6.8 450 20
+
+8.8 600 360
+
+10.9 750 450
+
+Birleşimdeki her bir bulon için karakteristik gövde alanı göz önüne alınarak hesaplanan en büyük
+kayma gerilmesi, ., değeri, tasarım kayma gerilmesi ()#n) değerine eşit veya daha küçük
+
+olmalıdır.
+=== p-090.png
+Sayfa : 92 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+8.4 KIRILMA SINIR DURUMLARI
+
+Bu bölümde verilen tasarım esasları, birleştirilen ince parça kalınlığının 4 mm'den daha ince
+olduğu soğuk şekillendirilmiş çelik yapısal elemanlar için kullanılan çelik-çelik vidalı veya
+bulonlu bağlantılar için geçerlidir. Birleştirilen ince parçanın kalınlığı 4 mm veya daha kalın olan
+bağlantılar için ÇYTHYE-2018 kullanılacaktır.
+
+Birleştirilen elemanlarda dayanım Bölüm 8.4.1, 8.4.2 ve 8.4.3 uyarınca hesaplanan dayanımların
+en küçüğü olarak dikkate alınacaktır. Dayanım katsayısı, $ bulonlu birleşimlerde 0.75, vidalı
+birleşimlerde 0.5 olarak dikkate alınacaktır.
+
+8.4.1 Kesme Kırılması Sınır Durumu
+
+Her bir birleşim elemanı için karakteristik kesme kırılması dayanımı, Pnw, Denk. (8.4.1) ile
+
+hesaplanacaktır.
+Ppiyy < 0.GE Ayy (8.4.1)
+Am : Kesme kırılması için net alan (yük doğrultusunda)
+i : Levha kalınlığı
+Fu : Birleştirilen eleman malzemesinin karakteristik çekme dayanımı
+
+8.4.2 Çekme Kırılması Sınır Durumu
+
+Çekme elemanında karakteristik çekme kırılması dayanımı, Pus, Denk. (8.4.2) ile hesaplanacaktır.
+
+Pnpt  BşÂe (8.4:2)
+Ae : Etkin net enkesit alanı,
+
+Aç — UşAn (8.4.3)
+Us : Gerilme düzensizliği etki katsayısı, Tablo 8.5'te verilmektedir
+Ân : Kırılma çizgisi boyunca net enkesit alanı
+
+Şaşırtmalı veya şaşırtmalı olmayan delikler için, kırılma çizgisi boyunca net enkesit alanı Denk.
+(8.4.4) ile belirlenecektir.
+=== p-091.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 93
+
+ish nt gazi (8.4.4)
+du : Delik çapı
+$ : Ardışık iki deliğin merkezleri arasında, kuvvet doğrultusundaki aralık
+zg : Ardışık iki deliğin merkezleri arasında, kuvvete dik doğrultudaki aralık
+
+Tablo 8.5: Gerilme düzensizliği etki katsayısı
+
+Durum Tanım Us
+Çekme elemanlarının birleşim bölgesine tüm Ni
+1 b . Uy 10
+enkesit parçalarıyla bağlanması durumu
+, İL enkesitli elemanlarının tüm enkesit parçalarıyla | Uç, > 5 : MM:
+M —a
+bağlanmaması durumu L14# Whib tJ
+. . 1
+3 U- ve C- enkesitli elemanlarının tüm enkesit Uz < ir ri
+arçalarıyla bağlanmaması durumu 114 ——>5r-17
+paralarıyla bağ Buy 2bp “7
+bı — : Korniyerin bağlanmayan kolunun dıştan dışa genişliği
+b; o : Komniyerin bağlanan kolunun dıştan dışa genişliği
+br — : Dıştandışa başlık genişliği
+bu O : Dıştan dışa gövde yüksekliği
+I : Yük doğrultusundaki etkin birleşim uzunluğu
+x : Birleşim etki alanı ağırlık merkezinin birleşim düzlemine dik uzaklığı (dışmerkezlik
+
+etkisi)
+
+8.43 Blok Kesme Yırtılması Sınır Durumu
+
+Blok kesme yırtılması (blok kırılma) sınır durumu Bölüm 8.4'te verilen dayanım katsayıları
+kullanılarak ÇYTHYE-2018 Bölüm 13.4.3 uyarınca kontrol edilecektir.
+
+8.5 VİDA UÇ TİPLERİ
+
+Şekil 8.1'de gösterildiği gibi, özellikle uç geometrisine göre seçilen bağlantı elemanları, çelik
+kalınlığına ve birleşim tipine göre doğru performansın sağlanması için TS EN 145661A1
+=== p-092.png
+Sayfa: 94 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+standardına göre sınıflandırılacaktır. Vida uç tipleri ile ilgili ayrıntılar Bilgilendirme Eki C'de
+verilmiştir.
+
+(a) Kendinden uçlu vida, 0.8 mm veya daha kalın çelik elemanlar için kullanılacaktır.
+
+(b) Kendinden delici vida, Alçı levha, OSB, ince galvanizli saclar gibi rijit kaplama
+
+elemanlarını 0.8 mm veya daha ince çelik yüzeylere sabitlemekte kullanılacaktır.
+
+ui,
+
+Kendinden Delme Kendinden Delici
+Uçlu Vida Vida
+
+Şekil 8.1: Yaygın Kullanılan Vida Uç Tipleri
+=== p-093.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 95
+
+9 TEMEL VE ANKRAJ TASARIMI
+
+9.1 TEMEL TASARIMI
+
+Hafif çelik taşıyıcı sistemlerle inşa edilen yapıların temelleri, binanın yükünü güvenli şekilde
+zemine aktarmak üzere tasarlanacaktır. Temel tasarımında, yapının ağırlığı ve soğuk
+şekillendirilmiş çelik elemanların rijitlik özellikleri dikkate alınacaktır.
+
+Temel türü seçiminde yapının oturacağı zemin koşulları (zemin taşıma kapasitesi, oturma
+miktarları vb.) belirleyici olacaktır. Yapının taşıyıcı sistem özelliği, yük dağılımı ve oturma
+hassasiyetleri dikkate alınarak radye temel veya sürekli temel sistemlerinden biri tercih edilebilir.
+Sürekli temel kullanılması durumunda ise, zemin kaynaklı olumsuz etkileri (rutubet, zemin
+hareketleri, farklı oturmalar vb.) minimize etmek için Şekil 9.1'de belirtildiği gibi temellerin
+birbirine bağlanması zorunludur. Nem ve sudan korunması amacıyla gerekli yalıtım tedbirleri
+alınacak ve uygun yalıtım uygulamaları yapılacaktır. Temel tasarımında TBDY esaslarına göre
+hesap yapılacaktır.
+
+Şekil 9.1: Temel Sistemi (Örnek)
+
+Hafif çelik taşıyıcı sistem elemanları, temel betonu veya temel kirişi üzerine Bölüm 9.2”ye göre
+anktajlanacaktır. Temel-çelik taşıyıcı sistem bağlantılarında, Yönetmeliklerde belirtilen
+
+korozyona dayanıklı bağlantı elemanları kullanılacaktır.
+=== p-094.png
+Sayfa : 96 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+9.2 ANKRAJTASARIMI
+
+Kayma ve bağlantı ankrajları TS EN 1SO 898-1 standardına uygun çelik elemanlardan imal
+edilecek ve seçilecek ankraj tipi; çekme kuvveti, kesme kuvveti, beton dayanımı, yapının sismik
+tasarım sınıfı, korozyon riski, sıcaklık koşulları, montaj kolaylığı ve yangın dayanımı gibi kriterler
+dikkate alınarak belirlenecektir. Ankraj sistemleri ve göçme mekanizmalarıyla ilgili ayrıntılar
+Bilgilendirme Eki C'de verilmiştir.
+
+Kayma ankrajı, oluşan kesme kuvvetini aktaracak sayıda yerleştirilecektir.
+
+Şekil 9,2'de çekme kuvveti aktarma elemanı gösterilmiştir.
+
+Çekme kuvveti aktarma elemanları; hafif çelik çerçeve sistemlerinde düşey duvar panellerinin
+temele bağlantısı, kesme duvarı uçlarında oluşan çekme kuvvetlerinin aktarımı, deprem
+etkisindeki çerçeve sistemlerinin yukarı yönlü kuvvetlere karşı korunması ve üst kat kolonlarının
+alt kata rijit bağlanması gereken durumlarda uygulanmalıdır. Vida, bulon, kaynak veya ankraj
+saplaması ile betonarme temele sabitlenir. Uç dikmelerde ya da köşe profillerine hizalanarak
+monte edilir. İki taraflı bağlantı olarak kullanılacaktır. Ankrajlardaki kaynaklarla ilgili hesaplar
+ÇYTHYE-2018 Bölüm 12 ve Bölüm 13 uyarınca yapılacaktır.
+
+Panel alt bölgesinde kullanılan çekme kuvveti aktarma elemanlarının yeterli rijitlik ve dayanıma
+sahip olduğu analitik veya deneysel yöntemlerle gösterilecektir.
+
+Çekme kuvveti aktarma elemanları bağlantılar aşağıdaki kriterlere göre boyutlandırılacaktır:
+(a) Çekme kuvveti kapasitesi, hesaplanan çekme kuvvetinden büyük olacaktır.
+
+(b) Yatay yüklerin neden olduğu moment/çekme etkisi altında ankraj kuvveti kontrolü
+yapılacaktır.
+
+(6) Betonarme temele gömülü ankrajların çekme ve sıyrılma dayanımı TS EN 1992-4 uyarınca
+kontrol edilecektir.
+
+(d) Bağlantı elemanlarının (bulon, vida) kayma ve çekme dayanımı elemana etki eden
+kuvvetlerden büyük olacaktır.
+
+Altankrajlar betonarme döşeme plakası içine gömülü kimyasal veya mekanik dübellerle sabitlenir.
+Üst bağlantı ise çelik profildeki deliklere geçirilmiş yüksek dayanımlı bulonlarla yapılır.
+Bağlantının rijitliği için araya ek levha veya şekil verici şablonlar konulması gerekmektedir.
+=== p-095.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 97
+
+Çekme Kuvveti
+Aktarma Elemanı
+
+Şekil 9.3: Kesme ankrajı (Örnek)
+=== p-096.png
+Sayfa : 98 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+10 İMALAT VE MONTAJ
+
+İmalat ve montaj aşamalarındaki işlerin kalite kontrolü, imalatçı ve yüklenici tarafından TS EN
+1090-1441 standardına uygun olarak gerçekleştirilecektir. İmalatı tamamlanmış çelik yapı
+elemanlarının şantiyeye sevki, tanımlanan toleranslar içinde hatasız ve kusursuz olduklarının
+
+belgelenmesinin ardından sağlanacaktır.
+
+10.1 ELEMANLARDA AÇILACAK DELİKLER İÇİN KURALLAR
+
+Bu bölümde, mekanik ve elektrik tesisatları için veya diğer nedenlerle taşıyıcı elemanlarda
+açılacak deliklerle ilgili olarak, uyulması gereken koşullar verilmiştir.
+
+Profil gövdelerine delik açılması gerektiğinde, aşağıdaki kurallara uyulacaktır.
+
+(a) Profillerin gövdelerinde açılacak delikler mutlaka gövdenin düşey eksenini
+ortalayacaktır.
+
+(b) Profildeki dairesel delik çapı, d,, ve profilin düz olan gövde yüksekliği, / olmak üzere
+dı/h < 0.40 olacaktır.
+
+(e) Delik açılması durumunda h/t < 200 enkesit koşulu sağlanacaktır.
+
+(d) Delikler arasındaki uzaklık merkezden merkeze en az 600 mm olacaktır.
+(e) Delikler arası net uzaklık en az 450 mm olacaktır.
+
+(6) Dairesel deliklerin çapı en çok 150 mm olacaktır.
+
+(e) Delikler profillerin ucundan en az 300 mm net uzaklıkta açılacaktır.
+
+(b) Dairesel olmayan deliklerde, delik yüksekliği en fazla 65 mm, delik boyu ise en fazla
+115 mm olacaktır.
+
+(i) Dairesel olmayan deliklerde köşelerin iç büküm yarı çapları 7, > 28 koşulunu
+sağlayacaktır.
+
+(0) Rijitleştirilmiş gövde kesiti için 1 < a/h <2 olacaktır,
+=== p-097.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 99
+
+Cd Od
+e bi
+Ek ela
+Şekil 10.1: Boşluk geometrisi
+
+Burada,
+du : Boşluk yüksekliği
+In : Boşluk genişliği
+h : Düz gövde yüksekliği
+! : Gövde kalınlığı
+a : Şekil 4.2”de belirtilen eninerijitleştirilmiş gövde kesitine sahip elemanlarda rijitlik
+
+elemanları arası mesafe veya enine rijitleştirilmemiş gövde kesitine sahip
+
+elemanlarda kesitin sonundan boşluğun merkezine kadar olan mesafenin iki katı
+
+102 GEÇİCİ STABİLİTE VE MONTAJ EMNİYETİ ESASLARI
+
+a) Montaj sırası, sistemin montajın her aşamasında dengede ve stabil kalmasını sağlayacak şekilde
+planlanacak ve uygulanacaktır. Kalıcı diyafram etkisi oluşmadan önce, tek başına ayakta duran
+
+narin duvar panelleri ve/veya makaslar geçici çaprazlar ile desteklenecektir.
+
+b) İnşaat aşamasında eksik yanal mesnetleme nedeniyle dikme ve kirişlerde burkulma boyunun
+artacağı hususu dikkate alınarak, geçici durum için efektif burkulma boyu ayrıca
+değerlendirilecektir. Özellikle basınç elemanlarında montaj sırasında oluşabilecek ilave yükler
+
+(işçi yükleri, ekipman yükleri ve istiflenmiş malzeme yükleri) tasarımda göz önüne alınacaktır.
+
+103 İMALAT VE MONTAJ KONTROL LİSTESİ
+
+Sahadaki imalat ve montajın hem statik projeye uygun hem de malzeme özelliklerine göre kontrol
+
+edilmesi adına Tablo 10.1 kullanılmalıdır.
+=== p-098.png
+Tablo 10.1: İmalat ve Montaj Kontrol Listesi
+
+KONTROL MADDESİ KONTROL DETAYI UYGUN V | UYGUN DEĞİL X | AÇIKLAMA
+1 Malzeme Kontrolü
+LI Çelik Kalitesi Kullanılan çelik, TS EN 10346 ve TS EN ISO 1461 standardlarına uygun mu?
+12 Kalite Sertifikası Üretimde kullanılan çelik saca ait mill-test sertifikası kontrol edildi mi?
+13 Galvaniz Kaplama Galvaniz kaplama miktarı Tablo Ek | “e göre seçildi mi?
+14 Vida ve Bağlantılar Vidalar için Bölüm 2”de verilen koşullar sağlandı mı?
+15 | Sahada Açılan Delikler Sahada açılan delikler ve kesimler, çinko esaslı boya ile tamir edildi mi?
+2 Enkesit Koşulları Kontrolü
+21 Profil Ölçüleri Başlık, gövde ve rijitleştirici boyutları sınır değerleri sağlandı mı?
+22 Profil Büküm Yarıçapları İç büküm yarıçapları Yönetmelikte belirtilen sınır değerleri sağladı mı?
+23 Başlık Genişliği Başlık genişliği minimum sınır değerleri sağladı mı?
+3 Yapısal Elemanların Projeye Uygunluk Kontrolü
+3.1 Profillerin Üretimi Profillerin projeye göre doğruluğu ve uygunluğu kontrol edildi mi?
+32 Kesitlerin Kontrolü Profillerin şekil, boyut ve yüzey düzgünlüğü projeyle karşılaştırıldı ve doğrulandı mı?
+33 Vida Kontrolü Vida deliklerinin çapları, konumları ve sıklıkları projeye uygun mu?
+4 Montaj Kontrolleri
+41 Elemanların Yerleşimi Elemanların konumlandırılması ve hizalanması doğru mu?
+42 Birleşimler Elemanların birleşim yerlerinde belirtilen sayıda ve tipte vida kullanıldı mı?
+43 Ankraj Uygulaması Ankrajlar, belirtilen çap ve aralıklarda yerleştirildi mi?
+44 Bağlantı Köşebentleri Köşebentler, belirtilen sayı ve ölçülerde vidalarla bağlandı mı?
+5 Panel Sistemleri Kontrolü
+5.1 Kaplama Paneli Yerleşimi Dikme aralığı en çok. 625 mm ve dikmeler >0.9 mn kalınlığında mı?
+52 Panel Çerçevesi Üst ve alt başlıklar >0.8 mm kalınlığında profillerden oluşuyor mu?
+53 Vida Bağlantıları Kaplama panelleri dört kenarından projesine ve TBDY uygun şekilde vidalandı mı?
+54 | Yatay Kuşaklar Panel yüksekliğinin yarısını geçmeyecek şekilde kuşaklar yerleştirildi mi?
+6 Döşeme Sistemi Kontrolü
+6.1 Döşeme Kirişleri Döşeme kirişleri projesine uygun kesit ve aralıkta yerleştirildi mi?
+62 Gövde Takviyeleri Gövde takviyeleri ve bağlantı elemanları doğru şekilde yeterli oranda yerleştirildi mi?
+63 Döşeme Bağlantıları Döşeme kirişlerinin gövdeleri ve birleşimleri projeye uygun vidalarla bağlandı mı?
+7 Yangın Tasarımı Kontrolü
+VA! Yangın Tasarımı | Yangın için Bölüm 11'de belirtilen koşullar sağlandı mı?
+8 Tasarım Raporu Kontrolü
+8.1 Tasarım Raporu | Hesap raporu eklendi mi?
+
+=== p-099.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 101
+
+11 YANGIN TASARIMI
+
+1.4 GEREKLİLİKLER
+
+Bu bölüm hafif çelik bina elemanlarının (kirişler/kolonlar veya döşemeler/yük taşıyıcı
+duvarlar) Yangın Dayanım Tasarımı (YDT) açıklamaktadır. Yangına karşı tasarım için bu
+bölümde verilen esaslara ve Binaların Yangından Korunması Hakkında Yönetmelik esaslarına
+uyulacaktır. Ayrıca bu esaslarda yer alan yangın ile ilgili terimler için Binaların Yangından
+Korunması Hakkında Yönetmelik”ten yararlanılacaktır.
+
+Bağlantılar, Bölüm 11.4'e uygun olarak tasarlanacak ve yangından sonra yeterli dayanımı
+sağlayıp sağlamadığı kontrol edilecektir.
+
+Hafif çelik yapı elemanlarının yangın altındaki performansının değerlendirilmesi için iki
+yöntemden biri uygulanmalıdır.
+
+i.) Malzemelere uygun yangın testlerine (EN 1365-1 (taşıyıcı duvarlar), TS EN 1365-2
+(döşemeler ve çatılar), TS EN 1364-1 (taşıyıcı olmayan bölme duvarlar) göre test edilmiş
+olması gereklidir. Belirli bir yangın senaryosu altında yapı elemanları yükleme altına alınarak
+deneyler yapılacak ve bu testler sonucunda elemanların performansı ile uygunluğu
+değerlendirilecektir. Deney süresince sıcaklık artışı ile taşıma kapasitesinin zamana bağlı
+değişimi kaydedilecek ve ilgili standardlarda tanımlanan sınır değerlerin sağlandığı
+belgelenecektir.
+
+ii.) Deney yapılmayan durumlarda, yangın etkisi altındaki taşıyıcı elemanların dayanımının
+hesaplanması için iki farklı yöntem aşağıda verilmektedir:
+
+a) Detaylı ısı iletim analizleri kullanılarak yangın senaryoları oluşturulacak ve yapı
+elemanlarının yangın altındaki davranışı sayısal olarak simüle edilecektir. Öncelikle sıcaklık
+dağılımı belirlenecek; ardından bu sıcaklık değerleri altında elemanların taşıma kapasitesi
+hesaplanarak performans değerlendirmesi yapılacaktır.
+
+b) Yangının süresine bağlı olarak değişen ortam sıcaklığı hesaplanılarak malzeme
+katsayılarındaki değişim hesaplanacaktır. Yangın hesabında kullanılacak sıcaklıklar, aşağıdaki
+sıcaklık-zaman eğrisi ile belirlenecektir:
+
+Tortam(yaz) “20 4 34510ğıo(8t 4 1) 191 41.11)
+=== p-100.png
+Sayfa : 102 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Bu ifade, yangına maruz kalan ortamın (gaz) sıcaklık değerini verir. Yangının toplam süresi, t,
+Binaların Yangından Korunması Hakkında Yönetmelik'te belirtilen esaslar çerçevesinde
+kullanılacaktır. Eleman sıcaklığı (Teleman) ise, kesit katsayısı, malzemenin ısı kapasitesi, dış
+yüzeydeki isı geçiş katsayısı ve varsa koruyucu kaplama ısıl direnci dikkate alınarak
+hesaplanacaktır. Korumasız sistemlerde taşıyıcı eleman sıcaklığı gaz sıcaklığıyla aynı kabul
+edilir. Kaplama ile taşıyıcı elemanların korunduğu sistemlerde ise, gaz ile çelik arasında Isı
+geçişi hem konveksiyon hem de radyasyon yoluyla gerçekleşir. Bu iki etki birleştirilerek
+eşdeğer ısı geçiş katsayısı hesaplanacaktır:
+
+heg > het hr (11.1.2)
+hr E 4eoT3 (11.1.3)
+Burada:
+he : Konveksiyon katsayısı (W/mK)
+Li : Yayınım katsayısı
+G : Stefan-Boltzmann sabiti
+Tm : Ortam-çelik arasındaki ortalama mutlak sıcaklık
+
+Kaplama var ise, eklenen ısıl direnç dikkate alınacaktır. Bu durumda etkin 1s1 geçiş katsayısı:
+1
+heşş < Tİ (11.1.4)
+Teg * Rprot
+
+Burada, Rprot > d/k koruyucu tabakanın ısıl direncidir (kalınlık/sıl iletkenlik). Yığılmış
+kapasite modeline göre diferansiyel denklem:
+
+dd. — A herrİTy(t) ii P.l
+
+17 SE (11.1.5)
+Burada:
+On 2 Teleman(1) çeliğin sıcaklığı
+Am : Kesit katsayısı (m)
+p : Çeliğin yoğunluğu (kg/m?)
+
+c : Özgül ısı kapasitesi (1/kgK)
+=== p-101.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 103
+
+Bu denklem zaman adımlarıyla çözülerek çeliğin sıcaklık-zaman eğrisi elde edilecektir. Çelik
+sıcaklığı Zeteman(i) belirlendikten sonra, Tablo 11.1de belirtilen ilgili sıcaklıktaki indirgeme
+
+katsayılarıyla malzeme özellikleri azaltılarak tasarıma devam edilecektir.
+
+Bu indirgenmiş malzeme özellikleri kullanılarak yalnızca ölü ve hareketli yükler altında analiz
+yapılacak ve yeterli yük/kapasite oranının sağlandığı kontrol edilecektir.
+
+11.2 YAPISAL DAYANIMIN BELİRLENMESİ VE PERFORMANS ANALİZİ
+
+Yapısal analizler, koruyucu sistemlerle sınırlandırılmış hafif çelik elemanın burkulma
+davranışlarını simüle etmek için kullanılmaktadır. Yangından sonra binanın yapısal
+performansının değerlendirilmesi ve yeterli mekanik özellikleri sağlayıp sağlamadığının
+belirlenmesinde Bölüm 11.3”te belirtilen azaltılmış malzeme özellikleri kullanılacak ve
+
+performans analizi yürütülecektir.
+
+11.3 YÜKSEK SICAKLIKTA MEKANİK VE TERMAL ÖZELLİKLER
+
+11.3.1 Genel
+
+Hafif çelik elemanların yüksek sıcaklıktaki mekanik özellikleri, kimyasal bileşime, soğuk
+şekillendirme seviyesine ve üretim sürecine bağlıdır. Akma dayanımı ve elastisite modülünün
+sıcaklıkla değişimi Tablo 11.1'de verilmiştir. Aradaki değerler için lineer interpolasyon
+kullanılabilir.
+
+Tablo 11.1: Sıcaklığa bağlı mekanik özelliklerin değişimi
+
+Akma Dayanımı Elastisite Modülü
+
+7 Azaltma Katsayısı Azaltma Katsayısı
+100 1.00 1.00
+200 0.98 0.95
+300 0.88 0.83
+400 0.68 0.66
+500 0.45 0.48
+600 0.28 0.33
+700 0.16 021
+800 0.09 0.13
+900 0.05 0.08
+
+1000 0.03 0.04
+
+=== p-102.png
+Sayfa : 104 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+11.3.2 Gerilme-Şekil Değiştirme İlişkisinin Sıcaklıkla Değişimi
+
+Sıcaklığın hafif çelik elemanlarda gerilme-şekil değiştirme ilişkisi üzerindeki etkisi aşağıda
+
+verilmiştir.
+Er r *B 2) |) (11.3.1)
+
+Burada:
+€r 2 T sıcaklığındaki verilen gerilme (/7)”ye karşılık gelen şekil değiştirme
+Er : T sıcaklığındaki elastisite modülü
+hr : T sıcaklığındaki akma gerilmesi
+B — 0.86
+
+Tr > —3.05x10-7T3 4 0000572 — 0.2615T 4 62.653 (11.3.2)
+
+11.4 BİRLEŞİM ELEMANLARI
+
+Bağlantı noktaları, kendisine bağlanan herhangi bir elemanın YDT değerini sağlayabilmesi için
+ihtiyaç duyduğu yangın koruma malzemesinin maksimum kalınlığıyla korunacaktır. Bu
+kalınlık tüm birleşimler boyunca muhafaza edilecektir. Yangından sonra birleşim
+elemanlarının kontrolünde, çekme ve kesmedeki mukavemet katsayısının sıcaklıkla değişimi
+Tablo 11.2'de verilmiştir. Aradaki değerler için lineer interpolasyon kullanılabilir.
+
+Tablo 11.2: Birleşimler için bağlantı elemanı dayanım azaltma katsayısı
+
+Birleşimler için Mukavemet
+
+Sıcaklık (©C) Koruma Katsayısı
+(Çekme ve kesme)
+20 1
+100 0.97
+150 0.95
+200 0.94
+300 0.90
+400 0.78
+500 0.55
+600 0.22
+700 0.10
+800 0.07
+900 0.03
+
+1000 0
+
+=== p-103.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 105
+
+12 MODÜLER VE HİBRİT SİSTEMLER
+
+12.1 MODÜLER YAPILAR
+12.11 Kapsam ve Tanımlar
+
+Modüler yapılar, fabrikada ön üretimi yapılmış, hacimsel ünitelerin şantiye ortamında
+birleştirilmesiyle oluşan, yapının bütünü ya da belirli bir kısmını teşkil eden sistemlerdir. Şekil
+12.1 örnek olarak gösterilmiş olup, tali kirişler alt kısımda da bulunmaktadır. Duvar gerekli
+
+durumlarda bütün kenarlarda bulunabilir.
+
+AN»
+S5 O
+A
+
+Şekil 12.1: Modüler yapı. (Örnek)
+
+Şekil 12.2'de verilen detaylar dışında farklı bağlantı türleri de kullanılabilir.
+121.2 Birleşimlerin Dayanımı ve Tasarımı
+
+Modül elemanlarının dıştan bağlandığı durumlarda, birleşim tasarımı Bölüm 8.3 - BULONLU
+BİRLEŞİMLER hükümlerine uygun olarak yapılacaktır. Denk. 12.1.1 uyarınca yeterli
+dayanım için gerekli bulon sayısı elde edilecektir. Şekil 12.2'de verilen dört adet bulon örnek
+olarak verilmiştir. Bu kapsamda her bir birleşime etki eden kesme kuvveti, ilgili katta oluşan
+toplam kesme kuvvetinin birleşim sayısına bölünmesiyle ve dışmerkezlikten dolayı oluşacak
+kesme kuvveti de dikkate alınarak hesaplanacaktır. Ayrıca, birleşimin eksenel kuvvet
+talebinin belirlenmesinde devrilme momentinden dolayı oluşacak eksenel kuvvet etkileri
+de dikkate alınarak hesaplanacaktır. Birleşimin dayanımı Denk. 12.1.1'e göre
+hesaplanacaktır.
+
+Virleşim P, birleşim
+ç  Pbirteşim iş (2.1.1)
+0.5VA birleşim — 0-5Pa birleşim
+=== p-104.png
+Sayfa : 106 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Burada:
+
+Vbirleşim : Birleşime etki eden kesme kuvveti
+Pöürleşim : Birleşime etki eden eksenel kuvvet
+Vabirleşim : Tasarım kesme kuvveti dayanımı
+Papirleşim : Tasarım eksenel kuvvet dayanımı
+
+Birleşimlerin tasarım yükleri altında elastik sınırlar içinde kaldığı doğrulanacaktır.
+Birleşimlerin içten bağlantı mekanizması kullanılarak gerçekleştirildiği durumlarda, birleşimin
+kapasitesi ayrıntılı bir sonlu eleman modeli oluşturularak belirlenecek ve bu analiz sonucuna
+göre birleşimin güvenliği sağlanacaktır. Sonlu eleman modellemesinin yapılamadığı
+durumlarda, bağlantının talep seviyelerinin (eksenel yük ve kesme) deneysel yöntemlerle
+doğrulanması zorunludur. Deneysel kontroller, FEMA/SAC yükleme protokolü ve
+ANSVAJISC 341-22 uyarınca yürütülecektir.
+
+12.13 Yapısal Sistem Gereklilikleri
+
+Modül içi taşıyıcı sistem, Bölüm 3'te verilen en kesit koşullarına uygun olarak C, Z, U kesitli
+soğuk şekillendirilmiş çelik elemanlar ile yapısal çelik elemanlardan oluşabilir.
+
+Modüller arası yatay ve düşey yük aktarımı için yapısal olarak sürekli ve emniyetli bağlantı
+sistemleri ile birleştirilecektir.
+
+12.1.4 Stabilite ve Yanal Yük Taşıma
+
+Bütün modüler sistem, yanal yüklere karşı içten ya da modül grubu bazında birleştirilerek stabil
+(kararlı) hale getirilecektir. i
+Eleman şekildeğiştirmesine ait (P - 6) ve sistem yerdeğiştirmesine ait (P - A) ikinci mertebe
+etkileri için TBDY dikkate alınacaktır.
+
+12.1.55 Kat Adedi ve Kullanım Sınırları
+
+Sadece modüllerle taşınan sistemlerde bina yüksekliği en fazla 14 metreye kadar izin verilir.
+Daha yüksek yapılar için rijit bir çekirdek (betonarme veya çelik) zorunludur.
+=== p-105.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 107
+
+Modüler sistem, tasarım yüklerini Yönetmelik'e uygun şekilde temele aktaracak şekilde
+tasarlanacaktır.
+
+Taşıyıcı sistem, yüksek süneklik düzeyinde davranış gösterecek şekilde tasarlanacaktır. İlgili
+Taşıyıcı Sistem Davranış Katsayısı (R) ve Dayanım Fazlalığı Katsayısı (D) değerleri, TBDY
+hükümleri uyarınca seçilecektir.
+
+12.1.6 Yangın, Ses ve Isı Yalıtımı
+
+Her modülde, yangına dayanım Bölüm 11'de verilen esaslar çerçevesinde belirlenecektir.
+Modül birleşim yüzeylerinde yangın ve duman geçişini engellemek amacıyla, uygun
+standardlara göre test edilmiş yangına dayanıklı contalar ve yalıtım malzemeleri katmanlı (çok
+tabakalı) olarak uygulanacaktır.
+
+vii Bulon
+<
+Çe Modül
+Kata
+(a) İçten bağlantı
+Baj Pimi
+Pak Modül
+Bulon
+
+Bağlantısı
+
+=== p-106.png
+Sayfa : 108 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+(b) Dıştan bağlantı
+
+Şekil 12.2: Modüler Sistem Detayları (Örnek)
+12.1.7 Fabrika Üretimi ve Kalite Kontrol
+Üretim ve kalite kontrolü fabrika çıkışında yapılacak ve dokümante edilecektir.
+12.1.8 Taşıma ve Yerinde Montaj
+
+Modüler sistemlerin taşıma noktaları, önceden hesaplanacak ve şantiye planında belirtilecektir.
+
+122 HİBRİT YAPILAR
+12.2.1 Kapsam ve Tanımlar
+
+Hibrit yapılar; soğuk şekillendirilmiş çelik elemanların, betonarme, sıcak haddelenmiş çelik ya
+da ahşap sistemlerle birlikte entegre çalıştığı, birden fazla yapı teknolojisinin yapısal olarak
+kullanıldığı sistemlerdir.
+
+Şekil 12.3: Hibrit yapı. (Örnek)
+
+122.2 Yapısal Uyumluluk ve Etkileşim
+
+Taşıyıcı sistemler arayüzlerinde rijitlik farklarından doğan şekil değiştirme, yer değiştirme ve
+çatlama riski hesaplara dâhil edilecektir. Hibrit sistemde hafif çelik kısım modüllerden
+oluşuyorsa, yapısal sistem hibrit olarak sınıflandırılacaktır.
+
+Yatay yükün en fazla 9610'unun hafif çelik sistemler tarafından taşındığı hibrit sistemlerde,
+Bina Yükseklik Sınıfı (BYS), Taşıyıcı Sistem Davranış Katsayısı (R) ve Dayanım Fazlalığı
+Katsayısı (D) değerleri TBDY ilgili bölüm uyarınca seçilecek ve tasarım, yatay yükün taşındığı
+=== p-107.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 109
+
+ilgili kısma göre yapılacaktır. Hafif çelik sistemlerin yatay yükün 9010'undan fazlasını taşıdığı
+durumlarda ise, hafif çelik bina taşıyıcı sistemleri bu Yönetmelik hükümlerine olarak
+tasarlanacak ve boyutlandırılacaktır. Sistem yüksek sünek olarak tasarlanacaktır.
+
+Yük akışı hesaplarda gösterilmeli ve oluşan kuvvetler yatay yük taşıyıcı sisteme aktarılacaktır.
+
+Betonarme-çelik veya çelik-çelik geçiş bölgelerinde yer alan birleşim elemanları, yapıdaki yük
+aktarım yolunun sürekliliğini sağlayacak şekilde tasarlanacak ve uygulanacaktır. Kayma
+vidaları, bulonlar, ankraj elemanları, kaynaklı birleşimler, bağlantı levhaları ile (kullanılması
+durumunda) donatı elemanları; birleşimden geçen yatay kuvvetler, eksenel yükler, eğilme
+momentleri ve diğer bileşenlerin birleşik etkisi altında yeterli taşıma kapasitesine sahip olacak,
+bu kapasite hesaplarla gösterilecektir.
+
+Panellerin diyafram etkisi ile rijitlik katkısı hesaplara dâhil edilecektir.
+
+Tüm detaylar, mimari ve statik projelerde açık şekilde gösterilecektir. Hibrit yapılarda
+betonarme çekirdek elemanı bulunması durumunda, hafif çelik başlık elemanının Şekil 12.4”te
+gösterildiği gibi betonarme çekirdek perdeye uygun şekilde ankrajlanması zorunludur. Döşeme
+veya çerçeve kirişleri, ankrajlanan bu başlık elemanına bağlanacak şekilde tasarlanacaktır.
+Çelik ile hafif çelik elemanlar arasındaki tüm birleşimler ise Bölüm 8 - BİRLEŞİM
+TASARIMI hükümlerine uygun olarak gerçekleştirilecektir.
+
+Şekil 12.4: Hibrit yapı (Örnek)
+=== p-108.png
+Sayfa: 110 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+13 YALITIM UYGULAMA ESASLARI
+
+Bu bölüm hafif çelik binaların yapısal tasarımını etkileyen; ısı, su, nem ve gürültü etkilerinin
+düzenlenmesini içermektedir. Yalıtım uygulama esasları ile ilgili ayrıntılar Bilgilendirme Eki
+D'de verilmiştir.
+
+13.1 ISI YALITIM ESASLARI
+
+Isı yalıtımı tasarımı yapılırken aşağıdaki esaslara uyulacaktır:
+
+(0) Isı yalıtımı hesapları TS 825 ve Binalarda Enerji Performansı Yönetmeliği'ne
+(5.12.2008 tarihli, 27075 sayılı Resmi Gazete) uygun olarak yapılacaktır.
+(ii) Çelik profillerin yüksek ısıl iletkenliği nedeniyle, duvar ve çatı panellerinde ısıl kesinti
+- sağlayan malzemeler kullanılacaktır.
+
+13.2 SU YALITIM ESASLARI
+
+Su yalıtımı tasarımı yapılırken aşağıdaki esaslara uyulacaktır:
+
+(&) Su yalıtımı tasarımı ve uygulaması, Binalarda Su Yalıtımı Yönetmeliği (27.10.2017
+tarihli, 30223 sayılı Resmi Gazete) hükümlerine uygun olarak yapılacaktır.
+
+Çi) Temel ve döşeme birleşimlerinde kapiler su geçişini engelleyecek detaylar (ör. su
+yalıtım membranları, drenaj levhaları) kullanılacaktır.
+
+133 SES YALITIM ESASLARI
+
+Ses yalıtımı tasarımı yapılırken aşağıdaki esaslara uyulacaktır:
+
+(0) Ses geçiş kaybı, Binaların Gürültüye Karşı Korunması Hakkında Yönetmelik
+(31.5.2017 tarihli, 30082 sayılı Resmi Gazete) hükümlerine göre uygulanacaktır.
+
+(ti) Duvar ve döşeme panellerinde, yalıtım dolgusu olarak yüksek ses soğurma katsayısına
+sahip malzemeler kullanılacaktır.
+
+(ili) Zemin kaplamalarında darbe sesinin ve titreşimin yalıtımı artırmak amacıyla ilgili
+akustik özelliklere sahip malzemeler uygulanacaktır.
+=== p-109.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa: 111
+
+134 TESİSAT VE ELEKTRİK DONATILARI İLE İLİŞKİLİ YALITIM
+KURALLARI
+
+Tesisat elemanlarının yapı elemanlarıyla etkileşiminde ısı, ses ve yangın güvenliği açısından
+aşağıdaki esaslara uyulacaktır:
+
+©) Tesisat boruları, elektrik kabloları ve benzeri ekipmanlar, taşıyıcı çelik elemanlara
+doğrudan temas etmeyecek şekilde yerleştirilecektir.
+
+(üi) Bakır veya bakır alaşımlı malzemeler, galvanik korozyonu önlemek amacıyla çelikle
+doğrudan temas ettirilmeyecektir. Gerekli durumlarda yalıtkan ara parçalar
+kullanılacaktır.
+
+(ili) Tesisatlar, yangın dayanımı, ses yalıtımı ve ısı yalıtımı gerekliliklerine uygun olarak
+
+monte edilecektir.
+
+(iv) Elektrik kabloları ve boru geçişleri, yangın kesici malzeme veya ses bariyerleri ile
+birlikte, yürürlükteki ilgili Yönetmelik hükümlerine uygun yalıtılacaktır.
+=== p-110.png
+Sayfa: 112 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+EK 1 - KOROZYON DEĞERLERİNE GÖRE SINIFLANDIRMA
+
+Tablo Ek 1: İllerin Korozyon Değerlerine Göre Sınıflandırılması
+
+Düşük Korozyon Yüksek Korozyon
+Min. 180 g/m? Min. 275 gim?
+
+e Adıyaman * Afyonkarahisar © Adana » Amasya
+» Ağrı e Aksaray * Antalya » Ardahan
+* Ankara e Aydın se Artvin * Balıkesir
+» Batman » Bingöl * Bartın * Bayburt
+* Bitlis » Burdur » Bilecik » Bolu
+
+e Çankırı se Denizli » Bursa » Çanakkale
+* Diyarbakır e Elâzığ e Çorum * Düzce
+
+* Erzincan e Eskişehir »* Edime «e Erzurum
+» Gaziantep e Hakkari » Giresun e Gümüşhane
+* Iğdır * İsparta * Hatay * İstanbul
+* Kahramanmaraş | (O* Karaman * İzmir * Karabük
+» Kayseri » Kırıkkale * Kars e Kastamonu
+» Kırşehir » Kilis e Kırklareli » Kocaeli
+» Konya * Kütahya * Mersin » Muğla
+
+* Malatya * Manisa e Ordu » Osmaniye
+«e Mardin e Muş » Rize » Sakarya
+* Nevşehir * Niğde © Samsun * Sinop
+
+e Siirt » Sivas e Tekirdağ » Tokat
+
+e Şanlıurfa * Şırnak * Trabzon * Yalova
+
+» Tunceli e Uşak » Yozgat » Zonguldak
+
+e Van
+
+=== p-111.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 113
+
+BİLGİLENDİRME EKİ A - HAFİF ÇELİK BİNALARIN TASARIMINA
+İLİŞKİN İLKELER
+
+A.J İLKELER
+
+Hafif çelik profil kesitleri; çelik sac, şerit veya plakadan soğuk şekillendirilmiş olan hafif çelik
+profiller farklı stabilite (narinlik) davranışları gösteren yapı elemanlarıdır. Bu tür kesitlerde
+
+narinlik etkisinin tasarım sürecinde esas alınması zorunludur.
+
+Narinlik etkisi sebebiyle, taşıyıcı sistemin tüm hesap ve boyutlandırma aşamalarında yerel ve
+global düzeyde burkulma-eğilme-burulma etkileşimi davranışları dikkate alınmalıdır.
+
+ALI Hafif Çelik Elemanların Tasarımı
+
+Hafif çelik elemanların tasarımında, enkesit ve eleman boyu dikkate alınarak aşağıdaki sınır
+
+durumlardan gerekli olanları değerlendirilmelidir.
+
+(0) Akma
+(2) Genel Burkulma
+(a) Eğilmeli Burkulma
+(b) Burulmalı Burkulma
+(c) Eğilmeli-Burulmalı Burkulma
+() Distorsiyonel Burkulma
+(4) Yerel Burkulma
+
+Bu burkulma türleri Şekil A.1'de gösterildiği gibi, elemanın burkulma yarım-boyu ile olan ilişkisi
+çerçevesinde değerlendirilmeli ve bu Yönetmelikte tanımlanan tasarım yöntemleriyle ele
+
+alınmalıdır.
+=== p-112.png
+Sayfa: 114 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+800 € kesitin burkulma gerilmesi ile ana eksen eğilmesi için yarım dalga boyu arasındaki ilişki
+
+F | Üst başlık basınçta
+z 700
+
+Alt başlık çekmede an |
+j son. Yanal dstersiydne
+g | burkulma (çe
+$ he
+g s00) LE “ 1 )
+İ '|
+EN ek / i
+| ! D ma
+g0 0 Şİ -- |: ©
+P » | Burkulma jEğilmel İmal
+İ burkulma (yanal
+z” Cİ berkan)
+100 : Ki
+10? 10 109
+
+Burkulma Yarı Dalga Boyu (mm)
+Şekil A.1: Gerilme-burkulma yarı dalga boyu arasındaki ilişki
+
+A.1.2 Hafif Çelik Elemanların Tasarım Metodolojisi
+
+Basınç kuvveti ve/veya eğilme momenti etkisindeki hafif çelik elemanların tasarımında,
+
+aşağıda belirtilen iki temel tasarım yönteminden biri seçilmelidir:
+
+() Etkin Genişlik Yöntemi (EGY)
+(2) Doğrudan Dayanım Yöntemi (DDY)
+
+EGY, hafif çelik bir enkesitin burkulma açısından kritik bölgeleri boyunca yük taşımasını esas
+almaktadır. Bu yöntemde, etkin alanın hesaplanması gerekmektedir. EGY?ye alternatif olarak
+geliştirilen DDY”de ise etkin alanın hesaplanmasına gerek duyulmadan doğrudan elemanın
+
+burkulma ve göçme kapasitesi belirlenmektedir.
+
+Tablo A.J, EGY ve DDY'nin uygulanabilirlik sınırlarını ve yönteme esas geometrik oran
+kısıtlarını özetlemektedir. Tasarımda hangi yöntemin kullanılacağına karar verilmeden önce,
+elemanın basınç/eğilme durumu ile rijitleştirme koşulları dikkate alınarak ilgili oranların belirtilen
+sınırları sağladığı doğrulanmalıdır. Ayrıca, verilen rijitleştirici tipi, ara rijitleştirici sayısı ve akma
+gerilmesi sınırlamaları, ilgili yöntemin bu eleman için doğrudan uygulanabilmesi açısından
+
+zorunlu koşullardır. Şekil A.2'de tasarımda faydalanabilecek akış diyagramı verilmiştir.
+=== p-113.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa: 115
+
+Tablo A.1: Etkin Genişlik Yöntemi ve Doğrudan Dayanım Yöntemine Göre Eleman
+Tasarımında Uygulanabilirlik Sınırları
+
+Sınırlayıcı Etkin Genişlik Doğrudan
+
+Kriterler Değişkenler? Yöntemi? Dayanım
+Yöntemi"
+Basınç etkisindeki rijitleştirilmiş enkesit vk <500 <500
+parçası
+Kenar-rijitleştiriciye sahip basınç etkisindeki bh > Liçin<90/4< <160
+enkesit parçası I, için <60 Ni
+Basınç etkisindeki rijitleştirilmemiş enkesit dk <60 <60
+parçası
+Eğilme etkisindeki rijitleştirilmiş enkesit yi <300 <300
+parçası
+İç büküm yarıçapı rgft <10 <0
+Basit kenar rijitleştiricisi boy/genişlik oranı db» <07 <07
+Kenar rğjitleştirici tipi — Basit Basit ve
+karmaşık.
+Karakteristik akma gerilmesi F, <552 MPal <655 MPa'
+
+a) Değişkenler
+
+w : Basınç etkisindeki rijitleştirilmiş enkesit parçasının düz genişliği
+
+t : Eleman kalınlığı
+
+b : Kenar rijitleştiriye sahip enkesit parçasının düz genişliği
+
+be : Kenar rijitleştiriye sahip enkesit parçasının dıştan dışa genişliği
+
+d : Riğitleştirilmemiş enkesit parçasının düz genişliği
+
+d : Rijitleştirilmemiş enkesit parçasının dıştan dışa genişliği
+
+h : Gövdenin düz derinliği; gövde düzlemi boyunca ölçülür
+
+L : Bölüm 4,9,3'te kullanıldığı şekilde kenar rijitleştiricinin yeterli atalet momenti
+
+k : Bölüm 4.9,3”te kullanıldığı şekilde kenar rijitleştiricinin atalet momenti
+
+Tp : İç büküm yarıçapı
+
+F, © :Akmagerilmesi
+
+b) Bölüm 4.5.3.1, Bölüm 4.6.3.1 ve Bölüm 4.9'daki yerel burkulma hükümlerine uygulanır.
+© Bölüm 4.5.3.2, Bölüm 4.5.4, Bölüm 4.6.3.2 ve Bölüm 4.6.4'teki yerel ve distorsiyonel burkulma
+hükümlerine uygulanır.
+
+d) İlave sınırlamalar için Bölüm 2 kontrol edilmelidir.
+
+be
+
+D
+
+=== p-114.png
+Kesit, Py/Fu, boy,
+
+EE a TANİ
+z Yerel ) Distorsi
+Oi il e
+Karakteristik Dayanım: Karakteristik Dayanım:
+Pa > MiN(Pye, Pat. Paa) Ma > Min Mae, Mai Ma)
+1 l
+Tasarım Dayanımı: Tasarım Dayanımı:
+Pax ©. * Pa Mi-9»*M,
+
+PİM, MV
+Son kontrol:
+ARZ Etki
+Kesit yeterli dayanıma
+sahip /
+Klıma
+
+Şekil A.2: Tasarımda kullanılan akış diyagramı
+
+Va, hesabi: Vy / Ver
+
+Vag * Va
+=== p-115.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 117
+
+Doğrudan Dayanım Yöntemi'nin uygulanma adımları aşağıdaki gibidir:
+
+(a) Elastik Burkulma Yükünün Hesaplanması: Genel, distorsiyonel ve yerel burkulma
+türleri için hesaplamalar yapılır.
+
+(b) Göçme Dayanımının Belirlenmesi: Elastik burkulma, elastik olmayan burkulma ve
+akma durumu karşılaştırılarak kritik yük belirlenir.
+
+(6) Kontrol Eden Sınır Durumun Belirlenmesi: Bölüm 4 - YAPISAL ELEMANLARIN
+TASARIM ESASLARI bölümünde belirtilen hesaplamalar sonucunda, en düşük
+
+dayanımı veren burkulma modu belirlenerek tasarımda dikkate alınır.
+
+(d) Yük ve Dayanım Katsayıları ile Tasarım (YDK'T) Kullanılarak Tasarımın Yapılması:
+Belirlenen kritik göçme moduna göre dayanım faktörleri uygulanarak güvenli tasarım
+gerçekleştirilir.
+
+Bu süreç, hafif çelik elemanların tasarımında doğrudan ve hesaplama açısından sistematik bir
+yaklaşımın kullanılmasını gerektirmektedir.
+
+Şekil A.3'teki grafik, hafif çelik yapı elemanlarının tasarımında burkulma etkilerinin dikkate
+alınmasının önemini vurgulamaktadır. Düşük narinlik oranına sahip elemanlar akma
+dayanımına ulaşarak göçerken, yüksek narinlik oranına sahip elemanlar burkulma nedeniyle
+daha düşük yüklerde stabilitesini kaybedebilmektedir. Tasarım sürecinde, elemanın burkulma
+modunun belirlenmesi ve buna uygun hesapların yapılması kritik öneme sahiptir.
+
+Akma
+
+Göçme Dayanım)
+Blaetik Burkulma Dayanımı
+
+Şekil A.3: Gerilme ve narinlik oranı arasındaki ilişki
+
+Şekil A.3”te hafif çelik elemanların eksenel yük taşıma kapasitesinin narinlik oranı ile değişimi
+gösterilmektedir. Burada K, etkin (veya eşdeğer) burkulma boyu katsayısıdır; elemanın uç
+koşullarına (mafsallı, ankastre, serbest vb.) bağlı olarak belirlenir ve teorik burkulma
+=== p-116.png
+Sayfa: 118 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+uzunluğuna göre düzeltme yapar. Bu katsayı, “Çelik Yapıların Tasarım, Hesap ve Yapım
+Esaslarına Dair Yönetmelik” (ÇYTHYE) Bölüm 6.4.3 uyarınca hesaplanabilir. Z, basınç
+elemanının uçtan uca olan fiziksel uzunluğunu ifade eden gerçek eleman boyudur. / ise,
+elemanın kesit şekli ve büyüklüğüne bağlı olarak belirlenen ve burkulma direncini etkileyen
+bir kesit özelliği olan atalet yarıçapıdır.
+
+Bu eğri, hafif çelik elemanların akma dayanımı, elastik burkulma dayanımı ve göçme dayanımı
+arasındaki ilişkiyi açıklamaktadır.
+(a) Düşük narinlik oranına sahip eleman, burkulmadan önce akma dayanımına ulaşmakta
+ve bu bölgede malzeme kapasitesi belirleyici olmaktadır.
+(b) Narinlik oranı arttıkça, burkulma etkisi baskın hale gelmekte ve elemanın yük taşıma
+kapasitesi azalmaktadır.
+(e) Göçme dayanımı, elemanın elastik olmayan burkulmaya maruz kaldığı bölgeyi ifade
+etmekte ve bu noktadan sonra taşıma kapasitesi hızla düşmektedir.
+
+(d) Daha yüksek narinlik değerlerinde dayanım, elastik burkulma dayanımı tarafından
+belirlenmektedir.
+
+A 13 Hafif Çelik Yapı Sistemlerinin Tanımları
+
+Bu Yönetmelik kapsamına giren hafif çelik yapı sistemleri aşağıda tanımlanmıştır:
+
+Profille Yerinde Yapım Hafif Çelik Yapılar: Taşıyıcı hafif çelik elemanların şantiye ortamında
+birleştirilmesi suretiyle oluşturulduğu ve ana taşıyıcı sistemin yerinde inşa edildiği hafif çelik
+yapı sistemleridir.
+
+Ön Üretimli (Prefabrik) Hafif Çelik Yapılar: Taşıyıcı hafif çelik elemanların tamamının veya
+bir bölümünün fabrika ortamında panel hâline getirilerek üretildiği, sahaya sevk edildiği ve
+sahada birleştirilerek taşıyıcı sistemin oluşturulduğu hafif çelik yapı sistemleridir.
+
+Modüler Hafif Çelik Yapılar; Yapının taşıyıcı ve mimari bileşenlerini içeren üç boyutlu
+modüllerin fabrika ortamında büyük ölçüde tamamlandığı, sahaya taşındığı ve sahada bir bütün
+yapı oluşturacak şekilde birleştirildiği hafif çelik yapı sistemleridir.
+
+Hibrit (Karma) Hafif Çelik Yapılar: Hafif çelik sistemlerin betonarme, sıcak haddelenmiş çelik
+veya ahşap gibi diğer yapı sistemleri ile birlikte kullanıldığı; yük paylaşımının farklı sistemler
+arasında gerçekleştirildiği yapı sistemleridir.
+=== p-117.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa: 119
+
+BİLGİLENDİRME EKİ B - DÖŞEME TASARIMI
+
+Soğuk şekillendirilmiş çelik döşeme sistemleri Şekil B.1'de gösterildiği gibi genellikle
+
+aşağıdaki bileşenlerden oluşmaktadır:
+(a) Eşit aralıklarla yerleştirilmiş C veya Z kesitli soğuk şekillendirilmiş döşeme kirişleri
+(b) Taşıyıcı döşeme kaplamaları (trapez sac, OSB, kontrplak, çimento levha vb.)
+
+(c) Enine rijitlik ve yanal burkulma önleme işlevi gören blokaj elemanları
+
+(d) Çevre ve uç çerçeve elemanları
+
+Köşebent
+
+Çevre Hatıl
+Profili
+
+Şekil B.1: Döşeme sistemi (Örnek)
+
+Döşeme sisteminin duvarlarla birleşiminde iki farklı iskelet sistemi kullanılabilir.
+
+(1) Platform İskelet: Her katın döşemesi, alttaki duvarların üzerine oturtulur. Kat
+döşemesi, üst kat duvarlarına yatay bir platform oluşturur. Enyaygın kullanılan iskelet
+
+sistemdir. Şekil B.2'de detaylı olarak açıklanmıştır.
+
+(2) Balon İskelet: Duvar dikmeleri, zemin katından çatıya kadar devam eder. Kat döşemesi
+
+bu uzun dikmelere kenardan bağlanır. Şekil B.3”te detaylı olarak açıklanmıştır.
+=== p-118.png
+Sayfa : 120 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Panel Alt
+
+Şekil B.3: Balon iskelet
+=== p-119.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 121
+
+BİLGİLENDİRME EKİ C - BAĞLANTI ANKRAJ MEKANİZMALARI
+
+C.1 Vida uç tipler
+
+Soğuk şekillendirilmiş çelik yapı sistemlerinde, bağlantıların güvenliği ve montaj kolaylığı
+büyük ölçüde kullanılan vida türlerine bağlıdır. Şekil 8.1'de gösterildiği gibi, özellikle uç
+geometrisine göre seçilen bağlantı elemanları, çelik kalınlığına ve birleşim tipine göre doğru
+performansın sağlanmasında belirleyicidir. Aşırı sıkma durumunda diş deformasyonu ve vida
+
+başı kırılması gibi durumlar oluşacağından standardlara göre uygulanmalıdır.
+C.L.I Kendinden delme uçlu vida
+
+Bu vida tipi, kendi deliğini ön delmeye gerek olmadan açabilme ve aynı anda diş açabilme
+özelliğine sahiptir. Montaj sırasında dişleri deforme olmadan kendi yolunu açar ve kırılmadan
+sabitleme işlemini tamamlar. Profil birleşimleri, bağlantı elemanı plakaları, sac-sandviç
+panellerin taşıyıcıya montajında kullanılmaktadır.
+
+C.1.2 Kendinden delici vida
+
+Daha ince kesitli çelik malzemelerde delme işlemi yapabilen, sivri ve konik uçlu bir vida
+tipidir. Ön delik gerektirmeden kendi yolunu açarken belirli bir delinme kuvveti uygular. Bu
+vida tipi, deformasyona hassas elemanlarla yapılan bağlantılarda avantaj sağlar.
+
+C.2 Betonarme içine gömülü ankrajlar ve çekme kuvveti aktarma elemanları bağlantıları
+
+Çekme kuvveti aktarma elemanı, düşey taşıyıcı elemanların (uç dikme, köşe dikine vs.) temele
+veya döşemeye rijit şekilde sabitlenmesini sağlayan, çekmeye karşı çalışan özel bağlantı
+elemanlarıdır. Bu sistemler, çerçeve elemanlarının devrilmesini veya yukarı çekilmesini
+önlemek, köşe panellerde veya yatay yük etkisindeki duvarlarda rijitlik sağlamak amacıyla
+kullanılır.
+
+Deprem etkisindeki yapı sistemlerinde düşey taşıyıcı elemanların temel bağlantıları kritik
+öneme sahiptir. Şekil C.(te betonarme döşemeye veya temel plakaya gömülü olarak kullanılan
+çeşitli mekanik ankraj tipleri gösterilmektedir. Bu bağlantı türleri, çekme kuvveti aktarma
+elemanları emniyetli bir şekilde sabitlenmesinde kullanılmaktadır.
+=== p-120.png
+Sayfa : 122 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Başlıklı Ankraj: Üst kısmı somunla sabitlenen, alt kısmı doğrudan beton içine gömülen düz
+ankraj çubuğudur. Yüksek çekme dayanımı sağlar, ancak zayıf yapışma nedeniyle yalnızca
+sınırlı çekme yükleri için uygundur.
+
+L-Tipi Ankraj: Alt kısmı L-şekline bükülerek betona gömülür. Betonla mekanik kilit
+oluşturduğundan çekme yüklerine karşı daha güvenlidir.
+
+J-Tipi Ankraj: Uç kısmına J-şekli vererek daha iyi gömme derinliği ve yük dağılımı sağlar.
+Daha büyük çekme yükleri altında L-şekli cıvataya alternatif olarak kullanılmalıdır.
+
+Kaynaklı Saplama ve Plaka: Düz ankraj çubuğu bir çelik taban plakaya kaynaklanarak
+kullanılabilir. Bu sistem, yükün geniş bir alana yayılmasını sağlar ve yüksek performanslı
+bağlantılar için tercih edilmelidir.
+
+Seçilecek ankraj tipi, çekme yükü, beton dayanımı, montaj kolaylığı ve yangın dayanımı gibi
+kriterlere göre belirlenmelidir. Tüm ankraj sistemleri, betonarme yüzeye tasarım gömme
+derinliği ve gerekli kenar uzaklıkları sağlanarak uygulanmalıdır. Kimyasal dübeller yerine
+kullanılan mekanik dübeller, montaj öncesi yerleştirildiğinden dolayı yapının inşası
+başlamadan önce planlanmalıdır.
+
+Betonarme İçine Gömülü Ankrajlar
+
+Başlıklı Ankraj Letipi Ankraj  detipi Ankraj yaya apn
+
+Şekil C.1: Betonarme içine gömülü ankraj çeşitleri
+
+C.3 Sonradan yerleştirilen mekanik ankraj sistemleri
+
+Özellikle güçlendirme uygulamalarında veya beton dökümünden sonra yapılan montaj
+işlemlerinde kullanılan mekanik ankraj sistemleri, yapı elemanlarının mevcut beton yüzeylere
+sabitlenmesini sağlar.
+
+Şekil C.2'de en yaygın kullanılan sonradan yerleştirilen mekanik ankraj türleri gösterilmiştir.
+Bu sistemler, darbe, burulma, çekme ve kesme kuvvetlerine karşı farklı çalışma prensiplerine
+
+sahiptir.
+=== p-121.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 123
+
+Manşonlu Ankraj: Gövde üzerindeki manşon yardımıyla, sıkıldıkça beton yüzeye oturan bir
+tür "yayılma tipi" ankrajdır. Genellikle hafif bağlantılar veya sınırlı çekme kuvvetleri için
+uygundur.
+
+Tork Kontrollü Genişleyen Ankraj: Ankrajın ucundaki konik eleman, somun sıkıldıkça dış
+kılıfı genişleterek betonla mekanik kilit oluşturur. Orta-yüksek çekme ve kesme dayanımı
+sağlar. Montajda kullanılan ankraj tipine uygun tork değerinde sıkılmalıdır.
+
+Yüksek Kapasiteli Manşonlu Ankraj: İçerdiği genişleme sistemi sayesinde yüksek çekme
+ve kesme yükleri için kullanılmalıdır. Genellikle deprem yükü taşıyan elemanlarda tercih
+edilmelidir.
+
+Ters Konik Alt Kesitli Kancalı Ankraj: Ankraj ucundaki özel kesitli kanca beton içinde ters
+konik bir alana oturtularak sabitlenir. Kesme kuvvetine karşı yüksek performansa sahiptir.
+Kimyasal sistemlere alternatif olarak kullanılır.
+
+Beton dayanımı, çatlak durumu ve kenar mesafeleri dikkate alınarak ankraj yerleşimi
+yapılmalıdır. Üretici teknik dokümantasyonu uyarınca minimum gömme derinliği, kenar
+mesafesi ve sıkma torku sağlanmalıdır. Yangın ve sismik performans gerektiren sistemlerde
+özel sertifikalı ankraj sistemleri tercih edilmelidir.
+
+Sonradan Yerleştirilen Mekanik Ankraj Sistemleri
+
+Tİ
+
+Tork Kontrollü Yüksek Kapasiteli O Ters Konik Alt Kesitli
+Genişleyen Ankraj Manşonlu Ankraj Kancalı Ankraj
+
+Manşonlu Ankraj
+Şekil C.2: Sonradan yerleştirilen mekanik ankraj çeşitleri
+
+C.4 Sonradan Yerleştirilen Kimyasal Ankraj Sistemleri
+
+Sonradan yerleştirilen kimyasal ankraj sistemleri, çelik ankraj çubuklarının veya saplamaların
+delme işlemi sonrası beton yüzeye yapıştırıcı ile sabitlenmesi esasına dayanır. Bu sistemler,
+Bölüm C.3'de belirtilen sonradan yerleştirilen mekanik ankraj sistemler gibi, yüksek çekme
+ve kesme dayanımı gerektiren uygulamalarda, özellikle çekme kuvveti aktarma elemanları,
+çerçeve montajı ve güçlendirme çalışmaları gibi durumlarda tercih edilebilir. Bu sistemler,
+=== p-122.png
+Sayfa : 124 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+sismik performansı yüksek bağlantı sağlar. Ayrıca, kenar mesafesi düşük uygulamalarda
+çatlama riskini azaltır. Mekanik ankraja göre daha esnek şekilde yerleştirilebilir. Şekil C.3'te
+uygulama pratiğinde kullanılabilecek iki temel sistem gösterilmektedir.
+
+Kapsül Tipi Kimyasal Ankraj: Ankraj deliği içerisine yerleştirilen cam kapsül, çelik
+saplamanın döndürülmesiyle kırılarak yerleştirilir. Kapsül içinde reçine ve sertleştirici birlikte
+bulunmaktadır. Bu kimyasallar, çubuğun döndürülmesiyle karışarak kürlenme başlar. Montaj
+
+süresi sınırlıdır ve kontrollü uygulama gerektirir.
+
+Kartuş Tipi Kimyasal Ankraj: Kartuş sistemi ile özel bir karıştırıcı uç aracılığıyla reçine ve
+sertleştirici eş zamanlı olarak deliğe enjekte edilir. Uygulama kolaylığının, dozaj kontrolünün
+ve büyük çaplı çubukların gerekli olduğu durumlarda kullanılabilir. Geniş gömme derinliği ve
+yüksek yük taşıma kapasitesi sağlamaktadır.
+
+Uygulama sırasında, deliğin toz, nem ve yağdan tamamen arındırılması gerekir. Temizlik
+basınçlı hava ve fırça ile yapılmalıdır. Kürlenme süresi, ortam sıcaklığına bağlı olarak üretici
+tarafından belirtilen değerlere göre beklenmelidir. Gömme derinliği, kenar mesafesi ve
+eksenler arası mesafe, TS EN 1992-4 standardına ve ETA belgesine uygun olacaktır. Uygulama
+sonrası ankrajın eksenel doğrultuda yük taşıyabileceğinden emin olmak için gerektiğinde
+çekme testi yapılmalıdır.
+
+Sonradan Yerleştirilen Yapıştırma (Kimyasal) Ankraj Sistemleri
+
+Kapsül Tipi Kartuş Tipi
+Kimyasal Ankraj Kimyasal Ankraj
+
+Şekil C.3: Sonradan yerleştirilen kimyasal ankraj çeşitleri
+
+C.5 Bağlantı Göçme Mekanizmaları
+
+Bağlantı elemanlarının beton içerisindeki performansı, Şekil C.4*te gösterildiği gibi çeşitli
+göçme mekanizmalarını maruz kalabilir. Bu bölümde bu göçme mekanizmaları
+tanımlanmıştır. Nedenleri, tasarımda dikkat edilmesi gereken durumlar ve tasarım
+parametreleri belirtilmiştir. Beton içine yerleştirilen ankraj ve bağlantı elemanlarının taşıma
+=== p-123.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 125
+
+gücü ve göçme mekanizmaları, TS EN 1992-4 standardına ve ETA belgesine göre
+değerlendirilecektir.
+
+Ankrajların çekme, kesme ve bileşik yükler altındaki tüm olası göçme türleri, söz konusu
+standard ve teknik dokümanlarda tanımlanan yöntemlere uygun olarak hesap yoluyla kontrol
+edilmelidir.
+
+Çelik Elemanın Akması veya Kopması: Çelik ankraj elemanının malzeme dayanımının
+aşılması sonucu oluşan akma veya kopma durumudur. Ankrajın taşıma kapasitesinin üzerinde
+yüklenmesi ve malzeme kalitesinin veya ankraj türünün yük koşullarma uygun olmamasından
+ortaya çıkmaktadır.
+
+Beton Konisi Göçmesi: Ankraj elemanının çevresinde betonun konik şekilli olarak çatlayıp
+kırılmasıdır. Ankrajın gömülme derinliği, betonun basınç dayanımı, ankrajlar arası mesafe,
+beton kenarına olan mesafe bu durumun asıl sebebidir. Beton konisi göçmesinin önlenmesi için
+ankraj derinliği, beton kalitesi ve ankrajların yerleşimi yukarıda belirtilen teknik
+dökümanlarına uygun olmalıdır.
+
+Ankrajın Sökülmesi veya Çekilip Çıkması: Ankraj elemanının beton içinde yeterli
+tutunmayı sağlayamayarak doğrudan çekilerek çıkması durumudur. Bu durumda beton
+kırılması genellikle azdır veya hiç görülmez. Yetersiz ankraj derinliği ve hatalı montaj bu
+göçme türünün başlıca nedenleridir.
+
+Betonun Yarılarak Kırılması: Ankrajların beton kenarına çok yakın veya birbirine yakın
+yerleştirilmesi sebebiyle betonun çatlayarak yarılmasıdır. Bu göçme mekanizmasının
+önlenmesi için minimum kenar mesafeleri ve ankrajlar arası açıklıklar yukarıda belirtilen
+teknik dökümanlarına uygun olmalıdır.
+
+Ankrajın Kayarak Beton Yüzeyini Koparması: Ankrajların kesme yüklerine maruz kalması
+sonucu beton yüzeyinin sığ ve yüzeye paralel bir şekilde kopması durumudur. Beton kenarına
+yakın ankraj düzenlemeleri bu göçme türüne sebep olabilir. Kenar mesafesi ve ankraj
+dizilimleri uygun şekilde tasarlanmalıdır.
+
+Bileşik Göçme Türleri: Ankraj elemanlarının aynı anda hem çekme hem de kesme
+kuvvetlerine maruz kalması durumudur. Bileşik yükler altındaki ankrajlarda göçme riski daha
+yüksektir ve bu nedenle tasarımda birleşik gerilme etkileri dikkate alınmalıdır.
+=== p-124.png
+Sayfa : 126 RESMİ GAZETE 17 Mayıs 2026 — Sayı : 33256
+
+Çelik Elemanın
+
+Akması veya Sökülmesi veya
+Kopması Çekilip Çıkması
+Betonun Yarılarak AAnkrajın Kayarak Beton
+
+Kırılması Yüzeyini Koparması
+
+Şekil C.4: Bağlantı göçme mekanizmaları
+=== p-125.png
+17 Mayıs 2026 — Sayı : 33256 RESMİ GAZETE Sayfa : 127
+
+BİLGİLENDİRME EKİ D — YALITIM UYGULAMA ESASLARI
+
+Şekil D.1'de soğuk şekillendirilmiş çelik taşıyıcılı dış duvar sisteminin tipik kesiti
+gösterilmektedir. Sistem; dış cephe kaplaması, su buharı geçirgenliği kontrollü bir dış cephe
+membranı, taşıyıcı amaçlı dış cephe levhası, C-profilden oluşan hafif çelik taşıyıcı iskelet ve
+bu iskelet boşluğuna yerleştirilen mineral yün ısı yalıtım tabakasından meydana gelmektedir.
+İç yüzeyde ise tesisat geçişlerini ve akustik performansı iyileştiren bir servis kanalı ile bunu
+kapatan alçı levha kaplama bulunmaktadır. Bu çok katmanlı yapı, TS 825'e göre gerekli ısı
+geçiş direncinin sağlanmasına, yoğuşma riskinin azaltılmasına ve yangın-akustik performansın
+
+iyileştirilmesine yönelik örnek olarak verilmiştir.
+
+Kayan, Yalıtım
+
+Tabakası
+Diş Cephe
+Membranı
+
+Şekil D.1: Soğuk şekillendirilmiş çelik taşıyıcı sistemde ısı yalıtımının tipik duvar kesiti
+(Örnek)
