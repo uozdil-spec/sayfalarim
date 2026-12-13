@@ -75,4 +75,12 @@ set('wp','cap');t('çaprazlı: şerit girdileri görünür, kaplama gizli',jv('w
 set('wTs','tek');t('tek yüz şerit uyarısı',X().includes('Şerit yalnız bir yüzde (10.4.3a)'));
 M.S.lang='en';set('wp','kap');t('EN dil panel',X().includes('Panels and seismic (Esaslar Ch. 6, TBDY 2018 Ch. 10)'));M.S.lang='tr';
 M.btn(0);t('Varsayılana dön panel girdileri',inp('wp').value==='yok'&&inp('wL').value==='1.2 2.4 0.6'&&inp('wSS').value==='0');
+M.btn(0);
+t('döşeme bölümü varsayılan yok, girdiler gizli',!X().includes('Döşeme kirişi (Esaslar')&&!jv('qL')&&!jv('qF'));
+set('qd','kiris');t('döşeme: girdiler görünür, kart çıkar',jv('qL')&&jv('qa')&&jv('qF')&&/Döşeme kirişi \(Esaslar Bölüm 7, TBDY 2018 10\.5\) — (KALDI|EKSİK|GEÇTİ)/.test(X()));
+t('döşeme satırları',X().includes('Tasarım yükü wu')&&X().includes('Toplam sehim (G + Q)')&&X().includes('Açıklık / kiriş yüksekliği')&&X().includes('Kirişin oturma boyu'));
+set('qF','40');set('qDL','10');set('qB','6');t('diyafram satırları',X().includes('Diyafram birim kesmesi')&&X().includes('Kuşak kuvveti'));
+set('qTr',true);t('trapez sac satırı',X().includes('Trapez sac vida aralığı'));
+M.S.lang='en';set('qd','kiris');t('EN dil döşeme',X().includes('Floor joist (Esaslar Ch. 7, TBDY 2018 10.5)'));M.S.lang='tr';
+M.btn(0);t('Varsayılana dön döşeme girdileri',inp('qd').value==='yok'&&inp('qL').value==='4'&&inp('qF').value==='0');
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
