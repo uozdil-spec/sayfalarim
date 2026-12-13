@@ -277,3 +277,13 @@ Kullanıcı 19:25: beş örnek bina (betonarme, yığma, ahşap, çelik, hafif �
 - DOĞRULANAMADI: WebGL yok → 3B görüntü kullanıcı gözüyle denetlenecek.
 - Tarayıcı denemesi (raw.githack, WebGL yok): panel model değişince yenilenir (visSig/visHudSync; uiLayers + katBar çağırır); Nasıl kartı/düğmesi #visHud/#secHud/#sunHud ile çakışmaz (howShow hitE + sola kaydırma). Etkin kattan yukarısını gizle örnek binada 89 nesne gizledi.
 SIRADAKİ: 2. aşama — elemanda hesap sonuçları (yük, gerilme, yer değiştirme renkleri) + tıklayınca adım adım hesap.
+
+## 13.12.2026 — Örnek binalar 2. aşama: elemanda sonuçlar + Hesap adımları (dev)
+YAPILDI:
+- Sonuçlar şeridi #rsQ ilk üç seçenek: 'use' kullanım oranı (rcAll/rcAllCol/rcAllWall, RESV._rc önbellek), 'sig' en büyük σ = |N|/A + |M3|/W3 + |M2|/W2 (çatlamamış, YORUM), 'dsp' yer değiştirme mm. resPaint elemanları renk rampasıyla boyar (resRamp mavi→kırmızı, >1 RES_BAD mor), resLegHtml renk ölçeği + yetersiz sayısı; resDraw/resOff dispose ortak geometriyi (userData.keep) korur; rebuildAll RESV.leg varken yeniden boyar.
+- uiProps: fe2||rcRes(e) iken 'Kullanım oranı' (>1 kırmızı) + 'Hesap adımları' düğmesi → showFeCalc(e): 1 kesit (A, I, W, Ec TS 500), 2 yükler, 3 analiz tablosu (birleşim başına uç kuvvetleri, M3 en büyük, sehim), 4 gerilme (YORUM), 5 tasarım (kiriş TS 500 7.1 Mr, TBDY 7.4.5 Ve, Vr; kolon P-M oranı; ✓✗ tablo), 6 sonuç YETERLİ/YETERSİZ. feUseParts/feSec/feSig/resFmtV.
+- Kılavuz TR+EN ('Renkli sonuç ve hesap adımları').
+- Test: test/t257_kart.js 17/17; t256 geçiyor. Tarayıcı (raw.githack 7249629, WebGL yok): örnek bina analiz 3358,61 kN = tepki, T1 0,2164; K112 Özellikler oran 1 (0,997), Hesap adımları penceresi tam (Ve 119,8 kN, Vr 186,2, oran 0,997 YETERLİ), Esc kapatıyor.
+- BİLİNEN: başka kattaki eleman Model ağacından seçilince Özellikler 'Seçim yok' (mevcut offKat davranışı). Yükler bölümünde yamuk yük satırları parça parça tekrarlanıyor (doğru ama uzun).
+- DOĞRULANAMADI: WebGL yok → renkli elemanlar ve renk ölçeği kullanıcı gözüyle denetlenecek.
+SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
