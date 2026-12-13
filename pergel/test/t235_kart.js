@@ -97,6 +97,10 @@ t('önizleme: eleman sayısı ve kg tablosu',/\d+ eleman/.test(O())&&O().include
 t('önizlemede lento satırı ve Esaslar 6 panel boyu',O().includes('Hafif çelik lentolar')&&O().includes('C 150×41×11 t1,2')&&O().includes('Kesme taşıyan panel boyu')&&/Kat 2: X 26,54 m · Y 32 m/.test(O()));
 {const c=q('#modal #hbAc');c.checked=false;c.dispatchEvent(new window.Event('change',{bubbles:true}));t('boşluk kapalı: 472 eleman, lento yok',O().includes('472 eleman')&&!O().includes('lentolar'));c.checked=true;c.dispatchEvent(new window.Event('change',{bubbles:true}));}
 hb('hbPw','390');t('sığmayan pencere uyarısı',O().includes('göze sığmıyor'));hb('hbPw','150');
+hb('hbBr','serit');t('çapraz şerit satırı',O().includes('Hafif çelik çapraz şeritler')&&O().includes('Şerit 100×1,5'));
+hb('hbBr','levha');t('kaplama levhası m² satırı',O().includes('Duvar kaplama levhaları')&&O().includes('OSB 11 mm')&&O().includes('m²'));
+hb('hbLk','alci');hb('hbLkt','12,5');t('levha türü ve kalınlığı',O().includes('Alçı levha 12,5 mm'));
+hb('hbSp','650');t('levhada dikme aralığı > 625 notu',O().includes('625 mm'));hb('hbSp','600');hb('hbLk','osb');hb('hbLkt','11');hb('hbBr','yok');t('yok: şerit/levha satırı yok',!O().includes('çapraz şeritler')&&!O().includes('kaplama levhaları'));
 hb('hbH','0,25');t('yetmeyen kat yüksekliği uyarısı',O().includes('Kat yüksekliği döşeme ve raylara yetmiyor'));
 hb('hbH','3');hb('hbQy','y');t('kiriş doğrultusu Y',O().includes('kirişler Y doğrultusunda'));
 hb('hbDx','');t('boş aks uyarısı',O().includes('Aks aralıkları'));
