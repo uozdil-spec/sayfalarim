@@ -256,3 +256,13 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - Sihirbaz: Deprem ve yük alanı (SS, S1, zemin, BKS, g, q, n), çapraz düzeni, kenar dikmesi sayısı, yan pencere, iç kapı genişliği.
 - t255 209/209 (çakışma, dış aks, boşluk sayıları, oda bağlılığı, çapraz boşluk üstünde değil, ağırlık/VtE/ΣVc/Tmax/Cb elle); t235_kart, t242–t247 güncellendi.
 - KALAN: ek kenar dikmeleri 3B'de ve metrajda tek dikme (YORUM); kenar dikmesine düşey yük eklenmiyor; ankrajlar (hold-down/kesme) modellenmiyor; esnek diyafram yok.
+
+## 13.12.2026 — Genel kontrol (kullanıcı: "tüm yazılımı baştan kontrol et"; dev)
+Bulunan ve düzeltilen:
+- Çift tanımlı dil anahtarları sonraki tanımı ezip yanlış etiket gösteriyordu: esnet (stNone/stDone → srNone/srDone), döndür ekseni (axX/axY → raX/raY), antet başlığı (tbT → tbHd), yol dizisi (ptTitle/ptNote → pthTitle/pthNote), kesit görünüşü (scTitle/scNone/scTip → secTitle/secNone/secTip), küçük 'evet' (yes → vYes); plH ikinci tanım silindi.
+- DXF ELLIPSE içe aktarma: const yeniden atama (TypeError) → let.
+- Gerilme (FEA) raporu resmi: tanımsız camera → cam.
+- Radye zımbalaması (rijit rcAllRaft): kolon momenti dışmerkezliği temPunch'a geçmiyordu → ex=|M3|/N, ey=|M2|/N (FE radye ile aynı).
+- Çevrimdışı önbellek hatası kırmızı hata yerine açıklayıcı not (dosya listesi npm paketiyle doğru; sebep yer/izin/ağ).
+- Hafif çelik vidalar: YABANCI STANDART AISI S100-2024 J4.3.1 satırı (yerli TBDY φ 0,5 sonucu + fark); eski 'AISI metnine erişilemedi' notu düzeltildi (metin SDI'dan okundu: Pnv denklemleri Esaslar 8.2.2 ile aynı, φ 0,55).
+Denetlendi, sorun yok: kılavuz TR/EN (10 bölüm, 89 paragraf eşit), yabancı standart etiketleri (hcFHtml titreşim: doğrulanabilir yabancı metin yok), eslint no-undef temiz, t232–t255 + kart testleri geçti, canlı sayfa açılıyor.
