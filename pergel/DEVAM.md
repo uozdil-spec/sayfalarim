@@ -199,3 +199,12 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - 13.12.2026: Hafif çelik Yeni bina BEŞİK ÇATI yazıldı (dev): hcbRoof (mertek şakul kesim m.cl, mahya iki C sırt sırta, kalkan duvarı), sihirbaz 'Çatı' alanı (hbCat/hbCy/hbCa/hbMa/hbMh/hbMt), kılavuz TR+EN, t246 122/122 + t235_kart. OCC kesim yolu yalnız canlıda denenebilir (yerelde OCC yok): CANLIDA (71fc5e6): canlıda varsayılan sihirbaz + beşik 781 eleman önizleme = 781 kuruldu, mertek kesimleri başarılı; artifact 1797176785-8704. Sırada vidalar (Esaslar 8).
 
 - 13.12.2026: Hafif çelik Yeni bina VİDALAR yazıldı (dev): HCB0 vn (No.6/8/10/12/¼, HCVD Esaslar Tablo 2.1 çap + sıkma), vg malzeme, vs levha kenar aralığı ≤200, vp ara dikme ≤300, vf şerit kuvveti kN (0 → üst sınır D·φt·Ag·Fy, D=2). hcbVida: iskelet elemanı başına 4 vida (Esaslar 6 kuşak 2 vida/nokta — YORUM), levha 2nh+2nv+ni (e=max(10,1,5d)), şerit ucu nT=ceil(F/(0,5·Pns)) TBDY 10.12a + Esaslar 0,55 satırı, sıra/sütun 3d, net kesit Anet·Fu ≥ 1,2Pn (10.23), en kısa vida boyu Σt+10. Tablo + uyarılar sihirbazda, metrajda 'Vida No.x' adet, Özellikler satırı; 3B çizilmez. Yabancı kıyas yok (EN 1993-1-3/AISI doğrulanamadı). HATA DÜZELTİLDİ: Y duvarlarında levha/şerit kenarına dikme konmuyordu (hcbFill req'e eklendi). t247 144/144, t242–t246 geçti, t235_kart/t234_kart geçti. CANLIDA (c027009, kullanıcı 'Canlıya al'; canlı sayfada 813 eleman kuruldu, metrajda Vida No.8 12220 adet; artifact 1797177928-1e4f).
+
+## 13.12.2026 — Taban levhası eksikleri (dev'de, canlıya almadan önce sor)
+- stlBase: P = 0 momentli ve momentli kalkma (bigEcc: Mt = M + P·f; Mt ≤ 0 ise iki hat T1,2 = T/2 ± M/2f), kalkmada levha eğilmesi (DG1 çekme ifadesi, YORUM).
+- stlBaseConc: YABANCI TS EN 1992-4 koni + sıyrılma, YABANCI ACI 318-19 koni (h'ef) + sıyrılma + deprem ×0,75; yerli satır 'yönetmelikte yok'.
+- stlLug: kesme takozu (ACI 17.11.2 ezilme YABANCI; Esaslar 9.11.1 eğilme, 13.17 kesme, 13.2 kaynak YERLİ).
+- stlColWeld: kolon–levha köşe kaynağı (elastik çizgi, YORUM).
+- Testler: t248.py (el hesabı), t248_kart.js (jsdom), t233 c7 güncellendi.
+- Eksik (PDF gerek): EN 1992-4 Ek C ve Tablo 4.1; ACI 318-19 Bölüm 17 (17.11.3 takoz beton kopması, ψc,N 1,25).
+- Sonraki: B) dışmerkez bulon/kaynak grupları, C) TBDY Ek 9B/9C.

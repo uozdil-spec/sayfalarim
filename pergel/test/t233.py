@@ -94,7 +94,7 @@ frv = 60e3 / 4 / Ab; Fp = min(Fnt, 1.3 * Fnt - Fnt / (.75 * Fnv) * frv); chk("c5
 chk('c6 çözüm yok → kaldı', (R[c6]['mode'], R[c6]['ok']), ('yok', False))
 # 7: kalkma
 chk('c7 Tu/çubuk = 200/4', G(c7, 'Tu'), 50.); chk('c7 Fnt S355 = 0,75·510', G(c7, 'Fnt'), .75 * 510)
-chk('c7 geçti (Tu 50 < φFntAb ' + str(round(.75 * .75 * 510 * Ab / 1000, 1)) + ')', R[c7]['ok'], True)
+chk('c7 çubuk geçti (Tu 50 < φFntAb ' + str(round(.75 * .75 * 510 * Ab / 1000, 1)) + '); yalnız YABANCI beton konisi satırları kaldı (dar eleman, el hesabı t248)', R[c7]['fails'], ['YABANCI STANDART — TS EN 1992-4: grup çekmesi / NRd,c', 'YABANCI STANDART — ACI 318-19: grup çekmesi / φNcbg'])
 # 8: kurallar (çekmede d ≥ 22, he ≥ 15d, kenar ≥ 6d, en az 4 çubuk)
 f8 = R[c8]['fails']; chk('c8 dört kural kaldı', len([s for s in f8 if s.startswith(('d ≥', 'Etkin', 'Beton', 'Çubuk sayısı'))]), 4)
 # 9: çekme yok, d = 20, he = 300, 2 çubuk (Şekil 13.10), kenar 120 = 6d → geçer

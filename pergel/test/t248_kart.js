@@ -1,0 +1,24 @@
+// t248_kart: taban levhası kartı (kalkma, beton, takoz, kolon kaynağı) arayüz denemesi (jsdom). Çalıştır: NODE_PATH=/home/user/work/jd/node_modules node t248_kart.js
+const fs=require('fs'),path=require('path');
+const H=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const src=H.slice(H.indexOf('const STLD={'),H.indexOf('function showYigma('));
+const PRE="const $=s=>document.querySelector(s);\nconst el=(tag,props,html)=>{const e=document.createElement(tag);if(props)Object.assign(e,props);if(html!=null)e.innerHTML=html;return e;};\nconst esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst S={lang:'tr'},TRE=(a,b)=>S.lang==='tr'?a:b,fmt=n=>{if(!isFinite(n))return '–';const r=Math.round(n*1e4)/1e4;return (Object.is(r,-0)?0:r).toString();};let doc={entities:[]};\n";
+const tmp=path.join(require('os').tmpdir(),'t248lib.js');
+fs.writeFileSync(tmp,PRE+src+"\nmodule.exports={stlBpCard,S};");
+const {JSDOM}=require('jsdom');const dom=new JSDOM('<!doctype html><body></body>');global.document=dom.window.document;global.window=dom.window;
+const L=require(tmp);let bad=0;const t=(n,c)=>{console.log((c?'GEÇTİ ':'KALDI ')+n);if(!c)bad++;};
+const col={stl:{k:'kolon',n:'HE 300 B',len:3,tb:{B:450,N:500,tp:25,P:0,M:0}}};
+const w=L.stlBpCard(col);document.body.append(w);
+t('eski kayıt yeni alanlarla tamamlandı',col.stl.tb.eb===50&&col.stl.tb.cw===0&&col.stl.tb.B===450);
+const set=(lab,v)=>{const x=[...w.querySelectorAll('label')].find(l=>l.textContent.startsWith(lab)).querySelector('select,input');x.value=v;x.dispatchEvent(new window.Event('change'));};
+const lug=()=>[...w.querySelectorAll('div')].find(d=>d.firstChild&&d.firstChild.textContent==='Kesme takozu');
+t('takoz kutusu gizli',lug().style.display==='none');
+set('P (kN',-300);set('M (kNm',20);
+t('kalkma: iki hat ve beton satırları',w.textContent.includes('T1,2 = T/2 ± M/(2f)')&&w.textContent.includes('TS EN 1992-4')&&w.textContent.includes('ACI 318-19'));
+t('yerli satır: yönetmelikte yok',w.textContent.includes('YERLİ: yönetmelikte yok'));
+set('Deprem payı','1');t('deprem ×0,75',w.textContent.includes('×0,75'));
+set('V (kN',60);set('Kesme aktarımı','tak');t('takoz kutusu açık + ACI 17.11',lug().style.display===''&&w.textContent.includes('17.11.2'));
+set('a köşe kaynak',8);t('kolon kaynağı satırları',w.textContent.includes('Kolon–levha köşe kaynağı')&&w.textContent.includes('Denk 13.2'));
+set('P (kN',0);set('M (kNm',80);t('P = 0 momentli: blok çözüldü',w.textContent.includes('Eksenel kuvvetsiz moment — basınç bloğu'));
+L.S.lang='en';const we=L.stlBpCard(col);t('EN dil',we.textContent.includes('Shear lug')&&we.textContent.includes('EN 1992-4'));
+console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
