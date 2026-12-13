@@ -83,4 +83,11 @@ set('qF','40');set('qDL','10');set('qB','6');t('diyafram satırları',X().includ
 set('qTr',true);t('trapez sac satırı',X().includes('Trapez sac vida aralığı'));
 M.S.lang='en';set('qd','kiris');t('EN dil döşeme',X().includes('Floor joist (Esaslar Ch. 7, TBDY 2018 10.5)'));M.S.lang='tr';
 M.btn(0);t('Varsayılana dön döşeme girdileri',inp('qd').value==='yok'&&inp('qL').value==='4'&&inp('qF').value==='0');
+M.btn(0);
+t('ankraj bölümü varsayılan yok, girdiler gizli',!X().includes('Temel ve ankraj (Esaslar')&&!jv('aN')&&!jv('aFc'));
+set('aT','var');t('ankraj: girdiler görünür, N yok → EKSİK',jv('aN')&&jv('aFc')&&/Temel ve ankraj \(Esaslar Bölüm 9\) — EKSİK/.test(X())&&X().includes('N girin ya da panel kartını'));
+set('aN','20');set('aV','6');t('ankraj satırları + yabancı',X().includes('φ·Fnt·Ab')&&X().includes('NRd,c')&&X().includes('Ankraj aralığı')&&X().includes('Ft,Rd'));
+set('aGi','1');t('γinst seçimi saklanır',M.S.hc.aGi==='1'&&/γMc = 1,5·γinst = 1,5[^0-9]/.test(X()));
+M.S.lang='en';set('aT','var');t('EN dil ankraj',X().includes('Foundation and anchors (Esaslar Ch. 9)'));M.S.lang='tr';
+M.btn(0);t('Varsayılana dön ankraj girdileri',inp('aT').value==='yok'&&inp('aD').value==='12'&&inp('aN').value==='0');
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
