@@ -24,6 +24,8 @@ put(w,'Birleşim (Ek 9B)','a4');
 t('a4: alın levhası girdileri',!!lab(w,'alın levhası tp')&&!!lab(w,'bulonlar arası g')&&!lab(w,'pb')&&!lab(w,'rijitlik levhası hst'));
 put(w,'alın levhası tp','25');put(w,'levha genişliği bp','200');put(w,'bulonlar arası g','110');put(w,'pf','50');put(w,'kolon yüksekliği dc','300');
 t('a4: Tablo 9B.1 satırları',w.textContent.includes('Tablo 9B.1')&&w.textContent.includes('min(db/2, 3bbf)'));
+t('a4: bulon çapı girdisi',!!lab(w,'bulon çapı'));put(w,'bulon çapı','24');
+t('a4: YABANCI STANDART AISC karşılaştırması',w.textContent.includes('YABANCI STANDART: AISC Tasarım Kılavuzu 4')&&w.textContent.includes('yönetmelikte yok'));
 put(w,'Birleşim (Ek 9B)','a8s');t('a8s: pb ve hst girdileri',!!lab(w,'pb')&&!!lab(w,'rijitlik levhası hst'));
 put(w,'Birleşim (Ek 9B)','blp');t('blp: bulon girdileri',!!lab(w,'bir başlıkta bulon')&&!!lab(w,'bulon çapı')&&!!lab(w,'besleme levhası'));
 put(w,'Birleşim (Ek 9B)','rbs');t('rbs: ℓh girdisi, levha kalitesi yok',!!lab(w,'ℓh mafsal')&&!lab(w,'levha kalitesi'));
