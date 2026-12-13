@@ -51,4 +51,16 @@ set('My','0');set('Mx','0.3');set('sa','60');t('rijitleştiricili gövde kv',X()
 t('ayar saklandı (Mx, sa)',M.S.hc.Mx===0.3&&M.S.hc.sa===60);
 M.S.lang='en';set('Mx','0.3');t('EN dil eğilme',X().includes('Member strength — bending, shear, combined')&&X().includes('FOREIGN STANDARD'));M.S.lang='tr';
 M.btn(0);t('Varsayılana dön eğilme girdileri',inp('Mx').value==='0'&&inp('sa').value==='0'&&inp('Cb').value==='1');
+M.btn(0);const jv=k=>{const i=inp(k);let e=i;while(e&&e.id!=='modal'){if(e.style&&e.style.display==='none')return false;e=e.parentElement;}return true;};
+t('birleşim bölümü (vida varsayılan) GEÇTİ',/Birleşim \(Bölüm 8\) — GEÇTİ/.test(X())&&X().includes('Kesme dayanımı Pns (8.2.2)')&&X().includes('8.1: dayanım φPn'));
+t('vida girdileri görünür, bulon girdileri gizli',['jd','jw','j1','jr','js','jss','jV','jT'].every(jv)&&!jv('jk')&&!jv('jh'));
+set('jV','2');t('V 2 → Pnss EKSİK',/Birleşim \(Bölüm 8\) — EKSİK/.test(X())&&X().includes('Pnss yönetmelikte formülle verilmez'));
+set('jss','3');t('Pnss girilince GEÇTİ',/Birleşim \(Bölüm 8\) — GEÇTİ/.test(X()));
+set('jt','bulon');set('jd','12');set('js','40');set('je1','20');set('je2','20');t('bulon: sınıf/delik görünür, dw gizli',jv('jk')&&jv('jh')&&jv('jm')&&!jv('jw')&&!jv('jss'));
+t('bulon bölümü + EN 1993-1-8 karşılaştırması',/Birleşim \(Bölüm 8\) — GEÇTİ/.test(X())&&X().includes('EN 1993-1-8:2005 Tablo 3.4')&&X().includes('Bulon kesme (dişsiz düzlem'));
+set('jh','uzun');t('uzun oval → KALDI',/Birleşim \(Bölüm 8\) — KALDI/.test(X()));set('jh','std');
+set('jV','200');t('V 200 → KALDI',/Birleşim \(Bölüm 8\) — KALDI/.test(X()));
+set('jt','yok');t('birleşim yok → bölüm yok, girdiler gizli',!X().includes('Birleşim (Bölüm 8)')&&!jv('jd'));
+M.S.lang='en';set('jt','bulon');t('EN dil birleşim',X().includes('Connection (Chapter 8)'));M.S.lang='tr';
+M.btn(0);t('Varsayılana dön birleşim girdileri',inp('jt').value==='vida'&&inp('jV').value==='0'&&inp('jd').value==='4.8');
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
