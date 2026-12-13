@@ -175,10 +175,10 @@ for nm, i, s in [('C Mx+', cCp, 1), ('C Mx−', cCm, -1), ('C ince Mx+', cCw, 1)
     r = R[i]; o = C[i]; fx = r['fx']
     if not fx or not fx['egy']: chk(nm + ' EGY eğilme hesaplandı', None, True); continue
     Fn = fx['Fn']; Fy = o['fy']
-    _, Sec, _ = effsec(o, 'M', Fn, s); _, _, Set = effsec(o, 'T', Fy, s); _, Seo, _ = effsec(o, 'M', Fy, s)
+    _, Sec, _ = effsec(o, 'M', Fn, s); _, _, Set = effsec(o, 'M', Fn, s); _, Seo, Seto = effsec(o, 'M', Fy, s)
     tol(nm + ' Sec(Fn)', fx['egy']['Sec'], Sec, 1e-5); tol(nm + ' Set', fx['egy']['Set'], Set, 1e-5)
     tol(nm + ' Mnl EGY = min(Sec·Fn, Set·Fy)', fx['egy']['MnlE'], min(Sec * Fn, Set * Fy), 1e-5)
-    tol(nm + ' Mnlo EGY', fx['egy']['MnloE'], min(Seo * Fy, Set * Fy), 1e-5)
+    tol(nm + ' Mnlo EGY', fx['egy']['MnloE'], min(Seo * Fy, Seto * Fy), 1e-5)
     mnd = fx['Mnd'] if fx['Mnd'] is not None else float('inf')
     tol(nm + ' Mn EGY', fx['egy']['MnE'], min(fx['Mne'], fx['egy']['MnlE'], mnd), 1e-9)
     chk(nm + ' yakınsadı', fx['egy']['cv'], True)

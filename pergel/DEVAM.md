@@ -229,3 +229,11 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - DDY'ye eğilmede gövde h/t ≤ 300 (Tablo A.1) eklendi.
 - t252: bağımsız Python + U kesit elle; t235–t247 yeniden geçti.
 - Kalan: EGY y ekseni eğilmesi, Σ ara rijitleştirici (4.9 kural yok), karmaşık dudak; AISC 358 resmî katsayıları, EN 1992-4 Ek C, ACI 318 Böl. 17.
+
+## 13.12.2026 — EGY y ekseni eğilmesi (dev)
+- EGY 4.9 canlıda (d194b7a). y ekseni eklendi: hcEgySec(o,TW,Dp,AP,mode,fx,s,ax) ax 'y' → x koordinatı, Iy, şerit öz atalet ((L·ux)²+(t·uy)²)/12.
+- Dudak tarafı çekmede olan başlık: dudak yok sayılır, başlık mesnetli kenarı basınçta rijitleştirilmemiş eleman (4.9.20/21), YORUM güvenli yan. Değişken gerilmeli dudaklı başlıkta 4.9.3 f = en büyük basınç (YORUM).
+- Ω y ekseni: yatay eleman 4.9.1.2 b2 kuralının ho/bo tanımı yalnız gövde için → uygulanamaz yazar.
+- HATA: Set daha önce ayrı 'T' durumundan (çekme lifi Fy) hesaplanıyordu; metin 4.6.3.1 'tüm elemanların etkin genişliği uç basınç lifi Fn iken' diyor → Set = Ie/cT aynı etkin kesitten. x örneklerinde sonuç değişmedi (Set belirleyici değildi).
+- Not: U My+ (başlık uçları basınçta) EGY Mnl DDY'nin ~%11'i; metin gereği (uç lif kayıpsız kesitin en dış lifi). Kart DDY'yi esas alır.
+- Test t253 (bağımsız Python, C/U/Z ±My). Kılavuzda eski 'EN 1993-1-3 etkin kesit karşılaştırılmadı' cümlesi düzeltildi.
