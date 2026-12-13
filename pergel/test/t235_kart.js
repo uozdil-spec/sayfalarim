@@ -2,7 +2,7 @@
 const fs=require('fs'),path=require('path');
 const H=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const cut=(a,b)=>{const i=H.indexOf(a);return H.slice(i,H.indexOf(b,i));};
-const src=cut('function stlRing(','/* DIN 1025-1 IPN')+cut('const GL24=','/* kesit özellikleri (cm birimleri)')+cut('const YON_HC=','/* ===== ÇELİK ELEMAN DAYANIM DENETİMİ');
+const src=cut('const DEP={','const ecMPa=')+cut('function depSp(','/* slab load')+cut('const DTSY=','function feAxes(')+cut('function stlRing(','/* DIN 1025-1 IPN')+cut('const GL24=','/* kesit özellikleri (cm birimleri)')+cut('const YON_HC=','/* ===== ÇELİK ELEMAN DAYANIM DENETİMİ');
 const PRE="const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst S={lang:'tr'},TRE=(a,b)=>S.lang==='tr'?a:b,fmt=n=>{if(!isFinite(n))return '–';const r=Math.round(n*1e4)/1e4;return (Object.is(r,-0)?0:r).toString().replace('.',S.lang==='tr'?',':'.');},STLRHO=7850,YON_CE={E:200000,G:77200},okNeed=()=>true,L=k=>k,saveSet=()=>{};let btns=null;\n"
  +"function openModal(t,h,b){btns=b;document.body.innerHTML='<div id=\"modal\"><h2>'+esc(t)+'</h2><div class=\"body\">'+h+'</div></div>';}function closeModal(){document.body.innerHTML='';}\n";
 const tmp=path.join(require('os').tmpdir(),'t235lib.js');
@@ -63,4 +63,16 @@ set('jV','200');t('V 200 → KALDI',/Birleşim \(Bölüm 8\) — KALDI/.test(X()
 set('jt','yok');t('birleşim yok → bölüm yok, girdiler gizli',!X().includes('Birleşim (Bölüm 8)')&&!jv('jd'));
 M.S.lang='en';set('jt','bulon');t('EN dil birleşim',X().includes('Connection (Chapter 8)'));M.S.lang='tr';
 M.btn(0);t('Varsayılana dön birleşim girdileri',inp('jt').value==='vida'&&inp('jV').value==='0'&&inp('jd').value==='4.8');
+M.btn(0);
+t('panel bölümü varsayılan yok, girdiler gizli',!X().includes('Paneller ve deprem')&&!jv('wH')&&!jv('wSS'));
+set('wp','kap');t('kaplamalı: kaplama girdileri görünür, şerit gizli',jv('wH')&&jv('wL')&&jv('wf1')&&jv('wSS')&&!jv('wB'));
+t('panel kartı: SS yok → EKSİK + yönlendirme',/Paneller ve deprem \(Esaslar Bölüm 6, TBDY 2018 Bölüm 10\) — EKSİK/.test(X())&&X().includes('SS, S1 ya da Vd girin'));
+set('wSS','1');set('wS1','0.3');set('wW','40');t('ELF: taban kesme ve kat kesmesi satırları',X().includes('Taban kesme VtE (4.7.1)')&&X().includes('Sae(0,2 s)')&&X().includes('Vc = φ·vc·Σ(ℓi·kh)'));
+set('wf1','alci');t('kaplama değişince aralık listesi yenilenir',inp('wa1').value==='150/300'&&[...inp('wa1').options].map(o=>o.value).includes('100/100'));
+set('wf2','yok');t('alçı tek başına → KALDI',/Paneller ve deprem .* — KALDI/.test(X())&&X().includes('Alçı levha tek başına (10.2.7.2)'));
+set('wf1','osb');set('wL','2.4 1.2');t('metin girdisi saklanır',M.S.hc.wL==='2.4 1.2'&&X().includes('Panel 2: ℓ = 1.2'.replace('.',',')));
+set('wp','cap');t('çaprazlı: şerit girdileri görünür, kaplama gizli',jv('wB')&&jv('wTs')&&!jv('wf1')&&X().includes('Şerit çekme: Pn,çapraz'));
+set('wTs','tek');t('tek yüz şerit uyarısı',X().includes('Şerit yalnız bir yüzde (10.4.3a)'));
+M.S.lang='en';set('wp','kap');t('EN dil panel',X().includes('Panels and seismic (Esaslar Ch. 6, TBDY 2018 Ch. 10)'));M.S.lang='tr';
+M.btn(0);t('Varsayılana dön panel girdileri',inp('wp').value==='yok'&&inp('wL').value==='1.2 2.4 0.6'&&inp('wSS').value==='0');
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
