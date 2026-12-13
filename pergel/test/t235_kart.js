@@ -37,4 +37,18 @@ set('Pu','2');set('p','S');t('Σ → EKSİK (distorsiyonel yok)',/— EKSİK/.te
 set('p','C');set('Lx','0');t('KxLx 0 → uyarı',X().includes('KxLx, KyLy, KzLz > 0 gerekli'));
 t('yeni girdiler görünür',['Lx','Ly','Lz','Lm','kp','An','Pu','Tu'].every(vis));
 M.btn(0);t('Varsayılana dön eksenel girdiler',inp('Pu').value==='5'&&inp('Lx').value==='3');
+M.btn(0);t('eğilme girdisi boşken bölüm yönlendirir',X().includes('Eğilme ve kesme için Mx, My ya da V girin'));
+t('Mx, My, V, Cb, a girdileri görünür',['Mx','My','V','Cb','sa'].every(vis));
+set('Pu','0');set('Mx','0.3');set('V','1');t('eğilme + kesme bölümü GEÇTİ',/eğilme, kesme, ortak etki \(Bölüm 4\.6, 4\.7, 4\.8\) — GEÇTİ/.test(X())&&X().includes('Mcre (4.10.22)')&&X().includes('Lcrd / Ld (4.10.44)'));
+set('Pu','5');t('Pu 5 + Mx 0,3 (3 m tutulmamış) → 4.8.1.2 KALDI',/ortak etki \(Bölüm 4\.6, 4\.7, 4\.8\) — KALDI/.test(X())&&X().includes('(4.8.1.2)'));set('Pu','0');
+t('kesme yabancı tablo (EN 1993-1-5)',X().includes('EN 1993-1-5 5.2–5.3')&&X().includes('Kesme burkulması: Vbw,Rd'));
+t('eğilme EN karşılaştırılmadı notu',X().includes('formülleri doğrulanamadı — karşılaştırılmadı'));
+t('ortak etki satırları',X().includes('(4.8.2)')&&X().includes('Gövde buruşması (4.8.3)'));
+set('Mx','3');t('Mx 3 → KALDI',/ortak etki \(Bölüm 4\.6, 4\.7, 4\.8\) — KALDI/.test(X()));
+set('Mx','0');set('My','0.1');t('My + (dudaklar basınçta) → EKSİK',/ortak etki \(Bölüm 4\.6, 4\.7, 4\.8\) — EKSİK/.test(X())&&X().includes('durum b'));
+set('My','-0.1');t('negatif My girilebilir',inp('My').value==='-0.1'&&X().includes('My −: sol lif basınçta'));
+set('My','0');set('Mx','0.3');set('sa','60');t('rijitleştiricili gövde kv',X().includes('a/h = 0,69'));
+t('ayar saklandı (Mx, sa)',M.S.hc.Mx===0.3&&M.S.hc.sa===60);
+M.S.lang='en';set('Mx','0.3');t('EN dil eğilme',X().includes('Member strength — bending, shear, combined')&&X().includes('FOREIGN STANDARD'));M.S.lang='tr';
+M.btn(0);t('Varsayılana dön eğilme girdileri',inp('Mx').value==='0'&&inp('sa').value==='0'&&inp('Cb').value==='1');
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
