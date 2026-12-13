@@ -93,7 +93,10 @@ M.btn(1);t('Varsayılana dön ankraj girdileri',inp('aT').value==='yok'&&inp('aD
 M.btn(0);t('Bina iskeleti kur düğmesi sihirbazı açar',!!q('#modal #hbDx')&&/Hafif çelik bina/.test(q('#modal h2').textContent));
 const hb=(id,v)=>{const i=q('#modal #'+id);i.value=v;i.dispatchEvent(new window.Event(i.tagName==='SELECT'?'change':'input',{bubbles:true}));},O=()=>q('#hbOut').textContent;
 t('önizleme: eleman sayısı ve kg tablosu',/\d+ eleman/.test(O())&&O().includes('Toplam')&&O().includes('Hafif çelik dikmeler')&&O().includes('C 89×41×11 t1'));
-{const R=M.hcbPlan({dx:'3*4',dy:'2*4',nk:2,h:3,sh:89,sb:41,sc:11,st:1,tb:40,sp:600,qh:200,qb:50,qc:15,qt:1.5,rb:40,qa:400,ri:1.5,qy:'auto'});t('önizleme sayısı plana eşit ('+R.M.length+')',O().includes(R.M.length+' eleman'));}
+{const R=M.hcbPlan({dx:'3*4',dy:'2*4',nk:2,h:3,sh:89,sb:41,sc:11,st:1,tb:40,sp:600,qh:200,qb:50,qc:15,qt:1.5,rb:40,qa:400,ri:1.5,qy:'auto',ac:1,kw:100,kh:210,pw:150,ph:140,pp:90,lh:150,lt:1.2});t('önizleme sayısı plana eşit ('+R.M.length+')',O().includes(R.M.length+' eleman'));}
+t('önizlemede lento satırı ve Esaslar 6 panel boyu',O().includes('Hafif çelik lentolar')&&O().includes('C 150×41×11 t1,2')&&O().includes('Kesme taşıyan panel boyu')&&/Kat 2: X 26,54 m · Y 32 m/.test(O()));
+{const c=q('#modal #hbAc');c.checked=false;c.dispatchEvent(new window.Event('change',{bubbles:true}));t('boşluk kapalı: 472 eleman, lento yok',O().includes('472 eleman')&&!O().includes('lentolar'));c.checked=true;c.dispatchEvent(new window.Event('change',{bubbles:true}));}
+hb('hbPw','390');t('sığmayan pencere uyarısı',O().includes('göze sığmıyor'));hb('hbPw','150');
 hb('hbH','0,25');t('yetmeyen kat yüksekliği uyarısı',O().includes('Kat yüksekliği döşeme ve raylara yetmiyor'));
 hb('hbH','3');hb('hbQy','y');t('kiriş doğrultusu Y',O().includes('kirişler Y doğrultusunda'));
 hb('hbDx','');t('boş aks uyarısı',O().includes('Aks aralıkları'));
