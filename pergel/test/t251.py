@@ -1,4 +1,4 @@
-# t251: YABANCI STANDART — AISC DG4 4E alın levhası akma çizgisi (t9B4E) + yerli bulon çekmesi; el hesabıyla.
+# t251: YABANCI STANDART — AISC DG4 4E + Sumner 2003 4ES/8ES alın levhası akma çizgisi (t9B4E) + yerli bulon çekmesi; el hesabıyla.
 import os, json, math, subprocess, tempfile, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 t = open(os.path.join(HERE, '..', 'index.html'), encoding='utf-8').read()
@@ -23,7 +23,11 @@ cA = case(bc='a4', tp=25, bp=200, gb=110, pf=50, dbt=24, bk='10.9')
 cA2 = case(bc='a4', tp=40, bp=180, gb=100, pf=80, dbt=27, bk='10.9', lk='S355')   # pfi > s durumu
 cN = case(bc='a4', tp=25, bp=200, gb=110, pf=50, dbt=0)
 cL = case(bc='a4', tp=25, bp=200, gb=110, pf=50, dbt=24, ln=0)
-cS = case(bc='a4s', tp=45, bp=150, gb=110, pf=50, hst=120, dbt=24)
+cS = case(bc='a4s', tp=45, bp=150, gb=110, pf=50, hst=120, dbt=24)          # 4ES Durum 2 (de 70 > s 64,2)
+cS1 = case(bc='a4s', tp=30, bp=200, gb=120, pf=45, hst=100, dbt=24, bk='10.9')  # 4ES Durum 1 (de 55 ≤ s 77,5)
+cE = case(n='IPE 600', bc='a8s', tp=35, bp=250, gb=130, pf=45, pb=95, hst=200, dbt=27, bk='10.9', ln=7)  # 8ES Durum 1 (de 60)
+cE2 = case(n='IPE 600', bc='a8s', tp=35, bp=250, gb=130, pf=45, pb=95, hst=240, dbt=27, bk='10.9', ln=7) # 8ES Durum 2 (de 100)
+cEn = case(n='IPE 600', bc='a8s', tp=35, bp=250, gb=130, pf=45, pb=0, hst=240, dbt=27)
 out = subprocess.run(['node', 'run.js'], cwd=d, input=json.dumps(C), capture_output=True, text=True)
 if out.returncode: print(out.stderr); sys.exit(1)
 O = json.loads(out.stdout); R = O['cases']
@@ -76,6 +80,41 @@ chk('pfi > s yazısı', 'pfi > s' in row(r, 'Akma çizgisi')[3], True)
 chk('bulon çapı yok uyarısı', any('bulon çapını gir' in u for u in R[cN]['uy']), True)
 chk('bulon çapı yok → φMnp satırı yok', row(R[cN]['rows'], 'Bulon çekme kopması'), None)
 chk('ℓn yok → bayrak yok', row(R[cL]['rows'], 'Levha eğilme')[2], None)
-chk('4ES → yalnız not', row(R[cS]['rows'], 'Akma çizgisi'), None)
-chk('4ES notu', any('yalnız 4 bulonlu' in u for u in R[cS]['uy']), True)
+def ES(dd, tf, bf, tp, bp, g, pf, hst, Fyp, e8=False, pb=0):
+    be = min(bp, bf + 25); s = math.sqrt(be*g)/2; pi = min(pf, s); h0 = dd - tf/2 + pf; h1 = dd - 1.5*tf - pf
+    de = hst - pf - pb; c1 = de <= s
+    if not e8:
+        if c1: Yp = be/2*(h1*(1/pi + 1/s) + h0*(1/s + 1/pf)) + 2/g*(h1*(pi + s) + h0*(s + pf))           # Sumner 4.11
+        else:  Yp = be/2*(h1*(1/pi + 1/s) + h0*(1/pf + 1/(2*s))) + 2/g*(h1*(pi + s) + h0*(de + pf))      # Sumner 4.13
+        return Yp, [h0, h1], c1
+    H1, H2, H3, H4 = h0 + pb, h0, h1, h1 - pb
+    if c1: Yp = be/2*(H1/(2*de) + H2/pf + H3/pi + H4/s) + 2/g*(H1*(de + pb/4) + H2*(pf + 3*pb/4) + H3*(pi + pb/4) + H4*(s + 3*pb/4) + pb*pb) + g   # 4.16
+    else:  Yp = be/2*(H1/s + H2/pf + H3/pi + H4/s) + 2/g*(H1*(s + pb/4) + H2*(pf + 3*pb/4) + H3*(pi + pb/4) + H4*(s + 3*pb/4) + pb*pb) + g      # 4.18
+    return Yp, [H1, H2, H3, H4], c1
+def esChk(nm, ci, dd, tf, bf, tp, bp, g, pf, hst, Fyp, d, Fnt, e8=False, pb=0, case1=None):
+    r = R[ci]['rows']; Yp, hs, c1 = ES(dd, tf, bf, tp, bp, g, pf, hst, Fyp, e8, pb)
+    chk(nm + ' durum', c1, case1)
+    chk(nm + ' durum yazısı', ('Durum 1' if c1 else 'Durum 2') in row(r, 'Akma çizgisi')[3], True)
+    chk(nm + ' Yp', row(r, 'Akma çizgisi')[1], Yp)
+    Mpl = .9*Fyp*tp*tp*Yp; chk(nm + ' φMpl', row(r, 'Levha eğilme')[1], Mpl/1e6)
+    Ab = math.pi*d*d/4; Mnp = .75*2*Fnt*Ab*sum(hs); chk(nm + ' φMnp', row(r, 'Bulon çekme kopması')[1], Mnp/1e6)
+    chk(nm + ' deprem oranı', row(r, 'Deprem: kalın levha')[1], Mpl/(1.1*Mnp))
+    chk(nm + ' deprem bayrağı', row(r, 'Deprem: kalın levha')[2], Mpl >= 1.1*Mnp)
+    Muc = row(r, 'Muc')[1]*1e6
+    chk(nm + ' gereken bulon çapı', row(r, 'Gereken bulon çapı')[1], math.sqrt(2*Muc/(math.pi*.75*Fnt*sum(hs))))
+    chk(nm + ' yerli Tu', row(r, 'Bulon çekmesi, bulon başına')[1], Muc/(2*sum(hs))/1000)
+    chk(nm + ' Sumner kaynağı', any(x[0].startswith('§YABANCI STANDART: Sumner') for x in r), True)
+    return hs
+esChk('4ES-2', cS, 400, 13.5, 180, 45, 150, 110, 50, 120, 255,  # tp > 40 → S275 Fy 255
+      24, 600, case1=False)
+esChk('4ES-1', cS1, 400, 13.5, 180, 30, 200, 120, 45, 100, 275, 24, 750, case1=True)
+hs = esChk('8ES-1', cE, 600, 19, 220, 35, 250, 130, 45, 200, 275, 27, 750, True, 95, case1=True)
+chk('8ES h1 = db − tbf/2 + pfo + pb', hs[0], 600 - 9.5 + 45 + 95)
+chk('8ES h4 = h3 − pb', hs[3], 600 - 28.5 - 45 - 95)
+esChk('8ES-2', cE2, 600, 19, 220, 35, 250, 130, 45, 240, 275, 27, 750, True, 95, case1=False)
+chk('8ES pb yok uyarısı', any('hst ve pb gerekir' in u for u in R[cEn]['uy']), True)
+chk('8ES pb yok → satır yok', row(R[cEn]['rows'], 'Akma çizgisi'), None)
+# 4E deprem satırı da var
+r = R[cA]['rows']; chk('4E deprem satırı', row(r, 'Deprem: kalın levha') is not None, True)
+
 print('TOPLAM', 'GEÇTİ' if bad == 0 else 'KALDI %d' % bad); sys.exit(1 if bad else 0)

@@ -215,3 +215,9 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - 13.12 Ek 9B/9C CANLIDA (a5736ab, artifact 1797180144-a574). SIRADA: AISC 358 YABANCI STANDART (alın levhası kalınlığı, bulon çekmesi).
 - 13.12 AISC DG4 4E alın levhası YABANCI STANDART karşılaştırması dev'de (t9B4E, t251). 4ES/8ES + AISC 358 Böl. 6 deprem katsayıları için kullanıcıdan PDF bekleniyor.
 - 13.12 AISC 4E CANLIDA (17b5e07, artifact 1797180867-0df9). Kullanıcı: 'evrak yok, internetten bul' → AISC 358 resmî ücretsiz metni aisc.org'dan aranıyor; ACI/EN korsan kopya kullanılmaz.
+
+## 13.12.2026 — Sumner 4ES/8ES (dev)
+- t9B4E rijitleştirilmiş 4/8 bulonlu alın levhası: YABANCI STANDART Sumner (2003) Virginia Tech tezi (AISC 358 Böl. 6 dayanağı, açık erişim). Durum 1/2 (de ≤ s / de > s), de = hst − pfo (8ES'te − pb) YORUM; 8ES Σh dört sıra YORUM.
+- Her tipte: gereken bulon çapı (Sumner Denk 8.5) + deprem kalın levha φbMpl ≥ 1,1φMnp. Yerli: levha yönetmelikte yok, bulon çekmesi Denk 13.10a.
+- t251: 4ES D1/D2, 8ES D1/D2 elle formülle tam (tp>40 → S275 Fy 255).
+- Kalan: AISC 358 resmî katsayıları (kullanıcının ücretsiz AISC hesabı gerek), EN 1992-4 Ek C/Tablo 4.1, ACI 318 Böl. 17 takoz kopması (satılık standart), EGY 4.9.
