@@ -34,6 +34,8 @@ OTOMATİK HATA AVI (kullanıcı: "bu tip hataları sen söylemeden de düzeltebi
 
 KALICI KURAL (kullanıcı 11.12.2026): TÜM hesap ve sonuçlar gerçek formül + gerçek geometriden (OCC) çıkar; 'yaklaşık' sonuç kabul edilemez. Yaklaşım zorunluysa sonuçta açıkça uyarı + kalan işe yazılır, sessiz yaklaşım YOK. Her yeni hesap elle/formülle doğrulanır.
 KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta (tüm programda) ekranda (1) etiket 'YABANCI STANDART', (2) neden kullanıldığı (yerli metin boşluk bırakıyor / daha güvenli vb.), (3) AYRI satırda YERLİ standardın sonucu (yerli kural yoksa 'yönetmelikte yok' ve kuralsız sonuç) ve fark gösterilir. Yerli sonuç hiçbir zaman sessizce yabancıyla değiştirilmez. Uygulandı: ahşap çentik kesmesi (t214). Uygulandı: Bowles ks, kazık TS EN 1536, Hetényi, EC2, ahşap NDS/APA (TAMAM 11.12.2026).uyg), kzEI/Hetényi (yanal kazık), EC2 anılan yerler, AISC anan yerler, ahşap NDS/APA satırları (çentik kartında yabancı etiket eklenecek).
+- CANLIYA İTMEDEN ÖNCE (13.12.2026, kılavuzdaki tek tırnak hatası tüm programı durdurmuştu): `python3 pergel/test/jscheck.py pergel/index.html` → 'TAMAM' olmalı; itince canlı sayfayı tarayıcıda aç.
+- ÇELİK (13.12.2026): profil kütüphanesi, dayanım (t230/t231), birleşim (t232), taban levhası (t233), TBDY 2018 Bölüm 9 deprem kartı (t234, t234_kart.js). Kalan: hafif çelik. Ayrıntı pergel/DEVAM.md sonu.
 - Tek dosya: `pergel/index.html` (three.js r128; DWG için `pergel/dwg/`). Kaynak ile yayın aynı dosyadır; düzenleme doğrudan bu dosyada yapılır.
 - Her değişiklikten sonra: `python3 damga.py`, commit, push. Kullanıcıya kısa, Türkçe, teknik olmayan özet.
 - Büyük işlerde önce plan sun, onay al. Küçük adımlarla ilerle; her adımı tarayıcıda dene.
