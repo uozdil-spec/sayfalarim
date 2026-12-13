@@ -3,7 +3,7 @@ const fs=require('fs'),path=require('path');
 const H=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const cut=(a,b)=>{const i=H.indexOf(a);return H.slice(i,H.indexOf(b,i));};
 const src=cut('function stlRing(','/* DIN 1025-1 IPN')+cut('const GL24=','/* kesit özellikleri (cm birimleri)')+cut('const YON_HC=','/* ===== ÇELİK ELEMAN DAYANIM DENETİMİ');
-const PRE="const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst S={lang:'tr'},TRE=(a,b)=>S.lang==='tr'?a:b,fmt=n=>{if(!isFinite(n))return '–';const r=Math.round(n*1e4)/1e4;return (Object.is(r,-0)?0:r).toString().replace('.',S.lang==='tr'?',':'.');},STLRHO=7850,okNeed=()=>true,L=k=>k,saveSet=()=>{};let btns=null;\n"
+const PRE="const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst S={lang:'tr'},TRE=(a,b)=>S.lang==='tr'?a:b,fmt=n=>{if(!isFinite(n))return '–';const r=Math.round(n*1e4)/1e4;return (Object.is(r,-0)?0:r).toString().replace('.',S.lang==='tr'?',':'.');},STLRHO=7850,YON_CE={E:200000,G:77200},okNeed=()=>true,L=k=>k,saveSet=()=>{};let btns=null;\n"
  +"function openModal(t,h,b){btns=b;document.body.innerHTML='<div id=\"modal\"><h2>'+esc(t)+'</h2><div class=\"body\">'+h+'</div></div>';}function closeModal(){document.body.innerHTML='';}\n";
 const tmp=path.join(require('os').tmpdir(),'t235lib.js');
 fs.writeFileSync(tmp,PRE+src+"\nmodule.exports={showHafif,S,btn:i=>btns[i].fn()};");
@@ -29,4 +29,12 @@ M.btn(0);t('Varsayılana dön',!M.S.hc&&inp('g').value==='S350GD'&&inp('ri').val
 set('il','Ankara');set('zn','150');t('Ankara 150 < 180',/Ankara — düşük korozyon/.test(q('.hcOut').textContent)&&/koşul sağlanmıyor/.test(q('.hcOut').textContent));
 t('81 il',inp('il').options.length===81);
 M.S.lang='en';M.btn(0);t('EN dil',q('.hcOut').textContent.includes('FOREIGN STANDARD')&&q('#modal h2').textContent==='Light-gauge steel section');
+M.S.lang='tr';M.btn(0);const X=()=>q('.hcOut').textContent;
+t('eksenel bölüm GEÇTİ (Pu 5 kN)',X().includes('Eleman dayanımı — eksenel kuvvet')&&/eksenel kuvvet \(Bölüm 4\.4, 4\.5\) — GEÇTİ/.test(X()));
+t('eksenel yabancı tablo',X().includes('EN 1993-1-1 6.2.3, 6.3.1.2')&&X().includes('Tablo 6.3 okunamadı'));
+set('Pu','40');t('Pu 40 → KALDI',/eksenel kuvvet \(Bölüm 4\.4, 4\.5\) — KALDI/.test(X()));
+set('Pu','2');set('p','S');t('Σ → EKSİK (distorsiyonel yok)',/— EKSİK/.test(X())&&X().includes('sonlu şerit'));
+set('p','C');set('Lx','0');t('KxLx 0 → uyarı',X().includes('KxLx, KyLy, KzLz > 0 gerekli'));
+t('yeni girdiler görünür',['Lx','Ly','Lz','Lm','kp','An','Pu','Tu'].every(vis));
+M.btn(0);t('Varsayılana dön eksenel girdiler',inp('Pu').value==='5'&&inp('Lx').value==='3');
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
