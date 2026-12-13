@@ -212,3 +212,4 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - 13.12.2026: Taban levhası eklemeleri CANLIDA (5ef8e0a, artifact 1797178954-e62d). Dışmerkez bulon grubu (YERLİ kuralsız elastik + YABANCI AISC El Kitabı Böl. 7 ani dönme merkezi) ve dışmerkez köşe kaynak grubu (yalnız elastik) dev'de; t249, t249_kart. Sırada: TBDY Ek 9B/9C birleşim tabloları (her canlıya almadan önce sor).
 - 13.12.2026: Dışmerkez bulon/kaynak grupları CANLIDA (061f56c, artifact 1797179442-de83).
 - 13.12.2026: TBDY Ek 9B uygulama sınırları (Tablo 9B.1–9B.4, Denk 9B.2–9B.3, 9B.4.7) + Ek 9C notları dev'de; t250, t250_kart. Sırada: AISC 358 karşılaştırması (YABANCI STANDART).
+- 13.12 Ek 9B/9C CANLIDA (a5736ab, artifact 1797180144-a574). SIRADA: AISC 358 YABANCI STANDART (alın levhası kalınlığı, bulon çekmesi).
