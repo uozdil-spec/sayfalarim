@@ -1,0 +1,23 @@
+// t249_kart: birleşim kartında dışmerkez bulon ve kaynak grupları (jsdom). Çalıştır: NODE_PATH=/home/user/work/jd/node_modules node t249_kart.js
+const fs=require('fs'),path=require('path');
+const H=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const src=H.slice(H.indexOf('const STLD={'),H.indexOf('function showYigma('));
+const PRE="const $=s=>document.querySelector(s);\nconst el=(tag,props,html)=>{const e=document.createElement(tag);if(props)Object.assign(e,props);if(html!=null)e.innerHTML=html;return e;};\nconst esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst S={lang:'tr'},TRE=(a,b)=>S.lang==='tr'?a:b,fmt=n=>{if(!isFinite(n))return '–';const r=Math.round(n*1e4)/1e4;return (Object.is(r,-0)?0:r).toString();};let doc={entities:[]};\n";
+const tmp=path.join(require('os').tmpdir(),'t249lib.js');
+fs.writeFileSync(tmp,PRE+src+"\nmodule.exports={stlCnCard,S};");
+const {JSDOM}=require('jsdom');const dom=new JSDOM('<!doctype html><body></body>');global.document=dom.window.document;global.window=dom.window;
+const L=require(tmp);let bad=0;const t=(n,c)=>{console.log((c?'GEÇTİ ':'KALDI ')+n);if(!c)bad++;};
+const e={stl:{k:'kiris',n:'IPE 300',len:6,cn:{yon:'ydkt',kl:'S275',b:{on:1,bs:'8.8',d:20,dis:'in',nsp:1,nr:3,nl:2,s:70,g:80,e1:40,e2:40,del:'std',yk:'dik',tip:'tas',t:10,tmin:10,V:150},w:{on:0,fe:'E42',a:5,nL:2,L1:200,nT:1,L2:100,uc:0,R:100},g:{on:0}}}};
+const w=L.stlCnCard(e);document.body.append(w);
+t('eski kayıt ex/b ile tamamlandı',e.stl.cn.b.ex===0&&e.stl.cn.w.ex===0&&e.stl.cn.w.b===0);
+const set=(lab,v,i)=>{const x=[...w.querySelectorAll('label')].filter(l=>l.textContent.startsWith(lab))[i||0].querySelector('select,input');x.value=v;x.dispatchEvent(new window.Event('change'));};
+t('ex = 0: dışmerkez satırı yok, eşit dağılım notu',!w.textContent.includes('Dışmerkez yük')&&w.textContent.includes('dışmerkez yük varsa ex gir'));
+set('dışmerkezlik ex',150);
+t('bulon: YABANCI AISC + YERLİ elastik satırları',w.textContent.includes('YABANCI STANDART — AISC Çelik Yapı El Kitabı Bölüm 7')&&w.textContent.includes('YERLİ: yönetmelikte yok — kuralsız elastik yöntem')&&w.textContent.includes('fark'));
+const k=w.querySelector('input[type=checkbox]');const ws=[...w.querySelectorAll('input[type=checkbox]')][1];ws.checked=true;ws.dispatchEvent(new window.Event('change'));
+set('dışmerkezlik ex',150,1);
+t('kaynak: elastik grup satırı',w.textContent.includes('uçlarda krater payı a düşüldü')&&w.textContent.includes('yabancı ani dönme merkezi yöntemi kaynak için eklenmedi'));
+set('enine adet',0);t('iki paralel kaynak: b iste',w.textContent.includes('İki paralel kaynak arasındaki uzaklığı (b) gir'));
+set('iki paralel kaynak arası b',120);t('b girilince hata yok',!w.textContent.includes('arasındaki uzaklığı (b) gir'));
+L.S.lang='en';const we=L.stlCnCard(e);t('EN dil',we.textContent.includes('FOREIGN STANDARD — AISC Steel Manual Part 7')&&we.textContent.includes('rule-free elastic method'));
+console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);

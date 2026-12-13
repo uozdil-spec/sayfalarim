@@ -208,3 +208,5 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - Testler: t248.py (el hesabı), t248_kart.js (jsdom), t233 c7 güncellendi.
 - Eksik (PDF gerek): EN 1992-4 Ek C ve Tablo 4.1; ACI 318-19 Bölüm 17 (17.11.3 takoz beton kopması, ψc,N 1,25).
 - Sonraki: B) dışmerkez bulon/kaynak grupları, C) TBDY Ek 9B/9C.
+
+- 13.12.2026: Taban levhası eklemeleri CANLIDA (5ef8e0a, artifact 1797178954-e62d). Dışmerkez bulon grubu (YERLİ kuralsız elastik + YABANCI AISC El Kitabı Böl. 7 ani dönme merkezi) ve dışmerkez köşe kaynak grubu (yalnız elastik) dev'de; t249, t249_kart. Sırada: TBDY Ek 9B/9C birleşim tabloları (her canlıya almadan önce sor).
