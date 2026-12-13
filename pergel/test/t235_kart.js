@@ -1,0 +1,32 @@
+// t235_kart: Hafif çelik penceresi arayüz denemesi (jsdom). Çalıştır: NODE_PATH=/home/user/work/jd/node_modules node t235_kart.js
+const fs=require('fs'),path=require('path');
+const H=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const cut=(a,b)=>{const i=H.indexOf(a);return H.slice(i,H.indexOf(b,i));};
+const src=cut('function stlRing(','/* DIN 1025-1 IPN')+cut('const GL24=','/* kesit özellikleri (cm birimleri)')+cut('const YON_HC=','/* ===== ÇELİK ELEMAN DAYANIM DENETİMİ');
+const PRE="const esc=s=>String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;'}[c]));\nconst S={lang:'tr'},TRE=(a,b)=>S.lang==='tr'?a:b,fmt=n=>{if(!isFinite(n))return '–';const r=Math.round(n*1e4)/1e4;return (Object.is(r,-0)?0:r).toString().replace('.',S.lang==='tr'?',':'.');},STLRHO=7850,okNeed=()=>true,L=k=>k,saveSet=()=>{};let btns=null;\n"
+ +"function openModal(t,h,b){btns=b;document.body.innerHTML='<div id=\"modal\"><h2>'+esc(t)+'</h2><div class=\"body\">'+h+'</div></div>';}function closeModal(){document.body.innerHTML='';}\n";
+const tmp=path.join(require('os').tmpdir(),'t235lib.js');
+fs.writeFileSync(tmp,PRE+src+"\nmodule.exports={showHafif,S,btn:i=>btns[i].fn()};");
+const {JSDOM}=require('jsdom');const dom=new JSDOM('<!doctype html><body></body>');global.document=dom.window.document;global.window=dom.window;
+const M=require(tmp);let bad=0;const t=(n,c)=>{console.log((c?'GEÇTİ ':'KALDI ')+n);if(!c)bad++;};
+const q=s=>document.querySelector(s),inp=k=>q(`#modal [data-k="${k}"]`),set=(k,v)=>{const i=inp(k);if(i.type==='checkbox')i.checked=v;else i.value=v;i.dispatchEvent(new window.Event(i.tagName==='SELECT'||i.type==='checkbox'?'change':'input',{bubbles:true}));};
+const vis=k=>inp(k).parentElement.style.display!=='none';
+M.showHafif();
+t('pencere açıldı, varsayılan C',inp('p').value==='C'&&q('#modal svg'));
+t('C için d görünür, f/a gizli',vis('d')&&!vis('f')&&!vis('a'));
+t('yerli koşullar sağlanıyor',q('.hcOut').textContent.includes('koşullar sağlanıyor'));
+t('YABANCI STANDART etiketi + neden',q('.hcOut').textContent.includes('YABANCI STANDART')&&q('.hcOut').textContent.includes('Neden: yalnız karşılaştırma'));
+t('AISI erişilemedi notu',q('.hcOut').textContent.includes('AISI S100-16: tam metnine erişilemedi'));
+t('keskin köşe sütunu (rp 1,5 < 5t)',q('.hcOut').textContent.includes('Yönetmelik (rp = 0) — tasarım'));
+set('p','S');t('Σ: a, e, s görünür',vis('a')&&vis('e')&&vis('s')&&!vis('d'));t('Σ adı',q('#modal svg').textContent.startsWith('Σ'));
+set('p','O');t('Ω: f görünür',vis('f')&&!vis('a'));t('Ω iç eleman satırı',q('.hcOut').textContent.includes('Üst başlık (iç eleman)'));
+set('p','C');set('g','S550GD');t('S550GD seçilince fy 550',inp('fy').value==='550'&&inp('fu').value==='560');
+t('fu/fy kalır, hata sayısı yazılır',/koşul sağlanmıyor/.test(q('.hcOut').textContent));
+set('ri','30');t('sığmayan büküm uyarısı',q('.hcOut').textContent.includes('sığmıyor'));
+set('ri','6');t('rp 6: tek sütun gerçek geometri',!q('.hcOut').textContent.includes('Yönetmelik (rp = 0)'));
+t('ayar saklandı',M.S.hc&&M.S.hc.ri===6&&M.S.hc.g==='S550GD');
+M.btn(0);t('Varsayılana dön',!M.S.hc&&inp('g').value==='S350GD'&&inp('ri').value==='1.5');
+set('il','Ankara');set('zn','150');t('Ankara 150 < 180',/Ankara — düşük korozyon/.test(q('.hcOut').textContent)&&/koşul sağlanmıyor/.test(q('.hcOut').textContent));
+t('81 il',inp('il').options.length===81);
+M.S.lang='en';M.btn(0);t('EN dil',q('.hcOut').textContent.includes('FOREIGN STANDARD')&&q('#modal h2').textContent==='Light-gauge steel section');
+console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);
