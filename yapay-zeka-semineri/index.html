@@ -14,7 +14,7 @@
   color-scheme:light;
 }
 *{box-sizing:border-box}
-html,body{height:100%;margin:0;background:var(--night);font-family:var(--font);color:var(--ink);overflow:hidden}
+html,body{height:100%;margin:0;background:var(--night);font-family:var(--font);color:var(--ink);overflow:hidden}html,body{position:fixed;inset:0;width:100%;touch-action:manipulation}body{contain:paint}
 button{font-family:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:2px}
 #stage{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center center;background:var(--paper);overflow:hidden;box-shadow:0 20px 80px rgba(0,0,0,.5)}
@@ -1581,7 +1581,22 @@ document.addEventListener('touchstart', e => { tx = e.touches[0].clientX; }, { p
 document.addEventListener('touchend', e => { if (tx === null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 60) goIdx(dx < 0 ? 1 : -1); tx = null; }, { passive: true });
 
 /* ölçekleme */
-function fit() { const s = Math.min(innerWidth / 1280, innerHeight / 720); $('#stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
+let ROT = false;
+function fit() {
+  const w = innerWidth, h = innerHeight, dik = h > w && w < 800;
+  const hint = $('#rotHint');
+  if (dik && !ROT) { if (hint) hint.style.display = 'flex'; } else if (hint) hint.style.display = 'none';
+  if (dik && ROT) { const s = Math.min(h / 1280, w / 720); $('#stage').style.transform = `translate(-50%,-50%) rotate(90deg) scale(${s})`; }
+  else { const s = Math.min(w / 1280, h / 720); $('#stage').style.transform = `translate(-50%,-50%) scale(${s})`; }
+}
+(function () {
+  const d = document.createElement('div'); d.id = 'rotHint';
+  d.style.cssText = 'display:none;position:fixed;inset:0;z-index:999;background:#2A1466;color:#fff;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:28px;font:600 19px/1.4 system-ui,sans-serif';
+  d.innerHTML = '<div style="font-size:64px;line-height:1">📱↻</div><div>Telefonu yan çevirin;<br>sunum yatay ekranda çok daha rahat okunur.</div><button id="rotGo" style="margin-top:6px;border:0;border-radius:999px;padding:12px 22px;font:600 16px system-ui,sans-serif;background:#FFD66B;color:#2A1466">Yine de dikey devam et</button>';
+  document.body.appendChild(d);
+  d.querySelector('#rotGo').onclick = () => { ROT = true; fit(); };
+  fit();
+})();
 addEventListener('resize', fit); fit();
 
 /* adresten hazır sürüm */
