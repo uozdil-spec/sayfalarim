@@ -45,7 +45,7 @@ t('kesme yabancı tablo (EN 1993-1-5)',X().includes('EN 1993-1-5 5.2–5.3')&&X(
 t('eğilme EN karşılaştırılmadı notu',X().includes('formülleri doğrulanamadı — karşılaştırılmadı'));
 t('ortak etki satırları',X().includes('(4.8.2)')&&X().includes('Gövde buruşması (4.8.3)'));
 set('Mx','3');t('Mx 3 → KALDI',/ortak etki \(Bölüm 4\.6, 4\.7, 4\.8\) — KALDI/.test(X()));
-set('Mx','0');set('My','0.1');t('My + (dudaklar basınçta) → EKSİK',/ortak etki \(Bölüm 4\.6, 4\.7, 4\.8\) — EKSİK/.test(X())&&X().includes('durum b'));
+set('Mx','0');set('My','0.1');t('My + (dudaklar basınçta) → durum (b) hesaplandı',!/— EKSİK/.test(X())&&/Denk\. 4\.10\.49/.test(X()));
 set('My','-0.1');t('negatif My girilebilir',inp('My').value==='-0.1'&&X().includes('My −: sol lif basınçta'));
 set('My','0');set('Mx','0.3');set('sa','60');t('rijitleştiricili gövde kv',X().includes('a/h = 0,69'));
 t('ayar saklandı (Mx, sa)',M.S.hc.Mx===0.3&&M.S.hc.sa===60);
@@ -110,4 +110,11 @@ hb('hbH','0,25');t('yetmeyen kat yüksekliği uyarısı',O().includes('Kat yüks
 hb('hbH','3');hb('hbQy','y');t('kiriş doğrultusu Y',O().includes('kirişler Y doğrultusunda'));
 hb('hbDx','');t('boş aks uyarısı',O().includes('Aks aralıkları'));
 M.S.lang='en';M.showHcBina({dx:'4',dy:'3'});t('EN dil sihirbaz',q('#hbOut').textContent.includes('members')&&q('#modal h2').textContent.includes('Light-gauge steel building'));M.S.lang='tr';
+const O2=()=>q('.hcOut').textContent;
+M.showHafif();M.btn(1);t('gövde buruşması alanları gizli (yok)',q('#modal [data-wcc]').style.display==='none');
+set('p','C');set('Mx','0');set('My','0');set('V','0');set('wc','1E');t('1E seçilince alanlar görünür',q('#modal [data-wcc]').style.display==='');
+set('wcN','50');set('wcP','2');t('gövde buruşması satırları + YABANCI',/Gövde buruşması \(4\.8\.3\)/.test(O2())&&/AISI S100-2024 G5/.test(O2())&&/3,29 kN/.test(O2()));
+set('wcF',true);t('bağlı: φw 0,85 → 2,8 kN',/2,8 kN/.test(O2()));
+set('wcP','5');t('P 5 > Pd → sağlanmıyor (oran 1,787)',/2,8 kN✗/.test(O2())&&/Kullanım oranı 1,787/.test(O2()));
+t('ayar saklandı (wc)',M.S.hc&&M.S.hc.wc==='1E'&&M.S.hc.wcF===true);M.btn(1);
 console.log(bad?'KALDI '+bad:'TÜMÜ GEÇTİ');process.exit(bad?1:0);

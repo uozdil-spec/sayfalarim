@@ -161,7 +161,7 @@ def bend(o, axn, M):
         kwe = E * t1**3 / (12 * (1 - mu * mu)) * (3 / ho) * (1 + 2 / 15 * x * x + x**4 / 720)
         kfgA = q * q * (Ixf + Iyf + Af * (xhf**2 + yof**2 - 2 * yof * X * Ixyf / Iyf)); kfgB = kfgA + q * q * Af * X * X * (Ixyf / Iyf)**2
         kwg = q * q * t1 * ho**3 / 240 * (1110 + 810 * (1 - xi) + 8 * x * x + x**4) / (420 + 28 * x * x + x**4)
-        Fcrd = min((kfe + kwe + o['kp']) / (kfgA + kwg), (kfe + kwe + o['kp']) / (kfgB + kwg))
+        Fcrd = (kfe + kwe + o['kp']) / (kfgA + kwg)  # 4.10.46 metindeki gibi (AISI 2.3.3.2(a) de kare terimsiz)
         Mcrd = Sfc * Fcrd; ld = math.sqrt(My / Mcrd); r = Mcrd / My
         Mnd = My if ld <= .673 else (1 - .22 * r**.5) * r**.5 * My
         out.update(Lcrd=Lcrd, Fcrd=Fcrd)
@@ -200,15 +200,16 @@ chk('C Mx− = Mx+ (simetri) φbMn', R[cCm]['res']['x']['Md'], float(R[cC]['res'
 chk('C: P+M ≤ 1, M+V ≤ 1 → GEÇTİ', (R[cC]['gecti'], R[cC]['kaldi']), (True, False)); chk('C: YABANCI STANDART etiketi', R[cC]['yab'], True)
 # ---------------- 2) C, My ± (4.10.24, j, Cs) ----------------
 for cs, nm, Cs in ((cCyp, 'C My+', -1), (cCyn, 'C My−', 1)):
-    o = C[cs]; X = R[cs]; ref = bend(o, 'y', o['My']); cmp(nm, {k: v for k, v in X['res']['y'].items() if k != 'Mnd'}, ref, [k for k in KS if k != 'Mnd'])
+    o = C[cs]; X = R[cs]; ref = bend(o, 'y', o['My']); cmp(nm, {k: v for k, v in X['res']['y'].items() if k not in ('Mnd', 'Mn', 'Md')}, ref, [k for k in KS if k not in ('Mnd', 'Mn', 'Md')])
+    md = X['res']['y']['Mnd']; chk(nm + ' Mn = min(ref Mn, Mnd)', X['res']['y']['Mn'], float(min(ref['Mn'], md if md is not None else 1e99)))
     chk(nm + ' j', X['res']['y']['j'], float(ref['j'])); chk(nm + ' Cs', ref['Cs'], Cs)
-mnd = row(R[cCyp], 'Mnd'); chk('C My+ (dudaklar basınçta, durum b): Mnd EKSİK', (mnd[0][2], R[cCyp]['eksik'], R[cCyp]['res']['y']['Mnd']), ('w', True, None))
+mnd = row(R[cCyp], 'Mnd'); chk('C My+ (dudaklar basınçta, durum b): Mnd hesaplandı (4.10.49–54, ayrıntı t254)', (mnd[0][2], R[cCyp]['eksik'], R[cCyp]['res']['y']['Mnd'] is not None), (None, False, True))
 mnd = row(R[cCyn], 'Mnd'); chk('C My− (dudaklar çekmede): Mnd söz konusu değil', (mnd[0][2], R[cCyn]['res']['y']['Mnd']), (None, None))
 # ---------------- 3) Z (4.10.25 + distorsiyonel Lm, kφ) ----------------
 o = C[cZ]; X = R[cZ]; ref = bend(o, 'x', o['Mx']); cmp('Z Mx', X['res']['x'], ref, KS)
 chk('Z Lcrd', X['res']['x']['Lcrd'], float(ref['Lcrd'])); chk('Z Fcrd (Ld = Lm, kφ 40)', X['res']['x']['Fcrd'], float(ref['Fcrd']))
 chk('Z kayma merkezi (0,0)', abs(thin(o)['xs']) < 1e-9 and abs(thin(o)['ys']) < 1e-9, True)
-Xy = R[cZy]; chk('Z My: formül yok → Fn = Fy, EKSİK', (Xy['res']['y']['Fn'], Xy['eksik'], Xy['res']['y']['Mcre']), (350, True, None))
+Xy = R[cZy]; chk('Z My: yerli formül yok → YABANCI AISI Ek 2 2.3.1.2.5 (ayrıntı t254), EKSİK değil', (Xy['eksik'], Xy['res']['y']['Mcre'] is not None, Xy['yab']), (False, True, True))
 # ---------------- 4) Ω (4.10.24 j y yönünde; 4.10.22 Pex ile) ----------------
 To = thin(C[cOn]); print('  Ω ince cidar: ys', round(To['ys'], 4), 'Cw', round(To['Cw'], 1), 'jy', round(To['jy'], 4))
 for cs, nm, Cs in ((cOn, 'Ω Mx−', -1), (cOp, 'Ω Mx+', 1)):

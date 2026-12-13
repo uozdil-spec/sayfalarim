@@ -237,3 +237,12 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - HATA: Set daha önce ayrı 'T' durumundan (çekme lifi Fy) hesaplanıyordu; metin 4.6.3.1 'tüm elemanların etkin genişliği uç basınç lifi Fn iken' diyor → Set = Ie/cT aynı etkin kesitten. x örneklerinde sonuç değişmedi (Set belirleyici değildi).
 - Not: U My+ (başlık uçları basınçta) EGY Mnl DDY'nin ~%11'i; metin gereği (uç lif kayıpsız kesitin en dış lifi). Kart DDY'yi esas alır.
 - Test t253 (bağımsız Python, C/U/Z ±My). Kılavuzda eski 'EN 1993-1-3 etkin kesit karşılaştırılmadı' cümlesi düzeltildi.
+
+## Hafif çelik EKSİKLERİ yabancı standartla (13.12.2026, kullanıcı 'Evet, dene'; t254)
+- hcFlg(Q,t) genel kenar rijitleştiricili başlık (Tablo 4.2 çerçevesi, ince cidar kesin; 90° tek dudakta hcT42 ile aynı; Tablo 4.2 Ixyf formülü yalnız 90°'de kesin). hcFlgPts(o,P,bot).
+- Distorsiyonel: çift dudaklı C genel formülle (4.10.3.3 'başka şekilli rijitleştirici' YORUM); Σ düz gövde varsayımı ho = H (YAKLAŞIK); Ω EKSİK (iki gövde, sonlu şerit; AISI de tek gövdeli). Eğilmede kfg yalnız FA (4.10.46 = AISI 2.3.3.2(a), kare terim basınçta var eğilmede yok — baskı hatası DEĞİL).
+- Durum (b) gövdeye paralel eksen (4.10.49–54 = AISI 2.3.3.2(b)): C, Σ, Z; f1 büyük başlık, Mcrd = Sfc·Fcrd/f1 (YORUM orta çizgi f1).
+- Z gövdeye paralel eksen YBB: YABANCI AISI S100-2024 Ek 2 2.3.1.2.5 (j = 0, Pe = π²E(IxIy−Ixy²)/(Iy(KL)²), KL = Lx YORUM); YERLİ satırı 'yönetmelikte yok' Fn = Fy + fark; kart yabancıyı kullanır (güvenli).
+- Gövde buruşması: YABANCI AISI S100-2024 G5 (YON_HCWC; hcWc; HC0 wc/wcF/wcN/wcP/wcLo; showHafif data-wcc); Ω × 2 gövde YORUM; dudaksız+bağlı → bağsız satır YORUM; α çıkmalı uç ≤ ara; 4.8.3 M̄ ≤ Mdlo ve P̄ ≤ Pd satırı. Σ tablo yok.
+- Küt kaynak çekme+kesme ortak etkisi: KAYNAK YOK (yerli 13.2.1 ve AISI J2.1 ayrı ayrı denetler; EN satılık) — stlConn uyarı metni bu şekilde.
+- SIRADAKİ (kullanıcı 17:43): Yeni bina hafif çelik çaprazları yalnız dolu duvar parçalarına, kapı/pencere boş, her doğrultuda yeterli; çapraz şerit hesabı (çekme, birleşim, ankraj).
