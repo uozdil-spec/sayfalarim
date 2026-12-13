@@ -275,4 +275,5 @@ Kullanıcı 19:25: beş örnek bina (betonarme, yığma, ahşap, çelik, hafif �
 - Kat/ayrıntı paneli 'gorunum' (Görünüm ve katlar; katBar göz düğmesi #katVw): VIS {kOff, lOff, cut}; katVis bld olmadan da; Hepsi/Hiçbiri, Yalnız bu kat, Etkin kattan yukarısını gizle, kat ●/○ etkin, katman kutuları; S.visPos sürüklenir; Varsayılana dön real/realExp/realG/visPos siler; kılavuz TR+EN.
 - Test: test/t256_kart.js (15/15; kayma, dik durma, düşmeme, basamak, kapı başlangıcı, katVis). t232–t255 geçti.
 - DOĞRULANAMADI: WebGL yok → 3B görüntü kullanıcı gözüyle denetlenecek.
+- Tarayıcı denemesi (raw.githack, WebGL yok): panel model değişince yenilenir (visSig/visHudSync; uiLayers + katBar çağırır); Nasıl kartı/düğmesi #visHud/#secHud/#sunHud ile çakışmaz (howShow hitE + sola kaydırma). Etkin kattan yukarısını gizle örnek binada 89 nesne gizledi.
 SIRADAKİ: 2. aşama — elemanda hesap sonuçları (yük, gerilme, yer değiştirme renkleri) + tıklayınca adım adım hesap.
