@@ -92,9 +92,10 @@ M.S.lang='en';set('aT','var');t('EN dil ankraj',X().includes('Foundation and anc
 M.btn(1);t('Varsayılana dön ankraj girdileri',inp('aT').value==='yok'&&inp('aD').value==='12'&&inp('aN').value==='0');
 M.btn(0);t('Bina iskeleti kur düğmesi sihirbazı açar',!!q('#modal #hbDx')&&/Hafif çelik bina/.test(q('#modal h2').textContent));
 const hb=(id,v)=>{const i=q('#modal #'+id);i.value=v;i.dispatchEvent(new window.Event(i.tagName==='SELECT'?'change':'input',{bubbles:true}));},O=()=>q('#hbOut').textContent;
+{const c=q('#modal #hbAy');c.checked=false;c.dispatchEvent(new window.Event('change',{bubbles:true}));}hb('hbIw','0');hb('hbBr','yok');/* eski düzen: yan pencere, iç kapı, çapraz yok */
 t('önizleme: eleman sayısı ve kg tablosu',/\d+ eleman/.test(O())&&O().includes('Toplam')&&O().includes('Hafif çelik dikmeler')&&O().includes('C 89×41×11 t1'));
 {const R=M.hcbPlan({dx:'3*4',dy:'2*4',nk:2,h:3,sh:89,sb:41,sc:11,st:1,tb:40,sp:600,qh:200,qb:50,qc:15,qt:1.5,rb:40,qa:400,ri:1.5,qy:'auto',ac:1,kw:100,kh:210,pw:150,ph:140,pp:90,lh:150,lt:1.2});t('önizleme sayısı plana eşit ('+R.M.length+')',O().includes(R.M.length+' eleman'));}
-t('önizlemede lento satırı ve Esaslar 6 panel boyu',O().includes('Hafif çelik lentolar')&&O().includes('C 150×41×11 t1,2')&&O().includes('Kesme taşıyan panel boyu')&&/Kat 2: X 26,54 m · Y 32 m/.test(O()));
+t('önizlemede lento satırı ve Esaslar 6 panel boyu',O().includes('Hafif çelik lentolar')&&O().includes('C 150×41×11 t1,2')&&O().includes('Kesme taşıyabilecek duvar boyu')&&/Kat 2: X 23,77 m · Y 30,91 m/.test(O()));
 {const c=q('#modal #hbAc');c.checked=false;c.dispatchEvent(new window.Event('change',{bubbles:true}));t('boşluk kapalı: 472 eleman, lento yok',O().includes('472 eleman')&&!O().includes('lentolar'));c.checked=true;c.dispatchEvent(new window.Event('change',{bubbles:true}));}
 hb('hbPw','390');t('sığmayan pencere uyarısı',O().includes('göze sığmıyor'));hb('hbPw','150');
 hb('hbBr','serit');t('çapraz şerit satırı',O().includes('Hafif çelik çapraz şeritler')&&O().includes('Şerit 100×1,5'));
@@ -106,6 +107,12 @@ hb('hbCy','y');hb('hbCa','45');t('mahya Y, 45°',O().includes('mahya Y')&&O().in
 t('vidalar tablosu (çerçeve, No.8)',O().includes('Vidalar — No.8 (4,2 mm)')&&O().includes('Vida/eleman')&&O().includes('Kenar rayı başlığı'));
 hb('hbBr','levha');t('kaplama vidası satırı + kenar dikmesi',O().includes('Duvar kaplama levhaları')&&O().includes('Panel kenarı dikmeye denk geliyor'));hb('hbVs','250');t('s > 200 uyarısı',O().includes('200 mm arasında'));hb('hbVs','150');hb('hbVp','350');t('p > 300 uyarısı',O().includes('300 mm arasında'));hb('hbVp','300');
 hb('hbBr','serit');t('şerit uç vidası 53 (el hesabı)',O().includes('Vida sayısı, şeridin her ucunda')&&O().includes('10.12a)53≥'));hb('hbVf','10');t('şerit kuvveti 10 kN → 12',O().includes('10.12a)12≥')&&O().includes('20 kN'));hb('hbVf','0');hb('hbVn','12');t('No.12 seçimi',O().includes('No.12 (5,5 mm)'));hb('hbVn','8');hb('hbBr','yok');
+{const c=q('#modal #hbAy');c.checked=true;c.dispatchEvent(new window.Event('change',{bubbles:true}));}hb('hbIw','90');hb('hbBr','serit');hb('hbBs','sec');
+t('çapraz hesabı tablosu, deprem verisi yok → EKSİK',O().includes('Çapraz / levha hesabı')&&O().includes('EKSİK')&&O().includes('SS ve S1 girin')&&O().includes('İç kapı')===false);
+hb('hbSs','1,2');hb('hbS1','0,35');t('SS/S1 girilince kat kesmesi, VtE 194,75 kN (el hesabı t255)',O().includes('Kat kesmesi ve dışmerkezlik')&&O().includes('194,75 kN')&&O().includes('çapraz hesabından en büyük şerit kuvveti'));
+hb('hbKd','9');t('kenar dikmesi 9 C: 9 × φc·Pn',O().includes('9 × φc·Pn'));hb('hbKd','1');t('kenar dikmesi 1 C: gereken adet önerisi',O().includes('Gereken kenar dikmesi en az'));
+hb('hbBr','levha');t('levha: Tablo 10.5 vc satırı',O().includes('Birim kayma dayanımı vc')&&O().includes('10,2 kN/m'));
+hb('hbSs','');hb('hbS1','');hb('hbBr','yok');
 hb('hbH','0,25');t('yetmeyen kat yüksekliği uyarısı',O().includes('Kat yüksekliği döşeme ve raylara yetmiyor'));
 hb('hbH','3');hb('hbQy','y');t('kiriş doğrultusu Y',O().includes('kirişler Y doğrultusunda'));
 hb('hbDx','');t('boş aks uyarısı',O().includes('Aks aralıkları'));

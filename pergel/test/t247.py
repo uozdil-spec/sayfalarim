@@ -9,7 +9,7 @@ lib = ("const TRE=(a,b)=>a,fmt=n=>String(n),esc=s=>String(s),S={lang:'tr'},STLRH
        + seg('const axParse=', '\n') + '\n'
        + seg('function tfAlong(', '\n/* rotate one recipe') + '\n'
        + seg('function stlRing(', '/* DIN 1025-1 IPN') + seg('const GL24=', '/* kesit özellikleri (cm birimleri)')
-       + seg('const YON_HC=', '/* SVG çizimi için yay örnekleme')
+       + seg('const YON_HC=', '/* SVG çizimi için yay örnekleme') + seg('const DEP={', '\nYON.ts498=') + seg('function depSp(', '\n/* slab load') + seg('const DTSY=', '\n') + '\n' + seg('const dtsOf=', '\n') + '\n' + seg('function hcRows(', '\nfunction hcHtml(') + '\n'
        + seg('function hcRows(', '\nfunction hcHtml(') + '\n'
        + "\nmodule.exports={hcbPlan,hcbQty,HCB0,hcbVidaHtml};\n")
 d = tempfile.mkdtemp(); open(os.path.join(d, 'lib.js'), 'w').write(lib)

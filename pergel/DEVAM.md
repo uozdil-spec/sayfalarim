@@ -246,3 +246,13 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - Gövde buruşması: YABANCI AISI S100-2024 G5 (YON_HCWC; hcWc; HC0 wc/wcF/wcN/wcP/wcLo; showHafif data-wcc); Ω × 2 gövde YORUM; dudaksız+bağlı → bağsız satır YORUM; α çıkmalı uç ≤ ara; 4.8.3 M̄ ≤ Mdlo ve P̄ ≤ Pd satırı. Σ tablo yok.
 - Küt kaynak çekme+kesme ortak etkisi: KAYNAK YOK (yerli 13.2.1 ve AISI J2.1 ayrı ayrı denetler; EN satılık) — stlConn uyarı metni bu şekilde.
 - SIRADAKİ (kullanıcı 17:43): Yeni bina hafif çelik çaprazları yalnız dolu duvar parçalarına, kapı/pencere boş, her doğrultuda yeterli; çapraz şerit hesabı (çekme, birleşim, ankraj).
+
+## 13.12.2026 — Yeni bina hafif çelik: kapı/pencere + çapraz düzeni + çapraz/levha hesabı (dev; t255)
+- Kullanıcı 17:43: örneklerde ya hiç çapraz yok ya her duvar çaprazlı, kapı/pencereye yer yok; çapraza hesap da olmalı.
+- Boşluklar: X dış duvarda her açıklıkta pencere + zeminde giriş kapısı; Y dış duvarda pencere (c.ay); iç duvarlarda iç kapı (c.iw cm, X iç akslarında her açıklık, Y iç akslarında ilk açıklık → tüm odalar bağlı). hcbProfs lento ac||iw>0.
+- Varsayılan br 'serit', bs 'sec': her dış aksta iki yarının her birinde bir dolu parça (en yüksek kapasite, eşitse uca yakın); deprem verisi varsa en çok zorlanan aksa en iyi parça eklenir, u ≤ 1 olana dek. Anahtar x|ln|by|sd katlar arası ortak (paneller üst üste). bs 'hepsi' eski davranış.
+- Hesap hcbDem/hcbUtil/hcbLat/hcbLatHtml: ağırlık (çelik Σ boy·G + (yg+yn·yq)·A, duvar yarı alt yarı üst kata), TBDY 4.7 ELF T=0,2 s (depSp), Vt ≥ 0,04·W·I·SDS, ΔFN; rijit diyafram burulma (rijitlik = kapasite, e = |CM−CR| + 0,05L) YORUM; şerit φt·Ag·Fy·cosθ, levha 0,6·vc·kf·l (Tablo 10.5); süneklik şerit D2 R3, OSB/kontrplak/sac D1 R4, alçı levha D2 tek başına yok ✗; Tmax ≤ φtAgFy; kenar dikmesi D·ΣF·tanθ ≤ kd·φcPn (tek C, hcAxial; gereken sayı önerilir, kd çoğaltır YORUM); kalkma (hold-down) kuvveti; kesme ankrajı D·F/ℓ. YABANCI AISI S100-2024 D2 aynı sonuç (fark %0).
+- Vida: şerit ucu kuvveti girilmezse hesaptaki Tmax ('çapraz hesabından').
+- Sihirbaz: Deprem ve yük alanı (SS, S1, zemin, BKS, g, q, n), çapraz düzeni, kenar dikmesi sayısı, yan pencere, iç kapı genişliği.
+- t255 209/209 (çakışma, dış aks, boşluk sayıları, oda bağlılığı, çapraz boşluk üstünde değil, ağırlık/VtE/ΣVc/Tmax/Cb elle); t235_kart, t242–t247 güncellendi.
+- KALAN: ek kenar dikmeleri 3B'de ve metrajda tek dikme (YORUM); kenar dikmesine düşey yük eklenmiyor; ankrajlar (hold-down/kesme) modellenmiyor; esnek diyafram yok.

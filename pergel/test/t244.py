@@ -167,18 +167,19 @@ for ci, r in enumerate(R):
     def kf(l):
         rr = hw / l
         return 0 if (l <= .3 + 1e-9 or rr > 4 + 1e-9) else (2 * l / hw if rr > 2 else 1)
+    # parçalar duvar yüzleri arasında (X duvarı: Y duvarlarının yüzleri arası, Y duvarı: X duvarlarının yüzleri arası), boşluk iki yanında ayrı parça
     for p in r['PN']:
         k = p['k']; X = 0
-        for j in (0, nyk) + tuple(range(1, nyk)):
-            ops = []
-            if j in (0, nyk):
-                for i in range(nxk):
-                    dr = k == 0 and j == 0 and i == doorI; w_ = (c['kw'] if dr else c['pw']) / 100; xa = xc(i) + W / 2; xb = xc(i + 1) - W / 2
-                    ops.append(((xa + xb) / 2 - w_ / 2, (xa + xb) / 2 + w_ / 2))
-            pts = [X0] + [v for o in sorted(ops) for v in o] + [X1]
-            X += sum(l * kf(l) for l in (pts[q + 1] - pts[q] for q in range(0, len(pts), 2)))
+        for j in range(nyk + 1):
+            for i in range(nxk):
+                xa = xc(i) + W / 2; xb = xc(i + 1) - W / 2
+                if j in (0, nyk) and c.get('ac', 1):
+                    dr = k == 0 and j == 0 and i == doorI; w_ = (c['kw'] if dr else c['pw']) / 100
+                    o0 = (xa + xb) / 2 - w_ / 2; X += (o0 - xa) * kf(o0 - xa) + (xb - o0 - w_) * kf(xb - o0 - w_)
+                else: X += (xb - xa) * kf(xb - xa)
+        Y = sum((yc(j + 1) - yc(j) - W) * kf(yc(j + 1) - yc(j) - W) for j in range(nyk)) * (nxk + 1)
         chk('Esaslar 6 kat %d X panel boyu (m)' % (k + 1), p['X'], X, 1e-12)
-        chk('Esaslar 6 kat %d Y panel boyu (m)' % (k + 1), p['Y'], (nxk + 1) * (Y1 - Y0) * kf(Y1 - Y0), 1e-12)
+        chk('Esaslar 6 kat %d Y panel boyu (m)' % (k + 1), p['Y'], Y, 1e-12)
     tru('metraj tablosunda lento satırı', any(q['k'] == 'lento' for q in r['Q']))
 # elle: durum A kat 1 X = ön cephe parçaları
 print('\n%d / %d' % (n - bad, n), 'TAMAM' if not bad else 'HATA VAR')
