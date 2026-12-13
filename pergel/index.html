@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261213-1756">
+<meta name="surum" content="20261213-1802">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261213-1756" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261213-1756" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261213-1756">
-<link rel="manifest" href="manifest.webmanifest?v=20261213-1756">
+<link rel="icon" href="ikon.svg?v=20261213-1802" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261213-1802" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261213-1802">
+<link rel="manifest" href="manifest.webmanifest?v=20261213-1802">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -453,7 +453,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261213-1756"></script>
+<script async src="../sayac.js?v=20261213-1802"></script>
 </head>
 <body>
 <div id="app">
@@ -9515,7 +9515,7 @@ function hcsRows(ents){const lay=TRE('Hafif çelik','Light-gauge steel'),by=new 
     r.n++;r.len+=s.len||0;const q=entQty(e);r.vol+=q.vol;r.ton+=(s.len||0)*(s.G||0)/1000;}
   return [...by.values()];}
 function hcbQtyHtml(L){let T=0;const f=(v,d)=>fmt(+(+v).toFixed(d));return `<div style="overflow-x:auto"><table class="mt"><thead><tr><th>${TRE('Tür','Type')}</th><th>${TRE('Profil','Profile')}</th><th class="num">${TRE('Adet','Qty')}</th><th class="num">${TRE('Toplam boy (m)','Total length (m)')}</th><th class="num">kg/m</th><th class="num">kg</th></tr></thead><tbody>${L.map(r=>{T+=r.kg;return `<tr><td>${esc(TRE(HCN[r.k][1],HCN[r.k][2]))}</td><td>${esc(r.n)}</td><td class="num">${r.c}</td><td class="num">${f(r.L,2)}</td><td class="num">${f(r.G,3)}</td><td class="num">${f(r.kg,1)}</td></tr>`;}).join('')}<tr><td colspan="5"><b>${TRE('Toplam','Total')}</b></td><td class="num"><b>${f(T,1)}</b></td></tr></tbody></table></div>`;}
-function showHcBina(pre){if(!okNeed())return;const c=Object.assign({},HCB0,S.hcb||{},pre||{});
+function showHcBina(pre){/* OCC yalnız Kur'da gerekir (hcbBuild okNeed) */const c=Object.assign({},HCB0,S.hcb||{},pre||{});
   const inp=(id,v,lb)=>`<label>${lb} <input id="${id}" value="${esc(String(v))}" size="5" inputmode="decimal"></label>`;
   const body=`<div class="hbW" style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;max-width:620px">
    <fieldset style="grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:6px 12px"><legend>${TRE('Bina','Building')}</legend>
@@ -12385,13 +12385,15 @@ function ahRows(ents){const lay=TRE('Ahşap','Timber'),by=new Map(),KN={kiris:'K
   return [...by.values()];}
 function insRows(ents){const lay=TRE('İnşaat','Structure');return insQ(ents).map(r=>Object.assign(r,{key:lay+'\u0001'+r.type,et:'insq',layer:lay}));}
 /* per-storey table + totals, with the way to the take-off / estimate window */
-function showInsQ(){const B=bldDoc(),ks=B.k.slice().sort((a,c)=>a.kot-c.kot),E=doc.entities.filter(e=>(e.st||e.ar)&&layerOn(e));if(!E.length){toast(TRE('Henüz taşıyıcı ya da duvar yok','No members or walls yet'),4000);return;}
-  const per=ks.map(k=>insQ(E.filter(e=>e.kat===k.id))),tot=insQ(E),types=tot.map(r=>r.type),un=r=>r.ton>1e-9?['ton','ton']:r.vol>1e-9?['vol','m³']:r.area>1e-9?['area','m²']:r.len>1e-9?['len','m']:['n',TRE('adet','pcs')];
+function insXRows(X){const h=X.filter(e=>e.hcs),s=X.filter(e=>e.stl&&!e.hcs),a=X.filter(e=>e.ah&&!e.stl&&!e.hcs);return [].concat(h.length?hcsRows(h):[],s.length?stlRows(s):[],a.length?ahRows(a):[]);}
+function showInsQ(){const B=bldDoc(),ks=B.k.slice().sort((a,c)=>a.kot-c.kot),E=doc.entities.filter(e=>(e.st||e.ar)&&layerOn(e)),X=doc.entities.filter(e=>!e.st&&!e.ar&&(e.hcs||e.stl||e.ah)&&layerOn(e));if(!E.length&&!X.length){toast(TRE('Henüz taşıyıcı ya da duvar yok','No members or walls yet'),4000);return;}
+  /* çelik, hafif çelik, ahşap: kat bilgisi varsa kat sütununa, yoksa yalnız toplama (ağırlık = boy × birim ağırlık) */
+  const iq=L=>(L.length?insQ(L):[]).concat(insXRows(X.filter(e=>L===E||e.kat!=null&&L.kat===e.kat))),per=ks.map(k=>{const L=E.filter(e=>e.kat===k.id);L.kat=k.id;return iq(L);}),tot=iq(E),types=tot.map(r=>r.type),un=r=>r.ton>1e-9?['ton','ton']:r.vol>1e-9?['vol','m³']:r.area>1e-9?['area','m²']:r.len>1e-9?['len','m']:['n',TRE('adet','pcs')];
   const f=v=>v?fmt(+v.toFixed(3)):'–';
   const head=`<tr><th style="text-align:left">${esc(TRE('İş kalemi','Item'))}</th><th>${esc(TRE('Birim','Unit'))}</th>${ks.map(k=>`<th>${esc(k.ad)}</th>`).join('')}<th>${esc(TRE('Toplam','Total'))}</th></tr>`;
   const body=tot.map(r=>{const [q,u]=un(r);return `<tr><td>${esc(r.type)}</td><td>${u}</td>${per.map(P=>{const x=P.find(y=>y.type===r.type);return `<td>${f(x?x[q]:0)}</td>`;}).join('')}<td><b>${f(r[q])}</b></td></tr>`;}).join('');
   openModal(TRE('İnşaat metrajı','Structural quantities'),`<div style="overflow:auto;max-height:60vh"><table class="iqT">${head}${body}</table></div>
-    <p class="muted">${esc(TRE('Beton net: kirişten kolon/perde, döşemeden kolon/perde/kiriş payı düşülür. Kalıp: açıkta kalan beton yüzleri (üst yüzler ve kat tabanında oturan alt yüzler hariç), temelde yan yüzler. Duvar alanı kolon/kiriş kesimi ve kapı/pencere boşlukları düşülmüş net alandır. Poz ve birim fiyatı Metraj penceresinde yazın; Hakediş Pozlar sekmesi Keşiften al ile bunları alır.','Concrete is net (beam minus column/shear wall, slab minus column/shear wall/beam). Formwork: exposed concrete faces (no tops, no bearing bottoms), foundation sides. Wall areas are net of cuts and openings. Enter work item numbers and prices in the take-off window; Progress payment › Items takes them.'))}</p>`,
+    <p class="muted">${esc(TRE('Beton net: kirişten kolon/perde, döşemeden kolon/perde/kiriş payı düşülür. Kalıp: açıkta kalan beton yüzleri (üst yüzler ve kat tabanında oturan alt yüzler hariç), temelde yan yüzler. Duvar alanı kolon/kiriş kesimi ve kapı/pencere boşlukları düşülmüş net alandır. Poz ve birim fiyatı Metraj penceresinde yazın; Hakediş Pozlar sekmesi Keşiften al ile bunları alır.','Concrete is net (beam minus column/shear wall, slab minus column/shear wall/beam). Formwork: exposed concrete faces (no tops, no bearing bottoms), foundation sides. Wall areas are net of cuts and openings. Enter work item numbers and prices in the take-off window; Progress payment › Items takes them.'))}</p>${X.length?`<p class="muted">${esc(TRE('Çelik, hafif çelik ve ahşap satırları: ağırlık = boy × birim ağırlık (ton). Kata bağlı olmayan elemanlar (ör. Hafif çelik bina sihirbazı) yalnız Toplam sütununda görünür.','Steel, light-gauge steel and timber rows: weight = length × unit weight (ton). Members not tied to a storey (e.g. the light-gauge building wizard) appear only in the Total column.'))}</p>`:''}`,
     [{label:TRE('Metraj / keşif penceresi','Take-off / estimate'),fn:()=>{closeModal(false);showTakeoff();}},{label:L('ok'),val:true,pri:true}]);}
 function takeoffRows(onlySel){
   const list=doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&e.t!=='axg'&&e.t!=='axl'&&e.t!=='spot'&&e.t!=='slope'&&(!onlySel||sel.has(e.id));}),by=new Map();
