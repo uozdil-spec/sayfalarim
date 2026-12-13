@@ -266,3 +266,13 @@ Bulunan ve düzeltilen:
 - Çevrimdışı önbellek hatası kırmızı hata yerine açıklayıcı not (dosya listesi npm paketiyle doğru; sebep yer/izin/ağ).
 - Hafif çelik vidalar: YABANCI STANDART AISI S100-2024 J4.3.1 satırı (yerli TBDY φ 0,5 sonucu + fark); eski 'AISI metnine erişilemedi' notu düzeltildi (metin SDI'dan okundu: Pnv denklemleri Esaslar 8.2.2 ile aynı, φ 0,55).
 Denetlendi, sorun yok: kılavuz TR/EN (10 bölüm, 89 paragraf eşit), yabancı standart etiketleri (hcFHtml titreşim: doğrulanabilir yabancı metin yok), eslint no-undef temiz, t232–t255 + kart testleri geçti, canlı sayfa açılıyor.
+
+## 13.12.2026 — Örnek binalar 1. aşama: yürüme, gerçekçi görünüm, kat paneli (dev)
+Kullanıcı 19:25: beş örnek bina (betonarme, yığma, ahşap, çelik, hafif çelik), gerçekçi 3B, içinde yürüme, kat/ayrıntı aç-kapa, hesap sonuçları elemanlarda. Onaylı sıra: 1 yürüme+görünüm+panel, 2 sonuçlar elemanda (tıkla → adım adım hesap), 3 betonarme, 4 hafif çelik, 5 çelik, 6 yığma, 7 ahşap.
+1. aşama YAPILDI:
+- Yürüme v2: wkEnt/wkNear (12 m önbellek)/walkGround/wkRay (35 cm, 1 m, göz)/wkMove (duvar boyunca kayma, 1,2 m'den derin boşluğa inmez, merdiven basamağı çıkar), wkLoop rAF (140 cm/s, Shift 300), WKK tuşları (oklar/WASD/Q E/PgUp PgDn), walkLook işareti düzeltildi, walkTo (zemine tıkla git, duvara 60 cm kala), wkFloor (+/−, Kat ↑/↓), wkDoor/wkEnter (en alt kat dış kapısının 150 cm dışından içe), walkBar basılı tut düğmeleri, parmakla bak, iki parmakla adım.
+- Gerçekçi görünüm: S.real/S.realExp/S.realG; REALON, applyQuality (ACES, sRGB, güneş/gök ışığı), lookSync (gökyüzü skyTex(true), pus), realGround (REALG çim, en alt katın 5 cm altı), realKind/realMat (sıva, boya, şap, beton, mermer, çelik, galvaniz, ahşap — MeshStandard dokulu), kenar çizgisi gerçekçide yok.
+- Kat/ayrıntı paneli 'gorunum' (Görünüm ve katlar; katBar göz düğmesi #katVw): VIS {kOff, lOff, cut}; katVis bld olmadan da; Hepsi/Hiçbiri, Yalnız bu kat, Etkin kattan yukarısını gizle, kat ●/○ etkin, katman kutuları; S.visPos sürüklenir; Varsayılana dön real/realExp/realG/visPos siler; kılavuz TR+EN.
+- Test: test/t256_kart.js (15/15; kayma, dik durma, düşmeme, basamak, kapı başlangıcı, katVis). t232–t255 geçti.
+- DOĞRULANAMADI: WebGL yok → 3B görüntü kullanıcı gözüyle denetlenecek.
+SIRADAKİ: 2. aşama — elemanda hesap sonuçları (yük, gerilme, yer değiştirme renkleri) + tıklayınca adım adım hesap.
