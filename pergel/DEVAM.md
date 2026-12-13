@@ -221,3 +221,11 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - Her tipte: gereken bulon çapı (Sumner Denk 8.5) + deprem kalın levha φbMpl ≥ 1,1φMnp. Yerli: levha yönetmelikte yok, bulon çekmesi Denk 13.10a.
 - t251: 4ES D1/D2, 8ES D1/D2 elle formülle tam (tp>40 → S275 Fy 255).
 - Kalan: AISC 358 resmî katsayıları (kullanıcının ücretsiz AISC hesabı gerek), EN 1992-4 Ek C/Tablo 4.1, ACI 318 Böl. 17 takoz kopması (satılık standart), EGY 4.9.
+
+## 13.12.2026 — Etkin Genişlik Yöntemi (EGY, Esaslar 4.9) (dev)
+- hcEgyApp/hcEgyApp2: Tablo A.1 EGY sütunu (w/t 500, b/t 90 | Is<Ia ise 60, d/t 60, eğilme gövde h/t 300, rp/t 10, do/bo 0,7, basit dudak, Fy 552). Bu sınırlar DDY'ninkinden her satırda dar → DDY geçersizse EGY de yok; kart DDY'yi esas alır, EGY 'Seçenek' satırında farkıyla.
+- hcEgySec: 4.9.1 (k=4, ρ), 4.9.1.2 gövde/iki ucu basınç, 4.9.2.1/4.9.2.2 rijitleştirilmemiş + dudak (Şekil 4.7/4.8), 4.9.3 dudaklı başlık (Tablo 4.1, RI, ds); Ae = Ag − etkisiz düz şeritler (köşe tam etkin), x ekseninde Sec(Fn), Set (çekme lifi Fy, YORUM), Mnlo için Sec(Fy).
+- Yabancı: EN 1993-1-5 4.4 Aeff (ikincil kaynak Dlubal; yalnız dudaksız + keskin köşe). Dudaklı (EN 1993-1-3 5.5.3) ve distorsiyonel karşılaştırılmadı.
+- DDY'ye eğilmede gövde h/t ≤ 300 (Tablo A.1) eklendi.
+- t252: bağımsız Python + U kesit elle; t235–t247 yeniden geçti.
+- Kalan: EGY y ekseni eğilmesi, Σ ara rijitleştirici (4.9 kural yok), karmaşık dudak; AISC 358 resmî katsayıları, EN 1992-4 Ek C, ACI 318 Böl. 17.
