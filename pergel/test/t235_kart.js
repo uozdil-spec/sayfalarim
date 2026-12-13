@@ -103,6 +103,9 @@ hb('hbLk','alci');hb('hbLkt','12,5');t('levha türü ve kalınlığı',O().inclu
 hb('hbSp','650');t('levhada dikme aralığı > 625 notu',O().includes('625 mm'));hb('hbSp','600');hb('hbLk','osb');hb('hbLkt','11');hb('hbBr','yok');t('yok: şerit/levha satırı yok',!O().includes('çapraz şeritler')&&!O().includes('kaplama levhaları'));
 hb('hbCat','besik');t('beşik çatı: mertek + mahya satırı ve notlar',O().includes('Hafif çelik mertekler')&&O().includes('Hafif çelik mahya')&&O().includes('C 150×41×11 t1,5')&&O().includes('Beşik çatı: mahya X')&&O().includes('L/250'));
 hb('hbCy','y');hb('hbCa','45');t('mahya Y, 45°',O().includes('mahya Y')&&O().includes('45°'));hb('hbCa','70');t('eğim sınırı uyarısı',O().includes('5° ile 60°'));hb('hbCa','30');hb('hbCy','auto');hb('hbCat','yok');t('düz çatı: mertek yok',!O().includes('mertekler'));
+t('vidalar tablosu (çerçeve, No.8)',O().includes('Vidalar — No.8 (4,2 mm)')&&O().includes('Vida/eleman')&&O().includes('Kenar rayı başlığı'));
+hb('hbBr','levha');t('kaplama vidası satırı + kenar dikmesi',O().includes('Duvar kaplama levhaları')&&O().includes('Panel kenarı dikmeye denk geliyor'));hb('hbVs','250');t('s > 200 uyarısı',O().includes('200 mm arasında'));hb('hbVs','150');hb('hbVp','350');t('p > 300 uyarısı',O().includes('300 mm arasında'));hb('hbVp','300');
+hb('hbBr','serit');t('şerit uç vidası 53 (el hesabı)',O().includes('Vida sayısı, şeridin her ucunda')&&O().includes('10.12a)53≥'));hb('hbVf','10');t('şerit kuvveti 10 kN → 12',O().includes('10.12a)12≥')&&O().includes('20 kN'));hb('hbVf','0');hb('hbVn','12');t('No.12 seçimi',O().includes('No.12 (5,5 mm)'));hb('hbVn','8');hb('hbBr','yok');
 hb('hbH','0,25');t('yetmeyen kat yüksekliği uyarısı',O().includes('Kat yüksekliği döşeme ve raylara yetmiyor'));
 hb('hbH','3');hb('hbQy','y');t('kiriş doğrultusu Y',O().includes('kirişler Y doğrultusunda'));
 hb('hbDx','');t('boş aks uyarısı',O().includes('Aks aralıkları'));
