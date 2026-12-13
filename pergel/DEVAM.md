@@ -214,3 +214,4 @@ KALICI KURAL (kullanıcı 11.12.2026): YABANCI STANDART kullanılan HER hesapta 
 - 13.12.2026: TBDY Ek 9B uygulama sınırları (Tablo 9B.1–9B.4, Denk 9B.2–9B.3, 9B.4.7) + Ek 9C notları dev'de; t250, t250_kart. Sırada: AISC 358 karşılaştırması (YABANCI STANDART).
 - 13.12 Ek 9B/9C CANLIDA (a5736ab, artifact 1797180144-a574). SIRADA: AISC 358 YABANCI STANDART (alın levhası kalınlığı, bulon çekmesi).
 - 13.12 AISC DG4 4E alın levhası YABANCI STANDART karşılaştırması dev'de (t9B4E, t251). 4ES/8ES + AISC 358 Böl. 6 deprem katsayıları için kullanıcıdan PDF bekleniyor.
+- 13.12 AISC 4E CANLIDA (17b5e07, artifact 1797180867-0df9). Kullanıcı: 'evrak yok, internetten bul' → AISC 358 resmî ücretsiz metni aisc.org'dan aranıyor; ACI/EN korsan kopya kullanılmaz.
