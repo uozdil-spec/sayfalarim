@@ -4,7 +4,8 @@ async function T(ev,log,W){
   ev(`(()=>{const c=Object.assign({},BINA0,INSRC,{ad:'Örnek',perF:rcPerF});binaBuild(c);closeModal(false);rcSampPost(c);})()`);
   const r=ev(`(()=>{
     window.skyFact=eval('('+skyFact.toString().replace('throw new Error(TRE(','window.__fi=i;throw new Error(TRE(')+')');
-    const src=feSolve.toString().replace('TM.asm=performance.now();skyFact(SK);','TM.asm=performance.now();try{skyFact(SK);}catch(er){const fi=window.__fi;let rr=-1;for(let q=0;q<nr;q++)if(P[q]===fi)rr=q;const hits=[];for(let k=0;k<map.length;k++)if(map[k]&&map[k].some(t=>t[0]===rr&&t[1]))hits.push(k);window.__dg={fi,rr,nr,nm,hits:hits.slice(0,10).map(k=>{const j=Math.floor(k/6)+1,P0=J[j-1];return {j,c:k%6,p:[P0.x,P0.y,P0.z].map(v=>Math.round(v*1000)/1000),F:M.F.filter(f=>f.i===j||f.j===j).map(f=>f.k+':'+f.i+'-'+f.j+':'+f.sec+':'+(f.ang||0)),sup:sup.has(j),dia:dmap.get(j),slv:slv.has(j)};})};throw er;}');
+    window.__dgf=(P,map,nr,nm,J,M,sup,dmap,slv)=>{const fi=window.__fi;let rr=-1;for(let q=0;q<nr;q++)if(P[q]===fi)rr=q;const hits=[];for(let k=0;k<map.length;k++)if(map[k]&&map[k].some(t=>t[0]===rr&&t[1]))hits.push(k);window.__dg={fi,rr,nr,nm,hits:hits.slice(0,10).map(k=>{const j=Math.floor(k/6)+1,P0=J[j-1];return {j,c:k%6,p:[P0.x,P0.y,P0.z].map(v=>Math.round(v*1000)/1000),F:M.F.filter(f=>f.i===j||f.j===j).map(f=>[f.k,f.i,f.j,f.sec,f.ang||0].join(" ")),sup:sup.has(j),dia:dmap.get(j),slv:slv.has(j)};})};};
+    const src=feSolve.toString().replace('TM.asm=performance.now();skyFact(SK);','TM.asm=performance.now();try{skyFact(SK);}catch(er){window.__dgf(P,map,nr,nm,J,M,sup,dmap,slv);throw er;}');
     window.feSolve=eval('('+src+')');
     const M=anaModel();let msg='ok';try{feSolve(M,yukDoc(),{});}catch(e){msg=e.message;}
     const bad=M.F.filter(f=>{const A=M.J[f.i-1],B=M.J[f.j-1];return Math.hypot(A.x-B.x,A.y-B.y,A.z-B.z)<1e-6;}).length;
