@@ -11848,14 +11848,21 @@ function* stDesignG(G,d,y){let last=null;STDBG={};
 /* çelik elemanları kur (OCC kesin): öncelik kolon > ana/cephe kirişi > tali kiriş > çapraz; her eleman öncekilerle gerçek geometriyle kesilir (çakışma hacmi 0) */
 function* stBuildG(M){const list=[];for(const m of M){const e=stlEnt(m);if(!e)continue;e.kat=m.kat+1;e.stl.g=m.g;e.stl.rol=m.rol;{const q=stPar(m);e.stl.ck=Object.assign({},e.stl.ck||{},{kl:'S275',L:q.L,Kx:q.K,Ky:q.K,Kz:q.K,Lb:q.Lb,Lyr:q.Lyr,U:q.U,dA:q.dA,Lv:q.L});}list.push(e);if(list.length%12===0)yield {s:TRE('Çelik elemanlar: ','Steel members: ')+list.length};}
   const ord=e=>({kolon:0,kiris:e.stl.rol==='S'?1.5:1,capraz:3})[e.stl.k];
-  const bbOf=e=>{const b=OK.getBoundingBox(occShape(e));return b.min?[b.min.x??b.min[0],b.min.y??b.min[1],b.min.z??b.min[2],b.max.x??b.max[0],b.max.y??b.max[1],b.max.z??b.max[2]]:[b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax];};
+  const bbOf=(e,x)=>{const b=OK.getBoundingBox(x||occShape(e));return b.min?[b.min.x??b.min[0],b.min.y??b.min[1],b.min.z??b.min[2],b.max.x??b.max[0],b.max.y??b.max[1],b.max.z??b.max[2]]:[b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax];};
   const ep=.001/um(),hit=(P,Q)=>!(P[0]>Q[3]-ep||Q[0]>P[3]-ep||P[1]>Q[4]-ep||Q[1]>P[4]-ep||P[2]>Q[5]-ep||Q[2]>P[5]-ep);
   /* hızlı yol: kesim hacmi azalttıysa doğrulama gerekmez; azaltmadıysa (yalnız değme ya da sessiz hata) ortak hacimle denetle */
-  const cutBy=(e,others)=>{let h=occShape(e);const v0=OK.getVolume(h),cut1=q=>{const va=Math.abs(OK.getVolume(h));try{const r=OK.cut(h,occShape(q));if(r&&OK.getSubShapes(r,'solid').length)h=occSolid(r);}catch(er){}return Math.abs(OK.getVolume(h))<va-1e-12*Math.max(1,Math.abs(v0));},sus=others.filter(q=>!cut1(q));
-    for(let it=0;it<2&&sus.length;it++){const left=[];for(const q of sus){let v=0;try{v=Math.abs(OK.getVolume(OK.common(h,occShape(q))));}catch(er){}if(v>1e-9*Math.max(1,Math.abs(v0))){left.push(q);cut1(q);}}sus.length=0;sus.push(...left);}
-    if(Math.abs(OK.getVolume(h)-v0)>1e-12){const n=occEnt(h,e.l,null);if(n){const keep={l:e.l,stl:e.stl,kat:e.kat};for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);}}};
+  const cutBy=(e,others)=>{let h=occShape(e),hv=Math.abs(OK.getVolume(h));const v0=hv,ep=1e-12*Math.max(1,v0),tl=.001/um(),
+    /* kesimde kalan küçük parçalar (ör. kolon başlığı ile gövdesi arasında kalan kiriş ucu) kesen elemanın kutusu içindeyse atılır; gerçek iki parça (X çaprazın yarıları) birleştirilir */
+    cut1=Q=>{try{const r=OK.cut(h,occShape(Q.e));let S=r?OK.getSubShapes(r,'solid'):[];if(!S.length)return false;
+      if(S.length>1){const P=S.map(x=>({x,v:Math.abs(OK.getVolume(x))})),tot=P.reduce((a,p)=>a+p.v,0),qb=Q.bb,
+        inQ=x=>{const b=bbOf(null,x),c=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2];return c[0]>=qb[0]-tl&&c[0]<=qb[3]+tl&&c[1]>=qb[1]-tl&&c[1]<=qb[4]+tl&&c[2]>=qb[2]-tl&&c[2]<=qb[5]+tl;};
+        const K=P.filter(p=>!(p.v<.1*tot&&inQ(p.x)));S=(K.length?K:[P.sort((a,b)=>b.v-a.v)[0]]).map(p=>p.x);}
+      let nh=S[0];for(let i=1;i<S.length;i++)nh=OK.fuse(nh,S[i]);const nv=Math.abs(OK.getVolume(nh)),red=nv<hv-ep;h=nh;hv=nv;return red;}catch(er){return false;}},
+    sus=others.filter(q=>!cut1(q));
+    for(let it=0;it<2&&sus.length;it++){const left=[];for(const q of sus){let v=0;try{v=Math.abs(OK.getVolume(OK.common(h,occShape(q.e))));}catch(er){}if(v>1e-9*Math.max(1,v0)){left.push(q);cut1(q);}}sus.length=0;sus.push(...left);}
+    if(Math.abs(hv-v0)>1e-12){const n=occEnt(h,e.l,null);if(n){const keep={l:e.l,stl:e.stl,kat:e.kat};for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);}}};
   const order=list.slice().sort((a,b)=>ord(a)-ord(b)),done=[];let i=0;
-  for(const e of order){const B=bbOf(e),near=done.filter(q=>hit(B,q.bb)).map(q=>q.e);if(near.length)cutBy(e,near);done.push({e,bb:bbOf(e)});++i;yield i%8===0?{s:TRE('Birleşim yerleri kesiliyor: ','Trimming joints: ')+i+' / '+order.length}:{};}
+  for(const e of order){const B=bbOf(e),near=done.filter(q=>hit(B,q.bb));if(near.length)cutBy(e,near);done.push({e,bb:bbOf(e)});++i;yield i%8===0?{s:TRE('Birleşim yerleri kesiliyor: ','Trimming joints: ')+i+' / '+order.length}:{};}
   commit(list);const cnt={};for(const e of list){const a=STN[e.stl.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}return list;}
 /* mimari: duvarlar (gazbeton cephe 20 cm kolon aksı dışında, alçı levha bölmeler 10 cm), merdiven, korkuluk */
 function* stArchG(d){const s=1/um(),B=bldDoc(),C=INSST,h=C.h,td=C.td,KS=B.k.map(k=>k.id),P=(x,y)=>[x*s,y*s],ws=[],sx=stStairX(d);
