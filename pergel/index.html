@@ -90,6 +90,7 @@ a.tb{text-decoration:none}
 #rail{grid-area:rail;background:var(--panel);border-right:1px solid var(--rule);padding:8px 6px;overflow-y:auto;width:178px;scrollbar-width:thin}
 #rrec{display:flex;align-items:center;gap:1px;margin:0 0 6px;flex-wrap:wrap}#rrec[hidden]{display:none}#rrec span{width:100%;font:600 9.5px/1.4 var(--f-cond);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-2);margin:0 0 2px 2px}#rrec .tool{min-height:30px;width:32px;padding:0}#rrec .tool svg.i{width:18px;height:18px}
 #wsSw{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-bottom:6px}#wsSw button{font:600 11px/1 var(--f-cond);letter-spacing:.08em;text-transform:uppercase;padding:6px 4px;border:1px solid var(--rule);border-radius:6px;background:var(--panel);color:var(--ink-2);cursor:pointer}#wsSw button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.smpL{display:flex;flex-direction:column;gap:8px}.smpB{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 12px;border:1px solid var(--rule);border-radius:8px;background:var(--bg2,transparent);color:inherit;cursor:pointer;font:inherit}.smpB:hover{border-color:var(--acc,#2a7)}.smpB span{opacity:.8;font-size:.92em}
 .bnW fieldset{border:1px solid var(--rule);border-radius:8px;padding:6px 10px 8px;margin:0 0 8px}.bnW legend{font-weight:600;padding:0 4px}#modal .bnW .row{display:flex;align-items:center;gap:8px;margin:3px 0}#modal .bnW .row label{flex:1 1 auto;min-width:0;line-height:1.25}#modal .bnW .row input,#modal .bnW .row select{width:110px!important;flex:0 0 110px;min-width:0}#modal .bnW .row #bnAd{width:180px!important;flex-basis:180px}#modal .bnW #bnSys{width:100%!important}#modal .bnW label.chk+input{width:70px!important;display:inline-block}.bnW label.chk{display:inline-flex;gap:6px;align-items:center;margin:4px 8px 2px 0}.bnI{padding:8px 10px;border-radius:8px;background:var(--panel-2,rgba(127,127,127,.08));line-height:1.5}.bnI .warn,.warn{color:#c92a2a}
 #katBar{position:fixed;left:calc(var(--railW,190px) + 12px);top:56px;z-index:58;display:flex;align-items:center;gap:6px;padding:4px 6px 4px 10px;border-radius:999px;background:var(--panel);border:1px solid var(--rule);font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.12)}#katBar[hidden]{display:none}body.wsIns #toast{z-index:71}.anH{margin:12px 0 4px;font-size:13px}#demoL{position:fixed;inset:0;z-index:90;pointer-events:none}#demoL[hidden]{display:none}#demoL .dCur{position:fixed;left:50%;top:50%;width:18px;height:18px;margin:-2px 0 0 -2px;background:no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M2 1l13 7-6 1.5L6 16z' fill='%23111' stroke='white' stroke-width='1.2'/%3E%3C/svg%3E");transition:left .55s ease,top .55s ease;z-index:2}
 #demoL .dRip{position:fixed;width:34px;height:34px;margin:-17px 0 0 -17px;border:3px solid var(--accent);border-radius:50%;opacity:0}#demoL .dRip.go{animation:dRip .6s ease-out}@keyframes dRip{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(1.4)}}
@@ -2030,6 +2031,27 @@ const PREFABS={
  bin:[['cyl',0,0,0,22,78,'#3f6a5a'],['cyl',0,0,78,24,5,'#2e4f43']],
  planter:[['box',0,0,0,130,50,45,'#b6afa3'],['sph',-36,0,66,30,'#5c9a45'],['sph',36,0,66,30,'#4f8f3a'],['sph',0,0,74,34,'#69a851']]
 };
+/* iç mekân eşyaları (cm, taban ortası 0,0,0; sırt/duvar tarafı +y) — örnek binalar ve kütüphane */
+(()=>{const B=(x,y,z,a,b,c,col)=>['box',x,y,z,a,b,c,col],legs=(w,d,h,col,s)=>[[-1,-1],[1,-1],[-1,1],[1,1]].map(([i,j])=>B(i*(w/2-(s||3)),j*(d/2-(s||3)),0,s||4,s||4,h,col)),
+  chair=(x,y,r)=>{const c='#d8c9ad',w='#7a5636',f=r?-1:1;return [B(x,y,42,44,44,5,c),B(x,y+f*20,47,44,4,45,w),...legs(40,40,42,w).map(q=>(q[1]+=x,q[2]+=y,q))];},
+  SOF='#6f7782',SOC='#848d98',WD='#8a6440',WH='#ece8e1',CE='#ffffff';
+ Object.assign(PREFABS,{
+  kanepe:[B(0,0,8,220,90,32,SOF),B(0,35,40,220,20,45,SOF),B(-100,-5,40,20,80,22,SOF),B(100,-5,40,20,80,22,SOF),B(-46,-8,40,92,70,10,SOC),B(46,-8,40,92,70,10,SOC),B(-46,20,50,88,12,36,'#929ba6'),B(46,20,50,88,12,36,'#929ba6'),...legs(210,80,8,'#333333')],
+  koltuk:[B(0,0,8,85,85,32,'#8a6f5a'),B(0,32,40,85,20,45,'#8a6f5a'),B(-35,-5,40,15,75,22,'#8a6f5a'),B(35,-5,40,15,75,22,'#8a6f5a'),B(0,-8,40,55,65,10,'#9c8370'),...legs(78,78,8,'#333333')],
+  sehpa:[B(0,0,36,110,60,4,'#6b4a2f'),B(0,0,10,100,50,2,'#6b4a2f'),...legs(110,60,36,'#4a3320')],
+  tvunite:[B(0,0,4,180,45,41,WH),B(0,0,0,170,38,4,'#333333'),B(0,8,45,30,14,8,'#2a2a2a'),B(0,10,53,132,5,76,'#151515'),B(0,7.4,55,126,.4,72,'#22303a')],
+  yemek:[B(0,0,72,160,90,4,WD),...legs(160,90,72,'#5a3f26',5),...chair(-45,-62,0),...chair(45,-62,0),...chair(-45,62,1),...chair(45,62,1),...[-1,1].flatMap(i=>[B(i*98,0,42,44,44,5,'#d8c9ad'),B(i*118,0,47,4,44,45,'#7a5636'),...legs(40,40,42,'#7a5636').map(q=>(q[1]+=i*98,q))])],
+  mutfak:[B(-35,0,10,200,58,76,WH),B(-35,-2,0,196,52,10,'#3a3a3a'),B(-35,0,86,202,62,4,'#4b4b4b'),B(-35,13,145,200,34,70,WH),B(-75,-1,90,56,46,1,'#9aa3ab'),B(5,-1,90,58,50,1,'#1e1e1e'),B(100,0,0,70,62,190,'#d9dcdf'),B(100,-31.5,100,2,1,60,'#9aa3ab'),B(-35,22,90,200,2,55,'#d9d2c6')],
+  kuvet:[B(0,0,0,170,75,50,CE),B(0,0,50,170,75,4,'#f6f6f6'),B(0,0,46,150,55,5,'#cfe6ef'),['cyl',70,28,54,3,20,'#b9c0c7']],
+  lavabo:[B(0,0,0,60,45,78,'#e2dbcf'),B(0,-2,78,62,48,10,CE),B(0,0,84,44,32,5,'#dfe9ee'),B(0,21,100,60,2,70,'#cfe3ea'),['cyl',0,16,88,2.5,18,'#b9c0c7']],
+  klozet:[['cyl',0,-5,0,18,40,CE],B(0,-8,40,38,48,4,'#f4f4f4'),B(0,18,0,36,16,78,CE),B(0,18,78,38,18,4,'#f4f4f4')],
+  camasir:[B(0,0,0,60,60,85,'#f2f2f2'),B(0,-30.5,30,34,1,34,'#c9d3da'),B(0,-30.5,74,56,1,8,'#dfe3e6')],
+  yatak2:[B(0,0,0,170,210,30,WD),B(0,-3,30,160,200,22,'#f3f1ec'),B(0,103,0,180,6,105,WD),B(-40,85,52,60,30,14,'#ffffff'),B(40,85,52,60,30,14,'#ffffff'),B(0,-25,52,164,145,4,'#a9bcd0'),B(-115,85,0,45,40,50,WD),B(115,85,0,45,40,50,WD),['cyl',-115,88,50,12,30,'#e8dcc2'],['cyl',115,88,50,12,30,'#e8dcc2']],
+  yatak1:[B(0,0,0,95,205,30,WD),B(0,-3,30,90,198,20,'#f3f1ec'),B(0,100,0,100,6,90,WD),B(0,82,50,60,28,12,'#ffffff'),B(0,-25,50,94,145,4,'#c9b37a')],
+  gardirop:[B(0,0,0,200,60,220,WH),B(0,-30.3,4,1,.6,212,'#cfc8bc'),B(-50,-30.3,4,1,.6,212,'#cfc8bc'),B(50,-30.3,4,1,.6,212,'#cfc8bc'),B(-8,-31,100,2,2,30,'#8f8f8f'),B(8,-31,100,2,2,30,'#8f8f8f'),B(-58,-31,100,2,2,30,'#8f8f8f'),B(58,-31,100,2,2,30,'#8f8f8f')],
+  calisma:[B(0,0,72,120,60,4,WD),B(-56,0,0,4,56,72,WD),B(56,0,0,4,56,72,WD),B(0,20,40,110,2,32,WD),...chair(0,-50,1),B(0,12,76,50,3,32,'#1b1b1b'),B(0,-10,76,40,14,1,'#444444')]});
+ const nm={kanepe:['Kanepe','Sofa'],koltuk:['Koltuk','Armchair'],sehpa:['Sehpa','Coffee table'],tvunite:['TV ünitesi','TV unit'],yemek:['Yemek masası','Dining set'],mutfak:['Mutfak tezgâhı','Kitchen counter'],kuvet:['Küvet','Bathtub'],lavabo:['Lavabo','Washbasin'],klozet:['Klozet','WC'],camasir:['Çamaşır makinesi','Washing machine'],yatak2:['Çift kişilik yatak','Double bed'],yatak1:['Tek kişilik yatak','Single bed'],gardirop:['Gardırop','Wardrobe'],calisma:['Çalışma masası','Desk']};
+ for(const k in nm){if(I18N.tr&&I18N.tr.names)I18N.tr.names[k]=nm[k][0];if(I18N.en&&I18N.en.names)I18N.en.names[k]=nm[k][1];if(!IC[k])IC[k]='<rect x="4" y="9" width="16" height="7" rx="1"/><path d="M6 16v3M18 16v3M4 9V6h16v3"/>';}})();
 /* box with chamfered / rounded edges: the box clipped by one plane per chamfer (several for a round) */
 const dt3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],bpc=new WeakMap();
 function clipPolys(polys,n,d,tag,eps){
@@ -3095,14 +3117,35 @@ function imgLoad(cb){const i=document.createElement('input');i.type='file';i.acc
       cb({src:c.toDataURL('image/jpeg',.86),ar:c.width/c.height,name:f.name});};im.onerror=()=>toast(L('imgBad'));im.src=r.result;};r.readAsDataURL(f);};i.click();}
 function imgQuad(e){const a=(e.rot||0)*RAD,c=Math.cos(a),s=Math.sin(a),z=e.p[2]||0,P=(x,y)=>[e.p[0]+x*c-y*s,e.p[1]+x*s+y*c,z];return [P(0,0),P(e.w,0),P(e.w,e.h),P(0,e.h)];}
 /* realistic view materials (physically based, sRGB textures): plastered walls, painted columns / beams, screeded slabs, concrete foundations, marble stairs, painted and galvanised steel, wood */
-const RMAT={},RTEX={plaster:['plaster',150,'#f1ece3',.95,0],paint:['plaster',150,'#ebe8e2',.88,0],screed:['concrete',200,'#dcd8d1',.92,0],concrete:['concrete',200,'#ffffff',.95,0],marble:['marble',120,'#ffffff',.32,0],steel:[null,0,'#5f6974',.5,.35],galv:[null,0,'#b9c0c7',.38,.55],wood:['wood',120,'#ffffff',.75,0]};
-function realKind(e){if(e.hcs)return 'galv';if(e.stl)return 'steel';if(e.ah)return 'wood';const a=e.ar&&e.ar.k,k=e.st&&e.st.k;
+const RMAT={},RTEX={plaster:['plaster',150,'#f1ece3',.95,0],paint:['plaster',150,'#ebe8e2',.88,0],screed:['concrete',200,'#dcd8d1',.92,0],concrete:['concrete',200,'#ffffff',.95,0],marble:['marble',120,'#ffffff',.32,0],steel:[null,0,'#5f6974',.5,.35],galv:[null,0,'#b9c0c7',.38,.55],wood:['wood',120,'#ffffff',.75,0],glass:[null,0,'#a8cad8',.05,.1]};
+function realKind(e){if(e.ar&&e.ar.cam)return 'glass';if(e.ar&&e.ar.tip==='kupeste')return 'steel';if(e.hcs)return 'galv';if(e.stl)return 'steel';if(e.ah)return 'wood';const a=e.ar&&e.ar.k,k=e.st&&e.st.k;
   if(a==='duvar')return 'plaster';if(a==='merdiven')return 'marble';if(a)return 'concrete';if(k==='kolon'||k==='kiris'||k==='perde'||k==='tabla')return 'paint';if(k==='doseme')return 'screed';if(k)return 'concrete';
   return e.mat&&MATS[e.mat]?e.mat:'';}
 function realMat(k,col){const key=k+'|'+(k?'':col)+'|'+doc.units;if(RMAT[key])return RMAT[key];const d=RTEX[k]||(k&&MATS[k]?[k,MATS[k],'#ffffff',.85,0]:[null,0,col,.75,0]);
   const o={color:new THREE.Color(d[2]).convertSRGBToLinear(),roughness:d[3],metalness:d[4],side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
   if(d[0]){const t=(matTex[d[0]]||(matTex[d[0]]=mkTex(d[0]))).clone();t.needsUpdate=true;t.encoding=THREE.sRGBEncoding;const tile=d[1]*ucm();t.repeat.set(1/tile,1/tile);o.map=t;}
+  if(k==='glass'){o.transparent=true;o.opacity=.3;o.depthWrite=false;o.polygonOffset=false;}
   return RMAT[key]=new THREE.MeshStandardMaterial(o);}
+/* doğrama: duvar boşluklarına kasa/kanat/cam (yalnız görüntü; katı ve metraj değişmez). Yerel eksen: x duvar boyunca a'dan, y duvara dik (eksen = off), z duvar tabanından */
+const DWM={};function dwMat(k){const key=k+(REALON?'r':'');if(DWM[key])return DWM[key];const d={fr:['#f2f2ef',.45,0],al:['#8e959c',.35,.6],gl:['#a8cad8',.05,.1],wd:['#9a6b43',.6,0],hd:['#b9c0c7',.3,.7],st:['#e9e4da',.4,0]}[k];
+  let m;if(REALON){const o={color:new THREE.Color(d[0]).convertSRGBToLinear(),roughness:d[1],metalness:d[2],side:THREE.DoubleSide};if(k==='gl'){o.transparent=true;o.opacity=.28;o.depthWrite=false;}m=new THREE.MeshStandardMaterial(o);}
+  else{const o={color:d[0],side:THREE.DoubleSide,specular:0x222222,shininess:k==='gl'?80:24};if(k==='gl'){o.transparent=true;o.opacity=.35;o.depthWrite=false;}m=new THREE.MeshPhongMaterial(o);}return DWM[key]=m;}
+function dwGroup(e){const w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],c=stCm(1),G=new THREE.Group(),off=w.off||0,t=w.t;G.position.set(w.a[0]-O[0],w.a[1]-O[1],w.z-O[2]);G.rotation.z=Math.atan2(dy,dx);
+  const bx=(x0,x1,y0,y1,z0,z1,k,nw)=>{if(!(x1-x0>1e-9&&y1-y0>1e-9&&z1-z0>1e-9))return;const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),dwMat(k));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);if(k!=='gl'){m.castShadow=true;m.receiveShadow=true;}if(nw)m.userData.nowk=true;G.add(m);return m;};
+  for(const o of e.ar.ac||[]){const ow=stCm(o.w),oh=stCm(o.h),zb=stCm(o.p||0),zt=zb+oh,x0=o.s-ow/2,x1=o.s+ow/2,sw=o.sw===-1?-1:1;
+    if(o.k==='pencere'||o.bk){/* PVC (balkon kapısında alüminyum sürme) kasa 6×7 cm, cam 2 cm; pencere > 1,2 m ise orta kayıt; mermer denizlik iki yüzde */
+      const fw=6*c,fd=7*c,y0=off-fd/2,y1=off+fd/2,k=o.bk?'al':'fr';bx(x0,x0+fw,y0,y1,zb,zt,k);bx(x1-fw,x1,y0,y1,zb,zt,k);bx(x0+fw,x1-fw,y0,y1,zt-fw,zt,k);
+      if(o.bk){bx(x0+fw,x1-fw,y0,y1,zb,zb+2*c,k,true);const hw=(ow-2*fw)/2;bx(x0+fw,x0+fw+hw+3*c,off-2.5*c,off-.5*c,zb+2*c,zt-fw,'gl',true);bx(x0+fw-1*c,x0+fw+hw+3*c,off+.5*c,off+2.5*c,zb+2*c,zt-fw,'gl',true);
+        for(const yy of [-2.5,.5]){bx(x0+fw,x0+fw+hw+3*c,off+yy*c,off+(yy+2)*c,zb+2*c,zb+8*c,'al',true);bx(x0+fw,x0+fw+hw+3*c,off+yy*c,off+(yy+2)*c,zt-fw-6*c,zt-fw,'al',true);}continue;}
+      bx(x0+fw,x1-fw,y0,y1,zb,zb+fw,k);bx(x0-3*c,x1+3*c,off-t/2-4*c,off+t/2+4*c,zb-3*c,zb,'st');
+      const nm=ow>120*c?2:1;for(let i=1;i<nm;i++){const xm=x0+(x1-x0)*i/nm;bx(xm-fw/2,xm+fw/2,y0,y1,zb+fw,zt-fw,k);}bx(x0+fw,x1-fw,off-1*c,off+1*c,zb+fw,zt-fw,'gl');continue;}
+    /* kapı: kasa duvar kalınlığınca, kanat 4 cm açık (90°); giriş kapısı alüminyum + cam, iki kanat */
+    const fw=5*c,ft=Math.max(t,8*c),y0=off-ft/2,y1=off+ft/2,dk=!!o.dk,k=dk?'al':'wd';bx(x0,x0+fw,y0,y1,zb,zt,k);bx(x1-fw,x1,y0,y1,zb,zt,k);bx(x0+fw,x1-fw,y0,y1,zt-fw,zt,k);
+    const lw=ow-2*fw,lh=oh-fw,fy=off+sw*(t/2),leaf=(xh,L,dir)=>{const ya=fy,yb=fy+sw*L,yl=Math.min(ya,yb),yh=Math.max(ya,yb),xa=dir>0?xh:xh-4*c;
+      if(dk){bx(xa,xa+4*c,yl,yh,zb+1*c,zb+lh,'gl',true);bx(xa-.5*c,xa+4.5*c,yl,yh,zb+1*c,zb+10*c,'al',true);bx(xa-.5*c,xa+4.5*c,yl,yh,zb+lh-6*c,zb+lh,'al',true);}
+      else{bx(xa,xa+4*c,yl,yh,zb+1*c,zb+lh,'wd',true);const hy=fy+sw*(L-8*c);bx(xa-3*c,xa+7*c,Math.min(hy,hy+sw*2*c),Math.max(hy,hy+sw*2*c),zb+100*c,zb+102*c,'hd',true);}};
+    if(dk){leaf(x0+fw,lw/2,1);leaf(x1-fw,lw/2,-1);}else leaf(x0+fw,lw,1);}
+  return G;}
 function buildObj(e,pv){
   const g=new THREE.Group();g.userData.id=e.id;
   const C0=solidCol(e.col||(LM.get(e.l)||{}).color||'#888888'),RM=!pv&&REALON&&e.t!=='hatch'&&e.t!=='img'?realMat(realKind(e),C0):null,TM=RM?!!RM.map:!pv&&e.mat&&MATS[e.mat]&&e.t!=='hatch'&&!((e.st||e.ar)&&!S.insTex),M=pv?pvMesh:RM||(TM?matMat(e.mat):meshMat(C0));
@@ -3129,7 +3172,7 @@ function buildObj(e,pv){
       geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.f);
       if(e.br){if(e.nm&&e.nm.length===n)geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(e.nm),3));else geo.computeVertexNormals();const m=add(geo,0,0,0,null,true),EA=[];
         for(const x of e.ex||[]){if(!x)continue;const q=x.p;for(let j=0;j+5<q.length;j+=3)EA.push(q[j]-O[0],q[j+1]-O[1],q[j+2]-O[2],q[j+3]-O[0],q[j+4]-O[1],q[j+5]-O[2]);}
-        if(!RM){const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(EA),3));m.add(new THREE.LineSegments(eg,pv?pvLine:edgeOf(C0)));}pos=null;break;}
+        if(!RM){const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(EA),3));m.add(new THREE.LineSegments(eg,pv?pvLine:edgeOf(C0)));}if(!pv&&e.wa&&e.ar&&e.ar.k==='duvar'&&(e.ar.ac||[]).length)try{g.add(dwGroup(e));}catch(_){}pos=null;break;}
       if(e.bo&&e.f.length===e.v.length/3&&e.f.length<=120000){const X=meshExtras(e),EG=meshEdgeLines(e)||X.edg,ea=new Float32Array(EG.length);for(let i=0;i<ea.length;i+=3){ea[i]=EG[i]-O[0];ea[i+1]=EG[i+1]-O[1];ea[i+2]=EG[i+2]-O[2];}
         geo.setAttribute('normal',new THREE.BufferAttribute(GQ()==='fast'?(geo.computeVertexNormals(),geo.attributes.normal.array):X.nrm,3));const m=add(geo,0,0,0,null,true);if(!RM){const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(ea,3));m.add(new THREE.LineSegments(eg,pv?pvLine:edgeOf(C0)));}}
       else{geo.computeVertexNormals();add(geo,0,0,0,null,e.ne||e.f.length>9000);}pos=null;break;}
@@ -3245,7 +3288,7 @@ function showScenes(){const L2=doc.scenes||(doc.scenes=[]);
   wire();setTimeout(()=>{const i=$('#scN');if(i)i.focus();},50);}
 /* walk-through: eye at 1.60 m. Held keys or on-screen buttons walk smoothly (1,4 m/s, Shift / koş 3 m/s); walls, railings and window parapets stop you and you slide along them, door openings let you through, steps and stairs are climbed (up to 60 cm a step), a drop over 1,2 m (slab edge, stair well) is not walked off; drag to look, tap a floor or wall to go there, Kat ↑/↓ changes storey, Binaya gir starts outside the front door */
 let WALK=null;
-function wkEnt(o){let p=o;while(p&&p!==objGroup){if(!p.visible)return null;if(p.userData&&p.userData.id!=null)break;p=p.parent;}const e=p&&p.userData&&p.userData.id!=null?byId(p.userData.id):null;return e&&e.t!=='img'&&e.t!=='hatch'?e:null;}
+function wkEnt(o){if(o&&o.userData&&o.userData.nowk)return null;let p=o;while(p&&p!==objGroup){if(!p.visible)return null;if(p.userData&&p.userData.id!=null)break;p=p.parent;}const e=p&&p.userData&&p.userData.id!=null?byId(p.userData.id):null;return e&&e.t!=='img'&&e.t!=='hatch'?e:null;}
 /* meshes within 12 m of the walker, refreshed every 0,4 s: the rays test only these */
 function wkNear(eye){const W=WALK,now=performance.now(),r=1200*ucm();if(W.nm&&now-W.nt<400&&Math.hypot(eye[0]-W.np[0],eye[1]-W.np[1])<r/3)return W.nm;
   const L=[],c=new THREE.Vector3(eye[0]-O[0],eye[1]-O[1],eye[2]-O[2]);objGroup.updateMatrixWorld(true);for(const ch of objGroup.children){if(!ch.visible)continue;let b=W.bx.get(ch);if(!b){b=new THREE.Box3().setFromObject(ch);W.bx.set(ch,b);}if(b.isEmpty()||b.distanceToPoint(c)>r)continue;ch.traverse(m=>{if(m.isMesh&&wkEnt(m))L.push(m);});}
@@ -4866,7 +4909,7 @@ function setToolIn(name,arg){
   if(name==='insmetraj'){showInsQ();return;}
   if(name==='analiz'){showAna();return;}
   if(name==='donati'){showDonati();return;}
-  if(name==='ornekbina'){insSample();return;}
+  if(name==='ornekbina'){showSamples();return;}
   if(name==='yenibina'){showBina();return;}if(name==='yigmabina'){showBina('E22');return;}if(name==='ahsap'){showAhsap();return;}if(name==='celik'){showCelik();return;}if(name==='celiklib'){showCelikLib();return;}if(name==='hafif'){showHafif();return;}
   if(tool&&tool.name==='gradedir'&&GRP&&name!=='gradedir'){const G=GRP;GRP=null;setTimeout(()=>showGrade(G.P,G.ge,G.bid,G.g),0);}
   tipHide();tool=null;clearPrev();if(name){hsub=null;if(sub)setSub(null);}if(name&&booted)$('#startBox').classList.remove('on');
@@ -6088,7 +6131,7 @@ function skOf(b,h){const T=YON.ts498;b=Math.max(1,Math.min(9,+b||1))-1;h=Math.ma
 function karBolge(il,ilce){const s=(YON.ts498.bolge||{})[il];if(!s)return null;for(const p of s.split(',')){const [a,n]=p.split(':');if(a===ilce)return +n;}return null;}
 const karMu=a=>{a=+a||0;return a<=30?.8:a<60?.8*(60-a)/30:0;};
 
-function qSlab(e,y){const qc=y.qc;if(qc!=null&&qc!==''&&e&&e.kat!=null){const B=bldDoc();if(B.k.length){const top=B.k.reduce((a,k)=>k.kot>a.kot?k:a,B.k[0]);if(top.id===e.kat)return +qc||0;}}return +y.q||0;}
+function qSlab(e,y){if(e&&e.st&&e.st.q!=null&&e.st.q!=='')return +e.st.q||0;const qc=y.qc;if(qc!=null&&qc!==''&&e&&e.kat!=null){const B=bldDoc();if(B.k.length){const top=B.k.reduce((a,k)=>k.kot>a.kot?k:a,B.k[0]);if(top.id===e.kat)return +qc||0;}}return +y.q||0;}
 function yukDoc(){const y=doc.yuk=doc.yuk||{};return Object.assign(y,Object.assign({g:1.5,q:2,kul:'konut',duv:{},ss:'',s1:'',zs:'ZC',bks:3,sys:'cerceve',R:null,D:null},y));}
 /* TBDY 2018 spectrum (horizontal, DD-2): SDS, SD1, TA, TB; Sae(T), Ra(T), SaR(T)=Sae/Ra (g) */
 function depSp(y){const ss=+y.ss,s1=+y.s1;if(!(ss>0&&s1>0)||!DEP.Fs[y.zs])return null;const Fs=lerp(DEP.SSk,DEP.Fs[y.zs],ss),F1=lerp(DEP.S1k,DEP.F1[y.zs],s1),SDS=ss*Fs,SD1=s1*F1,TA=.2*SD1/SDS,TB=SD1/SDS,TL=DEP.TL;
@@ -6130,9 +6173,13 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
         /* eleman (kolon merkezleri arası) boyu aks boyundan farklıysa toplam kuvvet korunur */const JA=J[f.i-1],JB=J[f.j-1],Lel=JA&&JB?Math.hypot(JB.x-JA.x,JB.y-JA.y,JB.z-JA.z):0,sc=Lel>1e-9?Math.hypot(f.B[0]-f.A[0],f.B[1]-f.A[1])*m/Lel:1;LD.push({f:f.id,pat,ra:x0,rb:x1,wa:v0*sc,wb:v1*sc,sl:curSl});}}
     return hit;};
   let lost=0,curSl=null;const W={G:0,Q:0,self:0},PL=[],SL=[];
+  /* kiriş üstüne gelmeyen bölme duvarı: ağırlığı altındaki döşemeye düzgün yayılı ek ölü yük olarak (YORUM — TS 498 ayrıntılı dağıtım vermez; toplam kuvvet korunur) */
+  const bHit=(kat,a,b)=>{const d=[b[0]-a[0],b[1]-a[1]],L2=d[0]*d[0]+d[1]*d[1];if(!L2)return false;for(const f of beams){if(f.kat!==kat)continue;const off=q=>Math.abs((q[0]-a[0])*d[1]-(q[1]-a[1])*d[0])/Math.sqrt(L2),t=q=>((q[0]-a[0])*d[0]+(q[1]-a[1])*d[1])/L2;if(off(f.A)>stCm(3)||off(f.B)>stCm(3))continue;const ta=t(f.A),tb=t(f.B);if(Math.min(1,Math.max(ta,tb))-Math.max(0,Math.min(ta,tb))>1e-6)return true;}return false;};
+  const XG={},WSM=new Set();for(const e of doc.entities){if(!(e.ar&&e.ar.k==='duvar'&&e.wa))continue;const K=katOf(e.kat),below=K&&ks[ks.indexOf(K)-1],wq=+((y.duv||{})[e.ar.tip])||0;if(!wq||!below||bHit(below.id,e.wa.a,e.wa.b))continue;
+    const mp=[(e.wa.a[0]+e.wa.b[0])/2,(e.wa.a[1]+e.wa.b[1])/2],sl=doc.entities.find(q=>q.st&&q.st.k==='doseme'&&q.kat===below.id&&q.st.zt==null&&(q.st.P||q.pts)&&ptInPoly(mp,q.st.P||q.pts)),v=okVol(e);if(!sl||!v)continue;XG[sl.id]=(XG[sl.id]||0)+wq*v/e.wa.t*m*m;WSM.add(e.id);}
   for(const e of doc.entities){if(!(e.st&&e.st.k==='doseme'&&(e.st.P||e.pts))||e.st.zt!=null)continue;const K=katOf(e.kat);if(!K)continue;const t=(+e.st.b||15)/100,A=Math.abs(polyA2(e.st.P||e.pts))*m*m,vS=okVol(e),rf=ribF(e),g=(vS&&A>0?25*vS*m*m*m/A:t*25)*rf+(+y.g||0),q=qSlab(e,y);W.G+=g*A;W.Q+=q*A;curSl=e.id;SL.push({id:e.id,e,kat:K.id,z:K.kot+K.h,t,rib:rf<1,bc:e.st.bc,P:(e.st.P||e.pts).map(p=>[p[0]*m,p[1]*m])});
     /* öz ağırlık net (kolon/kiriş ile kesilmiş) döşeme hacminden: kesişen beton bir kez sayılır (fiziksel model önceliği kolon > perde > kiriş > döşeme) */
-    const P=(e.st.P||e.pts).map(p=>[p[0],p[1]]);for(const [w,pat] of [[g,'G'],[q,'Q']])if(w>0){let lf=0,nl=0;const hits=[];for(const s1 of slabEdgeLoads(P,w*m)){if(onBeam(e.kat,s1.a,s1.b,s1.pts,pat))hits.push(s1);else{nl++;const Lm=Math.hypot(s1.b[0]-s1.a[0],s1.b[1]-s1.a[1])*m;let I=0;for(let k=0;k+1<s1.pts.length;k++)I+=(s1.pts[k+1][0]-s1.pts[k][0])*(s1.pts[k][1]+s1.pts[k+1][1])/2;lf+=Lm*I;}}
+    const P=(e.st.P||e.pts).map(p=>[p[0],p[1]]);for(const [w,pat] of [[g+(XG[e.id]||0)/A,'G'],[q,'Q']])if(w>0){let lf=0,nl=0;const hits=[];for(const s1 of slabEdgeLoads(P,w*m)){if(onBeam(e.kat,s1.a,s1.b,s1.pts,pat))hits.push(s1);else{nl++;const Lm=Math.hypot(s1.b[0]-s1.a[0],s1.b[1]-s1.a[1])*m;let I=0;for(let k=0;k+1<s1.pts.length;k++)I+=(s1.pts[k+1][0]-s1.pts[k][0])*(s1.pts[k][1]+s1.pts[k+1][1])/2;lf+=Lm*I;}}
       /* serbest kenar (konsol, kenarı boşta döşeme): o kenarın yükü mesnetli kenarlara düzgün yayılı aktarılır (düşey denge korunur; burulma ihmal) */
       if(lf>0){if(hits.length){const n0=LD.length;for(const h2 of hits)onBeam(e.kat,h2.a,h2.b,[[0,1],[1,1]],pat);let cov=0;for(let k=n0;k<LD.length;k++){const L=LD[k],f=beams.find(z=>z.id===L.f);cov+=(L.rb-L.ra)*(f?Math.hypot(J[f.j-1].x-J[f.i-1].x,J[f.j-1].y-J[f.i-1].y,J[f.j-1].z-J[f.i-1].z)*L.wa:0);}if(cov>1e-9)for(let k=n0;k<LD.length;k++){LD[k].wa*=lf/cov;LD[k].wb*=lf/cov;}else lost+=nl;}
         /* kirişsiz döşeme (hiç kenarı kirişte değil): yük köşelerdeki kolon/perde üst düğümlerine eşit dörtte birlerle (tekil düğüm yükü) */
@@ -6150,8 +6197,10 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
       W.G+=G;W.Q+=Q;W.ar.G+=G;W.ar.Q+=Q;const below=ks[ks.indexOf(K)-1];
       const put=(js,f)=>{for(const [P,pat] of [[G*f,'G'],[Q*f,'Q']])if(P>0)for(const j of js)PL.push({j,pat,P:P/js.length,e:e.id});};
       const up=nodes(K,c);if(!up.length){lost++;continue;}if(roof){put(up,1);continue;}put(up,.5);if(below){const dn=nodes(below,c);if(dn.length)put(dn,.5);else lost++;}else W.fnd+=(G+Q)/2;}}
-  for(const e of doc.entities){if(!(e.ar&&e.ar.k==='duvar'&&e.wa))continue;const K=katOf(e.kat),below=K&&ks[ks.indexOf(K)-1];const wq=+((y.duv||{})[e.ar.tip])||0;if(!wq)continue;const v=okVol(e),A=v?v/e.wa.t*m*m:0,Lw=Math.hypot(e.wa.b[0]-e.wa.a[0],e.wa.b[1]-e.wa.a[1])*m,w=Lw?wq*A/Lw:0;W.G+=wq*A;
+  for(const e of doc.entities){if(!(e.ar&&e.ar.k==='duvar'&&e.wa))continue;const K=katOf(e.kat),below=K&&ks[ks.indexOf(K)-1];const wq=+((y.duv||{})[e.ar.tip])||0;if(!wq)continue;const v=okVol(e),A=v?v/e.wa.t*m*m:0,Lw=Math.hypot(e.wa.b[0]-e.wa.a[0],e.wa.b[1]-e.wa.a[1])*m,w=Lw?wq*A/Lw:0;W.G+=wq*A;if(WSM.has(e.id))continue;
     if(below&&w>0&&!onBeam(below.id,e.wa.a,e.wa.b,[[0,w],[1,w]],'G'))lost++;}
+  /* çatı parapeti (betonarme): 25 kN/m³ × net hacim, kendi katının (çatı) kirişlerine çizgisel yük */
+  for(const e of doc.entities){if(!(e.ar&&e.ar.k==='parapet'&&e.ar.a))continue;const K=katOf(e.kat),v=okVol(e);if(!K||!v)continue;const Gp=25*v*m*m*m,Lw=Math.hypot(e.ar.b[0]-e.ar.a[0],e.ar.b[1]-e.ar.a[1])*m;W.G+=Gp;if(!(Lw>0)||!onBeam(K.id,e.ar.a,e.ar.b,[[0,Gp/Lw],[1,Gp/Lw]],'G'))lost++;}
   for(const f of F){const e=f.e,v=okVol(e);if(v)W.self+=v*Math.pow(m,3)*25;}
   for(const f of F){if(!f.e)continue;const v=okVol(f.e),sc=SEC.get(f.sec),A2=J[f.i-1],B2=J[f.j-1],Lel=Math.hypot(B2.x-A2.x,B2.y-A2.y,B2.z-A2.z),Ar=sc?sc.t3*sc.t2:0;if(v&&Ar>0&&Lel>1e-9)f.wf=Math.min(1.2,Math.max(.05,v*m*m*m/(Ar*Lel)));}
   return {J,F,SEC,sup,dia,LD,PL,lost,W,ks,SL};}
@@ -11235,7 +11284,7 @@ function binaBuild(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklen
   S.str=Object.assign(S.str||{},{kolon:{ks:c.kol,an:'auto',up:true,ox:0,oy:0,rot:0},kiris:{ks:c.kir},perde:{ks:c.per},doseme:{ks:c.dos,tip:'kirisli'},temel:{ks:c.temk||TEMK[c.tem],tip:c.tem,kh:c.kh||'orta'},bc:c.bc,sc:c.sc});
   const G=axGraph(),u=v=>Math.round(v*1e4)/1e4,xs=[...new Set(G.N.map(n=>u(n.p[0])))].sort((a,b)=>a-b),ys=[...new Set(G.N.map(n=>u(n.p[1])))].sort((a,b)=>a-b),X0=xs[0],X1=xs[xs.length-1],Y0=ys[0],Y1=ys[ys.length-1];
   const S4=SYS41[c.sys]||SYS41.A11,walls=S4[5]!=='c',mi=a=>Math.floor((a.length-2)/2),edge=(a,b)=>[[a[0],a[1]],[b[0],b[1]]];
-  const midE=[];if(walls){if(xs.length>1){const i=mi(xs);midE.push(edge([xs[i],Y0],[xs[i+1],Y0]),edge([xs[i],Y1],[xs[i+1],Y1]));}if(ys.length>1){const j=mi(ys);midE.push(edge([X0,ys[j]],[X0,ys[j+1]]),edge([X1,ys[j]],[X1,ys[j+1]]));}}
+  const midE=c.perF?c.perF(xs,ys):[];if(!c.perF&&walls){if(xs.length>1){const i=mi(xs);midE.push(edge([xs[i],Y0],[xs[i+1],Y0]),edge([xs[i],Y1],[xs[i+1],Y1]));}if(ys.length>1){const j=mi(ys);midE.push(edge([X0,ys[j]],[X0,ys[j+1]]),edge([X1,ys[j]],[X1,ys[j+1]]));}}
   const perim=G.E.map(([a,b])=>[G.N[a].p,G.N[b].p]).filter(([A,Bq])=>(Math.abs(A[0]-X0)<1e-6&&Math.abs(Bq[0]-X0)<1e-6)||(Math.abs(A[0]-X1)<1e-6&&Math.abs(Bq[0]-X1)<1e-6)||(Math.abs(A[1]-Y0)<1e-6&&Math.abs(Bq[1]-Y0)<1e-6)||(Math.abs(A[1]-Y1)<1e-6&&Math.abs(Bq[1]-Y1)<1e-6)).map(([A,Bq])=>edge(A,Bq));
   katSet(low.id);strBulk('kolon');
   for(const K of ks){katSet(K.id);const pe=(K.kot<0?perim:midE).map(([A,Bq])=>strBar('perde',A,Bq,strSet('perde'))).filter(Boolean);if(pe.length)strCommit(pe);strBulk('kiris');strBulk('doseme');}
@@ -11332,6 +11381,85 @@ function insSample(){if(!okNeed())return;const go=()=>{const c=Object.assign({},
     openModal(TRE('Örnek bina hazır','Sample ready'),`<p>${esc(TRE(`2 katlı, 3×2 açıklıklı (5 m × 4,5 m) betonarme çerçeve (TBDY 2018 Tablo 4.1 A11, R = 8, D = 3): ${n('kolon')} kolon 40/60, ${n('kiris')} kiriş 30/60, ${n('doseme')} döşeme 15 cm, 60 cm radye temel (her yönden 50 cm taşmalı), sahanlıklı U merdiven (çatıya çıkışlı, İmar Yön. md. 31), 19 cm tuğla duvar, kapı ve pencereler; C30 / B420C. Yükler TS 498:2021 konut (q = 2 kN/m²). Paftalar Proje setinde.`,`2-storey RC frame (TBDY 2018 Table 4.1 A11), 3×2 bays, with a 60 cm raft, U stair to the roof, walls, openings and drawings; C30 / B420C; loads TS 498:2021 residential.`))}</p><p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve zemin bilgisi yalnız örnektir/boştur: kendi parselinizin AFAD TDTH değerlerini ve zemin raporunu Analiz modeli ve Donatı › Temeller pencerelerine girin.','Earthquake values (SS 1.2, S1 0.35, ZC) are examples and soil data is empty: enter your own site values from AFAD and the soil report.'))}</p>`,
       [{label:TRE('İnşaat metrajı','Quantities'),fn:()=>{closeModal(false);showInsQ();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:TRE('Analiz et','Analyse'),pri:true,fn:()=>{closeModal(false);showSolve();}}]);};
   if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+/* ---------- ÖRNEK BİNALAR 3. aşama: betonarme apartman — 1 bodrum + zemin + 4 normal kat, perde-çerçeve (TBDY 2018 Tablo 4.1 A15), radye, çekirdekte U merdiven + asansör,
+   her katta iki 3+1 daire (salon + açık mutfak, banyo, hol, iki yatak odası), balkon (konsol döşeme + cam korkuluk), betonarme çatı parapeti, eşya, mahal adları; analiz + tasarım hazır açılır ---------- */
+const INSRC={nk:5,nb:1,hz:3,hn:3,hb:3,dx:'4.5 4 4.2 4 4.5',dy:'4.8 2.7 4.8',sys:'A15',tem:'radye',temk:'',kh:'orta',bag:false,bagk:'30/50',zd:false,zdk:'10',kol:'50/50',kir:'30/60',dos:'15',per:'25',bc:'C30',sc:'B420C',duv:true,mer:true,pf:true,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,kul:'konut'};
+/* perde yerleri: çekirdek (merdiven gözünün iki yanı), köşe gözlerinde ön/arka cephe, yan cephelerde orta bant (banyo duvarı) — iki doğrultuda dengeli, pencere/kapı açılan gözlere perde konmaz */
+function rcPerF(xs,ys){const E=(a,b)=>[[a[0],a[1]],[b[0],b[1]]],n=xs.length-1,m=ys.length-1,X0=xs[0],X1=xs[n],Y0=ys[0],Y1=ys[m];
+  return [E([xs[2],ys[2]],[xs[2],ys[3]]),E([xs[3],ys[2]],[xs[3],ys[3]]),E([xs[0],Y0],[xs[1],Y0]),E([xs[n-1],Y0],[xs[n],Y0]),E([xs[0],Y1],[xs[1],Y1]),E([xs[n-1],Y1],[xs[n],Y1]),E([X0,ys[1]],[X0,ys[2]]),E([X1,ys[1]],[X1,ys[2]])];}
+function furnLayer(){return cubLayer(TRE('Eşyalar','Furniture'),'#a58a6a');}
+function roomLayer(){return cubLayer(TRE('Mahal adları','Room names'),'#555555');}
+function rcSampPost(c){const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),top=ks[ks.length-1],u=stCm(1),G=axGraph(),r4=v=>Math.round(v*1e4)/1e4,info=[];
+  const xs=[...new Set(G.N.map(n=>r4(n.p[0])))].sort((a,b)=>a-b),ys=[...new Set(G.N.map(n=>r4(n.p[1])))].sort((a,b)=>a-b),X0=xs[0],X1=xs[xs.length-1],Y0=ys[0],Y1=ys[ys.length-1],Wc=(X1-X0)/u,Dc=(Y1-Y0)/u;
+  const cx=i=>(xs[i]-X0)/u,cy=j=>(ys[j]-Y0)/u,P=(x,y)=>[X0+x*u,Y0+y*u],Mx=(sd,x)=>sd?Wc-x:x;
+  /* eksenler (cm): sol daire xs0..xs2, çekirdek xs2..xs3, sağ daire aynası */
+  const a1=cx(1),a2=cx(2),b1=cy(1),b2=cy(2),fl=K=>K.kot/um(),ext=doc.entities.filter(e=>e.ar&&e.ar.k==='duvar'&&e.wa);
+  const bw=240,ac=(k,s,w,h,p,x)=>Object.assign({k,s:s*u,w,h,p},x||{});
+  for(const K of ks){if(K.kot<0)continue;katSet(K.id);const z=fl(K),gr=K.kot===0,ws=[],fur=[],lab=[];
+    /* cephe doğramaları: yan cephe pencereleri (salon, çocuk odası); üst katlarda mutfak penceresi → balkon kapısı (cam, sürme) */
+    const outer=doc.entities.filter(e=>e.kat===K.id&&e.ar&&e.ar.k==='duvar'&&e.wa&&!e.ar.kor);
+    const ow=(A,Bq)=>outer.find(e=>near2(e.wa.a,A,u*2)&&near2(e.wa.b,Bq,u*2));
+    const wX0=ow([X0,Y1],[X0,Y0]),wX1=ow([X1,Y0],[X1,Y1]),wY0=ow([X0,Y0],[X1,Y0]);
+    if(wX0)wX0.ar.ac=(wX0.ar.ac||[]).concat([ac('pencere',Dc-b1/2,180,140,90),ac('pencere',Dc-(b2+Dc)/2,150,140,90)]);
+    if(wX1)wX1.ar.ac=(wX1.ar.ac||[]).concat([ac('pencere',b1/2,180,140,90),ac('pencere',(b2+Dc)/2,150,140,90)]);
+    if(wY0)for(const o of wY0.ar.ac||[]){const xm=o.s/u;if(!gr&&o.k==='pencere'&&(Math.abs(xm-(a1+a2)/2)<5||Math.abs(xm-(Wc-(a1+a2)/2))<5))Object.assign(o,{k:'kapi',w:180,h:220,p:0,bk:1});else if(gr&&o.k==='kapi'){Object.assign(o,{w:140,h:230,dk:1});}}
+    for(const sd of [0,1]){const X=x=>Mx(sd,x),Q=(x,y)=>P(X(x),y),wl=(A,Bq,tip,t,acs)=>{const e=wallMake(Q(...A),Q(...Bq),{tip,t,al:'c'});if(e){e.ar.ac=(acs||[]).map(o=>sd&&o.k==='kapi'?Object.assign(o,{sw:-1}):o);e.ar.ic=1;ws.push(e);}return e;};
+      /* daire giriş duvarı (kat holüne), çekirdek yanı */
+      wl([a2,0],[a2,b1],'tugla',19,[ac('kapi',b1-95,100,210,0,{dd:1})]);wl([a2,b1],[a2,b2],'tugla',19);
+      /* bölmeler (10 cm gazbeton) */
+      wl([0,b1],[a2,b1],'gazbeton',10,[ac('kapi',(a1+a2)/2+40,90,210,0)]);
+      wl([bw,b1],[bw,b2],'gazbeton',10,[ac('kapi',(b2-b1)/2,80,210,0)]);
+      wl([0,b2],[a2,b2],'gazbeton',10,[ac('kapi',a1-120,90,210,0),ac('kapi',a1+190,90,210,0)]);
+      wl([a1,b2],[a1,Dc],'gazbeton',10);
+      /* eşya (cm; aynada açı −θ) */
+      const F=(k,x,y,r)=>fur.push({t:'prefab',k,p:[...Q(x,y),z],rot:sd?-r:r,s:1,l:furnLayer(),kat:K.id});
+      F('kanepe',a1/2-10,b1-55,0);F('sehpa',a1/2-10,b1-170,0);F('tvunite',a1/2-10,48,180);F('koltuk',a1-75,b1/2-20,-90);
+      F('yemek',(a1+a2)/2-30,b1/2+20,0);F('mutfak',a2-45,b1/2-50,-90);
+      F('kuvet',62,(b1+b2)/2+10,90);F('lavabo',bw-45,b1+30,180);F('klozet',bw-100,b2-38,0);F('camasir',bw-40,b2-38,0);
+      F('yatak1',a1-80,Dc-130,0);F('gardirop',125,b2+40,180);F('calisma',55,(b2+Dc)/2-30,90);
+      F('yatak2',a2-125,(b2+Dc)/2+40,-90);F('gardirop',a1+40,(b2+Dc)/2+40,90);
+      const T=(tx,x,y)=>lab.push({t:'text',l:roomLayer(),p:[...Q(x,y),z+u],h:stCm(16),rot:0,al:'c',text:tx,kat:K.id});
+      T(TRE('SALON','LIVING'),a1/2,b1/2);T(TRE('MUTFAK / YEMEK','KITCHEN / DINING'),(a1+a2)/2,b1/2-60);T(TRE('BANYO','BATH'),bw/2,(b1+b2)/2);T(TRE('HOL','HALL'),(bw+a2)/2,(b1+b2)/2);
+      T(TRE('ÇOCUK ODASI','BEDROOM 2'),a1/2,(b2+Dc)/2);T(TRE('YATAK ODASI','BEDROOM 1'),(a1+a2)/2,(b2+Dc)/2-60);if(!gr)T(TRE('BALKON','BALCONY'),(a1+a2)/2,-75);}
+    lab.push({t:'text',l:roomLayer(),p:[...P(Wc/2,b1/2),z+u],h:stCm(16),rot:0,al:'c',text:gr?TRE('GİRİŞ HOLÜ','ENTRANCE LOBBY'):TRE('KAT HOLÜ','LANDING'),kat:K.id});
+    commit(ws);commit(fur);commit(lab);wallsRefresh(K.id);
+    /* balkon: konsol döşeme (bir alt katın döşemesi, üst yüzü bu kat zemini), TS 498:2021 Çizelge 6 balkon ≤ 10 m² q = 5 kN/m²; cam korkuluk h = 1,00 m (İmar Yön. md. 31) */
+    if(!gr){const below=ks[ks.indexOf(K)-1],bl=[],rl=[];for(const sd of [0,1]){const x0=Mx(sd,a1+10),x1=Mx(sd,a2-10),xl=Math.min(x0,x1),xh=Math.max(x0,x1),dp=150;
+        const s=strEnt('doseme',{t:'mesh'},below.id,{b:15,h:15,bc:c.bc,sc:c.sc,tip:'kirisli'});s.st.P=[P(xl,-dp),P(xh,-dp),P(xh,0),P(xl,0)];s.st.q=5;s.st.blk=1;bl.push(s);
+        const hh=100*u;
+        const gx=(a,b,y0)=>stPrism([P(a,y0),P(b,y0),P(b,y0+2),P(a,y0+2)],z,z+hh),gy=(x0,ya,yb)=>stPrism([P(x0,ya),P(x0+2,ya),P(x0+2,yb),P(x0,yb)],z,z+hh);
+        let h=OK.fuse(OK.fuse(gx(xl+5,xh-5,-dp+5),gy(xl+5,-dp+7,-2)),gy(xh-7,-dp+7,-2));const e=occEnt(h,korLayer(),'#9cc7d8');
+        if(e){e.kat=K.id;e.ar={k:'korkuluk',tip:'balkon',cam:1,L:+((2*(dp-7)+(xh-xl-10))/100).toFixed(3),h:100};rl.push(e);}
+        const rx=(a,b,y0)=>stPrism([P(a,y0-1.5),P(b,y0-1.5),P(b,y0+3.5),P(a,y0+3.5)],z+hh,z+hh+5*u),ry=(x0,ya,yb)=>stPrism([P(x0-1.5,ya),P(x0+3.5,ya),P(x0+3.5,yb),P(x0-1.5,yb)],z+hh,z+hh+5*u);
+        let hk=OK.fuse(OK.fuse(rx(xl+3.5,xh-3.5,-dp+5),ry(xl+5,-dp+3.5,0)),ry(xh-7,-dp+3.5,0));const e2=occEnt(hk,korLayer(),null);if(e2&&e){e2.kat=K.id;e2.ar={k:'korkuluk',tip:'kupeste',L:e.ar.L,h:5};rl.push(e2);}}
+      WLITE=true;try{for(const s of bl)memRebuild(s);}finally{WLITE=false;}katSet(below.id);strCommit(bl);katSet(K.id);let n=doc.entities.filter(q=>q.ar&&q.ar.k==='korkuluk').length-rl.length;for(const e of rl)e.ad='KR'+String(++n).padStart(2,'0');commit(rl);}}
+  /* çatı: betonarme parapet 15 cm, h = 1,00 m, dış yüz cephe ile aynı; merdiven evi (kova) yerinde kesilir */
+  {katSet(top.id);const zr=(top.kot+top.h)/um(),t=15,h=100,kv=doc.entities.filter(q=>q.ar&&q.ar.k==='kova'),pp=[];
+    const sides=[[[0,0],[Wc,0],[Wc,t],[0,t],[X0,Y0],[X1,Y0]],[[0,Dc-t],[Wc,Dc-t],[Wc,Dc],[0,Dc],[X1,Y1],[X0,Y1]],[[0,t],[t,t],[t,Dc-t],[0,Dc-t],[X0,Y1],[X0,Y0]],[[Wc-t,t],[Wc,t],[Wc,Dc-t],[Wc-t,Dc-t],[X1,Y0],[X1,Y1]]];
+    sides.forEach((s,i)=>{let sh=stPrism(s.slice(0,4).map(q=>P(...q)),zr,zr+h*u);for(const q of kv){try{const r=OK.cut(sh,occShape(q));if(r&&OK.getSubShapes(r,'solid').length)sh=r;}catch(_){}}
+      const e=occEnt(sh,arLayer('parapet'),null);if(e){e.kat=top.id;e.mat='concrete';e.ar={k:'parapet',a:s[4].slice(),b:s[5].slice(),t,h};e.ad='PR'+String(i+1).padStart(2,'0');pp.push(e);}});if(pp.length)commit(pp);}
+  /* yükler: TS 498:2021 konut q = 2, balkon 5, çatı (zaman zaman kullanılan) 2 kN/m²; duvar yükleri örnek değer */
+  Object.assign(yukDoc(),{qc:'2',duv:{tugla:2.5,gazbeton:1.5}});
+  /* son: adlar (KP/PN), görünüm */
+  let nk=0,np=0;for(const e of doc.entities)for(const o of (e.ar&&e.ar.ac)||[])o.ad=o.k==='kapi'?'KP'+String(++nk).padStart(2,'0'):'PN'+String(++np).padStart(2,'0');
+  for(const K of ks)if(K.kot>=0)wallsRefresh(K.id);dirty();rebuildAll();return info;}
+function insSampleRC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('6 katlı betonarme apartman kuruluyor, analiz ve tasarım yapılıyor. Bu bir dakika kadar sürebilir…','Building the 6-storey RC apartment and running analysis and design. This can take about a minute…'))}</p>`,[]);
+    setTimeout(()=>{try{const c=Object.assign({},BINA0,INSRC,{ad:TRE('Örnek betonarme apartman','Sample RC apartment'),perF:rcPerF});binaBuild(c);closeModal(false);doc.name=c.ad;rcSampPost(c);
+      const R=resRun('GQ','use'),B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot);let nU=0,nBad=0,uMax=0;
+      for(const e of doc.entities){if(!(e.st&&/^(kiris|kolon|perde)$/.test(e.st.k)&&e.st.tip!=='bag'))continue;let p=null;try{p=feUseParts(e);}catch(_){}if(!p||!isFinite(p.u))continue;nU++;uMax=Math.max(uMax,p.u);if(p.u>1+1e-9)nBad++;}
+      const T1=R&&R.modes&&R.modes[0]?R.modes[0].T:null,eX=R&&R.elf&&R.elf.X,eY=R&&R.elf&&R.elf.Y,n=k=>doc.entities.filter(e=>e.st&&e.st.k===k&&e.st.zt==null).length;
+      katSet(ks.find(q=>q.kot===0).id);zoomFit(true);
+      openModal(TRE('Örnek betonarme apartman hazır','Sample RC apartment ready'),`<p>${esc(TRE(`1 bodrum + zemin + 4 normal kat konut; perde-çerçeve sistem (TBDY 2018 Tablo 4.1 A15), radye temel; ${n('kolon')} kolon 50/50, ${n('kiris')} kiriş 30/60, ${n('perde')} perde 25 cm, ${n('doseme')} döşeme 15 cm; çekirdekte U merdiven + asansör, her katta iki 3+1 daire, balkonlar (cam korkuluk), betonarme çatı parapeti, eşyalar; C30 / B420C.`,`Basement + ground + 4 storeys, dual system (TBDY 2018 A15), raft; U stair + lift core, two 3-bedroom flats per floor, balconies, roof parapet, furniture; C30 / B420C.`))}</p>
+        <p>${esc(TRE('Analiz: ','Analysis: '))}${T1?'T<sub>1</sub> = '+fmt(+T1.toFixed(3))+' s':''}${eX&&eX.V?' · V<sub>t,X</sub> = '+fmt(Math.round(eX.V))+' kN':''}${eY&&eY.V?' · V<sub>t,Y</sub> = '+fmt(Math.round(eY.V))+' kN':''}. ${esc(TRE(`Tasarım: ${nU} eleman denetlendi, en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} eleman 1’i aşıyor (kırmızı)`:' — hepsi yeterli'}.`,`Design: ${nU} members checked, max utilisation ${(+uMax.toFixed(2))}${nBad?`, ${nBad} exceed 1 (red)`:' — all OK'}.`))}</p>
+        <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC), duvar yükleri (tuğla 2,5, gazbeton 1,5 kN/m²) ve zemin bilgisi yalnız örnektir: kendi parselinizinkileri girin. Elemanlar kullanım oranına göre renkli; birine dokunun, Özellikler’de Hesap adımları açılır.','Seismic values, wall loads and soil data are examples only: enter your own. Members are coloured by utilisation; tap one and open Calculation steps in Properties.'))}</p>`,
+        [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);try{if(typeof lookSet==='function')lookSet(true);}catch(_){}wkEnter();}},{label:TRE('Analiz raporu','Analysis report'),fn:()=>{closeModal(false);showSolve();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:L('ok'),val:true,pri:true}]);
+    }catch(er){closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}},60);};
+  if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+/* örnek bina seçici: türler (sonraki aşamalarda hafif çelik, çelik, yığma, ahşap eklenecek) */
+function showSamples(){const row=(t,d,fn)=>({t,d,fn});const L2=[row(TRE('Betonarme apartman','RC apartment'),TRE('1 bodrum + 5 kat, perde-çerçeve, iki 3+1 daire/kat, balkon, asansör, eşyalı; analiz ve tasarım hazır.','Basement + 5 storeys, two flats per floor, analysed and designed.'),insSampleRC),
+    row(TRE('Küçük betonarme bina','Small RC building'),TRE('2 katlı çerçeve, hızlı açılır (eski örnek).','2-storey frame, opens quickly.'),insSample)];
+  openModal(TRE('Örnek binalar','Sample buildings'),`<div class="smpL">${L2.map((r,i)=>`<button class="smpB" data-i="${i}"><b>${esc(r.t)}</b><span>${esc(r.d)}</span></button>`).join('')}</div><p class="muted">${esc(TRE('Hafif çelik, çelik, yığma ve ahşap örnekleri sırayla ekleniyor.','Light-steel, steel, masonry and timber samples are coming next.'))}</p>`,[{label:L('cancel'),val:false}]);
+  document.querySelectorAll('.smpB').forEach(b=>b.onclick=()=>{const r=L2[+b.dataset.i];closeModal(false);r.fn();});}
 /* eski örnek (testlerin sabit sayıları buna göre: t125…t174) */
 function insSample1(){if(!okNeed())return;const go=()=>{loadDoc(newDoc());wsSet('ins');const k=1/um(),B=bldDoc();B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3},{id:2,ad:TRE('1. Kat','1st floor'),kot:3,h:3}];B.nk=3;B.ak=1;doc.name=TRE('Örnek 2 katlı bina','Sample 2-storey building');
     S.axg={dx:'3*5',dy:'2*4.5',ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
@@ -11535,7 +11663,7 @@ function uiStr(){const box=$('#ptBox'),k=tool&&STK.includes(tool.name)?tool.name
 const DUVT={tugla:['Tuğla','Brick',19],gazbeton:['Gazbeton','AAC block',20],bims:['Bims','Pumice block',19],briket:['Briket','Concrete block',20],alcipan:['Alçı levha','Plasterboard',10]};
 Object.assign(DUVT,Object.fromEntries(Object.entries(YON.yigma.mal).map(([k,v])=>[k,[v[0],v[1],v[2]]])));
 const arSet=k=>Object.assign({duvar:{tip:'tugla',t:19},kapi:{w:90,h:210,p:0},pencere:{w:120,h:140,p:90},merdiven:{w:120,r:17,g:30,ts:15},rampa:{w:150,eg:8,ts:20}}[k],(S.ar||{})[k]||{});
-function arLayer(k){const nm={duvar:['Duvarlar','Walls'],kapi:['Kapı-pencere','Doors-windows'],pencere:['Kapı-pencere','Doors-windows'],merdiven:['Merdivenler','Stairs'],rampa:['Merdivenler','Stairs'],istinat:['İstinat duvarları','Retaining walls'],asansor:['Asansör kuyuları','Lift shafts'],lento:['Lentolar','Lintels']}[k][S.lang==='tr'?0:1];return cubLayer(nm,{duvar:insCol('duvar'),kapi:'#6b4f3a',pencere:'#4a90c2',merdiven:insCol('merdiven'),rampa:insCol('merdiven'),asansor:'#7f8c8d',lento:insCol('kiris')}[k]);}
+function arLayer(k){const nm={duvar:['Duvarlar','Walls'],kapi:['Kapı-pencere','Doors-windows'],pencere:['Kapı-pencere','Doors-windows'],merdiven:['Merdivenler','Stairs'],rampa:['Merdivenler','Stairs'],istinat:['İstinat duvarları','Retaining walls'],asansor:['Asansör kuyuları','Lift shafts'],lento:['Lentolar','Lintels'],parapet:['Parapetler','Parapets']}[k][S.lang==='tr'?0:1];return cubLayer(nm,{duvar:insCol('duvar'),kapi:'#6b4f3a',pencere:'#4a90c2',merdiven:insCol('merdiven'),rampa:insCol('merdiven'),asansor:'#7f8c8d',lento:insCol('kiris'),parapet:insCol('perde')}[k]);}
 /* exact wall solid: box along a→b, openings cut through */
 function wallShape(e){const K=OK,w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=Math.hypot(dx,dy),ang=Math.atan2(dy,dx),J=WLITE?{ea:0,eb:0,cut:[]}:wallJoin(e);let h=K.translate(K.makeBox(L2+J.ea+J.eb,w.t,w.h),-J.ea,-w.t/2+(w.off||0),0);
   for(const o of e.ar.ac||[]){const ow=stCm(o.w),oh=stCm(o.h),op=stCm(o.p||0);const c=K.translate(K.makeBox(ow,w.t*3,oh),o.s-ow/2,-w.t*1.5,op);h=occSolid(K.cut(h,c));}
