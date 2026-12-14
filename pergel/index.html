@@ -12428,7 +12428,7 @@ function stairRail(K,S0,du,dv,d,o){const k=stCm(1),U=YON.uyg,I=YON.imar,z=o.z!=n
       const ta=Math.abs(fL-f0)/(c*L),cs=1/Math.sqrt(1+ta*ta),sn=ta*cs,at=(x,zz)=>P3(u0+pu*x,v0+pv*x,f0+(fL-f0)*x/L+off+c*zz);
       /* eğikte üst borunun dikme hizasındaki alt yüzü: eksen − 2,5/cos − 2·tan (dikme yarıçapı boyunca) */
       const pt=hH-2.5-2.5/cs-2*ta;
-      H.push(cyl(at(first?0:2.5,hH-2.5),at(L,hH-2.5),5));first=false;const np=Math.max(1,Math.ceil((L-6)/100)),xs=[];for(let i=0;i<=np;i++){const x=3+(L-6)*i/np;xs.push(x);H.push(cyl(at(x,1),at(x,pt),4));}
+      H.push(cyl(at(first?0:2.5,hH-2.5),at(L,hH-2.5),5));first=false;/* uç dikmeler köşedeki komşu üst borudan uzak: 2,5 + 2 + 0,5 cm; kısa parçada tek dikme ortada */const Lp=L-10,np=Lp<6?0:Math.max(1,Math.ceil(Lp/100)),xs=[];for(let i=0;i<=np;i++){const x=np?5+Lp*i/np:L/2;xs.push(x);H.push(cyl(at(x,1),at(x,pt),4));}
       const zl=10,zh=pt-1-2.1/cs,m=Math.max(1,Math.ceil((zh-zl)/gap));let best=0;for(let i=1;i<=m;i++)if(Math.abs(zl+(zh-zl)*i/m-hk)<Math.abs(zl+(zh-zl)*best/m-hk))best=i;
       /* yatay borular dikmeler arasında; eğikte uç kapağı dikmeye girmesin diye r·sin kadar geri */
       for(let i=0;i<=m;i++){const zz=zl+(zh-zl)*i/m,r=i===best?2.1:.8,e=2+r*sn+.05;for(let q=0;q+1<xs.length;q++)H.push(cyl(at(xs[q]+e,zz),at(xs[q+1]-e,zz),2*r));}}
