@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261214-1138">
+<meta name="surum" content="20261214-1141">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261214-1138" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261214-1138" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-1138">
-<link rel="manifest" href="manifest.webmanifest?v=20261214-1138">
+<link rel="icon" href="ikon.svg?v=20261214-1141" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261214-1141" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-1141">
+<link rel="manifest" href="manifest.webmanifest?v=20261214-1141">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261214-1138"></script>
+<script async src="../sayac.js?v=20261214-1141"></script>
 </head>
 <body>
 <div id="app">
@@ -2686,6 +2686,8 @@ function occDress(e,h){h=h==null?occShape(e):h;if(h==null)return false;const k=O
     let t0=null,t1=null;try{t0=nrm3(A3(k.curveTangent(ed,pr.first)));t1=nrm3(A3(k.curveTangent(ed,pr.last)));}catch(_){}ex.push({p:pts,c:k.curveIsClosed(ed)?1:0,t:ty,fa:efa.get(m)||[],t0,t1});}
   e.v=v;e.f=f;e.nm=nm;e.fi=fi;e.ex=ex;e.ft=ft;e.bo=1;return true;}
 /* new exact solid entity from a kernel shape */
+/* birbirine değmeyen parçalı katı (boru korkuluk gibi): parçalar birleştirilmeden tek varlık olur (birleştirme çok yavaş, hacim aynı) */
+function occEntC(h,l,col){if(!OK.getSubShapes(h,'solid').length)return null;const e={t:'mesh',l,br:b64e(OK.toBREPBinary(h)),bo:1};if(col)e.col=col;occDress(e,h);okc.set(e,{key:e.br,h});return e;}
 function occEnt(h,l,col){h=occSolid(h);if(!OK.getSubShapes(h,'solid').length)return null;const e={t:'mesh',l,br:b64e(OK.toBREPBinary(h)),bo:1};if(col)e.col=col;occDress(e,h);okc.set(e,{key:e.br,h});return e;}
 /* volume: OCC integrates swept (extrusion) side faces only to ~1e-7; when those sides all run along one direction d they add nothing to
    V = ∮ (x·d)(n·d) dA, so the volume comes exactly from the flat faces (area × centroid, both exact); checked against OCC's own value */
@@ -12415,24 +12417,25 @@ function stairRail(K,S0,du,dv,d,o){const k=stCm(1),U=YON.uyg,I=YON.imar,z=o.z!=n
   /* eğik panel: u0→u1 boyunca alt = çizgi + 1 cm, üst = çizgi + h; f(u) çizgi; uzatma ucu (u2) alt kotu zb ile sınırlanır */
   const slant=(f,u0,u1,v0,v1,ext,zb)=>{const Q=[[u0,f(u0)+c],[u1,f(u1)+c]];if(ext!=null)Q.push([ext,Math.max(zb!=null?zb:-1e99,f(ext)+c)]);Q.push([ext!=null?ext:u1,f(ext!=null?ext:u1)+c*hH]);Q.push([u0,f(u0)+c*hH]);return plate(Q,v0,v1);};
   const bar=(f,u0,u1,v0,v1)=>plate([[u0,f(u0)+c*(hk-dk/2)],[u1,f(u1)+c*(hk-dk/2)],[u1,f(u1)+c*(hk+dk/2)],[u0,f(u0)+c*(hk+dk/2)]],v0,v1);
-  const mk=(h,L,tip)=>{const e=occEnt(h,korLayer(),'#b8bec4');if(!e)return;e.kat=K.id;e.fin='inox';e.ar={k:'korkuluk',tip,L:+(L/100).toFixed(3),h:hH,boru:1};e.ad='KR'+String(doc.entities.filter(q=>q.ar&&q.ar.k==='korkuluk').length+out.length+1).padStart(2,'0');out.push(e);};
+  const mk=(h,L,tip)=>{const e=occEntC(h,korLayer(),'#b8bec4');if(!e)return;e.kat=K.id;e.fin='inox';e.ar={k:'korkuluk',tip,L:+(L/100).toFixed(3),h:hH,boru:1};e.ad='KR'+String(doc.entities.filter(q=>q.ar&&q.ar.k==='korkuluk').length+out.length+1).padStart(2,'0');out.push(e);};
   /* paslanmaz boru korkuluk: dikme Ø40 (≤ 100 cm ara), üst boru Ø50 (korkuluk üstü hH), yatay borular Ø16 (açıklık ≤ korBos), küpeşte yüksekliğine en yakın yatay Ø42 tutamak;
      s = [[u0,v0,taban(u,v)],[u1,v1,...]] (u,v cm; taban çizim biriminde, basamak burnu çizgisi) */
   const cyl=(A,B,D)=>tfAlong(Kk,L=>Kk.makeCylinder(stCm(D/2),L),A,B),gap=U.korBos||10;
-  const tubes=(segs,H)=>{for(const [u0,v0,u1,v1,f] of segs){const L=Math.hypot(u1-u0,v1-v0);if(L<1)continue;const pu=(u1-u0)/L,pv=(v1-v0)/L,at=(x,zz)=>P3(u0+pu*x,v0+pv*x,f(u0+pu*x,v0+pv*x)+c*zz);
-      H.push(cyl(at(0,hH-2.5),at(L,hH-2.5),5));const np=Math.max(1,Math.ceil((L-6)/100));for(let i=0;i<=np;i++){const x=3+(L-6)*i/np;H.push(cyl(at(x,1),at(x,hH-2.5),4));}
-      const zl=10,zh=hH-2.5,m=Math.ceil((zh-zl)/gap);let best=0;for(let i=1;i<m;i++)if(Math.abs(zl+(zh-zl)*i/m-hk)<Math.abs(zl+(zh-zl)*best/m-hk))best=i;
-      for(let i=0;i<m;i++){const zz=zl+(zh-zl)*i/m;H.push(cyl(at(3,zz),at(L-3,zz),i===best?4.2:1.6));}}
+  /* parçalar üst üste binmez (hacim = Σ boru hacmi, kesin): üst boru köşede bir önceki borunun ucuna yarıçapı kadar geriden başlar; dikme üst borunun altında biter; yatay borular dikmeler arasındadır */
+  const tubes=(segs,H)=>{let first=true;for(const [u0,v0,u1,v1,f] of segs){const L=Math.hypot(u1-u0,v1-v0);if(L<1)continue;const pu=(u1-u0)/L,pv=(v1-v0)/L,at=(x,zz)=>P3(u0+pu*x,v0+pv*x,f(u0+pu*x,v0+pv*x)+c*zz);
+      H.push(cyl(at(first?0:2.5,hH-2.5),at(L,hH-2.5),5));first=false;const np=Math.max(1,Math.ceil((L-6)/100)),xs=[];for(let i=0;i<=np;i++){const x=3+(L-6)*i/np;xs.push(x);H.push(cyl(at(x,1),at(x,hH-5),4));}
+      const zl=10,zh=hH-5-1,m=Math.max(1,Math.ceil((zh-zl)/gap));let best=0;for(let i=1;i<=m;i++)if(Math.abs(zl+(zh-zl)*i/m-hk)<Math.abs(zl+(zh-zl)*best/m-hk))best=i;
+      for(let i=0;i<=m;i++){const zz=zl+(zh-zl)*i/m;for(let q=0;q+1<xs.length;q++)H.push(cyl(at(xs[q]+2,zz),at(xs[q+1]-2,zz),i===best?4.2:1.6));}}
     return H;};
   const mkT=(segs,L,tip)=>{const H=tubes(segs,[]);if(H.length)mk(H.length===1?H[0]:Kk.makeCompound(H),L,tip);};
   const f1=line1,f2=line2,fz=()=>z,fl1=z1;
   const uA=d.Lr-d.run1,uB=d.Lr+t,w=d.w,g=d.goz,W=d.W;
   if(o.fl){/* göz tarafı: 1. kol + sahanlık göz kenarı + 2. kol */
-    mkT([[uA,w+g+t/2,d.Lr,w+g+t/2,u=>f1(u)],[d.Lr+t/2,w+g+t/2,d.Lr+t/2,w-t/2,()=>fl1],[d.Lr,w-t/2,d.Lr-d.run2,w-t/2,u=>f2(u)]],d.run1+d.run2+g+2*t,'goz');
+    mkT([[uA,w+g+t/2,d.Lr+t/2,w+g+t/2,u=>f1(Math.min(u,d.Lr))],[d.Lr+t/2,w+g+t/2,d.Lr+t/2,w-t/2,()=>fl1],[d.Lr+t/2,w-t/2,d.Lr-d.run2,w-t/2,u=>f2(Math.min(u,d.Lr))]],d.run1+d.run2+g+2*t,'goz');
     /* 1. kolun iç yanı (kat holü tarafı) */
     mkT([[uA,W-t/2,d.Lr,W-t/2,u=>f1(u)]],d.run1,'yan');
     /* cephe duvarı tarafı: 2. kol duvar küpeştesi Ø42, ≤ 100 cm'de bir duvar bağlantısı */
-    {const H=[],vk=U.kupA+dk/2,L=d.run2,at=(u,v)=>P3(u,v,f2(u)+c*hk),u0=d.Lr-d.run2,u1=d.Lr;H.push(cyl(at(u0,vk),at(u1,vk),4.2));const nb=Math.max(1,Math.ceil(L/100));for(let i=0;i<=nb;i++){const u=u0+5+(L-10)*i/nb;H.push(cyl(at(u,0),at(u,vk),1.6));}
+    {const H=[],vk=U.kupA+dk/2,L=d.run2,at=(u,v)=>P3(u,v,f2(u)+c*hk),u0=d.Lr-d.run2,u1=d.Lr;H.push(cyl(at(u0,vk),at(u1,vk),4.2));const nb=Math.max(1,Math.ceil(L/100));for(let i=0;i<=nb;i++){const u=u0+5+(L-10)*i/nb;H.push(cyl(at(u,0),at(u,vk-2.1),1.6));}
       mk(Kk.makeCompound(H),d.run2,'kupeste');}}
   if(o.hole){/* döşeme boşluğu kenarları: göz ucu (2. kolun vardığı yer) + kat holü yanı (1. kolun bittiği yerden sahanlık ucuna) */
     const dH=d.Lr-d.run2;if(g>0)mkT([[dH-t/2,w,dH-t/2,w+g,fz]],g,'bosluk');
