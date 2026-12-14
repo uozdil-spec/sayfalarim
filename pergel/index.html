@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261214-0830">
+<meta name="surum" content="20261214-0837">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261214-0830" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261214-0830" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-0830">
-<link rel="manifest" href="manifest.webmanifest?v=20261214-0830">
+<link rel="icon" href="ikon.svg?v=20261214-0837" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261214-0837" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-0837">
+<link rel="manifest" href="manifest.webmanifest?v=20261214-0837">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -462,7 +462,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261214-0830"></script>
+<script async src="../sayac.js?v=20261214-0837"></script>
 </head>
 <body>
 <div id="app">
@@ -10060,7 +10060,18 @@ function hcbBrace(c,M,WS,W,hw,w,G){const nt=[],out={nt,T:0,L:null};if(c.br!=='se
     M.push({k:'capraz',pl:[P3(b-wh,g.z0,ts),P3(b,g.z0,ts),P3(a+wh,g.z0+hw,ts),P3(a,g.z0+hw,ts)],nv,T:ts,len:q.Lc,A:wh*hw,g:gg,cq:q});}
   if(!sel&&skip)nt.push(skip+' '+TRE('dar duvar parçasına (l ≤ 30 cm ya da h/l > 4) çapraz/levha konmadı.','narrow wall parts (l ≤ 30 cm or h/l > 4) got no brace/sheathing.'));
   if(!sel&&tight)nt.push(tight+' '+TRE('parçada şerit çok geniş, konmadı.','parts: strap too wide, not placed.'));
-  out.L=hcbLat(c,cand,ch,D,Cap,lines,G,hw,sel);out.T=out.L.Tmax||0;return out;}
+  out.L=hcbLat(c,cand,ch,D,Cap,lines,G,hw,sel);
+  /* ek kenar dikmeleri: seçilen her panelin iki ucunda, uç dikmenin yanına içe doğru (kd − 1) C; araya düşen düz dikme kaldırılır (aralık ≤ sp korunur). Ağırlık değişti: deprem yükü yeniden (en çok 3 tur). */
+  for(let it=0,kn=1;it<3;it++){const kd=out.L.kd||1;if(kd<=kn)break;hcbEndStuds(c,M,cand.filter(q=>ch.has(q.key)),kd,kn,hw,W);kn=kd;const D2=hcbDem(c,M,G,Cap.cls);out.L=hcbLat(Object.assign({},c,{kd:kd,kdA:!(Math.round(+c.kd||0)>=1)}),cand,ch,D2,Cap,lines,G,hw,sel);}
+  out.T=out.L.Tmax||0;return out;}
+function hcbEndStuds(c,M,on,kd,kn,hw,W){const u=.001,sb=+c.sb*u,d=sb+.001,e=1e-6;let n=0;
+  for(const q of on){const g=q.g,ax=g.x?0:1,cr=g.x?1:0,inZ=m=>Math.min(m.A[2],m.B[2])>=g.z0-.02&&Math.max(m.A[2],m.B[2])<=g.z0+hw+.02,inW=m=>Math.abs(m.A[cr]-g.c)<W/2&&Math.abs(m.B[cr]-g.c)<W/2;
+    const S=M.filter(m=>m.k==='dikme'&&!m.ek&&inZ(m)&&inW(m)&&m.A[ax]>=g.a-e&&m.A[ax]<=g.b+e&&Math.abs(m.B[2]-m.A[2])>hw*.8);if(S.length<2)continue;
+    const lo=S.reduce((p,m)=>m.A[ax]<p.A[ax]?m:p),hi=S.reduce((p,m)=>m.A[ax]>p.A[ax]?m:p);
+    for(const [E,sg] of [[lo,1],[hi,-1]]){const x0=E.A[ax],z1=x0+sg*(kd-1)*d+sg*sb;
+      for(let i=M.length-1;i>=0;i--){const m=M[i];if(m===E||m.k!=='dikme'||m.ek||!inZ(m)||!inW(m))continue;const x=m.A[ax];if(sg>0?(x>x0+e&&x<z1-e):(x<x0-e&&x>z1+e))M.splice(i,1);}
+      for(let i=kn;i<kd;i++){const A=E.A.slice(),B=E.B.slice();A[ax]=B[ax]=x0+sg*i*d;M.push(Object.assign({},E,{A,B,ek:1}));n++;}}}
+  return n;}
 /* Deprem ağırlığı ve eşdeğer deprem yükü (TBDY 4.7, 10.2.6.1: T = 0,2 s). Kat düzeyi i = i. katın üstündeki döşeme.
    Ağırlık: çelik = Σ boy × G (gerçek kesit), döşeme elemanları kendi düzeyine, duvar elemanları yarı yarıya alt ve üst düzeye (en alt yarı temele), çatı en üst düzeye;
    + (g + n·q)·A plan alanı her düzeyde (TBDY 4.5.9 kütle: G + nQ; çatıda da aynı yük, YORUM). Çapraz ve levha ağırlığı g içinde. */
@@ -10122,14 +10133,14 @@ function hcbLat(c,cand,ch,D,Cap,lines,G,hw,sel){const rows=[],en=[],R=(k,v,lim,o
   if(sv)R(TRE('En büyük şerit kuvveti T = F/cosθ','Largest strap force T = F/cosθ'),f(Tmax)+' kN','≤ φt·Ag·Fy = '+f(Cap.pn)+' kN',Tmax<=Cap.pn+1e-9,TRE('Bu kuvvet vida sayısında Pn,tasarım olarak kullanıldı (Vidalar tablosu).','Used as Pn,design for the screw count (Screws table).'));
   let Cb=0,kb=null;for(const key in chord){const a=chord[key],s=Ds*a.reduce((p,v)=>p+v,0);if(s>Cb){Cb=s;kb=key;}}
   let fP=null;try{const AX=hcAxial(Object.assign({},HC0,{p:'C',h:+c.sh,b:+c.sb,c:+c.sc,d:0,t:+c.st,ri:+c.ri,g:c.vg,fy:Cap.fy,fu:Cap.fu,u:'dikme',Lx:hw,Ly:hw/2,Lz:hw/2,Lm:0,kp:0,An:0,Pu:0,Tu:0,Mx:0,My:0,V:0}));if(!AX.err&&AX.fP>0)fP=AX.fP/1000;}catch(er){}
-  const lim=D.HN>YON_HCP.Hn?YON_HCP.r90:1,kd=Math.max(1,Math.round(+c.kd||1)),nd=fP>0?Math.ceil(Cb/(lim*fP)-1e-9):null;
+  const lim=D.HN>YON_HCP.Hn?YON_HCP.r90:1,nd=fP>0?Math.ceil(Cb/(lim*fP)-1e-9):null,kd0=Math.round(+c.kd||0),kdA=!(kd0>=1)||!!c.kdA,kd=!(kd0>=1)?Math.max(1,nd||1):kd0;
   R(TRE('Kenar dikme basıncı, deprem payı D·Σ(F·h/ℓ)','End stud compression, seismic part D·Σ(F·h/ℓ)'),f(Cb)+' kN',fP!=null?'≤ '+(lim<1?'0,90·':'')+kd+' × φc·Pn = '+f(lim*kd*fP)+' kN':'φc·Pn',fP!=null?Cb<=lim*kd*fP+1e-9:'w',
-    (nd!=null&&nd>kd?TRE('Gereken kenar dikmesi en az '+nd+' adet C (Kenar dikmesi kutusuna yazın). ','At least '+nd+' C studs needed at the panel end (enter in End studs). '):'')+TRE('Kenar dikmesi '+kd+' adet C: dayanım = adet × tek dikme φc·Pn (YORUM: birlikte çalışma alınmadı, güvenli yan; 3B modelde ve metrajda tek dikme çizilir, ek dikmeler henüz yok). ','End stud = '+kd+' C: strength = count × single-stud φc·Pn (INTERPRETATION: no composite action, safe side; the 3D model and take-off show one stud, extra studs not built yet). ')+
+    (nd!=null&&nd>kd?TRE('Gereken kenar dikmesi en az '+nd+' adet C (Kenar dikmesi kutusuna yazın ya da 0 yazıp otomatik seçtirin). ','At least '+nd+' C studs needed at the panel end (enter in End studs, or enter 0 for automatic). '):'')+TRE('Kenar dikmesi '+kd+' adet C'+(kdA?' (otomatik: gereken en az adet)':'')+': dayanım = adet × tek dikme φc·Pn (YORUM: birlikte çalışma alınmadı, güvenli yan). Ek dikmeler panelin iki ucunda, uç dikmenin yanına içe doğru dizilir; her katta aynı adet (YORUM: ankraj hattı sürekli); 3B modelde ve metrajda vardır. ','End stud = '+kd+' C'+(kdA?' (automatic: least number needed)':'')+': strength = count × single-stud φc·Pn (INTERPRETATION: no composite action, safe side). Extra studs sit beside the end stud at both panel ends, inward; same count on every storey (INTERPRETATION: continuous hold-down line); they are in the 3D model and take-off. ')+
     TRE('Zemin katta; üst katlardaki üst üste panellerin düşey bileşenleri toplandı, D = ','At ground storey; vertical components of the stacked panels above are summed, D = ')+Ds+TRE(' (10.4.1.1). Düşey yük payı (Pu) eklenmedi: kenar dikmeyi Hafif çelik profil › Panel kartında Pu ile birlikte denetleyin. φc·Pn: tek C dikme, boy duvar yüksekliği, zayıf eksen ve burulma boyu h/2 (orta yükseklik kuşağı, 10.4.3d; YORUM).',' (10.4.1.1). Gravity (Pu) not added: check the end stud with Pu in Light-gauge section › Panel. φc·Pn: single C stud, length = wall height, weak-axis and torsion length h/2 (mid-height bridging, 10.4.3d; INTERPRETATION).'));
   R(TRE('Çekme ankrajı (hold-down) kuvveti','Hold-down anchor force'),f(Cb)+' kN',TRE('zemin katta, çaprazlı panelin kenar dikmesinde','at ground storey, at the braced panel end stud'),null,TRE('Ölü yükün azaltıcı etkisi alınmadı (güvenli yan). Vidaların çekip çıkarma dayanımı deprem çekmesi için kullanılamaz (10.4.1.1b). Ankraj kurulmaz: Hafif çelik › Ankraj kartında denetleyin.','Dead-load relief not taken (safe side). Screw pull-out may not resist seismic tension (10.4.1.1b). Anchors are not built: check them in Light-gauge › Anchor.'));
   const vs=Fp.filter(p=>p.k===0).reduce((m,p)=>Math.max(m,Ds*p.F/p.l),0);R(TRE('Kayma ankrajı talebi D·F/ℓ','Shear anchor demand D·F/ℓ'),f(vs,3)+' kN/m',TRE('zemin katta en büyük','largest at ground storey'),null,TRE('Ankraj sayısı bu kuvveti aktaracak kadar (10.3.4.6).','Enough anchors to transfer this force (10.3.4.6).'));
   if(sv){R(TRE('Şerit tek yüzde (10.4.3a)','Strap on one face (10.4.3a)'),'T × e','',null,TRE('Şeritler duvarın bir yüzünde: dışmerkezlik momenti T·e kenar dikme hesabına eklenmeli (profil kartında My olarak). Şeritler gergin bağlanır (10.4.3b); yatay kuşak aralığı ≤ h/2 (10.4.3d).','Straps on one face: the eccentric moment T·e must be added to the end stud check (as My in the section card). Straps installed taut (10.4.3b); horizontal bridging ≤ h/2 (10.4.3d).'));}
-  Object.assign(out,{Tmax,Cb,fP,vs,ok:okAll,Fp});return out;}
+  Object.assign(out,{Tmax,Cb,fP,vs,ok:okAll,Fp,kd,nd});return out;}
 function hcbLatHtml(L){if(!L)return '';const bad=L.rows.some(x=>x.ok===false),inc=L.rows.some(x=>x.ok==='w'),f=v=>v==null?'—':fmt(+(+v).toFixed(3));
   const st=bad?`<span style="color:#c22">${TRE('KALDI','FAILS')}</span>`:inc?`<span style="color:#c80">${TRE('EKSİK','INCOMPLETE')}</span>`:`<span style="color:#2a2">${TRE('GEÇTİ','PASSES')}</span>`;
   return `<h4 style="margin:10px 0 4px;font-size:13px">${TRE('Çapraz / levha hesabı (TBDY 10, Esaslar 6)','Brace / sheathing design (TBDY 10, Esaslar 6)')} — ${st}</h4><div style="overflow:auto"><table class="mt" style="font-size:12px"><tbody>${hcRows(L.rows)}</tbody></table></div>
@@ -10253,7 +10264,7 @@ function showHcBina(pre){/* OCC yalnız Kur'da gerekir (hcbBuild okNeed) */const
     <label style="grid-column:1/3">${TRE('Tür','Type')} <select id="hbBr">${[['yok',TRE('Yok','None')],['serit',TRE('Çapraz şerit (X)','Strap brace (X)')],['levha',TRE('Kaplama levhası','Sheathing')]].map(([v,t])=>`<option value="${v}"${c.br===v?' selected':''}>${t}</option>`).join('')}</select></label>
     <label style="grid-column:1/3">${TRE('Yerleşim','Layout')} <select id="hbBs">${[['sec',TRE('Gerektiği kadar (önerilen; pencere ve kapılar boş kalır)','As needed (suggested; windows and doors stay clear)')],['hepsi',TRE('Tüm dolu duvar parçaları','All solid wall parts')]].map(([v,q])=>`<option value="${v}"${(c.bs||'hepsi')===v?' selected':''}>${q}</option>`).join('')}</select></label>
     ${inp('hbSw',c.sw,TRE('Şerit genişliği (mm)','Strap width (mm)'))}${inp('hbSst',c.sst,TRE('Şerit kalınlığı (mm)','Strap thickness (mm)'))}
-    <label>${TRE('Levha','Sheet')} <select id="hbLk">${Object.entries(HCLV).map(([v,t])=>`<option value="${v}"${c.lk===v?' selected':''}>${TRE(t[0],t[1])}</option>`).join('')}</select></label>${inp('hbLkt',c.lkt,TRE('Levha kalınlığı (mm)','Sheet thickness (mm)'))}${inp('hbKd',c.kd,TRE('Kenar dikmesi (C adedi)','End studs (number of C)'))}</fieldset>
+    <label>${TRE('Levha','Sheet')} <select id="hbLk">${Object.entries(HCLV).map(([v,t])=>`<option value="${v}"${c.lk===v?' selected':''}>${TRE(t[0],t[1])}</option>`).join('')}</select></label>${inp('hbLkt',c.lkt,TRE('Levha kalınlığı (mm)','Sheet thickness (mm)'))}${inp('hbKd',c.kd,TRE('Kenar dikmesi (C adedi; 0 = otomatik)','End studs (number of C; 0 = automatic)'))}</fieldset>
    <fieldset style="grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px"><legend>${TRE('Deprem ve yük (çapraz/levha hesabı)','Seismic and loads (brace/sheathing design)')}</legend>
     ${inp('hbSs',c.ss,TRE('SS (DD-2, AFAD haritasından)','SS (DD-2, from AFAD map)'))}${inp('hbS1',c.s1,TRE('S1 (DD-2, AFAD haritasından)','S1 (DD-2, from AFAD map)'))}
     <label>${TRE('Zemin sınıfı','Site class')} <select id="hbZs">${Object.keys(DEP.Fs).map(k=>`<option${c.zs===k?' selected':''}>${k}</option>`).join('')}</select></label>
@@ -11632,7 +11643,7 @@ function showHcRep(){const R=hcRepR();if(!R){toast(TRE('Hafif çelik bina hesab�
   openModal(TRE('Hafif çelik bina — hesap raporu','Light-steel building — report'),`<h4 style="margin:0 0 4px;font-size:13px">${esc(TRE('Eleman denetimi (basit yük yolu, YORUM)','Member checks (simple load path, INTERPRETATION)'))}</h4>${tb}${hcbLatHtml(R.L)}${hcbPnHtml(R)}${hcbVidaHtml(R.V)}<h4 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Metraj','Quantities'))}</h4>${hcbQtyHtml(hcbQty(R))}${(R.nt||[]).length?`<p class="muted" style="font-size:12px">${R.nt.map(esc).join('<br>')}</p>`:''}`,
     [...(RESV&&RESV.hc?[]:[{label:TRE('Sonuçları renkli göster','Colour the results'),fn:()=>{closeModal(false);hcResOn();}}]),{label:L('ok'),val:true,pri:true}]);}
 /* hafif çelik örnek ev: 2 katlı, beşik çatı, OSB levha (Esaslar 2026 + TBDY 2018 Bölüm 10). dl = iç kapılar [kat, X hattı mı, hat, göz, yer a|m|b], no = pencere konmayan dış göz */
-const INSHC={dx:'4.2 3 4.2',dy:'4 5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:2,qy:'x',br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
+const INSHC={dx:'4.2 3 4.2',dy:'4 5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:2.5,qy:'x',qa:300,st:1.2,vs:100,vp:300,kd:0,br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
   ld:{fg:1,fq:2,tg:.5,tq:.5,rg:.5,rs:.75,wg:.5},no:[[0,1,2,1]],
   dl:[[0,1,1,1,'a'],[0,1,1,2,'m'],[0,0,1,0,'m'],[0,0,2,0,'m'],[0,0,1,1,'a'],[0,0,2,1,'a'],[1,1,1,1,'a'],[1,0,1,0,'a'],[1,0,2,0,'a'],[1,0,1,1,'a'],[1,0,2,1,'a']]};
 function hcFinLayer(k){const T={dos:['Döşeme kaplaması','Floor finish','#b08a5a'],tav:['Tavanlar','Ceilings','#eeeeea'],cat:['Çatı örtüsü','Roof covering','#9c4a32'],cep:['Cephe kaplaması','Cladding','#e9e4da'],zb:['Zemin betonu','Ground slab','#9a9a96']}[k];return cubLayer(TRE(T[0],T[1]),T[2]);}
@@ -11695,8 +11706,8 @@ function insSampleHC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
         P(TRE('Duvar birleşimleri','Wall joints'),.85);await runG(defFlushG(),P.part(.85,.97,null));}}finally{defEnd();}
       if(!n){closeModal(false);return;}const R=HCLAST&&HCLAST.R;katSet(1);
       let nU=0,nBad=0,uMax=0;for(const m of R.M){const r=m.r;if(!r||r.u==null||!isFinite(r.u))continue;nU++;uMax=Math.max(uMax,r.u);if(r.u>1+1e-9||r.bad)nBad++;}
-      const L2=R.L,ok=L2&&!L2.rows.some(x=>x.ok===false),np=R.M.filter(m=>m.k==='levha').length;hcResOn();zoomFit(true);
-      openModal(TRE('Örnek hafif çelik ev hazır','Sample light-steel house ready'),`<p>${esc(TRE(`2 katlı müstakil ev, 11,4 × 9 m; hafif çelik taşıyıcı duvarlar (C89 dikme, 600 mm), kaset döşemeler (C200, 400 mm), 30° beşik çatı (C200 mertek), ${np} OSB kaplama levhası deprem paneli (TBDY 2018 Bölüm 10). Zeminde salon, çalışma odası, mutfak, yemek ve U merdiven; katta 3 yatak odası ve banyo; alçı levha duvarlar, ahşap ve seramik döşeme, kiremit çatı, eşyalar.`,`2-storey house, 11.4 × 9 m; LGS bearing walls (C89 studs @ 600), cassette floors (C200 @ 400), 30° gable roof, ${np} OSB shear panels (TBDY 2018 Ch. 10). Living, study, kitchen, dining and U stair downstairs; 3 bedrooms and a bath upstairs; plasterboard walls, timber and tile floors, tiled roof, furniture.`))}</p>
+      const L2=R.L,ok=L2&&!L2.rows.some(x=>x.ok===false),np=R.M.filter(m=>m.k==='levha').length,kdS=L2&&L2.kd||1;hcResOn();zoomFit(true);
+      openModal(TRE('Örnek hafif çelik ev hazır','Sample light-steel house ready'),`<p>${esc(TRE(`2 katlı müstakil ev, 11,4 × 9 m; hafif çelik taşıyıcı duvarlar (C89 t1,2 dikme, 600 mm), kaset döşemeler (C200, 300 mm), 30° beşik çatı (C200 t2,5 mertek), ${np} OSB kaplama levhası deprem paneli (TBDY 2018 Bölüm 10; vida 100/300 mm, panel uçlarında ${kdS} C kenar dikmesi). Zeminde salon, çalışma odası, mutfak, yemek ve U merdiven; katta 3 yatak odası ve banyo; alçı levha duvarlar, ahşap ve seramik döşeme, kiremit çatı, eşyalar.`,`2-storey house, 11.4 × 9 m; LGS bearing walls (C89 t1.2 studs @ 600), cassette floors (C200 @ 300), 30° gable roof (C200 t2.5 rafters), ${np} OSB shear panels (TBDY 2018 Ch. 10; screws 100/300 mm, ${kdS} C end studs at panel ends). Living, study, kitchen, dining and U stair downstairs; 3 bedrooms and a bath upstairs; plasterboard walls, timber and tile floors, tiled roof, furniture.`))}</p>
         <p>${esc(TRE(`Hesap: ${nU} eleman denetlendi (döşeme kirişi, dikme, lento, mertek, deprem paneli), en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} eleman 1’i aşıyor (kırmızı)`:' — hepsi yeterli'}. Deprem paneli denetimi: ${ok?'tamam':'yetersiz satır var (rapora bakın)'}.`,`Design: ${nU} members checked, max utilisation ${(+uMax.toFixed(2))}${nBad?`, ${nBad} exceed 1 (red)`:' — all OK'}. Shear panels: ${ok?'OK':'see report'}.`))}</p>
         <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve yükler (döşeme kaplaması 1, hareketli 2, çatı örtüsü 0,5, kar 0,75, duvar 0,5 kN/m²) yalnız örnektir. Eleman hesabı basit yük yolu ile yapıldı (YORUM). Bir elemana dokunun, Özellikler’de Hesap adımları açılır; İskeleti göster ile kaplamalar gizlenir.','Seismic and load values are examples only. Members use a simple load path (INTERPRETATION). Tap a member and open Calculation steps; Show the frame hides the finishes.'))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);if(hcSkelOn())hcSkel(false);wkGo();}},{label:TRE('İskeleti göster','Show the frame'),fn:()=>{closeModal(false);hcSkel(true);}},{label:TRE('Hesap raporu','Report'),fn:()=>{closeModal(false);showHcRep();}},{label:L('ok'),val:true,pri:true}]);
