@@ -27,7 +27,7 @@ async function T(ev,log,W){
   const g=ev(`(()=>{const b=extents(),q=b.getBoundingSphere(new THREE.Sphere());sphC={x:q.center.x,y:q.center.y,z:q.center.z,r:q.radius};REALON=true;S.real=true;REALG.userData.k='';realGround();
     const P=REALG.geometry.attributes.position.array,ks=doc.bld.k.slice().sort((a,b)=>a.kot-b.kot);
     /* bina ortası ve merdiven/kuyu bölgesi çimde mi? */
-    const bb=new THREE.Box3();for(const e of doc.entities){const o=objMap.get(e.id);if(o&&o.userData.bb&&e.st&&e.st.k==='kolon')bb.union(o.userData.bb);}
+    const bb=new THREE.Box3();for(const e of doc.entities){const o=objMap.get(e.id);if(o&&o.userData.bb&&e.st&&e.st.k==='kolon'){o.updateMatrixWorld(true);bb.union(o.userData.bb.clone().applyMatrix4(o.matrixWorld));}}
     const inG=(x,y)=>{for(let i=0;i<P.length;i+=9){const ax=P[i],ay=P[i+1],bx=P[i+3],by=P[i+4],cx=P[i+6],cy=P[i+7];const d=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);if(Math.abs(d)<1e-12)continue;const u=((bx-x)*(cy-y)-(by-y)*(cx-x))/d,v=((cx-x)*(ay-y)-(cy-y)*(ax-x))/d;if(u>=-1e-9&&v>=-1e-9&&u+v<=1+1e-9)return true;}return false;};
     const c=bb.getCenter(new THREE.Vector3()),out=[];for(let i=1;i<10;i++)for(let j=1;j<10;j++){const x=bb.min.x+(bb.max.x-bb.min.x)*i/10,y=bb.min.y+(bb.max.y-bb.min.y)*j/10;if(inG(x,y))out.push([i,j]);}
     const dis=inG(bb.min.x-300/1,c.y)||inG(bb.min.x-3/um(),c.y);

@@ -1887,7 +1887,7 @@ function realGround(){if(!REALON||!sphC||S.realG===false){REALG.visible=false;re
       REALG.geometry.dispose();REALG.geometry=g;REALG.scale.set(1,1,1);REALG.position.set(0,0,zg-O[2]);m.map.repeat.set(1/tile,1/tile);}}
   REALG.visible=REALG.userData.z!=null;}
 /* binanın zemin kotundaki oturma alanı: zemin kotunu kesen nesnelerin kutuları ızgaraya işlenir, dışarıdan taşma (flood) ile iç bölge bulunur; {x0,y0,c,nx,ny,in} */
-function realFoot(zl){const B=[],e1=ucm();for(const e of doc.entities){if(isWire(e)||FLAT[e.t]||e.t==='text')continue;const o=objMap.get(e.id),b=o&&o.userData.bb;if(!b||b.isEmpty())continue;
+function realFoot(zl){const B=[],e1=ucm();for(const e of doc.entities){if(isWire(e)||FLAT[e.t]||e.t==='text')continue;const o=objMap.get(e.id),b0=o&&o.userData.bb;if(!b0||b0.isEmpty())continue;o.updateMatrixWorld(true);const b=b0.clone().applyMatrix4(o.matrixWorld);
     if(b.min.z<zl-e1&&b.max.z>zl+e1)B.push(b);}
   if(!B.length)return null;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const b of B){x0=Math.min(x0,b.min.x);y0=Math.min(y0,b.min.y);x1=Math.max(x1,b.max.x);y1=Math.max(y1,b.max.y);}
   const c=Math.max(20*e1,Math.max(x1-x0,y1-y0)/400),d=2;x0-=c*(d+2);y0-=c*(d+2);const nx=Math.ceil((x1-x0)/c)+d+3,ny=Math.ceil((y1-y0)/c)+d+3,G=new Uint8Array(nx*ny);
