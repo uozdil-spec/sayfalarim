@@ -6235,10 +6235,10 @@ function showCheck(){const B=bldDoc(),ak=B.ak;let all=false;const run=()=>{const
     const body=`<p class="muted">${esc(TRE('Yönetmelikler','Codes'))}: ${esc(YON.tbdy.ad)} · ${esc(S.lang==='tr'?YON.ts500.ad:'TS 500 (Feb 2000)')}${doc.entities.some(isTasW)?esc(TRE(' · TBDY 2018 Bölüm 11 (yığma), Yığma Bina GTŞ 2024',' · TBDY 2018 Ch. 11 (masonry)')):''}</p><label class="chk"><input type="checkbox" id="ckAll"${all?' checked':''}> ${esc(TRE('Tüm katlar','All storeys'))}</label>
       <h3 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Çakışmalar','Clashes'))} (${C.length})</h3>${C.length?C.map((c,i)=>`<div class="ckR"><button type="button" class="btn" data-c="${i}">⤢</button> ${nm(c.a)} ↔ ${nm(c.b)} · ${fmt(+c.v.toFixed(4))} m³</div>`).join(''):`<p class="muted">${esc(TRE('Çakışma yok.','No clashes.'))}</p>`}
       <h3 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Yönetmelik uyarıları','Code warnings'))} (${R.length})</h3>${R.length?R.map((r,i)=>`<div class="ckR"><button type="button" class="btn" data-r="${i}">⤢</button> <b>${nm(r[0])}</b> ${esc(r[1])}</div>`).join(''):`<p class="muted">${esc(TRE('Uyarı yok.','No warnings.'))}</p>`}
-      <h3 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Mimari (Planlı Alanlar İmar Yönetmeliği)','Architecture (Turkish zoning regulation)'))} (${AB.filter(a=>a.ok===false).length} / ${A.length})</h3><label class="chk"><input type="checkbox" id="ckTek"${B.tek?' checked':''}> ${esc(TRE('Müstakil konut (tek bağımsız bölüm: ortak alan yok, merdiven daire içi)','Single-family house (one dwelling: no common areas, stair inside the dwelling)'))}</label>${A.length?AB.map(a=>arow(a,A.indexOf(a))).join('')+(AG.length?`<details><summary class="muted">${esc(TRE(AG.length+' madde uygun',AG.length+' items pass'))}</summary>${AG.map(a=>arow(a,A.indexOf(a))).join('')}</details>`:''):`<p class="muted">${esc(TRE('Mahal adı yok: mahal adı yazısı (Mahal adları katmanı) olan odalar denetlenir.','No room names: rooms with a name text (Room names layer) are checked.'))}</p>`}
+      <h3 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Mimari (Planlı Alanlar İmar Yönetmeliği)','Architecture (Turkish zoning regulation)'))} (${AB.filter(a=>a.ok===false).length} / ${A.length})</h3><label class="chk">${esc(TRE('Bina türü','Building type'))} <select id="ckImk"><option value="konut"${archKon()?' selected':''}>${esc(TRE('Konut','Residential'))}</option><option value="diger"${archKon()?'':' selected'}>${esc(TRE('Konut dışı (büro, işyeri…)','Non-residential (office, shop…)'))}</option></select></label><label class="chk"><input type="checkbox" id="ckTek"${B.tek?' checked':''}> ${esc(TRE('Müstakil konut (tek bağımsız bölüm: ortak alan yok, merdiven daire içi)','Single-family house (one dwelling: no common areas, stair inside the dwelling)'))}</label>${A.length?AB.map(a=>arow(a,A.indexOf(a))).join('')+(AG.length?`<details><summary class="muted">${esc(TRE(AG.length+' madde uygun',AG.length+' items pass'))}</summary>${AG.map(a=>arow(a,A.indexOf(a))).join('')}</details>`:''):`<p class="muted">${esc(TRE('Mahal adı yok: mahal adı yazısı (Mahal adları katmanı) olan odalar denetlenir.','No room names: rooms with a name text (Room names layer) are checked.'))}</p>`}
       <p class="muted">${esc(TRE('Kolon alanı koşulu (Ac ≥ Ndm/0,40fck) ve kiriş açıklık koşulları yükler girilince (analiz adımı) denetlenecek.','Column area (Ac ≥ Ndm/0.40fck) and span rules are checked once loads exist (analysis step).'))}</p>`;
     openModal(TRE('Denetim','Check'),body,[{label:TRE('Birleşimleri yenile','Rebuild joints'),fn:()=>{pushUndo();const n=strRefresh(all?null:ak);toast(TRE(n+' eleman yeniden kesildi',n+' members rebuilt'));draw();}},{label:L('ok'),val:true,pri:true}]);
-    const md=$('#modal');md.querySelector('#ckAll').onchange=ev=>{all=ev.target.checked;draw();};md.querySelector('#ckTek').onchange=ev=>{pushUndo();if(ev.target.checked)B.tek=1;else delete B.tek;dirty();draw();};
+    const md=$('#modal');md.querySelector('#ckAll').onchange=ev=>{all=ev.target.checked;draw();};md.querySelector('#ckTek').onchange=ev=>{pushUndo();if(ev.target.checked)B.tek=1;else delete B.tek;dirty();draw();};md.querySelector('#ckImk').onchange=ev=>{pushUndo();B.imk=ev.target.value;dirty();draw();};
     const go=ids=>{closeModal(false);const e0=byId(ids[0]);if(e0&&e0.kat!=null&&e0.kat!==doc.bld.ak)katSet(e0.kat);sel=new Set(ids);selChanged();selDirty=true;zoomFit(true,true);};
     md.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{const c=C[+b.dataset.c];go([c.a.id,c.b.id]);});md.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>go([R[+b.dataset.r][0].id]));md.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>go([A[+b.dataset.a].e.id]));};
   draw();}
@@ -6274,7 +6274,8 @@ function archGrid(kat){const blk=[],c=stCm(5);for(const e of doc.entities){if(e.
       for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=nx||b>=ny)continue;const q=b*nx+a;if(!G[q]){G[q]=v;st.push(q);}}}return out;};
   fill(0,0,2);return {G,nx,ny,x0,y0,c,fill,cell:(x,y)=>{const i=Math.floor((x-x0)/c),j=Math.floor((y-y0)/c);return i<0||j<0||i>=nx||j>=ny?-1:j*nx+i;}};}
 /* mahal: alan (m²), sınır kutusu (m), dikdörtgen mi, kapalı mı */
-function archRooms(kat){const R=archGrid(kat);if(!R)return [];const u=um(),out=[],lab=doc.entities.filter(e=>e.t==='text'&&e.kat===kat&&isRoomLayer(e.l)&&e.text&&!archVent(e.text)),tek=!!bldDoc().tek,kon=yukDoc().kul==='konut';
+function archKon(){const B=bldDoc();return B.imk?B.imk==='konut':yukDoc().kul==='konut';}
+function archRooms(kat){const R=archGrid(kat);if(!R)return [];const u=um(),out=[],lab=doc.entities.filter(e=>e.t==='text'&&e.kat===kat&&isRoomLayer(e.l)&&e.text&&!archVent(e.text)),tek=!!bldDoc().tek,kon=archKon();
   for(const t of lab){let k=archKind(t.text);const ot=kon&&!tek&&archOrtak(t.text);if(!k&&ot)k='ortak';if(!k)continue;let q=R.cell(t.p[0],t.p[1]),r={e:t,k,name:t.text,ortak:ot};
     if(q<0){r.open=1;out.push(r);continue;}
     if(R.G[q]===1){/* yazı duvar üstünde: en yakın boş hücre */let best=-1,bd=1e9;const i=q%R.nx,j=(q-i)/R.nx;for(let dj=-6;dj<=6;dj++)for(let di=-6;di<=6;di++){const a=i+di,b=j+dj;if(a<0||b<0||a>=R.nx||b>=R.ny)continue;const v=b*R.nx+a;if(R.G[v]!==1&&di*di+dj*dj<bd){bd=di*di+dj*dj;best=v;}}q=best;}
@@ -6300,7 +6301,7 @@ function archIcH(kat,x,y){const K=katOf(kat);if(!K)return null;const u=um(),z0=K
     if(e.st&&(e.st.k==='kolon'||e.st.k==='perde'))continue;
     if(b.max.z<=z0+stCm(60)&&b.max.z>=z0-stCm(80))fl=Math.max(fl,b.max.z);else if(b.min.z>=z0+stCm(150))cl=Math.min(cl,b.min.z);}
   if(!isFinite(fl)||!isFinite(cl))return null;return Math.round((cl-fl)*u*100);}
-function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=y.kul==='konut',out=[],ks=B.k.slice().sort((a,b)=>a.kot-b.kot);
+function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=archKon(),out=[],ks=B.k.slice().sort((a,b)=>a.kot-b.kot);
   const f2=v=>fmt(+(+v).toFixed(2)),m=v=>fmt(+(v/100).toFixed(2));
   for(const K of ks){if(kat!=null&&K.id!==kat)continue;const R=archRooms(K.id);if(!R.length&&!doc.entities.some(e=>e.kat===K.id&&e.ar&&(e.ar.k==='korkuluk'||e.ar.k==='merdiven')))continue;
     const add=(e,ok,msg)=>out.push({e,ok,msg,kat:K.id,kn:K.ad});
@@ -6325,7 +6326,7 @@ function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=y.kul==='konu
     {const tek=!!B.tek,lowK=ks.filter(k=>k.kot>=-.005)[0],grd=lowK&&lowK.id===K.id,nk=ks.length,bal=[];
       const nmR=x=>x==='out'?TRE('dış','outside'):x?x.name:TRE('adsız alan','unnamed space'),hallLike=x=>x&&x!=='out'&&(x.ortak||x.k==='hol'||/GİRİŞ|GIRIS|ENTRANCE|ANTRE|LOB/.test((x.name||'').toLocaleUpperCase('tr')+' '+(x.name||'').toUpperCase()));
       for(const D of R.doors||[]){const {a,b,ac}=D,o2=a==='out'?b:b==='out'?a:undefined,isOut=o2!==undefined,w=+ac.w||0,h=+ac.h||0;let t,lim,ref;
-        if(isOut&&grd&&(hallLike(o2)||!o2&&tek)){t=TRE('bina giriş kapısı','building entrance door');lim=I.kGir;ref='39/1-b';}
+        if(isOut&&grd&&(hallLike(o2)||!o2&&tek||!kon)){t=TRE('bina giriş kapısı','building entrance door');lim=I.kGir;ref='39/1-b';}
         else if(isOut&&K.kot>=-.005){t=TRE('balkon / bahçe kapısı','balcony / garden door');lim=I.kBal;ref='39/1-c';bal.push({D,w});}
         else if(kon&&!tek&&!isOut&&a&&b&&a!=='out'&&b!=='out'&&a.ortak!==b.ortak){t=TRE('bağımsız bölüm giriş kapısı','dwelling entrance door');lim=I.kBb;ref='39/1-c';}
         else if((a&&a!=='out'&&a.k==='wc')||(b&&b!=='out'&&b.k==='wc')){t=TRE('tuvalet kapısı','toilet door');lim=I.kBal;ref='39/1-c';}
@@ -11924,7 +11925,7 @@ function showHcRep(){const R=hcRepR();if(!R){toast(TRE('Hafif çelik bina hesab�
   openModal(TRE('Hafif çelik bina — hesap raporu','Light-steel building — report'),`<h4 style="margin:0 0 4px;font-size:13px">${esc(TRE('Eleman denetimi (basit yük yolu, YORUM)','Member checks (simple load path, INTERPRETATION)'))}</h4>${tb}${hcbLatHtml(R.L)}${hcbPnHtml(R)}${hcbVidaHtml(R.V)}<h4 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Metraj','Quantities'))}</h4>${hcbQtyHtml(hcbQty(R))}${(R.nt||[]).length?`<p class="muted" style="font-size:12px">${R.nt.map(esc).join('<br>')}</p>`:''}`,
     [...(RESV&&RESV.hc?[]:[{label:TRE('Sonuçları renkli göster','Colour the results'),fn:()=>{closeModal(false);hcResOn();}}]),{label:L('ok'),val:true,pri:true}]);}
 /* hafif çelik örnek ev: 2 katlı, beşik çatı, OSB levha (Esaslar 2026 + TBDY 2018 Bölüm 10). dl = iç kapılar [kat, X hattı mı, hat, göz, yer a|m|b], no = pencere konmayan dış göz */
-const INSHC={dx:'4.2 3 4.2',dy:'4 5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:2.5,qy:'x',qa:300,st:1.2,vs:100,vp:300,kd:0,br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
+const INSHC={kw:150,dx:'4.2 3 4.2',dy:'4 5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:2.5,qy:'x',qa:300,st:1.2,vs:100,vp:300,kd:0,br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
   ld:{fg:1,fq:2,tg:.5,tq:.5,rg:.5,rs:.75,wg:.5},no:[[0,1,2,1]],
   dl:[[0,1,1,1,'a'],[0,1,1,2,'m'],[0,0,1,0,'m'],[0,0,2,0,'m'],[0,0,1,1,'a'],[0,0,2,1,'a'],[1,1,1,1,'a'],[1,0,1,0,'a'],[1,0,2,0,'a'],[1,0,1,1,'a'],[1,0,2,1,'a']]};
 function hcFinLayer(k){const T={dos:['Döşeme kaplaması','Floor finish','#b08a5a'],tav:['Tavanlar','Ceilings','#eeeeea'],cat:['Çatı örtüsü','Roof covering','#9c4a32'],cep:['Cephe kaplaması','Cladding','#e9e4da'],zb:['Zemin betonu','Ground slab','#9a9a96']}[k];return cubLayer(TRE(T[0],T[1]),T[2]);}
@@ -11971,9 +11972,9 @@ function* hcSampPostG(R,c,sd){const s=1/um(),B=bldDoc(),u=stCm(1),xs=R.xs,ys=R.y
   F('kanepe',2.1,3.38,0,K1,0);F('sehpa',2.1,2.3,0,K1,0);F('tvunite',2.1,.45,180,K1,0);F('koltuk',.6,2.0,90,K1,0);F('calisma',.62,6.5,90,K1,0);F('koltuk',3.4,7.8,-90,K1,0);F('mutfak',10.84,2.0,-90,K1,0);F('yemek',9.3,6.5,0,K1,0);
   F('yatak1',3.25,2.87,0,K2,h);F('gardirop',1.25,3.62,0,K2,h);F('kuvet',.5,7.8,90,K2,h);F('lavabo',2.5,4.32,180,K2,h);F('klozet',2.0,8.5,0,K2,h);F('camasir',3.6,8.55,0,K2,h);
   F('yatak2',10.22,2.0,-90,K2,h);F('gardirop',8.3,3.62,0,K2,h);F('yatak2',9.3,7.83,0,K2,h);F('gardirop',7.58,6.8,90,K2,h);
-  const T=(t,i,j,kat,z,dy)=>fur.push({t:'text',l:roomLayer(),p:[((xs[i]+xs[i+1])/2)*s,((ys[j]+ys[j+1])/2+(dy||0))*s,(z+.03)*s],h:stCm(16),rot:0,al:'c',text:t,kat});
-  T(TRE('SALON','LIVING'),0,0,K1,0);T(TRE('ÇALIŞMA ODASI','STUDY'),0,1,K1,0);T(TRE('GİRİŞ HOLÜ','ENTRANCE HALL'),1,0,K1,0);T(TRE('MERDİVEN HOLÜ','STAIR HALL'),1,1,K1,0,-1.7);T(TRE('MUTFAK','KITCHEN'),2,0,K1,0);T(TRE('YEMEK','DINING'),2,1,K1,0);
-  T(TRE('YATAK ODASI 1','BEDROOM 1'),0,0,K2,h);T(TRE('BANYO','BATH'),0,1,K2,h);T(TRE('KAT HOLÜ','LANDING'),1,0,K2,h);T(TRE('SAHANLIK','STAIR LANDING'),1,1,K2,h,-1.85);T(TRE('YATAK ODASI 2','BEDROOM 2'),2,0,K2,h);T(TRE('EBEVEYN YATAK ODASI','MASTER BEDROOM'),2,1,K2,h);
+  const dyH=(ys[1]+ti/2+sy)/2-(ys[1]+ys[2])/2,T=(t,i,j,kat,z,dy)=>fur.push({t:'text',l:roomLayer(),p:[((xs[i]+xs[i+1])/2)*s,((ys[j]+ys[j+1])/2+(dy||0))*s,(z+.03)*s],h:stCm(16),rot:0,al:'c',text:t,kat});
+  T(TRE('SALON','LIVING'),0,0,K1,0);T(TRE('ÇALIŞMA ODASI','STUDY'),0,1,K1,0);T(TRE('GİRİŞ HOLÜ','ENTRANCE HALL'),1,0,K1,0);T(TRE('MERDİVEN HOLÜ','STAIR HALL'),1,1,K1,0,dyH);T(TRE('MUTFAK','KITCHEN'),2,0,K1,0);T(TRE('YEMEK','DINING'),2,1,K1,0);
+  T(TRE('YATAK ODASI 1','BEDROOM 1'),0,0,K2,h);T(TRE('BANYO','BATH'),0,1,K2,h);T(TRE('KAT HOLÜ','LANDING'),1,0,K2,h);T(TRE('SAHANLIK','STAIR LANDING'),1,1,K2,h,dyH);T(TRE('YATAK ODASI 2','BEDROOM 2'),2,0,K2,h);T(TRE('EBEVEYN YATAK ODASI','MASTER BEDROOM'),2,1,K2,h);
   commit(fur);
   /* yükler (örnek): konut q = 2 (TS 498:2021), duvar ağırlığı alçı levha kaplı hafif çelik 0,5 kN/m² */
   doc.hcFin=[...new Set(ws.concat(fin,rl,fur).map(e=>e.l))].concat([arLayer('kapi')]).filter((v,i,a)=>a.indexOf(v)===i&&v!==hcFinLayer('zb'));
@@ -12177,7 +12178,7 @@ function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
       B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3.5},{id:2,ad:TRE('1. Kat','1st floor'),kot:3.5,h:3.5},{id:3,ad:TRE('2. Kat','2nd floor'),kot:7,h:3.5}];B.nk=4;B.ak=1;katSet(1);
       doc.name=TRE('Örnek çelik ofis binası','Sample steel office');doc.smp={k:'st',v:SMPV};S.axg={dx:'6 6 6',dy:'6 6',ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
       const y=yukDoc();Object.assign(y,{g:1.5,q:2,kul:'konut',qc:'2',duv:{gazbeton:1.5,alcipan:.5},sys:'C13',ss:'1.2',s1:'0.35',zs:'ZC',bks:3,R:null,D:null});
-      const d=stairDesign(3.5,{amax:17.5,umumi:true}),G0={};for(let k=0;k<INSST.n;k++)for(const g in INSST.g0)G0[g+k]=INSST.g0[g];
+      const d=stairDesign(3.5,{umumi:true}),G0={};B.imk='diger';for(let k=0;k<INSST.n;k++)for(const g in INSST.g0)G0[g+k]=INSST.g0[g];
       let res=null,list=[];STTM=[];defStart();try{P(TRE('Duvarlar, kapı-pencereler, merdiven','Walls, doors-windows, stair'),.03);STTM.push(performance.now());await runG(stArchG(d),P.part(.03,.15,null));
         P(TRE('Deprem analizi ve eleman boyutlandırma (TBDY 2018 + Çelik Esaslar 2018)','Seismic analysis and member sizing'),.15);res=await runG(stDesignG(G0,d,y),P.part(.15,.5,null));
         P(TRE('Çelik iskelet: kolonlar, kirişler, çaprazlar (kesin katı)','Steel frame: columns, beams, braces'),.5);STTM.push(performance.now());list=await runG(stBuildG(stPlanM(res.G)),P.part(.5,.75,null));
