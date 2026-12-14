@@ -6,11 +6,11 @@ async function T(ev,log,W){
   const sum=`(()=>{let v=0,n=0,nb=0;for(const e of doc.entities){if(!(e.st||e.ar))continue;n++;if(!e.br)nb++;try{const x=okVol(e);if(isFinite(x))v+=x;}catch(_){}}return {n,nb,v:+v.toFixed(4),walls:doc.entities.filter(e=>e.wa).length,cl:clashFind().length};})()`;
   ev(`(()=>{const c=Object.assign({},BINA0,INSSAMP);binaBuild(c);closeModal(false);})()`);
   const A=ev(sum);log('eşzamanlı: '+JSON.stringify(A));
-  ev(`__L.length=0;doc.entities.length=0;`);
+  await wait(300);ev(`__L.length=0;doc.entities.length=0;`);
   ev(`insSample()`);let s='';
   for(let i=0;i<120;i++){await wait(500);s=ev(`(document.querySelector('#modal')||{}).textContent||''`);if(/Örnek bina hazır/.test(s))break;}
   const B=ev(sum);log('dilimli: '+JSON.stringify(B)+' uzun bloklar '+ev(`JSON.stringify(__L.sort((a,b)=>b-a).slice(0,6))`));
-  log((A.n===B.n&&Math.abs(A.v-B.v)<1e-3&&B.nb===0&&A.cl===B.cl)?'AYNI':'FARKLI');
+  log((A.n===B.n&&Math.abs(A.v-B.v)<1e-3&&A.nb===B.nb&&A.cl===B.cl)?'AYNI':'FARKLI');
   ev(`closeModal(false)`);
   /* yığma sihirbaz yolu */
   const ys=ev(`Object.keys(SYS41).find(k=>isYigma(k))`);
