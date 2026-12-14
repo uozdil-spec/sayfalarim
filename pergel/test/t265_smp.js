@@ -7,6 +7,17 @@ async function T(ev,log,W){
   const r=ev(`(()=>{const c=Object.assign({},BINA0,INSRC,{ad:'Örnek betonarme apartman',perF:rcPerF});binaBuild(c);closeModal(false);rcSampPost(c);
     const o={};delete doc.smp;smpCheck();return {n:doc.entities.length,name:doc.name};})()`);
   log(JSON.stringify(r));await W(800);
+  /* örnek kurulunca Proje Seti penceresi kendiliğinden açılmaz (paftalar kayıtlı kalır) */
+  const ps=ev(`({set:!!document.querySelector('#modal.on #ssPre'),n:(doc.sheets||[]).length})`);log('proje seti '+JSON.stringify(ps));if(ps.set||!ps.n)throw new Error('proje seti kendiliğinden açıldı ya da pafta yok');
+  /* normal 3B: kat yazıları, mahal adları ve ölçüler gizli; planda görünür; seçili elemanın yazısı görünür */
+  const an=ev(`(()=>{const L2=doc.entities.filter(e=>e.klb!=null),R2=doc.entities.filter(e=>e.t==='text'&&e.klb==null&&e.kat!=null);S.p2d=false;sel.clear();const h3=L2.filter(offKat).length,r3=R2.filter(offKat).length;
+    const k=doc.entities.find(e=>e.st&&e.st.k==='kolon'&&L2.some(q=>String(q.text).split(' ')[0]===e.ad));sel.add(k.id);const vk=L2.filter(q=>String(q.text).split(' ')[0]===k.ad&&!offKat(q)).length;sel.clear();
+    S.lbl=Object.assign(lblS(),{d3:true});const d3=L2.filter(offKat).length;delete S.lbl;S.p2d=true;const pl=L2.filter(q=>q.klb===doc.bld.ak&&offKat(q)).length,plA=L2.filter(q=>q.klb===doc.bld.ak).length;
+    return {n:L2.length,gizli3B:h3,mahal:R2.length,mahalGizli:r3,seciliGorunur:vk,acikken:d3,planGizli:pl,planToplam:plA};})()`);
+  log('yazılar '+JSON.stringify(an));if(!an.n||an.gizli3B!==an.n||an.mahalGizli!==an.mahal||!an.seciliGorunur||an.acikken||an.planGizli||!an.planToplam)throw new Error('3B yazı gizleme');
+  /* sonuçlar gizli hazır: küçük şerit, renk yok */
+  const rh=ev(`(()=>{RESV={R:null,cs:'GQ',q:'use',sc:1,stale:false,lab:[],hid:true};resBar();const t=document.querySelector('#resBar').innerText;const g=!!document.querySelector('#rsShow');resOff();return {t:t.slice(0,40),g};})()`);
+  log('sonuç şeridi '+JSON.stringify(rh));if(!rh.g||!/hazır/.test(rh.t))throw new Error('gizli sonuç şeridi');
   const m=ev(`(()=>{const t=document.querySelector('#modal.on h3,#modal.on .mh,#modal.on');return document.querySelector('#modal').classList.contains('on')?document.querySelector('#modal').innerText.slice(0,160):'yok';})()`);
   log('modal: '+m);if(!/eski sürüm/.test(m))throw new Error('öneri çıkmadı');
   ev(`closeModal(false)`);
