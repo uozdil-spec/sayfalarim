@@ -49,7 +49,7 @@ async function T(ev,log,W){
   /* gezinti tuşları, sade panel, kısayol listesi, telefon kumanda kolu ileri götürür */
   const wk=ev(`(()=>{wkEnter();const b=document.querySelector('#walkBar'),e0=walkEye();const r={pad:!!b.querySelector('details.wkPad .wk [data-w=f]'),keys:b.querySelectorAll('.wkKeyL kbd').length,tip:(b.querySelector('[data-w=ku]')||{}).title||'',
       map:[WKK.w,WKK.arrowup,WKK.a,WKK.d,WKK.arrowleft,WKK.r,WKK.f,WKK.pageup||null],joy:!!document.querySelector('#wkJoy i'),cross:!!document.querySelector('#wkCross')};
-    WALK.joy={x:0,y:-1};wkLoop(1000);wkLoop(1100);cancelAnimationFrame(WALK.raf);WALK.raf=0;WALK.joy=null;const e1=walkEye(),f=[-Math.cos(V.az),-Math.sin(V.az)];
+    WALK.joy={x:0,y:-1};WALK.ts=900;wkLoop(1000);cancelAnimationFrame(WALK.raf);WALK.raf=0;WALK.joy=null;const e1=walkEye(),f=[-Math.cos(V.az),-Math.sin(V.az)];
     r.ileri=+(((e1[0]-e0[0])*f[0]+(e1[1]-e0[1])*f[1])/ucm()).toFixed(1);r.yana=+(Math.abs((e1[0]-e0[0])*f[1]-(e1[1]-e0[1])*f[0])/ucm()).toFixed(1);walkStop();return r;})()`);
   log('gezinti '+JSON.stringify(wk));if(!wk.pad||wk.keys<8||!/PgUp/.test(wk.tip)||wk.map.join()!=='f,f,sl,sr,l,lu,ld,'||!wk.joy||!wk.cross||Math.abs(wk.ileri-17)>.5||wk.yana>.5)throw new Error('gezinti kumandası');
   /* yürüyüşün gerçekçi görünümü ayara yazılmaz, çıkınca kapanır */
