@@ -12405,6 +12405,9 @@ function* stConnG(list,R,y){const ends=stFinEnds(list),out=[],ly=cubLayer(TRE('�
           kg:+(D.tp*D.hp*D.Lp*7.85e-6).toFixed(2)};out.push(c);}}
     if(++i%6===0)yield {s:TRE('Kiriş birleşimleri: ','Beam connections: ')+i+' / '+ends.length};}
   commit(out);out.forEach((c,k)=>c.ad='BL'+String(k+1).padStart(3,'0'));
+  /* levha/bulon/kaynak başka bir kirişe ya da kolona değiyorsa (dar kolonda dik gelen geniş başlık vb.) o eleman yerinde kertilir; bağlanan kiriş ve mesnet hariç */
+  const u3=um()**3;for(const c of out){const hc=occShape(c);if(!hc)continue;for(const q of doc.entities){if(!q.stl||!/^(kolon|kiris)$/.test(q.stl.k)||q.ad===c.bir.bm||q.ad===c.bir.supAd||!stlOvl(q,c))continue;
+      const hq=occShape(q);if(!hq)continue;let v=0;try{v=Math.abs(OK.getVolume(OK.common(hq,hc)))*u3;}catch(_){}if(v>1e-9){try{const r=OK.cut(hq,hc);if(r&&OK.getSubShapes(r,'solid').length)stEntSwap(q,r);}catch(_){}}}}
   /* levhaya değen duvarlar levha, bulon ve kaynak kadar oyulur (çakışma 0) */
   const OS=new Set(out),WS=doc.entities.filter(q=>q.wa&&q.ar&&q.ar.k==='duvar'&&wallJoin(q).cut.some(c=>OS.has(c)));let j=0;
   for(const q of WS){wallRebuild(q);if(++j%4===0)yield {s:TRE('Duvarlar levhalara göre oyuluyor: ','Trimming walls around plates: ')+j+' / '+WS.length};}
