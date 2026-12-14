@@ -1,7 +1,7 @@
 /* boru korkuluk: tek merdivende süre, parça sayısı, hacim (boru hacimleri toplamı), yükseklik */
 async function T(ev,log,W){
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
-  const r=ev(`(()=>{loadDoc(newDoc());doc.bld={k:[{id:'k1',ad:'Z',kot:0,h:3},{id:'k2',ad:'1',kot:3,h:3}],ak:'k1',nk:2};const K=doc.bld.k[0],d=stairDesign(300,{slab:15});
+  const r=ev(`(()=>{loadDoc(newDoc());doc.bld={k:[{id:'k1',ad:'Z',kot:0,h:3},{id:'k2',ad:'1',kot:3,h:3}],ak:'k1',nk:2};const K=doc.bld.k[0],d=stairDesign(3,{slab:15});
     const t0=performance.now();const R=stairRail(K,[0,0],[1,0],[0,1],d,{fl:true,hole:true});const t1=performance.now();
     const o=R.map(e=>{const h=occShape(e),n=OK.getSubShapes(h,'solid').length,b=OK.getBoundingBox(h);return {tip:e.ar.tip,n,V:+(okVol(e)*Math.pow(um(),3)*1e6).toFixed(0),hz:+(((b.max.z??b.max[2])-(b.min.z??b.min[2]))/ucm()).toFixed(1)};});
     /* parçalar üst üste binmiyor: her parça çifti için ortak hacim */
