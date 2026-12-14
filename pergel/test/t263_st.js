@@ -18,7 +18,7 @@ async function T(ev,log,W){
   /* düşey denge: GQ yükü = tepkiler */
   const eq=ev(`(()=>{const M=anaModel(),R=feSolve(M,yukDoc(),{});const st=R.stat||{};return JSON.stringify({lost:M.lost,W:M.W&&{G:+M.W.G.toFixed(1),Q:+M.W.Q.toFixed(1),self:+(M.W.self||0).toFixed(1)},stat:Object.fromEntries(Object.entries(st).map(([k,v])=>[k,typeof v==='number'?+v.toFixed(2):v]).slice(0,12))}).slice(0,900);})()`);
   log('denge: '+eq);
-  const cl=ev(`(()=>{const L=clashFind(true);return {n:L.length,s:L.slice(0,8).map(q=>JSON.stringify(q).slice(0,180))};})()`);log('çakışma: '+JSON.stringify(cl));
+  const cl=ev(`(()=>{const L=clashFind();return {n:L.length,s:L.slice(0,8).map(q=>JSON.stringify(q).slice(0,180))};})()`);log('çakışma: '+JSON.stringify(cl));
   /* çaprazlar: kapı/pencere olan duvar gözünde çapraz olmamalı */
   const br=ev(`(()=>{const s=um(),out=[];const B=doc.entities.filter(e=>e.stl&&e.stl.k==='capraz');const W2=doc.entities.filter(e=>e.ar&&e.ar.k==='duvar'&&e.wa&&e.ar.ac.length);
     for(const b of B){const [A,C]=b.stl.cl;const lo=[Math.min(A[0],C[0]),Math.min(A[1],C[1])],hi=[Math.max(A[0],C[0]),Math.max(A[1],C[1])];

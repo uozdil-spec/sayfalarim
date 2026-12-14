@@ -12554,7 +12554,7 @@ function stairRail(K,S0,du,dv,d,o){const k=stCm(1),U=YON.uyg,I=YON.imar,z=o.z!=n
   if(o.fl){/* göz tarafı: 1. kol + sahanlık göz kenarı + 2. kol */
     mkT([[uA,w+g+t/2,d.Lr+t/2,w+g+t/2,u=>f1(Math.min(u,d.Lr))],[d.Lr+t/2,w+g+t/2,d.Lr+t/2,w-t/2,()=>fl1],[d.Lr+t/2,w-t/2,d.Lr-d.run2,w-t/2,u=>f2(Math.min(u,d.Lr))]],d.run1+d.run2+g+2*t,'goz');
     /* 1. kolun iç yanı (kat holü tarafı) */
-    mkT([[uA,W-t/2,d.Lr,W-t/2,u=>f1(u)]],d.run1,'yan');
+    /* üst boru Ø50 kol kenarından taşmasın (yanında duvar olabilir) */const vy=W-Math.max(t/2,2.5);mkT([[uA,vy,d.Lr,vy,u=>f1(u)]],d.run1,'yan');
     /* cephe duvarı tarafı: 2. kol duvar küpeştesi Ø42, ≤ 100 cm'de bir duvar bağlantısı */
     {const H=[],vk=U.kupA+dk/2,L=d.run2,at=(u,v)=>P3(u,v,f2(u)+c*hk),u0=d.Lr-d.run2,u1=d.Lr;H.push(cyl(at(u0,vk),at(u1,vk),4.2));const nb=Math.max(1,Math.ceil(L/100));for(let i=0;i<=nb;i++){const u=u0+5+(L-10)*i/nb;H.push(cyl(at(u,0),at(u,vk-2.1),1.6));}
       mk(Kk.makeCompound(H),d.run2,'kupeste');}}
