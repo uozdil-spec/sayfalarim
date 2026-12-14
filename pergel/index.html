@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261214-0824">
+<meta name="surum" content="20261214-0830">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261214-0824" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261214-0824" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-0824">
-<link rel="manifest" href="manifest.webmanifest?v=20261214-0824">
+<link rel="icon" href="ikon.svg?v=20261214-0830" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261214-0830" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-0830">
+<link rel="manifest" href="manifest.webmanifest?v=20261214-0830">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -462,7 +462,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261214-0824"></script>
+<script async src="../sayac.js?v=20261214-0830"></script>
 </head>
 <body>
 <div id="app">
@@ -6681,7 +6681,7 @@ function* rcPreG(){if(!RESV||!RESV.R)return;const R=RESV.R,o=Object.assign({},RC
   if(!c.kiris){const all=[];for(let i=0;i<ks.length;i++){try{all.push(...rcAll(R,ks[i].id,o));}catch(er){console.error(er);}yield {s:TRE(ks[i].ad+': kiriş donatısı',ks[i].ad+': beam reinforcement'),p:(i+1)/ks.length*.6};}
     all.sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr',{numeric:true}));c.kiris=all;}
   const o2=Object.assign({},o,{_beams:c.kiris});
-  if(!c.kolon){yield {s:TRE('Kolon donatısı (P-M-M)','Column reinforcement (P-M-M)'),p:.62};try{c.kolon=rcAllCol(R,null,o2);}catch(er){c.kolon=[];}yield {p:.85};}
+  if(!c.kolon){yield {s:TRE('Kolon donatısı (P-M-M)','Column reinforcement (P-M-M)'),p:.62};try{const g=rcAllColG(R,null,o2);for(;;){const r=g.next();if(r.done){c.kolon=r.value;break;}yield {p:.62+.23*((r.value&&r.value.p)||0)};}}catch(er){console.error(er);c.kolon=[];}yield {p:.85};}
   if(!c.perde){yield {s:TRE('Perde donatısı','Shear-wall reinforcement'),p:.86};try{c.perde=rcAllWall(R,null,o2);}catch(er){c.perde=[];}yield {p:1};}}
 /* talep / kapasite satırları: [ad, talep, kapasite, birim]; u = en büyük oran */
 function feUseParts(e){const r=rcRes(e);if(!r)return null;const P=[];
@@ -7033,14 +7033,15 @@ function rcMagnify(R,cols){const T=YON.ts500,map=new Map(),by=new Map();
     const msg=[];if(g.s3||g.s2)msg.push(TRE('Narinlik etkisi (TS 500 7.6.2): lk/i = '+fmt(+g.r3.toFixed(0))+'/'+fmt(+g.r2.toFixed(0))+'; moment × '+fmt(+Math.min(g.b3,99).toFixed(2))+' / × '+fmt(+Math.min(g.b2,99).toFixed(2)),'Slenderness (TS 500 7.6.2): lk/i = '+fmt(+g.r3.toFixed(0))+'/'+fmt(+g.r2.toFixed(0))+'; moment × '+fmt(+Math.min(g.b3,99).toFixed(2))+' / × '+fmt(+Math.min(g.b2,99).toFixed(2))));
     if((g.s3||g.s2)&&g.sum>T.nrSum)msg.push(TRE('ΣNd ≤ 0,45ΣNk sağlanmıyor ('+fmt(+g.sum.toFixed(2))+'): kolon boyutlarını büyütün (TS 500 7.28)','ΣNd ≤ 0.45ΣNk fails ('+fmt(+g.sum.toFixed(2))+'): enlarge columns (TS 500 7.28)'));g.msg=msg;}
   return map;}
-function rcAllCol(R,kat,o){const y=yukDoc(),sp=depSp(y),dt=sp?dtsOf(sp.SDS,y.bks):null,ratio=dt&&dt.n>2?YON.tbdy.altUst.sinirli:YON.tbdy.altUst.yuksek,all=new Map(),beams=(o&&o._beams)||rcAll(R,null,o),jz=j=>R.M.J[j-1].z;
+function rcAllCol(R,kat,o){return drainG(rcAllColG(R,kat,o));}
+function* rcAllColG(R,kat,o){const y=yukDoc(),sp=depSp(y),dt=sp?dtsOf(sp.SDS,y.bks):null,ratio=dt&&dt.n>2?YON.tbdy.altUst.sinirli:YON.tbdy.altUst.yuksek,all=new Map(),beams=(o&&o._beams)||rcAll(R,null,o),jz=j=>R.M.J[j-1].z;
   /* N işareti: basınç + olacak şekilde, G+Q altında kolonların toplamı basınç olmalı */
   const oo=Object.assign({sN:-1},o),design=el=>{let r=all.get(el.f.id);if(r)return r;try{r=rcColDesign(R,el,oo);const hb=Math.max(0,...beams.filter(b=>b.ok&&(b.el.f.i===el.f.j||b.el.f.j===el.f.j)).map(b=>b.h*10));r.hb=hb;const gm=RCMAG&&RCMAG.get(el.f.id);if(gm&&r.w0)for(const x of gm.msg)r.w0.push(x);rcColFinish(r);}catch(er){r={ad:el.f.e.ad,ok:false,w:['⚠ '+er.message],e:el.f.e,el};}all.set(el.f.id,r);return r;};
-  const cols=R.EL.filter(el=>el.f.k==='kolon'&&el.f.e&&el.f.e.st);RCMAG=null;RCMAG=rcMagnify(R,cols);try{for(const el of cols)design(el);}finally{const mg=RCMAG;RCMAG=null;for(const el of cols){const r=all.get(el.f.id),g=mg.get(el.f.id);if(r&&g){r.mag=g;}}}
+  const cols=R.EL.filter(el=>el.f.k==='kolon'&&el.f.e&&el.f.e.st);RCMAG=null;RCMAG=rcMagnify(R,cols);try{let ci=0;for(const el of cols){design(el);if(++ci%6===0)yield {p:ci/cols.length*.8};}}finally{const mg=RCMAG;RCMAG=null;for(const el of cols){const r=all.get(el.f.id),g=mg.get(el.f.id);if(r&&g){r.mag=g;}}}
   const out=[];for(const el of cols){if(kat!=null&&el.f.e.kat!==kat)continue;const r=all.get(el.f.id);if(r&&r.bars){
     for(let it=0;it<14;it++){const sc=rcColScwb(r,all,beams,R);r.scwb=sc;const bad=sc.filter(c=>c.k<Tb2().colScwb);if(!bad.length)break;if(r.idx>=r.cds.length-1){r.w.push(TRE('Güçlü kolon–zayıf kiriş sağlanamıyor ('+bad.map(c=>fmt(+c.k.toFixed(2))).join(', ')+' < '+fmt(Tb2().colScwb)+'): kolonu büyütün','Strong column–weak beam not met: enlarge column'));break;}const need=r.bars.As*Math.min(2,Math.max(1.02,Tb2().colScwb/Math.min(...bad.map(c=>c.k))));let ni=r.idx+1;while(ni<r.cds.length-1&&r.cds[ni].As<need)ni++;r.idx=ni;rcColFinish(r);}
     r.scwb=rcColScwb(r,all,beams,R);}
-    r&&(r.dts=dt?dt.t:null);r&&out.push(r);}
+    r&&(r.dts=dt?dt.t:null);r&&out.push(r);if(out.length%10===0)yield {p:.8+.2*out.length/cols.length};}
   out.sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr',{numeric:true}));return out;}
 const Tb2=()=>YON.tbdy;
 /* ================= DONATI METRAJI (kiriş + kolon; kg, Ø'ya göre) ================= */
@@ -8143,7 +8144,7 @@ function showBina(pre){if(!okNeed())return;if(S.bina&&!S.binaV2){S.bina.tem='rad
     {const yg=isYigma(c2.sys);$('#bnYg').hidden=!yg;$('#bnTur').querySelectorAll('button').forEach(b=>{const on=(b.dataset.t==='c'||b.dataset.t==='a'||b.dataset.t==='h')?false:(b.dataset.t==='y')===yg;b.classList.toggle('pri',on);b.setAttribute('aria-pressed',on);});['bnTem','bnKh','bnBag','bnBk','bnZd','bnZk','bnKo','bnKi','bnPe','bnMer'].forEach(i=>{const x=$('#'+i);if(x)x.closest('.row,label')&&(x.closest('.row,label').style.opacity=yg?.45:'');});}$('#bnBag').disabled=c2.tem!=='tekil';$('#bnKh').disabled=c2.tem!=='tekil';$('#bnZd').disabled=c2.tem==='radye';
     $('#bnInfo').innerHTML=`<b>HN = ${fmt(+I.HN.toFixed(2))} m · BYS = ${I.bys}${I.dt?' · DTS = '+I.dt.t+' · SDS = '+fmt(+I.sp.SDS.toFixed(3)):''} · R = ${fmt(S4[2])}, D = ${fmt(S4[3])}</b>${I.dt?'':`<br><span class="muted">${esc(TRE('SS ve S1 girilmedi: DTS, DTS 1 kabul edildi (en elverişsiz). Değerleri AFAD haritasından girin.','No SS/S1: DTS 1 assumed.'))}</span>`}${I.w.map(t=>`<br><span class="warn">⚠ ${esc(t)}</span>`).join('')}`;};
   openModal(TRE('Yeni bina','New building'),html,[{label:L('cancel'),val:false},{label:TRE('Binayı kur','Build'),pri:true,fn:()=>{const c2=read();if(!axParse(c2.dx).length||!axParse(c2.dy).length){toast(TRE('Aks aralıklarını yazın (örn. 3*5)','Type the axis spacings (e.g. 3*5)'),5000);return;}
-      S.bina=c2;saveSet();const go=()=>{closeModal(false);binaBuild(c2);};if(doc.entities.length){closeModal(false);setTimeout(()=>openModal(TRE('Yeni bina','New building'),`<p>${esc(TRE('Açık çizim kapanacak ve yeni bina kurulacak. Kaydetmediğiniz değişiklikler kaybolur.','The open drawing will be replaced.'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Kur','Build'),pri:true,fn:()=>{closeModal(false);binaBuild(c2);}}]),30);}else go();}}]);
+      S.bina=c2;saveSet();const go=()=>{closeModal(false);binaRun(c2);};if(doc.entities.length){closeModal(false);setTimeout(()=>openModal(TRE('Yeni bina','New building'),`<p>${esc(TRE('Açık çizim kapanacak ve yeni bina kurulacak. Kaydetmediğiniz değişiklikler kaybolur.','The open drawing will be replaced.'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Kur','Build'),pri:true,fn:()=>{closeModal(false);binaRun(c2);}}]),30);}else go();}}]);
   const md=$('#modal');md.querySelectorAll('#bnTur button').forEach(b=>b.onclick=()=>{if(b.dataset.t==='c'||b.dataset.t==='a'||b.dataset.t==='h'){/* çelik/ahşap: kendi sihirbazına aks ve kat bilgisiyle geç */const px=axParse(String($('#bnDx').value||'')),py=axParse(String($('#bnDy').value||'')),nk=+$('#bnNk').value||1,hn=+String($('#bnHn').value).replace(',','.')||3;closeModal(false);
       if(b.dataset.t==='h'){showHcBina({dx:String($('#bnDx').value||HCB0.dx),dy:String($('#bnDy').value||HCB0.dy),nk:Math.min(10,nk),h:hn});return;}
       if(b.dataset.t==='c'){const o={tur:'cerceve',nk};if(px&&px.length){o.nx=px.length;o.dx=px[0];}if(py&&py.length){o.ny=py.length;o.dy=py[0];}o.h=hn;showCelik(o);}
@@ -11327,6 +11328,13 @@ function yigmaLento(W,ac){const Y=YON.yigma,w=W.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.
   const K=katOf(W.kat),i=doc.entities.filter(e=>e.ar&&e.ar.k==='lento').length+1;return arBox('lento',K,P,h,'LN'+String(i).padStart(2,'0'),{wid:W.id,z:[w.z+z,w.z+z+hl],h:Math.max(Y.lenH,20),lo:Y.lenO});}
 
 function binaBuild(c){return drainG(binaBuildG(c));}
+/* sihirbaz ve örnekler: kurulumu dilimlere bölerek (tarayıcı donmaz) ilerleme penceresiyle yürütür */
+async function binaRun(c,title){if(!okNeed())return false;const P=progOpen(title||TRE('Bina kuruluyor','Building')),pa=P.part(.01,.6,null);
+  if(isYigma(c.sys)){P(TRE('Yığma bina kuruluyor','Building the masonry building'),.1);await pause(60);try{yigmaBuild(c);return true;}catch(er){console.error(er);closeModal(false);openModal(TRE('Bina kurulamadı','Build failed'),`<p class="warn">⚠ ${esc(er.message||String(er))}</p>`,[{label:L('ok'),val:true,pri:true}]);return false;}}
+  defStart();try{P(TRE('Akslar ve kolonlar yerleşiyor','Placing grids and columns'),.01);await pause(40);
+    await runG(binaBuildG(Object.assign({},c,{defer:true})),v=>v.ph==='f'?P(v.s!=null?v.s:null,.6+.38*v.p):pa(v));return true;}
+  catch(er){console.error(er);DEF=null;closeModal(false);openModal(TRE('Bina kurulamadı','Build failed'),`<p class="warn">⚠ ${esc(er.message||String(er))}</p>`,[{label:L('ok'),val:true,pri:true}]);return false;}
+  finally{defEnd();}}
 function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklenmedi','Geometry kernel not loaded yet'));if(isYigma(c.sys))return yigmaBuild(c);const SP=c.mer?stairPlan(c):null;if(SP&&SP.ok)c=SP.c;loadDoc(newDoc());S.ws='ins';wsApply&&wsApply();const k=1/um(),B=bldDoc(),tr=S.lang==='tr';B.k=[];let id=1;
   for(let i=c.nb;i>=1;i--)B.k.push({id:id++,ad:TRE(i+'. Bodrum','Basement '+i),kot:+(-i*c.hb).toFixed(3),h:c.hb});
   B.k.push({id:id++,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:c.hz});for(let j=1;j<c.nk;j++)B.k.push({id:id++,ad:TRE(j+'. Kat','Floor '+j),kot:+(c.hz+(j-1)*c.hn).toFixed(3),h:c.hn});
@@ -11339,7 +11347,7 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
   const perim=G.E.map(([a,b])=>[G.N[a].p,G.N[b].p]).filter(([A,Bq])=>(Math.abs(A[0]-X0)<1e-6&&Math.abs(Bq[0]-X0)<1e-6)||(Math.abs(A[0]-X1)<1e-6&&Math.abs(Bq[0]-X1)<1e-6)||(Math.abs(A[1]-Y0)<1e-6&&Math.abs(Bq[1]-Y0)<1e-6)||(Math.abs(A[1]-Y1)<1e-6&&Math.abs(Bq[1]-Y1)<1e-6)).map(([A,Bq])=>edge(A,Bq));
   katSet(low.id);strBulk('kolon');yield {s:TRE('Kolonlar yerleşti','Columns placed')};
   const onPer=(A,Bq)=>[[0,X0],[0,X1],[1,Y0],[1,Y1]].some(([k,v])=>Math.abs(A[k]-v)<1e-6&&Math.abs(Bq[k]-v)<1e-6);/* bodrumda iç perdeler de temele iner */
-  for(const K of ks){katSet(K.id);const pe=(K.kot<0?perim.concat(midE.filter(([A,Bq])=>!onPer(A,Bq))):midE).map(([A,Bq])=>strBar('perde',A,Bq,strSet('perde'))).filter(Boolean);if(pe.length)strCommit(pe);strBulk('kiris');strBulk('doseme');yield {s:TRE(K.ad+': perde, kiriş ve döşemeler',K.ad+': walls, beams and slabs')};}
+  for(const K of ks){katSet(K.id);const pe=(K.kot<0?perim.concat(midE.filter(([A,Bq])=>!onPer(A,Bq))):midE).map(([A,Bq])=>strBar('perde',A,Bq,strSet('perde'))).filter(Boolean);if(pe.length)strCommit(pe);strBulk('kiris');yield {s:TRE(K.ad+': perde ve kirişler',K.ad+': walls and beams')};strBulk('doseme');yield {s:TRE(K.ad+': döşemeler',K.ad+': slabs')};}
   /* foundation, tie beams, ground slab */
   katSet(low.id);sel.clear();strBulk('temel');yield {s:TRE('Temel','Foundation')};const zt=low.kot/um(),fo=[];
   if(c.tem==='tekil'&&c.bag){const [bb,bh]=strNums(c.bagk);if(bb>0&&bh>0){let n=0;for(const [a,b] of G.E){const e=strEnt('kiris',{t:'mesh'},low.id,{b:bb,h:bh,bc:c.bc,sc:c.sc,tip:'bag'});e.l=strLayer('bag');e.st.A=[G.N[a].p[0],G.N[a].p[1]];e.st.B=[G.N[b].p[0],G.N[b].p[1]];e.st.zt=zt;e.st.al=lmAuto(low.id,e.st.A,e.st.B,stCm(bb));fo.push(e);}}}
@@ -11420,6 +11428,7 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
   /* loads / earthquake */
   Object.assign(yukDoc(),{g:1.5,q:c.kul==='okul'?3.5:c.kul==='depo'?5:2,kul:c.kul,duv:{tugla:2.5},ss:c.ss,s1:c.s1,ss3:c.ss3||'',s13:c.s13||'',zs:c.zs,bks:c.bks,sys:c.sys,R:null,D:null});
   if(c.pf)for(const K of ks){pfMake({kat:K.id,kal:true,ap:K===ks.find(q=>q.kot>=0)||K===low,tem:K===low,mer:false,sc:'100',pa:'A3'});yield {s:TRE(K.ad+': pafta',K.ad+': drawing sheet')};}
+  if(c.defer&&DEF){yield {s:TRE('Eleman birleşimleri kesiliyor (kolon, perde, kiriş, döşeme, duvar)','Cutting member joints'),ph:'f',p:0};for(const v of defFlushG())yield {ph:'f',p:v.p||0};defEnd();}
   katSet(ks.find(q=>q.kot>=0)?ks.find(q=>q.kot>=0).id:low.id);if(!c.quiet)closeModal(false);dirty();rebuildAll();zoomFit(true);uiTree&&uiTree();if(c.quiet)return;
   const I=binaInfo(c),cnt=k2=>doc.entities.filter(e=>e.st&&e.st.k===k2&&e.st.zt==null).length;
   openModal(TRE('Bina kuruldu','Building ready'),`<p>${esc(TRE(`${B.k.length} kat (${c.nb} bodrum), ${c.sys} (R = ${fmt(S4[2])}, D = ${fmt(S4[3])}), HN = ${fmt(+I.HN.toFixed(2))} m, BYS = ${I.bys}. Kolon ${cnt('kolon')}, kiriş ${cnt('kiris')}, perde ${cnt('perde')}, döşeme ${cnt('doseme')}, temel ${cnt('temel')}${fo.length?`, bağ kirişi ${fo.filter(isLM).length}, zemin döşemesi ${fo.filter(isSL).length}`:''}, merdiven ${doc.entities.filter(e=>e.ar&&e.ar.k==='merdiven').length}.`,
@@ -11428,7 +11437,7 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
 /* ---------- İnşaat 8: 2 katlı örnek bina (uçtan uca: aks → taşıyıcılar → duvar/boşluk → temel → paftalar → metraj → analiz) ---------- */
 /* örnek bina: Yeni bina sihirbazının güncel kurgusuyla (bağ kirişi, zemin döşemesi, merdiven, duvar/doğrama, paftalar); yükler TS 498:2021 konut, deprem değerleri yalnız örnek */
 const INSSAMP={nk:2,nb:0,hz:3,hn:3,dx:'3*5',dy:'2*4.5',sys:'A11',tem:'radye',temk:'',kh:'orta',bag:true,bagk:'30/50',zd:true,zdk:'10',kol:'40/60',kir:'30/60',dos:'15',bc:'C30',sc:'B420C',duv:true,mer:true,pf:true,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,kul:'konut'};
-function insSample(){if(!okNeed())return;const go=()=>{const c=Object.assign({},BINA0,INSSAMP,{ad:TRE('Örnek 2 katlı bina','Sample 2-storey building')});binaBuild(c);doc.name=c.ad;closeModal(false);
+function insSample(){if(!okNeed())return;const go=async()=>{const c=Object.assign({},BINA0,INSSAMP,{ad:TRE('Örnek 2 katlı bina','Sample 2-storey building')});if(!await binaRun(c,TRE('Örnek 2 katlı bina kuruluyor','Building the 2-storey sample')))return;doc.name=c.ad;closeModal(false);
     const n=k=>doc.entities.filter(e=>e.st&&e.st.k===k&&e.st.zt==null&&e.st.tip!=='bag'&&e.st.tip!=='zemin').length;
     openModal(TRE('Örnek bina hazır','Sample ready'),`<p>${esc(TRE(`2 katlı, 3×2 açıklıklı (5 m × 4,5 m) betonarme çerçeve (TBDY 2018 Tablo 4.1 A11, R = 8, D = 3): ${n('kolon')} kolon 40/60, ${n('kiris')} kiriş 30/60, ${n('doseme')} döşeme 15 cm, 60 cm radye temel (her yönden 50 cm taşmalı), sahanlıklı U merdiven (çatıya çıkışlı, İmar Yön. md. 31), 19 cm tuğla duvar, kapı ve pencereler; C30 / B420C. Yükler TS 498:2021 konut (q = 2 kN/m²). Paftalar Proje setinde.`,`2-storey RC frame (TBDY 2018 Table 4.1 A11), 3×2 bays, with a 60 cm raft, U stair to the roof, walls, openings and drawings; C30 / B420C; loads TS 498:2021 residential.`))}</p><p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve zemin bilgisi yalnız örnektir/boştur: kendi parselinizin AFAD TDTH değerlerini ve zemin raporunu Analiz modeli ve Donatı › Temeller pencerelerine girin.','Earthquake values (SS 1.2, S1 0.35, ZC) are examples and soil data is empty: enter your own site values from AFAD and the soil report.'))}</p>`,
       [{label:TRE('İnşaat metrajı','Quantities'),fn:()=>{closeModal(false);showInsQ();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:TRE('Analiz et','Analyse'),pri:true,fn:()=>{closeModal(false);showSolve();}}]);};
