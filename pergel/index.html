@@ -11287,7 +11287,8 @@ function binaBuild(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklen
   const midE=c.perF?c.perF(xs,ys):[];if(!c.perF&&walls){if(xs.length>1){const i=mi(xs);midE.push(edge([xs[i],Y0],[xs[i+1],Y0]),edge([xs[i],Y1],[xs[i+1],Y1]));}if(ys.length>1){const j=mi(ys);midE.push(edge([X0,ys[j]],[X0,ys[j+1]]),edge([X1,ys[j]],[X1,ys[j+1]]));}}
   const perim=G.E.map(([a,b])=>[G.N[a].p,G.N[b].p]).filter(([A,Bq])=>(Math.abs(A[0]-X0)<1e-6&&Math.abs(Bq[0]-X0)<1e-6)||(Math.abs(A[0]-X1)<1e-6&&Math.abs(Bq[0]-X1)<1e-6)||(Math.abs(A[1]-Y0)<1e-6&&Math.abs(Bq[1]-Y0)<1e-6)||(Math.abs(A[1]-Y1)<1e-6&&Math.abs(Bq[1]-Y1)<1e-6)).map(([A,Bq])=>edge(A,Bq));
   katSet(low.id);strBulk('kolon');
-  for(const K of ks){katSet(K.id);const pe=(K.kot<0?perim:midE).map(([A,Bq])=>strBar('perde',A,Bq,strSet('perde'))).filter(Boolean);if(pe.length)strCommit(pe);strBulk('kiris');strBulk('doseme');}
+  const onPer=(A,Bq)=>[[0,X0],[0,X1],[1,Y0],[1,Y1]].some(([k,v])=>Math.abs(A[k]-v)<1e-6&&Math.abs(Bq[k]-v)<1e-6);/* bodrumda iç perdeler de temele iner */
+  for(const K of ks){katSet(K.id);const pe=(K.kot<0?perim.concat(midE.filter(([A,Bq])=>!onPer(A,Bq))):midE).map(([A,Bq])=>strBar('perde',A,Bq,strSet('perde'))).filter(Boolean);if(pe.length)strCommit(pe);strBulk('kiris');strBulk('doseme');}
   /* foundation, tie beams, ground slab */
   katSet(low.id);sel.clear();strBulk('temel');const zt=low.kot/um(),fo=[];
   if(c.tem==='tekil'&&c.bag){const [bb,bh]=strNums(c.bagk);if(bb>0&&bh>0){let n=0;for(const [a,b] of G.E){const e=strEnt('kiris',{t:'mesh'},low.id,{b:bb,h:bh,bc:c.bc,sc:c.sc,tip:'bag'});e.l=strLayer('bag');e.st.A=[G.N[a].p[0],G.N[a].p[1]];e.st.B=[G.N[b].p[0],G.N[b].p[1]];e.st.zt=zt;e.st.al=lmAuto(low.id,e.st.A,e.st.B,stCm(bb));fo.push(e);}}}
