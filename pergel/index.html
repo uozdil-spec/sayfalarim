@@ -12556,7 +12556,7 @@ function* stGusG(list,ly){const K=OK,u=1/um(),brs=list.filter(e=>e.stl&&e.stl.k=
     const nh=[-(cc[1][1]-cc[0][1]),cc[1][0]-cc[0][0],0],nhl=Math.hypot(nh[0],nh[1]);if(nhl<1e-9)continue;const nF=[nh[0]/nhl,nh[1]/nhl,0],phi=Math.acos(Math.min(1,Math.abs(u1[0]*u0[0]+u1[1]*u0[1]+u1[2]*u0[2])));
     const pi=stlGet(Ei.stl.n),pc=stlGet(Ec.stl.n);if(!pi||!pc)continue;const Dx=stXkDesign({n:Ei.stl.n,ck:Ei.stl.ck||{},nc:Ec.stl.n,ckc:Ec.stl.ck||{},Dc:pc.D,phi});if(!Dx)continue;Dx.D1=pi.D;
     let G=null;try{G=stXkGeo(x.X,u1,nF,Dx);}catch(er){console.warn('xk',er);}
-    if(G){const c=occEntC(G.h,ly,'#7d868f');if(c){c.kat=Ei.kat;c.bir={k:'xk',br:Ei.ad||'',supAd:Ec.ad||'',n:Ei.stl.n,nc:Ec.stl.n,tg:Dx.tg,aw:Dx.aw,Lw:Dx.Lw,Lp:Dx.Lp,Wg:Dx.Wg,
+    if(G){const c=occEntC(G.h,ly,'#7d868f');if(c){c.kat=Ei.kat;c.bir={k:'xk',br:Ei.ad||'',supAd:Ec.ad||'',n:Ei.stl.n,nc:Ec.stl.n,tg:Dx.tg,aw:Dx.aw,Lw:Dx.Lw,Lp:Dx.Lp,Wg:+Dx.Wg.toFixed(1),
         Tu:+Dx.r.Tu.toFixed(1),Cu:+Dx.r.Cu.toFixed(1),u:+Dx.r.u.toFixed(3),ok:Dx.r.ok,o:Dx.o,kg:+(Dx.Lp*Dx.Wg*Dx.tg*7.85e-6).toFixed(2)};out.push(c);}
       addCut(Ei,{mid:{X:x.X,r0:Dx.r0,u1}});G.slots.forEach(s=>addCut(Ei,{sl:s}));addCut(Ec,{sl:G.cslot});}}
   /* borular: uçlardan kısalt, kesişimde böl, yarıkları aç */
@@ -12569,6 +12569,9 @@ function* stGusG(list,ly){const K=OK,u=1/um(),brs=list.filter(e=>e.stl&&e.stl.k=
   /* döşemeyi geçen levhalar: döşeme levha kutusu kadar oyulur */
   const u3=um()**3;for(const c of out){for(const q of doc.entities){if(!q.st||q.st.k!=='doseme'||!stlOvl(q,c))continue;const hq=occShape(q),hb=birBox(c);if(!hq||!hb)continue;let v=0;try{v=Math.abs(OK.getVolume(OK.common(hq,occShape(c))))*u3;}catch(_){}
       if(v>1e-9){try{const r=OK.cut(hq,hb);if(r&&OK.getSubShapes(r,'solid').length)stEntSwap(q,r);}catch(_){}}}}
+  /* döşemeden geçen çapraz boruları: döşemede boru kadar boşluk (yerinde dökülen beton boruyu sarar) */
+  for(const c of brs){for(const q of doc.entities){if(!q.st||q.st.k!=='doseme'||!stlOvl(q,c))continue;const hq=occShape(q),hc=occShape(c);if(!hq||!hc)continue;let v=0;try{v=Math.abs(OK.getVolume(OK.common(hq,hc)))*u3;}catch(_){}
+      if(v>1e-9){try{const r=OK.cut(hq,hc);if(r&&OK.getSubShapes(r,'solid').length)stEntSwap(q,r);}catch(_){}}}}
   return out;}
 function stBirRowsHtml(r){const f=v=>v===Infinity?'∞':fmt(+(+v).toFixed(3));return '<table style="width:100%;border-collapse:collapse">'+r.rows.map(x=>x.h?'<tr><td colspan="2" style="padding:5px 2px 2px;font-weight:bold;border-top:1px solid #8884">'+esc(x.h)+'</td></tr>':
     '<tr><td style="padding:2px">'+esc(x.k)+'</td><td style="text-align:right;white-space:nowrap;'+(x.ok!=null?'font-weight:bold;color:'+(x.ok?'#2a2':'#c22'):'')+'">'+(x.v!=null?f(x.v)+(x.u?' '+esc(x.u):''):(x.ok!=null?(x.ok?'✓':'✗'):''))+'</td></tr>'+(x.d?'<tr><td colspan="2" style="opacity:.75;padding:0 2px 3px">'+esc(x.d)+'</td></tr>':'')).join('')+'</table>'+
