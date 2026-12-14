@@ -13,5 +13,7 @@ async function T(ev,log,W){
     log(k+' '+(Date.now()-t0)+' ms, madde '+r.n+', uygunsuz '+r.bad.length+', denetlenmeyen '+r.nul.length);
     for(const x of r.bad)log('  ⚠ '+x);for(const x of r.nul)log('  • '+x);for(const x of r.ok.slice(0,60))log('  ✓ '+x);
   }
+  const PQ=new URLSearchParams(W.parent.location.search);if(PQ.get('en'))ev(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>x.textContent.trim()==='EN');if(b)b.click();})()`);if(PQ.get('dk'))ev(`(()=>{const b=[...document.querySelectorAll('button')].find(x=>/Açık \\/ koyu|Light \\/ dark/.test(x.textContent));if(b)b.click();})()`);
+  if(PQ.get('ui')){ev(`showCheck()`);await wait(800);log('pencere: '+ev(`(()=>{const m=document.querySelector('#modal');const r=m&&m.getBoundingClientRect();return r?Math.round(r.width)+'x'+Math.round(r.height)+' sw '+m.scrollWidth:''})()`));}
   log('hata: '+JSON.stringify(errs.slice(0,5)));
 }
