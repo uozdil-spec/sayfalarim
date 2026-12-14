@@ -12401,7 +12401,11 @@ function* stConnG(list,R,y){const ends=stFinEnds(list),out=[],ly=cubLayer(TRE('�
         c.bir={k:'fin',bm:E.e.ad||'',sup:E.sup.k,supAd:E.sup.e.ad||'',d:D.d,bs:YON_FIN.bs,nr:D.nr,s:D.o.s,e1:D.o.e1,tp:D.tp,hp:D.hp,Lp:D.Lp,aw:D.aw,cope:D.cope,V,P,u:+D.r.u.toFixed(3),ok:D.r.ok,o:D.o,
           kg:+(D.tp*D.hp*D.Lp*7.85e-6).toFixed(2)};out.push(c);}}
     if(++i%6===0)yield {s:TRE('Kiriş birleşimleri: ','Beam connections: ')+i+' / '+ends.length};}
-  commit(out);out.forEach((c,k)=>c.ad='BL'+String(k+1).padStart(3,'0'));return out;}
+  commit(out);out.forEach((c,k)=>c.ad='BL'+String(k+1).padStart(3,'0'));
+  /* levhaya değen duvarlar levha, bulon ve kaynak kadar oyulur (çakışma 0) */
+  const WS=doc.entities.filter(q=>q.wa&&q.ar&&q.ar.k==='duvar'&&out.some(c=>c.kat===q.kat&&stlOvl(q,c)));let j=0;
+  for(const q of WS){wallRebuild(q);if(++j%4===0)yield {s:TRE('Duvarlar levhalara göre oyuluyor: ','Trimming walls around plates: ')+j+' / '+WS.length};}
+  return out;}
 function stBirRowsHtml(r){const f=v=>v===Infinity?'∞':fmt(+(+v).toFixed(3));return '<table style="width:100%;border-collapse:collapse">'+r.rows.map(x=>x.h?'<tr><td colspan="2" style="padding:5px 2px 2px;font-weight:bold;border-top:1px solid #8884">'+esc(x.h)+'</td></tr>':
     '<tr><td style="padding:2px">'+esc(x.k)+'</td><td style="text-align:right;white-space:nowrap;'+(x.ok!=null?'font-weight:bold;color:'+(x.ok?'#2a2':'#c22'):'')+'">'+(x.v!=null?f(x.v)+(x.u?' '+esc(x.u):''):(x.ok!=null?(x.ok?'✓':'✗'):''))+'</td></tr>'+(x.d?'<tr><td colspan="2" style="opacity:.75;padding:0 2px 3px">'+esc(x.d)+'</td></tr>':'')).join('')+'</table>'+
     r.uy.map(x=>'<div style="color:#c60;margin-top:2px">'+esc(x)+'</div>').join('');}
@@ -12666,6 +12670,7 @@ function wallJoin(e){const w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=Math.hypo
         {const sg=(k==='eb'?1:-1)*(u[0]*-vy/vl+u[1]*vx/vl);out[k]=Math.max(out[k],Math.max(0,sg*(v.off||0)+v.t/2));}const isEnd=near2(P,v.a,tol)||near2(P,v.b,tol);if(!isEnd||(e.id==null||q.id<e.id))cut.add(q);}
       continue;}
     if(q.stl&&/^(kolon|kiris|capraz|levha)$/.test(q.stl.k)){if(stlOvl(e,q))cut.add(q);continue;}
+    if(q.bir){if(stlOvl(e,q))cut.add(q);continue;}/* çelik birleşim levhası, bulon, kaynak: duvar oyulur */
     if(q.st&&(q.st.k==='kolon'||q.st.k==='perde'||q.st.k==='kiris')){const P=planFoot(q);if(!P)continue;const zr=zRange(q)||[0,0],qz0=zr[0],qz1=zr[1];if(qz1<=z0+1e-9||qz0>=z1-1e-9)continue;
       const R=planFoot(e),hit=R&&(R.some(c=>ptInPoly(c,P))||P.some(c=>ptInPoly(c,R))||R.some((c,a)=>P.some((d,b)=>segX2(c,R[(a+1)%R.length],d,P[(b+1)%P.length]))));
       if(hit)cut.add(q);}}
