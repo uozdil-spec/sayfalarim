@@ -19,7 +19,7 @@ async function T(ev,log,W){
   const rh=ev(`(()=>{RESV={R:null,cs:'GQ',q:'use',sc:1,stale:false,lab:[],hid:true};resBar();const t=document.querySelector('#resBar').innerText;const g=!!document.querySelector('#rsShow');resOff();return {t:t.slice(0,40),g};})()`);
   log('sonuç şeridi '+JSON.stringify(rh));if(!rh.g||!/hazır|HAZIR/.test(rh.t))throw new Error('gizli sonuç şeridi');
   const m=ev(`(()=>{const t=document.querySelector('#modal.on h3,#modal.on .mh,#modal.on');return document.querySelector('#modal').classList.contains('on')?document.querySelector('#modal').innerText.slice(0,160):'yok';})()`);
-  log('modal: '+m);if(!/eski sürüm/.test(m))throw new Error('öneri çıkmadı');
+  log('modal: '+m);if(!/eski sürüm/.test(m.toLocaleLowerCase('tr')))throw new Error('öneri çıkmadı');
   ev(`closeModal(false)`);
   const r2=ev(`(()=>{doc.smp={k:'rc',v:SMPV};smpCheck();return 1;})()`);await new Promise(r=>setTimeout(r,600));
   const m2=ev(`document.querySelector('#modal').classList.contains('on')?'açık':'kapalı'`);log('güncel örnekte: '+m2);if(m2!=='kapalı')throw new Error('güncelde öneri çıkmamalı');
