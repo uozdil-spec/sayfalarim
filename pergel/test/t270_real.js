@@ -19,7 +19,7 @@ async function T(ev,log,W){
     const r=ev(`(()=>{const R0=REALON;REALON=true;const nm=m=>{for(const k in RMAT)if(RMAT[k]===m)return k.split('|')[0];return '?';},cnt={},fl={},rm={},bad=[];let nObj=0;
       try{for(const e of doc.entities){if(e.t!=='mesh'||!(e.wa||e.st))continue;let o;try{o=buildObj(e);}catch(x){bad.push((e.ad||e.id)+': '+x.message);continue;}if(!o)continue;nObj++;
         o.traverse(c=>{if(!c.isMesh)return;if(c.userData.fin){const g=c.geometry,P=g.attributes.position.array,I=g.index?g.index.array:null;let A=0;const tri=(a,b,d)=>{A+=Math.abs((P[b*3]-P[a*3])*(P[d*3+1]-P[a*3+1])-(P[d*3]-P[a*3])*(P[b*3+1]-P[a*3+1]))/2;};
-            if(I)for(let t=0;t<I.length;t+=3)tri(I[t],I[t+1],I[t+2]);else for(let t=0;t<P.length/3;t+=3)tri(t,t+1,t+2);const kat=(e.kat||'?');fl[kat]=fl[kat]||{};fl[kat][c.userData.fin]=(fl[kat][c.userData.fin]||0)+A*um()*um();return;}
+            if(I)for(let t=0;t<I.length;t+=3)tri(I[t],I[t+1],I[t+2]);else for(let t=0;t<P.length/3;t+=3)tri(t,t+1,t+2);const zz=P[2]+O[2];let kat='?';for(const K of (bldDoc().k||[]))if(Math.abs(K.kot/um()-zz)<stCm(3))kat=K.id;fl[kat]=fl[kat]||{};fl[kat][c.userData.fin]=(fl[kat][c.userData.fin]||0)+A*um()*um();return;}
           const ms=Array.isArray(c.material)?c.material:[c.material];for(const m of ms){const n=nm(m);cnt[n]=(cnt[n]||0)+1;}});}
         for(const K of (bldDoc().k||[])){const rr=realRooms(K.id);if(!rr)continue;for(const q of rr){if(q.same||!RFIN[q.k])continue;rm[K.id]=rm[K.id]||{};rm[K.id][RFIN[q.k]]=(rm[K.id][RFIN[q.k]]||0)+q.A;}}
       }finally{REALON=R0;}
