@@ -42,7 +42,7 @@ async function T(ev,log,W){
   /* asansör kapısı (paslanmaz) ve merdiven korkulukları (paslanmaz boru) */
   const ak=ev(`(()=>{const A=doc.entities.filter(e=>e.ar&&e.ar.k==='asansor'&&e.ar.kp);let n=0,ix=0;for(const e of A){const g=liftDoor(e);g.traverse(m=>{if(m.isMesh){n++;}});}
     const K=doc.entities.filter(e=>e.ar&&e.ar.k==='korkuluk'&&e.ar.boru),by={};K.forEach(e=>{by[e.ar.tip]=(by[e.ar.tip]||0)+1;});
-    const bo=K.find(e=>e.ar.tip==='bosluk'),bb=bo?OK.getBoundingBox(occShape(bo)):null,hz=bb?((bb.max.z??bb.max[2])-(bb.min.z??bb.min[2]))/ucm():0;
+    const bo=K.find(e=>e.ar.tip==='bosluk'),bb=bo?OK.getBoundingBox(occShape(bo)):null,hz=bb?(bb.min?((bb.max.z??bb.max[2])-(bb.min.z??bb.min[2])):(bb.zmax-bb.zmin))/ucm():0;
     const inox=K.every(e=>e.fin==='inox'&&realKind(e)==='inox'),v=K.map(e=>okVol(e)*Math.pow(um(),3)*1e6/(e.ar.L*100)).filter(x=>x>0);
     return {asansor:A.length,parca:n,korkuluk:K.length,by,bosH:+hz.toFixed(1),inox,cm3m:[Math.min(...v)|0,Math.max(...v)|0]};})()`);
   log('asansör/korkuluk '+JSON.stringify(ak));if(!ak.asansor||ak.parca<ak.asansor*6||!ak.korkuluk||!ak.inox||!ak.by.goz||!ak.by.kupeste||Math.abs(ak.bosH-109)>1)throw new Error('asansör kapısı / boru korkuluk');
