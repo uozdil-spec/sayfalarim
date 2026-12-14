@@ -53,6 +53,6 @@ async function T(ev,log,W){
     r.ileri=+(((e1[0]-e0[0])*f[0]+(e1[1]-e0[1])*f[1])/ucm()).toFixed(1);r.yana=+(Math.abs((e1[0]-e0[0])*f[1]-(e1[1]-e0[1])*f[0])/ucm()).toFixed(1);walkStop();return r;})()`);
   log('gezinti '+JSON.stringify(wk));if(!wk.pad||wk.keys<8||!/PgUp/.test(wk.tip)||wk.map.join()!=='f,f,sl,sr,l,lu,ld,'||!wk.joy||!wk.cross||Math.abs(wk.ileri-17)>.5||wk.yana>.5)throw new Error('gezinti kumandası');
   /* yürüyüşün gerçekçi görünümü ayara yazılmaz, çıkınca kapanır */
-  const k=ev(`(()=>{S.real=false;wkClean(true);const a=[WKREAL,S.real];wkClean(false);return {ic:a,cik:[WKREAL,S.real]};})()`);
+  const k=ev(`(()=>{S.real=false;WALK={keys:new Set()};wkClean(true);const a=[WKREAL,S.real];wkClean(false);WALK=null;return {ic:a,cik:[WKREAL,S.real]};})()`);
   log('yürüyüş '+JSON.stringify(k));if(!k.ic[0]||k.ic[1]||k.cik[0]||k.cik[1])throw new Error('yürüyüş gerçekçi');
 }
