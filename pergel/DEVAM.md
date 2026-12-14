@@ -313,3 +313,9 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - HATA (bulundu, düzeltildi): son denetim e.stl.ck'den okur, ck boştu → kiriş Lb tam boy (yanal burulma), çapraz K 1 → kirişler 1,6, çaprazlar 2,3 çıkıyordu. stBuildG ck = stPar(m).
 - stStore → e.stl.ck/t9 (kartlar dolu), stlUseParts/feUseParts renkleri, showStCalc Hesap adımları.
 - t263_st.js: kosu.html ile.
+- HIZ (14.12): stBuildG kesimde çok parçalı sonuç (kolon flanşları arasında kalan küçük kiriş parçaları) occSolid ile füzyon yapılıyordu (1572 fuse, ~76 s). cutBy: kesicinin kutusu içinde kalan, toplamın %10'undan küçük parçalar atılır, yalnız gerçek parçalar birleştirilir, hacim önbellekte. Toplam 148 s → 35 s; sonuçlar aynı, çelik 31,7 t.
+### Betonarme apartman cephe düzeltmesi (14.12.2026, kullanıcı 07:48)
+- rcPerF: ön/arka köşe perdeleri 2,20 m (köşe bölmesinde salon / çocuk odası penceresi kalır, x=322 cm); banyo çevresinde U perde (yan cephe + iki iç X perdesi 0–240 cm), banyo şaftla havalanır.
+- rcSampPostG: ön ve arka cephe (wY0, wY1) köşe bölmesi pencereleri; üst katlarda mutfak önü balkon: kapı 90/220 (bd: PVC çerçeveli camlı kanat, dwGroup) x=535 + pencere 150/140 x=720 (aynası). Zemin katta mutfak penceresi 650, giriş 1060.
+- binaBuildG: bodrum çevre perdesi üst perde uçlarında bölünür (analiz çubuk modelinde perde orta noktadan taşınır; bölünmezse üst perde düğümü boşta → sistem kararsız).
+- t258_rc.js: çakışma 0, lost 0, T1 0,390 s, tüm elemanlar ≤ 1. t258w.js cephe dökümü: her oda penceresi var, perde/kolon üstünde boşluk yok.
