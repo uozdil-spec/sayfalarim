@@ -5744,6 +5744,7 @@ function uiProps(){if(isRO()){const pr=$('#props');if(pr)pr.innerHTML='';return;
   else if(e.hcs&&list.length===1){const s=e.hcs;ro(TRE('Hafif çelik profil','Light-gauge section'),s.n+' · '+TRE(HCN[s.k][1],HCN[s.k][2]));ro(TRE('Boy (m)','Length (m)'),fmt(+s.len.toFixed(3)));ro(TRE('Ağırlık (kg = boy × G)','Weight (kg = length × G)'),fmt(+(s.len*s.G).toFixed(2))+' ('+fmt(+s.G.toFixed(3))+' kg/m)');if(s.v)ro(TRE('Vida','Screws'),s.v+' · '+(s.vl||''));}
   if(e.hcs&&e.hcs.r&&list.length===1){const r=e.hcs.r,sp=el('span');sp.innerHTML=r.u!=null&&isFinite(r.u)?`<b style="color:${r.u>1+1e-9||r.bad?'#e03131':'#2b8a3e'}">${fmt(+r.u.toFixed(2))}</b>${r.d!=null?' · '+esc(TRE('sehim','deflection'))+' '+fmt(+r.d.toFixed(1))+' mm':''} `:esc(TRE('hesap gerekmez','no check needed'))+' ';const bt=el('button');bt.type='button';bt.className='btn';bt.textContent=TRE('Hesap adımları','Calculation steps');bt.onclick=()=>showHcCalc(e);sp.append(bt);row(TRE('Kullanım oranı','Utilisation'),sp);}
   if(e.stl&&e.stl.k==='levha'&&list.length===1){ro(TRE('Birleşim levhası','Connection plate'),e.stl.n+' mm · S275');if(e.stl.ds)ro(TRE('Görevi','Use'),e.stl.ds);ro(TRE('Ağırlık (kg, kesilmiş gerçek katı)','Weight (kg, cut solid)'),fmt(+stlKg(e).toFixed(2)));}
+  else if(e.bir&&list.length===1){const b=e.bir,d0=el('div');d0.innerHTML=`<b>${esc(TRE('Kayma levhası','Shear tab'))}</b> · ${esc(b.bm)} → ${esc(b.supAd)}`;row(TRE('Çelik birleşim','Steel connection'),d0);ro(TRE('Levha (mm)','Plate (mm)'),b.tp+' × '+b.hp+' × '+b.Lp+' · S275');ro(TRE('Bulon','Bolts'),b.nr+' × M'+b.d+' '+b.bs);ro(TRE('Kaynak','Weld'),TRE('iki yanlı köşe, a = ','double fillet, a = ')+b.aw+' mm');ro(TRE('Kesme kuvveti V (kN)','Shear V (kN)'),fmt(+(+b.V).toFixed(1)));const bt=el('button');bt.type='button';bt.className='btn';bt.textContent=TRE('Birleşim hesabı','Connection calculation');bt.onclick=()=>showBirCalc(e);const sp3=el('span');sp3.innerHTML=`<b style="color:${b.ok?'#2b8a3e':'#e03131'}">${fmt(+(+b.u).toFixed(2))}</b> `;sp3.append(bt);row(TRE('En büyük oran','Max ratio'),sp3);}
   else if(e.stl&&list.length===1){const d=el('div');d.innerHTML=`<b>${esc(e.stl.n)}</b> · ${esc(TRE(STN[e.stl.k][1],STN[e.stl.k][2]))}`+stlPropHtml(e.stl.n);row(TRE('Çelik profil','Steel profile'),d);ro(TRE('Eksen boyu (m)','Axis length (m)'),fmt(+e.stl.len.toFixed(3)));ro(TRE('Ağırlık (kg, kesilmiş gerçek katı)','Weight (kg, cut solid)'),fmt(+stlKg(e).toFixed(2)));if(RESV&&RESV.R&&!RESV.stale&&/^(kolon|kiris|capraz)$/.test(e.stl.k)){const fu=stlUseParts(e);if(fu){const bt=el('button');bt.type='button';bt.className='btn';bt.textContent=TRE('Hesap adımları','Calculation steps');bt.onclick=()=>showStCalc(e);const sp3=el('span');sp3.innerHTML=`<b style="color:${fu.u>1+1e-9?'#e03131':'#2b8a3e'}">${fmt(+fu.u.toFixed(2))}</b> `;sp3.append(bt);row(TRE('Kullanım oranı','Utilisation'),sp3);}}}
   if(e.stl&&list.length===1){const ck=stlCkCard(e);if(ck)row(TRE('Dayanım denetimi (Çelik Esaslar 2018)','Strength check (Steel Esaslar 2018)'),ck);}
   if(e.stl&&list.length===1){const cn=stlCnCard(e);if(cn)row(TRE('Birleşim denetimi (Çelik Esaslar 2018, Bölüm 13)','Connection check (Steel Esaslar 2018, Ch. 13)'),cn);}
@@ -12280,8 +12281,135 @@ function showStCalc(e){if(!RESV||!RESV.R||RESV.stale){toast(TRE('Önce analiz ed
   if(o.d)h+=EQ(TRE('Sehim (G+Q)','Deflection (G+Q)'),f2(o.d.d*1000,1)+' mm ≤ L/300 = '+f2(o.d.lim*1000,1)+' mm','YORUM: δ ≈ 5ML²/48EI');
   h+=H(++n,TRE('TBDY 2018 Bölüm 9 (MÇÇ-Y)','TBDY 2018 Ch. 9 (high-ductility CBF)'));
   if(o.r9&&o.r9.rows){h+=`<table class="iqT">${o.r9.rows.filter(r=>r.k).map(r=>`<tr><td>${esc(r.k)}</td><td>${r.v!=null&&isFinite(r.v)?f2(r.v,3):''} ${esc(r.u||'')}${r.d?' <span class="muted">'+esc(r.d)+'</span>':''}${r.ok===false?' <b style="color:#e03131">✗</b>':r.ok?' <span style="color:#2b8a3e">✓</span>':''}</td></tr>`).join('')}</table>`;}else h+=`<p class="muted">${esc(o.r9&&o.r9.err||'—')}</p>`;
-  h+=H(++n,TRE('Sonuç','Result'))+`<p><b style="color:${o.u>1+1e-9?'#e03131':'#2b8a3e'}">${esc(TRE('Kullanım oranı ','Utilisation '))}${f2(o.u)}</b> — ${esc(o.u>1+1e-9?TRE('yetersiz','fails'):TRE('yeterli','OK'))}</p><p class="muted">${esc(TRE('Birleşimler (kayma levhası, çapraz bağlantı levhası, taban levhası) B bölümünde hesaplanıp 3B gösterilecek.','Connections (shear tabs, brace gussets, base plates) come in part B.'))}</p>`;
+  h+=H(++n,TRE('Sonuç','Result'))+`<p><b style="color:${o.u>1+1e-9?'#e03131':'#2b8a3e'}">${esc(TRE('Kullanım oranı ','Utilisation '))}${f2(o.u)}</b> — ${esc(o.u>1+1e-9?TRE('yetersiz','fails'):TRE('yeterli','OK'))}</p><p class="muted">${esc(TRE('Kiriş uçlarındaki kayma levhaları ayrı çizilip hesaplandı (levhaya dokunun). Çapraz düğüm levhaları, kolon ekleri ve kolon ayakları sonraki adımda.','Beam-end shear tabs are drawn and checked separately (tap a plate). Brace gussets, splices and bases come next.'))}</p>`;
   openModal(TRE('Hesap adımları','Calculation steps')+' · '+(e.ad||''),h,[{label:L('ok'),val:true,pri:true}]);}
+/* ===== ÇELİK BİRLEŞİMLER B-1: mafsallı kayma levhası (tek levha, bulonlu kiriş gövdesi, kaynaklı mesnet) — Çelik Esaslar 2018 Bölüm 13 (stlConn) + kuralsız mekanik (YORUM) + YABANCI STANDART satırları (AISC El Kitabı 15. baskı Bölüm 9 ve 10).
+   Yerleşim kuralları (uygulama, YORUM): kiriş ucu mesnet yüzünden g geri, bulon hattı kiriş ucundan leh, levha mesnete iki yanlı köşe kaynakla; tali kiriş ana kirişin başlıklarına değiyorsa kertilir. */
+const YON_FIN={g:15,leh:40,ehp:45,e1:40,s:70,clr:10,cc:10,ds:[20,24],tps:[10,12],aws:[5,6,7,8],bs:'8.8',kl:'S275',fe:'E42',
+  /* ISO 4014 / 4032: [anahtar ağzı s, baş yüksekliği k, somun yüksekliği m] (mm) */
+  iso:{16:[24,10,14.8],20:[30,12.5,18],22:[34,14,19.4],24:[36,15,21.5]},
+  ref:'Çelik Esaslar 2018 Bölüm 13'};
+const c5=v=>Math.ceil(v/5-1e-9)*5;
+/* hesap (mm, kN): o = {V,P,d,bs,nr,s,e1,ehp,a,tp,hp,kl,tw,Fyb?,cope:{dct,dcb,c,h,tf,bf}|null,etop (üst bulondan kiriş üst serbest kenarı/kertik), leh,aw,ts,fe,sup} */
+function stFinCalc(o){const rows=[],uy=[],H=t=>rows.push({h:t}),R=(k,v,u,d,ok)=>rows.push({k,v,u,d,ok}),Q=(k,dem,cap,d)=>{const r=cap>0?dem/cap:(dem>0?Infinity:0);R(k,r,'',d,r<=1+1e-9);return r;},G=(k,ok,d)=>R(k,null,'',d,ok),
+    n0=v=>fmt(+(+v).toFixed(0)),n1=v=>fmt(+(+v).toFixed(1)),n2=v=>fmt(+(+v).toFixed(2)),C=YON_CE,K=C.kal[o.kl||'S275'],Fy=K[0][0],Fu=K[0][1],E=C.E,Vr=Math.hypot(o.V,o.P||0);
+  H(TRE('Birleşim kuvveti','Connection force'));
+  R(TRE('Kiriş ucu kesme kuvveti V (tüm birleşimlerin en büyüğü)','Beam end shear V (max of all combinations)'),o.V,'kN',null);
+  if(o.P)R(TRE('Kiriş eksenel kuvveti P','Beam axial force P'),o.P,'kN',TRE('bulonlarda bileşke √(V² + P²) = ','bolt resultant √(V² + P²) = ')+n1(Vr)+' kN (YORUM)');
+  R(TRE('Dışmerkezlik a (kaynak hattından bulon hattına)','Eccentricity a (weld line to bolt line)'),o.a,'mm',TRE('YORUM: güvenli tarafta hem bulon grubu hem kaynak için M = V·a alındı (mesnet ankastre de, bulon hattı mafsal da sayılabilir; Esaslar bu dağılımı vermez).','INTERPRETATION: M = V·a used for both the bolt group and the weld (safe side; Esaslar gives no split).'));
+  const out=[];const add=(t,r)=>{if(!r||r.err){G(t+': '+(r&&r.err||'?'),false);return;}H(t);for(const x of r.rows){if(x.h){rows.push({h:'· '+x.h});continue;}rows.push(x);}for(const u of r.uy)if(!uy.includes(u))uy.push(u);out.push(r);};
+  /* levha tarafı: bulon kesmesi + dışmerkezlik, levha ezilmesi, kesme akması/kırılması, blok kırılma */
+  const rP=stlConn({kl:o.kl,b:{on:true,d:o.d,bs:o.bs,nr:o.nr,nl:1,s:o.s,g:0,e1:o.e1,e2:o.ehp,t:o.tp,V:Vr,ex:o.a,del:'std',W:o.hp,em:'kes',bk:'kenar',nsp:1,dis:'in'}});
+  add(TRE('Levha tarafı (bulonlar, levha)','Plate side (bolts, plate)'),rP);
+  /* kiriş gövdesi tarafı: ezilme (t = tw), kertik varsa kesme ve blok kırılma */
+  const cp=o.cope,cut=cp&&(cp.dct>0||cp.dcb>0),hw=cut?cp.h-(cp.dct||0)-(cp.dcb||0):0,top=cp&&cp.dct>0;
+  const rB=stlConn({kl:o.kl,b:{on:true,d:o.d,bs:o.bs,nr:o.nr,nl:1,s:o.s,g:0,e1:o.etop,e2:o.leh,t:o.tw,V:Vr,ex:0,del:'std',W:cut?hw:0,em:'kes',bk:top?'kenar':'none',nsp:1,dis:'in'}});
+  if(rB&&rB.rows&&!top){rB.rows=rB.rows.filter(x=>!(x.k&&/13\.3\.8/.test(x.k)&&/12t/.test(x.k))&&!(x.k&&/^(Uç kenar|End distance)/.test(x.k)));rB.uy=rB.uy.concat([TRE('Kiriş gövdesinde üst bulonun üstü serbest kenar değil (başlığa bağlı); uç kenar ve en büyük kenar kuralı aranmadı.','Beam web: the edge above the top bolt is not free (joined to the flange); edge rules not applied.')]);}
+  add(TRE('Kiriş gövdesi tarafı (ezilme'+(cut?', kertikli kesit':'')+')','Beam web side (bearing'+(cut?', coped section':'')+')'),rB);
+  /* kaynak: iki yanlı köşe kaynak, boy hp */
+  const rW=stlConn({kl:o.kl,w:{on:true,fe:o.fe||'E42',a:o.aw,nL:2,L1:o.hp,R:o.V,uc:0,tb:Math.min(o.tp,o.ts)}});
+  add(TRE('Levha – mesnet kaynağı (iki yanlı köşe kaynak)','Plate-to-support weld (double fillet)'),rW);
+  {const Le=o.hp-2*o.aw,M=o.V*o.a/1000,fv=o.V*1000/(2*Le),fm=M*1e6/(2*Le*Le/6),fr=Math.hypot(fv,fm),FE=YON_CEB.fe[o.fe||'E42'],cap=YON_CEB.fi.w*.6*FE*o.aw;
+    R(TRE('Kaynakta kesme + dışmerkezlik momenti: bileşke kuvvet (birim boy)','Weld shear + eccentric moment: resultant per unit length'),fr,'N/mm','fv = V/(2Le) = '+n1(fv)+' · fm = M/(2Le²/6) = '+n1(fm)+' · M = V·a = '+n2(M)+' kNm · Le = hp − 2a = '+n0(Le)+' mm');
+    Q(TRE('YERLİ (kuralsız, YORUM): bileşke / φ·0,60FE·a','DOMESTIC (rule-free, INTERPRETATION): resultant / φ·0.60FE·a'),fr,cap,TRE('Esaslar kaynak grubunda düzlem dışı moment için yöntem vermez; elastik çizgi yöntemi, θ = 0 (güvenli).','Esaslar gives no method for out-of-plane moment on welds; elastic line method, θ = 0 (safe).'));}
+  /* levha eğilmesi (kaynak hattında) — mekanik */
+  {const M=o.V*o.a/1000,Z=o.tp*o.hp*o.hp/4,mc=.9*Fy*Z/1e6,vc=1.0*.6*Fy*o.hp*o.tp/1000;H(TRE('Levha eğilmesi (kaynak hattında)','Plate bending (at weld line)'));
+    R(TRE('φMn = 0,90·Fy·Z, Z = tp·hp²/4','φMn = 0.90·Fy·Z, Z = tp·hp²/4'),mc,'kNm','Z = '+n0(Z)+' mm³ · '+TRE('YORUM: dikdörtgen kesitin plastik momenti; levha yanal burkulması kısa ve kalın levhada belirleyici değil (Lp/tp = ','INTERPRETATION: plastic moment of the plate; lateral buckling not governing for short thick plates (Lp/tp = ')+n1(o.Lp/o.tp)+')');
+    Q('M / φMn',M,mc,'M = V·a = '+n2(M)+' kNm');
+    const it=Math.pow(o.V/vc,2)+Math.pow(M/mc,2);R(TRE('Kesme + eğilme ortak etkisi (V/φVn)² + (M/φMn)²','Shear + bending (V/φVn)² + (M/φMn)²'),it,'',TRE('YORUM: dairesel etkileşim (mekanik); φVn = 1,00·0,60·Fy·hp·tp = ','INTERPRETATION: circular interaction; φVn = ')+n1(vc)+' kN',it<=1+1e-9);}
+  /* yabancı kurallar (AISC El Kitabı Bölüm 10, tek levha) */
+  H(TRE('Dönme sünekliği (levha önce akmalı)','Rotational ductility (plate yields first)'));
+  {const tmax=o.d/2+2,leg=o.aw*Math.SQRT2,lmin=.625*o.tp;
+    G(TRE('YABANCI STANDART — AISC El Kitabı Bölüm 10: tp ≤ d/2 + 2 mm = ','FOREIGN STANDARD — AISC Manual Part 10: tp ≤ d/2 + 2 mm = ')+n1(tmax)+' mm (tp = '+n0(o.tp)+')',o.tp<=tmax+1e-9,TRE('Neden: mafsallı birleşimde levha ve bulon deliği dönmeyi karşılamalı; Esaslar bu koşulu vermiyor. YERLİ: yönetmelikte yok — kuralsız sonuç: denetim yok.','Why: a pinned connection must rotate; Esaslar has no such rule. DOMESTIC: not in the code.'));
+    G(TRE('YABANCI STANDART — AISC El Kitabı Bölüm 10: kaynak bacağı ≥ 5/8·tp = ','FOREIGN STANDARD — AISC Manual Part 10: weld leg ≥ 5/8·tp = ')+n1(lmin)+' mm ('+TRE('bacak','leg')+' = a·√2 = '+n1(leg)+')',leg>=lmin-1e-9,TRE('Neden: kaynak levhadan önce kopmasın; Esaslar vermiyor. YERLİ: yönetmelikte yok — kuralsız sonuç: kaynak yukarıda yalnız kuvvetle denetlendi.','Why: the weld must not fail before the plate yields. DOMESTIC: not in the code; weld checked for force above.'));}
+  /* kertikli kiriş ucu */
+  if(cut){const c=cp.c,dct=cp.dct||0,dcb=cp.dcb||0,h=cp.h,tw=o.tw,tf=cp.tf,bf=cp.bf,M=o.V*c/1000;let I,ytop,ybot,Z,Ahw;
+    H(TRE('Kertikli kiriş ucu','Coped beam end')+' · '+(dct&&dcb?TRE('üst ve alt kertik','top and bottom cope'):dct?TRE('üst kertik','top cope'):TRE('alt kertik','bottom cope'))+' · c = '+n0(c)+' mm, dc = '+n0(dct||dcb)+(dct&&dcb?' / '+n0(dcb):'')+' mm');
+    if(dct&&dcb){const ho=h-dct-dcb;I=tw*ho**3/12;ytop=ybot=ho/2;Z=tw*ho*ho/4;Ahw=ho;}
+    else{const ho=h-(dct||dcb)-tf,A1=tw*ho,A2=bf*tf,yc1=tf+ho/2,yc2=tf/2,At=A1+A2,yb=(A1*yc1+A2*yc2)/At;I=tw*ho**3/12+A1*(yc1-yb)**2+bf*tf**3/12+A2*(yc2-yb)**2;ytop=tf+ho-yb;ybot=yb;
+      /* plastik tarafsız eksen: alanı ikiye bölen */let yp;if(A2>=At/2)yp=At/2/bf;else yp=tf+(At/2-A2)/tw;Z=yp<=tf?bf*yp*yp/2+bf*(tf-yp)**2/2+A1*(yc1-yp):bf*tf*(yp-tf/2)+tw*(yp-tf)**2/2+tw*(tf+ho-yp)**2/2;Ahw=ho;}
+    const S=I/Math.max(ytop,ybot),Mc=.9*Fy*S/1e6;
+    R(TRE('Net kesit: I, S','Net section: I, S'),S,'mm³','I = '+n0(I)+' mm⁴ · '+TRE('kertik yüzünde M = V·c (c: mesnet yüzünden kertik yüzüne; YORUM, güvenli)','at the cope face M = V·c (c from support face; INTERPRETATION, safe)')+' = '+n2(M)+' kNm');
+    Q(TRE('YERLİ: yönetmelikte yok — kuralsız: M / (0,90·Fy·Snet) (kertik köşesinde akma)','DOMESTIC: not in the code — rule-free: M / (0.90·Fy·Snet) (yield at the re-entrant corner)'),M,Mc,'0,90·Fy·Snet = '+n2(Mc)+' kNm');
+    if(dct&&dcb){const ho=h-dct-dcb,dc=Math.max(dct,dcb),val=c<=2*h&&dc<=.2*h,fd=3.5-7.5*dct/h,Fcr=Math.min(Fy,.62*Math.PI*E*tw*tw/(c*ho)*fd),Mn=.9*Fcr*S/1e6;
+      R(TRE('YABANCI STANDART — AISC El Kitabı 14. baskı Bölüm 9 (iki kertikli gövde yerel burkulması): Fcr','FOREIGN STANDARD — AISC Manual 14th ed. Part 9 (double-coped web local buckling): Fcr'),Fcr,'MPa',TRE('Neden: Esaslar kertikli gövde burkulması için yöntem vermiyor. ','Why: Esaslar has no coped-web buckling method. ')+'Fcr = 0,62πE·tw²/(c·ho)·fd ≤ Fy, fd = 3,5 − 7,5·dct/d = '+n2(fd)+(val?'':TRE(' · GEÇERLİLİK DIŞI (c ≤ 2d, dc ≤ 0,2d) — sonuç yalnız bilgi',' · OUTSIDE VALIDITY (c ≤ 2d, dc ≤ 0.2d) — for information')),val?null:false);
+      if(val)Q(TRE('YABANCI: M / (0,90·Fcr·Snet)','FOREIGN: M / (0.90·Fcr·Snet)'),M,Mn,TRE('fark (yerli − yabancı dayanım) ','difference (domestic − foreign) ')+n2(Mc-Mn)+' kNm');}
+    else{const ho=h-(dct||dcb),lam=ho/tw,ch=c/ho,k=ch<=1?2.2*Math.pow(ho/c,1.65):2.2*ho/c,f=c/h<=1?2*c/h:Math.min(3,1+c/h),k1=Math.max(1.61,f*k),lp=.475*Math.sqrt(k1*E/Fy),Fcr=.903*E*k1/(lam*lam),Mp=Fy*Z/1e6,My=Fy*S/1e6,
+        Mn=lam<=lp?Mp:lam<=2*lp?Mp-(Mp-My)*(lam/lp-1):Fcr*S/1e6;
+      R(TRE('YABANCI STANDART — AISC El Kitabı 15. baskı Bölüm 9 (tek kertikli kiriş, Denk 9-6…9-14): φMn','FOREIGN STANDARD — AISC Manual 15th ed. Part 9 (single-coped beam, Eqs 9-6…9-14): φMn'),.9*Mn,'kNm',TRE('Neden: Esaslar kertikli kirişte yerel burkulma için yöntem vermiyor. ','Why: Esaslar has no method for coped-beam local buckling. ')+'λ = ho/tw = '+n1(lam)+' · λp = 0,475√(k1E/Fy) = '+n1(lp)+' · k = '+n2(k)+' · f = '+n2(f)+' · k1 = '+n2(k1)+' · Fcr = 0,903Ek1/λ² = '+n0(Fcr)+' MPa · Mp = Fy·Znet = '+n2(Mp)+' · My = Fy·Snet = '+n2(My)+TRE(' (ikincil kaynak: Dowswell, AISC Engineering Journal 2018)',' (secondary source: Dowswell, AISC EJ 2018)'));
+      Q(TRE('YABANCI: M / φMn','FOREIGN: M / φMn'),M,.9*Mn,TRE('fark (yerli − yabancı dayanım) ','difference (domestic − foreign) ')+n2(Mc-.9*Mn)+' kNm');}}
+  /* sonuç */
+  let u=0,ok=true;for(const x of rows){if(x.h)continue;if(x.ok===false)ok=false;if(x.u===''&&x.v!=null&&x.ok!=null&&isFinite(x.v))u=Math.max(u,x.v);if(x.u===''&&x.v===Infinity)u=Infinity;}
+  return {rows,uy,u,ok:ok&&u<=1+1e-9};}
+/* kiriş uçları ve mesnetleri (örnek çelik bina: eksene paralel kirişler). Dönüş: [{e (kiriş), end 0|1, P [m], d [x,y] (uçtan kirişe doğru), n (yanal), sup:{k:'kf'|'kw'|'bw', e, fd (m, eksenden mesnet yüzü), ts (mm), zl, zh (mm, mesnet gövdesinin kullanılabilir yüksekliği)}, p (kiriş profili), top, bot (mm)}] */
+function stFinEnds(list){const tol=.002,out=[],cols=list.filter(e=>e.stl.k==='kolon'),bms=list.filter(e=>e.stl.k==='kiris'),mm=v=>v*1000;
+  for(const e of bms){const [A,B]=e.stl.cl,p=stlGet(e.stl.n);if(!p||!(p.h>0))continue;
+    for(const end of [0,1]){const P=end?B:A,Q=end?A:B,dx=Q[0]-P[0],dy=Q[1]-P[1],L=Math.hypot(dx,dy);if(L<1e-6)continue;const d=[dx/L,dy/L];if(Math.abs(d[0])>1e-6&&Math.abs(d[1])>1e-6)continue;const n=[-d[1],d[0]];
+      const top=mm(P[2])+p.h/2,bot=mm(P[2])-p.h/2;let sup=null;
+      const c=cols.find(q=>{const a=q.stl.cl[0],b=q.stl.cl[1];return Math.abs(a[0]-P[0])<tol&&Math.abs(a[1]-P[1])<tol&&P[2]>Math.min(a[2],b[2])&&P[2]<Math.max(a[2],b[2])+.01;});
+      if(c){const cp=stlGet(c.stl.n);if(!cp)continue;const dep=c.stl.sw?[1,0]:[0,1],par=Math.abs(d[0]*dep[0]+d[1]*dep[1])>.9;
+        sup=par?{k:'kf',e:c,fd:cp.h/2000,ts:cp.tf,zl:-1e9,zh:1e9,cp}:{k:'kw',e:c,fd:cp.tw/2000,ts:cp.tw,zl:-1e9,zh:1e9,cp,gap:cp.h-2*cp.tf-2*cp.r};}
+      else{const g=bms.find(q=>{if(q===e)return false;const a=q.stl.cl[0],b=q.stl.cl[1],ux=b[0]-a[0],uy=b[1]-a[1],l=Math.hypot(ux,uy);if(l<1e-6)return false;if(Math.abs((ux*d[0]+uy*d[1])/l)>.1)return false;
+          const t=((P[0]-a[0])*ux+(P[1]-a[1])*uy)/(l*l),off=Math.abs((P[0]-a[0])*uy-(P[1]-a[1])*ux)/l;return t>-1e-6&&t<1+1e-6&&off<tol&&Math.abs(a[2]-P[2])<.6;});
+        if(g){const gp=stlGet(g.stl.n),gz=mm(g.stl.cl[0][2]);sup={k:'bw',e:g,fd:gp.tw/2000,ts:gp.tw,zl:gz-gp.h/2+gp.tf+gp.r,zh:gz+gp.h/2-gp.tf-gp.r,cp:gp,gtop:gz+gp.h/2,gbot:gz-gp.h/2};}}
+      if(sup)out.push({e,end,P:P.slice(),d,n,sup,p,top,bot});}}
+  return out;}
+/* bir uç için tasarım: kertik, levha yüksekliği, bulon sayısı/çapı, levha kalınlığı, kaynak → en hafif yeterli */
+function stFinDesign(E,V,P){const F=YON_FIN,p=E.p,s=E.sup,g=F.g,leh=F.leh,a=g+leh,Lp=a+F.ehp;let dct=0,dcb=0,c=0;
+  if(s.k==='bw'){const cp=s.cp;c=c5(cp.b/2-cp.tw/2+F.cc);if(E.top>s.zh)dct=c5(E.top-s.zh+F.cc);if(E.bot<s.zl)dcb=c5(s.zl-E.bot+F.cc);}
+  const zl=Math.max(dcb?E.bot+dcb:E.bot+p.tf+p.r,s.zl)+F.clr,zh=Math.min(dct?E.top-dct:E.top-p.tf-p.r,s.zh)-F.clr,Hav=zh-zl,cope=dct||dcb?{dct,dcb,c,h:p.h,tf:p.tf,bf:p.b}:null;
+  let best=null;
+  srch:for(const d of F.ds)for(const tp of F.tps){for(let nr=2;;nr++){const hp=2*F.e1+(nr-1)*F.s;if(hp>Hav+1e-9)break;const zc=(zl+zh)/2,ztb=zc+hp/2-F.e1,etop=dct?(E.top-dct)-ztb:E.top-ztb;
+      let r=null,aw=0;for(const w of F.aws){if(w*Math.SQRT2<.625*tp-1e-9)continue;const o={V,P:P||0,d,bs:F.bs,nr,s:F.s,e1:F.e1,ehp:F.ehp,a,tp,hp,Lp,kl:F.kl,tw:p.tw,cope,etop,leh,aw:w,ts:s.ts,fe:F.fe,sup:s.k};r=stFinCalc(o);aw=w;if(r.ok)break;}
+      if(r&&r.ok){const kg=tp*hp*Lp*7.85e-6;if(!best||kg+nr*.1<best.kg+best.nr*.1)best={d,tp,nr,hp,zc,aw,kg,r,o:{V,P:P||0,d,bs:F.bs,nr,s:F.s,e1:F.e1,ehp:F.ehp,a,tp,hp,Lp,kl:F.kl,tw:p.tw,cope,etop,leh,aw,ts:s.ts,fe:F.fe,sup:s.k}};break;}}
+    if(best)break srch;}
+  if(!best){/* sığmadı ya da yetmedi: en büyük seçenekle göster (kırmızı) */const d=F.ds[F.ds.length-1],tp=F.tps[F.tps.length-1],nr=Math.max(2,Math.floor((Hav-2*F.e1)/F.s)+1),hp=2*F.e1+(nr-1)*F.s,zc=(zl+zh)/2,ztb=zc+hp/2-F.e1,etop=dct?(E.top-dct)-ztb:E.top-ztb,aw=F.aws[F.aws.length-1],
+      o={V,P:P||0,d,bs:F.bs,nr,s:F.s,e1:F.e1,ehp:F.ehp,a,tp,hp,Lp,kl:F.kl,tw:p.tw,cope,etop,leh,aw,ts:s.ts,fe:F.fe,sup:s.k};best={d,tp,nr,hp,zc,aw,kg:tp*hp*Lp*7.85e-6,r:stFinCalc(o),o,fail:true};}
+  return Object.assign(best,{g,a,Lp,cope,Hav});}
+/* 3B: levha + bulon (baş, gövde, somun, pul yok) + kaynak; kiriş ucu geri çekilir, kertilir, delinir */
+function stFinGeo(E,D){const K=OK,u=1/um(),m=v=>v/1000,[Px,Py]=E.P,d=E.d,n=E.n,s=E.sup,tw=E.p.tw,
+    W=(sl,l,z)=>[(Px+d[0]*sl+n[0]*l)*u,(Py+d[1]*sl+n[1]*l)*u,z*u],
+    box=(s0,s1,l0,l1,z0,z1)=>{const P=[W(s0,l0,z0),W(s1,l1,z1)],x0=Math.min(P[0][0],P[1][0]),y0=Math.min(P[0][1],P[1][1]),x1=Math.max(P[0][0],P[1][0]),y1=Math.max(P[0][1],P[1][1]);return K.translate(K.makeBox(x1-x0,y1-y0,(z1-z0)*u),x0,y0,z0*u);},
+    cyl=(A,B,r)=>tfAlong(K,L=>K.makeCylinder(r*u,L),A,B),
+    hex=(A,B,sf)=>tfAlong(K,L=>{const R=sf/Math.sqrt(3)*u,pts=[];for(let i=0;i<6;i++){const t=Math.PI/3*i+Math.PI/6;pts.push([R*Math.cos(t),R*Math.sin(t),0]);}const Ed=pts.map((q,i)=>K.makeLineEdge(V3(q),V3(pts[(i+1)%6])));return K.extrude(K.makeFace(K.makeWire(Ed)),0,0,L);},A,B),
+    tri=(pa,pb,pc,z0,h)=>{const P=[pa,pb,pc].map(q=>W(q[0],q[1],z0));const Ed=P.map((q,i)=>K.makeLineEdge(V3(q),V3(P[(i+1)%3])));return K.extrude(K.makeFace(K.makeWire(Ed)),0,0,h*u);};
+  const fd=s.fd,gS=m(D.g),Lp=m(D.Lp),tp=m(D.tp),hp=m(D.hp),zc=m(D.zc),l0=m(tw)/2,l1=l0+tp,zb=zc-hp/2,iso=YON_FIN.iso[D.d],dh=(stcHole(D.d,'std')||[D.d+2])[0],sB=fd+m(D.a);
+  let plate=box(fd,fd+Lp,l0,l1,zb,zb+hp);const bolts=[],holes=[],zs=[];
+  for(let i=0;i<D.nr;i++){const z=zc+hp/2-m(YON_FIN.e1)-i*m(YON_FIN.s);zs.push(z);
+    holes.push(cyl(W(sB,-l0-.002,z),W(sB,l1+.002,z),dh/2/1000));
+    const kH=m(iso[1]),mN=m(iso[2]);
+    bolts.push(hex(W(sB,l1,z),W(sB,l1+kH,z),iso[0]/1000));
+    bolts.push(cyl(W(sB,-l0-mN-m(3),z),W(sB,l1,z),D.d/2/1000));
+    {let nt=hex(W(sB,-l0-mN,z),W(sB,-l0,z),iso[0]/1000);try{nt=K.cut(nt,cyl(W(sB,-l0-mN-.001,z),W(sB,-l0+.001,z),D.d/2/1000));}catch(er){}bolts.push(nt);}}
+  for(const h of holes){try{plate=K.cut(plate,h);}catch(er){}}
+  const lg=m(D.aw)*Math.SQRT2,welds=[tri([fd,l1],[fd+lg,l1],[fd,l1+lg],zb,hp),tri([fd,l0],[fd+lg,l0],[fd,l0-lg],zb,hp)];
+  /* kiriş ucu */
+  let bh=occShape(D.beam);const bw=m(E.p.b)/2+.01,zt=m(E.top),zbt=m(E.bot);
+  const cuts=[box(-1,fd+gS,-bw,bw,zbt-.01,zt+.01)];
+  if(D.cope){if(D.cope.dct)cuts.push(box(-1,fd+m(D.cope.c),-bw,bw,zt-m(D.cope.dct),zt+.01));if(D.cope.dcb)cuts.push(box(-1,fd+m(D.cope.c),-bw,bw,zbt-.01,zbt+m(D.cope.dcb)));}
+  for(const z of zs)cuts.push(cyl(W(sB,-l0-.002,z),W(sB,l0+.002,z),dh/2/1000));
+  for(const c of cuts){try{const r=K.cut(bh,c);if(r&&K.getSubShapes(r,'solid').length)bh=r;}catch(er){}}
+  return {h:K.makeCompound([plate,...welds,...bolts]),bh,parts:{plate,welds,bolts}};}
+function stEntSwap(e,h){const n=occEnt(h,e.l,e.col);if(!n)return false;const keep={};for(const k of Object.keys(e))if(!(k in n))keep[k]=e[k];for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);return true;}
+/* uç kuvvetleri: tüm birleşimlerde x ≈ 0 ya da 1'deki en büyük |V2|, |P| */
+function stEndF(R,e,y){const F=R?stForces(R,e,y):null,o=[{V:0,P:0},{V:0,P:0}];if(!F)return o;for(const t of F.T){const i=t.x<.02?0:t.x>.98?1:-1;if(i<0)continue;o[i].V=Math.max(o[i].V,Math.abs(t.V2));o[i].P=Math.max(o[i].P,Math.abs(t.P));}return o;}
+function* stConnG(list,R,y){const ends=stFinEnds(list),out=[],ly=cubLayer(TRE('Çelik birleşim levhaları','Steel connection plates'),'#868e96'),FC=new Map();let i=0;
+  for(const E of ends){if(!FC.has(E.e))FC.set(E.e,stEndF(R,E.e,y));const f=FC.get(E.e)[E.end],V=Math.max(1,+f.V.toFixed(2)),P=f.P>.5?+f.P.toFixed(2):0;
+    const D=stFinDesign(E,V,P);D.beam=E.e;let G=null;try{G=stFinGeo(E,D);}catch(er){console.warn('fin',er);}
+    if(G){stEntSwap(E.e,G.bh);const c=occEntC(G.h,ly,'#8a9199');if(c){c.kat=E.e.kat;
+        c.bir={k:'fin',bm:E.e.ad||'',sup:E.sup.k,supAd:E.sup.e.ad||'',d:D.d,bs:YON_FIN.bs,nr:D.nr,s:YON_FIN.s,tp:D.tp,hp:D.hp,Lp:D.Lp,aw:D.aw,cope:D.cope,V,P,u:+D.r.u.toFixed(3),ok:D.r.ok,o:D.o,
+          kg:+(D.tp*D.hp*D.Lp*7.85e-6).toFixed(2)};out.push(c);}}
+    if(++i%6===0)yield {s:TRE('Kiriş birleşimleri: ','Beam connections: ')+i+' / '+ends.length};}
+  commit(out);out.forEach((c,k)=>c.ad='BL'+String(k+1).padStart(3,'0'));return out;}
+function stBirRowsHtml(r){const f=v=>v===Infinity?'∞':fmt(+(+v).toFixed(3));return '<table style="width:100%;border-collapse:collapse">'+r.rows.map(x=>x.h?'<tr><td colspan="2" style="padding:5px 2px 2px;font-weight:bold;border-top:1px solid #8884">'+esc(x.h)+'</td></tr>':
+    '<tr><td style="padding:2px">'+esc(x.k)+'</td><td style="text-align:right;white-space:nowrap;'+(x.ok!=null?'font-weight:bold;color:'+(x.ok?'#2a2':'#c22'):'')+'">'+(x.v!=null?f(x.v)+(x.u?' '+esc(x.u):''):(x.ok!=null?(x.ok?'✓':'✗'):''))+'</td></tr>'+(x.d?'<tr><td colspan="2" style="opacity:.75;padding:0 2px 3px">'+esc(x.d)+'</td></tr>':'')).join('')+'</table>'+
+    r.uy.map(x=>'<div style="color:#c60;margin-top:2px">'+esc(x)+'</div>').join('');}
+function showBirCalc(e){const b=e&&e.bir;if(!b)return;const r=stFinCalc(b.o),sk={kf:TRE('kolon başlığına','to the column flange'),kw:TRE('kolon gövdesine','to the column web'),bw:TRE('ana kiriş gövdesine','to the girder web')}[b.sup]||'';
+  const h=`<p>${esc(TRE(`Mafsallı kayma levhası: ${b.bm} kirişi ${b.supAd} ${sk}. Levha ${b.tp} × ${b.hp} × ${b.Lp} mm S275, ${b.nr} × M${b.d} ${b.bs} bulon (aralık ${b.s} mm, standart delik), iki yanlı ${b.aw} mm köşe kaynak${b.cope?`, kiriş ucu ${b.cope.dct&&b.cope.dcb?'üstten ve alttan':b.cope.dct?'üstten':'alttan'} kertik (${b.cope.c} mm boy)`:''}.`,
+    `Pinned shear tab: beam ${b.bm} ${sk} ${b.supAd}. Plate ${b.tp} × ${b.hp} × ${b.Lp} mm S275, ${b.nr} × M${b.d} ${b.bs} bolts (pitch ${b.s} mm, standard holes), double ${b.aw} mm fillet weld${b.cope?', coped beam end':''}.`))}</p>
+    <p><b style="color:${r.ok?'#2b8a3e':'#e03131'}">${esc(TRE('En büyük oran ','Max ratio '))}${fmt(+r.u.toFixed(2))} — ${esc(r.ok?TRE('yeterli','OK'):TRE('yetersiz','fails'))}</b></p>`+stBirRowsHtml(r)+
+    `<p class="muted">${esc(TRE('Kaynak: Çelik Yapıların Tasarım, Hesap ve Yapım Esasları (RG 15.02.2018, 30333) Bölüm 13; bulon boyutları ISO 4014/4032. Kertikli kiriş burkulması ve levha süneklik koşulları için YABANCI STANDART AISC Çelik Yapı El Kitabı (Bölüm 9, 10) ayrı satırlarda, yerli (kuralsız) sonuçla birlikte. Kuvvet son analizden.','Source: Steel Esaslar 2018 Ch. 13; bolt sizes ISO 4014/4032. FOREIGN STANDARD AISC Manual Parts 9–10 on separate rows beside the domestic rule-free results. Force from the last analysis.'))}</p>`;
+  openModal(TRE('Birleşim hesabı','Connection calculation')+' · '+(e.ad||''),h,[{label:L('ok'),val:true,pri:true}]);}
 function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('3 katlı çelik ofis binası kuruluyor, deprem analizi yapılıp her eleman boyutlandırılıyor. Bu bir dakika kadar sürebilir…','Building the 3-storey steel office, running the seismic analysis and sizing every member. This can take about a minute…'))}</p>`,[]);
     (async()=>{try{const P=progOpen(TRE('Örnek çelik ofis binası hazırlanıyor','Preparing the sample steel office'));P(TRE('Akslar ve katlar','Grids and storeys'),.01);await pause(40);loadDoc(newDoc());const B=bldDoc();wsSet('ins');
       B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3.5},{id:2,ad:TRE('1. Kat','1st floor'),kot:3.5,h:3.5},{id:3,ad:TRE('2. Kat','2nd floor'),kot:7,h:3.5}];B.nk=4;B.ak=1;katSet(1);
@@ -12294,12 +12422,13 @@ function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
         P(TRE('Döşemeler','Floors'),.75);STTM.push(performance.now());await runG(stSlabG(d),P.part(.75,.82,null));
         STTM.push(performance.now());for(const e of doc.entities)if(e.ar&&e.ar.k==='duvar'&&e.wa)wallRebuild(e);
         P(TRE('Duvar ve döşeme birleşimleri','Wall and floor joints'),.82);STTM.push(performance.now());await runG(defFlushG(),P.part(.82,.95,null));}finally{defEnd();}
-      STTM.push(performance.now());stFurn();katSet(1);P(TRE('Son analiz','Final analysis'),.96);await pause(0);STTM.push(performance.now());const R=resRun('GQ','use');STTM.push(performance.now());stStore(list,R,y);STTM.push(performance.now());if(RESV)RESV._st=null,RESV._stR=null,RESV.hid=true;resDraw();resVis(PLAN());resBar();uiProps();
+      STTM.push(performance.now());stFurn();katSet(1);P(TRE('Son analiz','Final analysis'),.96);await pause(0);STTM.push(performance.now());const R=resRun('GQ','use');STTM.push(performance.now());stStore(list,R,y);STTM.push(performance.now());P(TRE('Kiriş birleşimleri: kayma levhası, bulon, kaynak (Çelik Esaslar Bölüm 13)','Beam connections: shear tabs, bolts, welds'),.97);let BIR=[];try{BIR=await runG(stConnG(list,R,y),P.part(.97,.995,null));}catch(er){console.error(er);}STTM.push(performance.now());rebuildAll();if(RESV)RESV._st=null,RESV._stR=null,RESV.hid=true;resDraw();resVis(PLAN());resBar();uiProps();
       let nU=0,nBad=0,uMax=0;for(const e of list){const o=stlUseParts(e);if(!o||!isFinite(o.u))continue;nU++;uMax=Math.max(uMax,o.u);if(o.u>1+1e-9)nBad++;}
       const kg=list.reduce((a,e)=>a+stlKg(e),0),T1=R&&R.modes&&R.modes[0]?R.modes[0].T:null,nm=k=>[...new Set(list.filter(e=>e.stl.k===k).map(e=>e.stl.n))].join(', ');zoomFit(true);
       openModal(TRE('Örnek çelik ofis binası hazır','Sample steel office ready'),`<p>${esc(TRE(`3 katlı ofis, 18 × 12 m, kat 3,5 m; kolonlar ${nm('kolon')}, kirişler ${nm('kiris')} (mafsallı), 12 cm kompozit döşeme; yatay yük merkezi çaprazlı çerçeve (TBDY C13 MÇÇ-Y, R 5, D 2): X çaprazlar (${nm('capraz')}) her doğrultuda karşılıklı iki cephede, yalnız kapı ve pencere olmayan dolu gözlerde. Gazbeton cephe, alçı levha bölmeler, U merdiven, ofis eşyaları. Çelik ${fmt(+(kg/1000).toFixed(1))} t.`,`3-storey office, 18 × 12 m; columns ${nm('kolon')}, pinned beams ${nm('kiris')}, 12 cm composite deck; lateral system high-ductility CBF (TBDY C13, R 5, D 2) with X braces (${nm('capraz')}) on two opposite facades in each direction, only in solid bays. Steel ${(+(kg/1000).toFixed(1))} t.`))}</p>
         <p>${esc(TRE(`Hesap: ${nU} çelik eleman tüm deprem birleşimleri için denetlendi${T1?', T1 = '+fmt(+T1.toFixed(3))+' s':''}; en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} eleman 1’i aşıyor (kırmızı)`:' — hepsi yeterli'}. Profiller analiz ve seçim döngüsüyle en hafif yeterli olandan seçildi.`,`Design: ${nU} steel members checked for all combinations, max utilisation ${(+uMax.toFixed(2))}${nBad?`, ${nBad} exceed 1`:' — all OK'}.`))}</p>
-        <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve yükler yalnız örnektir. Birleşim levhaları, bulon ve kaynaklar ile temeller sonraki bölümde eklenecek. Bir elemana dokunun, Özellikler’de Hesap adımları açılır.','Seismic and load values are examples only. Connections and foundations come next. Tap a member and open Calculation steps.'))}</p>`,
+        <p>${esc(TRE(`Kiriş birleşimleri: ${BIR.length} mafsallı kayma levhası (levha, bulon, kaynak 3B); en büyük oran ${fmt(+(BIR.reduce((m,e)=>Math.max(m,e.bir.u),0)).toFixed(2))}${BIR.some(e=>!e.bir.ok)?`, ${BIR.filter(e=>!e.bir.ok).length} birleşim yetersiz`:' — hepsi yeterli'}.`,`Beam connections: ${BIR.length} pinned shear tabs (plate, bolts, welds in 3D); max ratio ${(+(BIR.reduce((m,e)=>Math.max(m,e.bir.u),0)).toFixed(2))}.`))}</p>
+        <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve yükler yalnız örnektir. Çapraz düğüm levhaları, kolon ekleri ve kolon ayakları sonraki adımda eklenecek. Bir elemana ya da birleşim levhasına dokunun, Özellikler’de hesap açılır.','Seismic and load values are examples only. Brace gussets, column splices and bases come next. Tap a member or a connection plate to open its calculation.'))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);wkGo();}},{label:TRE('Analiz raporu','Analysis report'),fn:()=>{closeModal(false);showSolve();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:L('ok'),val:true,pri:true}]);
     }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
   if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
