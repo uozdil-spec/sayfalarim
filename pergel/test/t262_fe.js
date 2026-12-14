@@ -14,11 +14,18 @@ async function T(ev,log,W){
   log('2 kur: '+ev(mk([{k:'kolon',n:'IPE 330',A:[0,0,0],B:[0,0,3.5]},{k:'kolon',n:'IPE 330',A:[6,0,0],B:[6,0,3.5]},{k:'kiris',n:'IPE 330',A:[0,0,3.5],B:[6,0,3.5]},
     {k:'capraz',n:'Boru 114.3x4',A:[0,0,0],B:[6,0,3.5]},{k:'capraz',n:'Boru 114.3x4',A:[6,0,0],B:[0,0,3.5]}])));
   const r2=ev(`(()=>{const y=yukDoc(),M=anaModel(),R=feSolve(M,y,{});const md=R.modes.find(q=>q.mx>.9),mt=R.mass.reduce((a,b)=>a+b,0),k=mt*(2*Math.PI/md.T)**2;
-    const pb=stlFeP(stlGet('Boru 114.3x4')),pc=stlFeP(stlGet('IPE 330')),Lb=Math.hypot(6,3.5),c=6/Lb,kA=2*pb.E*pb.A*c*c/Lb+2*3*pc.E*pc.I2/3.5**3;
+    const pb=stlFeP(stlGet('Boru 114.3x4')),pc=stlFeP(stlGet('IPE 330')),Lb=Math.hypot(6,3.5),c=6/Lb,t=3.5/6,kA=1/(Lb/(2*pb.E*pb.A*c*c)+2*(t/2)**2*3.5/(pc.E*pc.A))+2*3*pc.E*pc.I2/3.5**3;
     const col=doc.entities.find(e=>e.stl&&e.stl.k==='kolon'),b=occBB(col),P=b.P,ext=i=>Math.max(...P.map(p=>p[i]))-Math.min(...P.map(p=>p[i]));
     return {T:md.T,mx:md.mx,mt,k:+k.toFixed(1),kA:+kA.toFixed(1),fark:+((k/kA-1)*100).toFixed(4)+' %',ang:M.F.filter(f=>f.k==='kolon').map(f=>f.ang),bb:[ext(0),ext(1)].map(v=>+(v*um()).toFixed(4)),modes:R.modes.map(q=>[+q.T.toFixed(4),+q.mx.toFixed(3),+q.my.toFixed(3)])};})()`);
   log('2 sonuç: '+JSON.stringify(r2));
   /* 3) C13 deprem listesinde, Ct */
   log('3 C13: '+ev(`JSON.stringify([DEP.sys.C13,DEP2.Ct.C13,DEP2.Ct.C11,DEP2.Ct.C31])`));
+  /* 4) ana kiriş (Y) ortasına tali kiriş: tali G 10 kN/m 6 m → mesnet 30 kN → ana kiriş ortası M = 30·6/4 = 45 kNm, uçlar 0 */
+  log('4 kur: '+ev(mk([{k:'kolon',n:'HE 240 B',A:[0,0,0],B:[0,0,3.5]},{k:'kolon',n:'HE 240 B',A:[0,6,0],B:[0,6,3.5]},{k:'kolon',n:'HE 240 B',A:[6,3,0],B:[6,3,3.5]},
+    {k:'kiris',n:'IPE 330',A:[0,0,3.5],B:[0,6,3.5]},{k:'kiris',n:'IPE 270',A:[0,3,3.5],B:[6,3,3.5]}])));
+  const r4=ev(`(()=>{const y=yukDoc(),M=anaModel();const sb=M.F.filter(f=>f.k==='kiris'&&Math.abs(f.A[1]-f.B[1])<1e-6);const bm=sb[0];M.LD.push({f:bm.id,pat:'G',ra:0,rb:1,wa:10,wb:10});const R=feSolve(M,y,{});
+    const U={u:R.uC.G,f:{G:1}},uf=R.full(U.u),o={n:M.F.filter(f=>f.k==='kiris').length,rel:M.F.filter(f=>f.k==='kiris').map(f=>f.rel+'/'+f.seg2)};for(const el of R.EL){if(el.f.k!=='kiris')continue;const r=resEl(R,el,uf,U.f),n=r.M3.length;o[el.f.id]=[r.M3[0],r.M3[(n-1)/2],r.M3[n-1]].map(v=>+v.toFixed(3));}
+    o.denge=+(R.stat?R.stat.Rz||0:0).toFixed(3);return o;})()`);
+  log('4 sonuç: '+JSON.stringify(r4));
   log('hatalar: '+JSON.stringify(errs));
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261214-0840">
+<meta name="surum" content="20261214-0905">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261214-0840" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261214-0840" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-0840">
-<link rel="manifest" href="manifest.webmanifest?v=20261214-0840">
+<link rel="icon" href="ikon.svg?v=20261214-0905" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261214-0905" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-0905">
+<link rel="manifest" href="manifest.webmanifest?v=20261214-0905">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -462,7 +462,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261214-0840"></script>
+<script async src="../sayac.js?v=20261214-0905"></script>
 </head>
 <body>
 <div id="app">
@@ -6204,9 +6204,15 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
   /* ÇELİK (e.stl): kolon, kiriş, çapraz ekseni e.stl.cl (m). Uçlar en yakın kat kotuna oturtulur (kiriş ekseni döşeme altında, düğüm kat düzleminde — YORUM).
      Kiriş uçları mafsallı (e.stl.pin !== false; kayma levhalı basit birleşim), çapraz kafes (yalnız eksenel). Kesit: profilin gerçek A, I, J değerleri, E = 200 000 MPa */
   {const lv=ks.map(K=>K.kot+K.h).concat(low?[low.kot]:[]),snap=z=>{let b=z,d=.75;for(const v of lv)if(Math.abs(v-z)<d){d=Math.abs(v-z);b=v;}return b;};
-    for(const e of doc.entities){const s=e.stl;if(!s||!/^(kolon|kiris|capraz)$/.test(s.k)||!s.cl)continue;const p=stlGet(s.n);if(!p)continue;const [A,Bq]=s.cl,za=snap(A[2]),zb=snap(Bq[2]);
-      const i=jt(A[0]/m,A[1]/m,za),j=jt(Bq[0]/m,Bq[1]/m,zb);if(i===j)continue;const kl=(s.ck&&s.ck.kl)||'S275',nm='ST_'+s.n+'_'+kl;if(!SEC.has(nm))SEC.set(nm,{nm,t3:(p.h||p.D)/1000,t2:(p.b||p.D)/1000,mat:kl,pr:stlFeP(p),stl:s.n});
-      const vt=Math.hypot(Bq[0]-A[0],Bq[1]-A[1])<1e-6;F.push({e,i,j,k:s.k,sec:nm,ang:vt?(s.sw?0:90):0,kat:e.kat,A:[A[0]/m,A[1]/m],B:[Bq[0]/m,Bq[1]/m],w:stlProps(p).G*DEP2.g/1000,rel:s.k==='kiris'&&s.pin!==false?'pp':null,tr:s.k==='capraz',stl:1});}}
+    const SM=[];for(const e of doc.entities){const s=e.stl;if(!s||!/^(kolon|kiris|capraz)$/.test(s.k)||!s.cl)continue;const p=stlGet(s.n);if(!p)continue;const [A,Bq]=s.cl;SM.push({e,s,p,A:[A[0],A[1],snap(A[2])],B:[Bq[0],Bq[1],snap(Bq[2])]});}
+    /* kiriş üzerinde ara düğüm: başka bir çelik kirişin ya da kolonun ucu kiriş eksenine düşüyorsa kiriş orada bölünür (sürekli; mafsal yalnız kirişin kendi uçlarında) */
+    const onSeg=(P,A,B)=>{const d=[B[0]-A[0],B[1]-A[1]],L2=d[0]*d[0]+d[1]*d[1];if(Math.abs(P[2]-A[2])>1e-4||Math.abs(B[2]-A[2])>1e-4||!L2)return null;const t=((P[0]-A[0])*d[0]+(P[1]-A[1])*d[1])/L2;if(t<1e-4||t>1-1e-4)return null;return Math.abs((P[0]-A[0])*d[1]-(P[1]-A[1])*d[0])/Math.sqrt(L2)<tol?t:null;};
+    for(const q of SM){const {e,s,p,A,B:Bq}=q,kl=(s.ck&&s.ck.kl)||'S275',nm='ST_'+s.n+'_'+kl;if(!SEC.has(nm))SEC.set(nm,{nm,t3:(p.h||p.D)/1000,t2:(p.b||p.D)/1000,mat:kl,pr:stlFeP(p),stl:s.n});
+      const vt=Math.hypot(Bq[0]-A[0],Bq[1]-A[1])<1e-6,w=stlProps(p).G*DEP2.g/1000,pin=s.k==='kiris'&&s.pin!==false;let ts=[0,1];
+      if(s.k==='kiris'&&!vt){for(const o of SM){if(o===q||o.s.k==='capraz')continue;for(const P of [o.A,o.B]){const t=onSeg(P,A,Bq);if(t!=null&&!ts.some(v=>Math.abs(v-t)<1e-4))ts.push(t);}}ts.sort((x,y)=>x-y);}
+      const at=t=>[A[0]+(Bq[0]-A[0])*t,A[1]+(Bq[1]-A[1])*t,A[2]+(Bq[2]-A[2])*t];
+      for(let k=0;k+1<ts.length;k++){const P1=at(ts[k]),P2=at(ts[k+1]),i=jt(P1[0]/m,P1[1]/m,P1[2]),j=jt(P2[0]/m,P2[1]/m,P2[2]);if(i===j)continue;const n=ts.length-1,ri=pin&&k===0,rj=pin&&k===n-1;
+        F.push({e,i,j,k:s.k,sec:nm,ang:vt?(s.sw?0:90):0,kat:e.kat,A:[P1[0]/m,P1[1]/m],B:[P2[0]/m,P2[1]/m],w,rel:ri&&rj?'pp':ri?'pi':rj?'pj':null,tr:s.k==='capraz',stl:1,seg2:n>1?k:null});}}}
   F.forEach((f,i)=>f.id=i+1);
   const sup=low?J.map((j,i)=>Math.abs(j.z-low.kot)<1e-4?i+1:0).filter(Boolean):[];
   const dia=ks.map(K=>({nm:'D_'+K.ad.replace(/[^\w]+/g,''),js:J.map((j,i)=>Math.abs(j.z-(K.kot+K.h))<1e-4?i+1:0).filter(Boolean)})).filter(d=>d.js.length>1);
@@ -6483,7 +6489,7 @@ function feSolve(M,y,opt){opt=opt||{};const TM={t0:performance.now()};if(opt.fle
   const add=(F,gl,v)=>{for(const [r,c] of map[gl])F[r]+=c*v;};
   for(const f of M.F){const A=J[f.i-1],B=J[f.j-1],sc=M.SEC.get(f.sec),pr=sc.pr,fck=+String(sc.mat).replace(/\D/g,'')||30,E=pr?pr.E:ecMPa(fck)*1000,G=pr?pr.G:E/2.4,{L,R}=feAxes(A,B,f.k,f.ang),cm=opt.crack&&!pr?(DEP2.crack[f.k]||1):1;
     /* çelik (sc.pr): kesin kesit özellikleri; f.rel 'pp' iki uçta M2/M3 mafsal, f.tr kafes (çapraz) — serbest bırakılan dönmeler yoğuşturulur (feCond) */
-    const Ar=pr?pr.A:sc.t3*sc.t2,Iz=pr?pr.I3:sc.t2*sc.t3**3/12*cm,Iy=pr?pr.I2:sc.t3*sc.t2**3/12*cm,k=feK(L,E,G,Ar,Iy,Iz,pr?pr.J:tJ(sc.t3,sc.t2),y&&y.shd===false?0:pr?pr.As:Ar*5/6*(opt.crack&&f.k==='perde'?DEP2.crack.perdeV:1)),cnd=f.tr?feCond(k,[4,5,9,10,11]):f.rel==='pp'?feCond(k,[4,5,10,11]):null;
+    const Ar=pr?pr.A:sc.t3*sc.t2,Iz=pr?pr.I3:sc.t2*sc.t3**3/12*cm,Iy=pr?pr.I2:sc.t3*sc.t2**3/12*cm,k=feK(L,E,G,Ar,Iy,Iz,pr?pr.J:tJ(sc.t3,sc.t2),y&&y.shd===false?0:pr?pr.As:Ar*5/6*(opt.crack&&f.k==='perde'?DEP2.crack.perdeV:1)),cnd=f.tr?feCond(k,[4,5,9,10,11]):f.rel==='pp'?feCond(k,[4,5,10,11]):f.rel==='pi'?feCond(k,[4,5]):f.rel==='pj'?feCond(k,[10,11]):null;
     const lam=(v)=>{const o=new Float64Array(12);for(let b=0;b<4;b++)for(let r=0;r<3;r++)o[b*3+r]=R[r][0]*v[b*3]+R[r][1]*v[b*3+1]+R[r][2]*v[b*3+2];return o;},lamT=(v)=>{const o=new Float64Array(12);for(let b=0;b<4;b++)for(let r=0;r<3;r++)o[b*3+r]=R[0][r]*v[b*3]+R[1][r]*v[b*3+1]+R[2][r]*v[b*3+2];return o;};
     const kg=Array.from({length:12},()=>new Float64Array(12));{const tmp=Array.from({length:12},()=>new Float64Array(12));for(let c=0;c<12;c++){const col=new Float64Array(12);for(let r=0;r<12;r++)col[r]=k[r][c];const g2=lamT(col);for(let r=0;r<12;r++)tmp[r][c]=g2[r];}
       for(let r=0;r<12;r++){const row=lamT(tmp[r]);for(let c=0;c<12;c++)kg[r][c]=row[c];}}
@@ -11791,6 +11797,9 @@ function lmBox(e){const g=lmGeo(e),K=OK;let h=K.translate(K.makeBox(g.L,g.w,g.z1
 function slBox(e){const P=e.st.P,[z0,z1]=slZ(e),K=OK,E=P.map((q,i)=>K.makeLineEdge(V3([q[0],q[1],z0]),V3([P[(i+1)%P.length][0],P[(i+1)%P.length][1],z0])));return K.extrude(K.makeFace(K.makeWire(E)),0,0,z1-z0);}
 const ovl=(a,b)=>{const A=planFoot(a),B=planFoot(b),za=zRange(a),zb=zRange(b);if(!A||!B||!za||!zb)return false;if(za[1]<=zb[0]+1e-9||zb[1]<=za[0]+1e-9)return false;
   return A.some(c=>ptInPoly(c,B))||B.some(c=>ptInPoly(c,A))||A.some((c,i)=>B.some((d,j)=>segX2(c,A[(i+1)%A.length],d,B[(j+1)%B.length])));};
+/* çelik eleman (e.stl) ile bir duvarın / döşemenin kutuları çakışıyor mu (plan ayak izi + kot aralığı; gerçek kesim OCC ile) */
+function stlOvl(e,q){const B=occBB(q);if(!B)return false;let F=planFoot(e),z=zRange(e);if(!F||!z){const A=occBB(e);if(!A)return false;F=F||A.P.map(p=>[p[0],p[1]]);z=z||A.z;}
+  const xs=F.map(p=>p[0]),ys=F.map(p=>p[1]),bx=B.P.map(p=>p[0]),by=B.P.map(p=>p[1]),t=1e-9;return Math.min(...xs)<Math.max(...bx)-t&&Math.min(...bx)<Math.max(...xs)-t&&Math.min(...ys)<Math.max(...by)-t&&Math.min(...by)<Math.max(...ys)-t&&z[0]<B.z[1]-t&&B.z[0]<z[1]-t;}
 function memShape(e){if(!OK)return null;let h;const cuts=[];
   if(isLM(e)){h=lmBox(e);const g=lmGeo(e);
     for(const q of doc.entities){if(q===e||q.kat!==e.kat||!q.st)continue;
@@ -11801,6 +11810,7 @@ function memShape(e){if(!OK)return null;let h;const cuts=[];
           const end=near2(P0,v.A,stCm(2))||near2(P0,v.B,stCm(2));if(!end||(e.id==null||(q.id!=null&&q.id<e.id))){if(ovl(e,q))cuts.push(lmBox(q));break;}}}}}
   else if(isSL(e)){h=slBox(e);for(const q of doc.entities){if(q===e||q.kat!==e.kat)continue;
       if(q.st&&(q.st.k==='kolon'||q.st.k==='perde'||q.st.k==='kiris'||q.st.k==='temel')){if(ovl(e,q))cuts.push(isLM(q)?lmBox(q):occShape(q));}
+      else if(q.stl&&q.stl.k==='kolon'){if(stlOvl(e,q))cuts.push(occShape(q));}
       else if(q.ar&&(q.ar.k==='merdiven'||q.ar.k==='rampa'||q.ar.k==='kuyudibi'||(q.ar.k==='asansor'&&!q.ar.yer))&&q.ar.a&&ovl(e,q)){const F=planFoot(q),[z0,z1]=slZ(e),K=OK;if(F){const E=F.map((c,i)=>K.makeLineEdge(V3([c[0],c[1],z0-1]),V3([F[(i+1)%F.length][0],F[(i+1)%F.length][1],z0-1])));cuts.push(K.extrude(K.makeFace(K.makeWire(E)),0,0,z1-z0+2));}}}}
   else if(e.st&&e.st.k==='tabla')return capShape(e);
   else return null;
@@ -11972,6 +11982,7 @@ function wallJoin(e){const w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=Math.hypo
       for(const [P,k] of [[w.a,'ea'],[w.b,'eb']]){const t=((P[0]-v.a[0])*vx+(P[1]-v.a[1])*vy)/(vl*vl);if(t<-.01||t>1.01)continue;if(Math.abs((P[0]-v.a[0])*vy-(P[1]-v.a[1])*vx)/vl>tol)continue;
         {const sg=(k==='eb'?1:-1)*(u[0]*-vy/vl+u[1]*vx/vl);out[k]=Math.max(out[k],Math.max(0,sg*(v.off||0)+v.t/2));}const isEnd=near2(P,v.a,tol)||near2(P,v.b,tol);if(!isEnd||(e.id==null||q.id<e.id))cut.add(q);}
       continue;}
+    if(q.stl&&/^(kolon|kiris|capraz|levha)$/.test(q.stl.k)){if(stlOvl(e,q))cut.add(q);continue;}
     if(q.st&&(q.st.k==='kolon'||q.st.k==='perde'||q.st.k==='kiris')){const P=planFoot(q);if(!P)continue;const zr=zRange(q)||[0,0],qz0=zr[0],qz1=zr[1];if(qz1<=z0+1e-9||qz0>=z1-1e-9)continue;
       const R=planFoot(e),hit=R&&(R.some(c=>ptInPoly(c,P))||P.some(c=>ptInPoly(c,R))||R.some((c,a)=>P.some((d,b)=>segX2(c,R[(a+1)%R.length],d,P[(b+1)%P.length]))));
       if(hit)cut.add(q);}}
