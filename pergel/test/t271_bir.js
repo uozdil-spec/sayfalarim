@@ -20,7 +20,9 @@ async function T(ev,log,W){
     const S=doc.entities.filter(e=>(e.br||e.t==='mesh')&&!HID.has?true:true).filter(e=>{try{return !!occShape(e);}catch(er){return false;}}),B=new Map();for(const e of S){try{B.set(e,bb(e));}catch(er){}}
     const hit=(P,Q)=>!(P[0]>Q[3]||Q[0]>P[3]||P[1]>Q[4]||Q[1]>P[4]||P[2]>Q[5]||Q[2]>P[5]);const out=[];let n=0,vmax=0;const u3=um()**3;
     for(const c of S.filter(e=>e.bir)){const P=B.get(c);for(const q of S){if(q===c||!B.has(q)||!hit(P,B.get(q)))continue;n++;let v=0;try{v=Math.abs(OK.getVolume(OK.common(occShape(c),occShape(q))))*u3;}catch(er){v=-1;}if(v>1e-9||v<0){vmax=Math.max(vmax,v);out.length<10&&out.push(c.ad+'×'+(q.ad||q.l)+' '+(v*1e6).toFixed(2)+' cm³');}}}
-    return {cift:n,vmax,out};})()`);log('çakışma (OCC common): '+cl);
+    return {cift:n,vmax,out};})()`);log('çakışma (OCC common): '+JSON.stringify(cl));
+  log('kuvvetsiz kirişler: '+ev(`(()=>{const R=RESV&&RESV.R,y=yukDoc(),out=[];for(const e of doc.entities.filter(e=>e.bir)){const b=doc.entities.find(q=>q.ad===e.bir.bm&&q.stl);if(!b)continue;const F=R?stForces(R,b,y):null;if(!F&&out.length<8)out.push(e.ad+' '+b.ad+' '+b.stl.n+' kat'+b.kat+' cl '+JSON.stringify(b.stl.cl&&b.stl.cl.map(p=>p.map(v=>+v.toFixed(2)))));}
+    const n=doc.entities.filter(e=>e.bir&&e.bir.V<=1).length;return n+' adet V≤1; '+out.join(' | ')+' ; stale '+(RESV&&RESV.stale)+' ; ok sayı '+doc.entities.filter(e=>e.bir&&e.bir.ok).length;})()`));
   log('hesap kartı: '+ev(`(()=>{const e=doc.entities.find(e=>e.bir&&e.bir.cope);if(!e)return 'kertikli yok';showBirCalc(e);const t=document.querySelector('#modal').textContent;closeModal(false);return t.length+' harf; '+t.slice(0,300);})()`));
   log('hatalar: '+JSON.stringify(errs.slice(0,8)));
 }
