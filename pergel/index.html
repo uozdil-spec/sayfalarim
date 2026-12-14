@@ -12422,10 +12422,16 @@ function stairRail(K,S0,du,dv,d,o){const k=stCm(1),U=YON.uyg,I=YON.imar,z=o.z!=n
      s = [[u0,v0,taban(u,v)],[u1,v1,...]] (u,v cm; taban çizim biriminde, basamak burnu çizgisi) */
   const cyl=(A,B,D)=>tfAlong(Kk,L=>Kk.makeCylinder(stCm(D/2),L),A,B),gap=U.korBos||10;
   /* parçalar üst üste binmez (hacim = Σ boru hacmi, kesin): üst boru köşede bir önceki borunun ucuna yarıçapı kadar geriden başlar; dikme üst borunun altında biter; yatay borular dikmeler arasındadır */
-  const tubes=(segs,H)=>{let first=true;for(const [u0,v0,u1,v1,f] of segs){const L=Math.hypot(u1-u0,v1-v0);if(L<1)continue;const pu=(u1-u0)/L,pv=(v1-v0)/L,at=(x,zz)=>P3(u0+pu*x,v0+pv*x,f(u0+pu*x,v0+pv*x)+c*zz);
-      H.push(cyl(at(first?0:2.5,hH-2.5),at(L,hH-2.5),5));first=false;const np=Math.max(1,Math.ceil((L-6)/100)),xs=[];for(let i=0;i<=np;i++){const x=3+(L-6)*i/np;xs.push(x);H.push(cyl(at(x,1),at(x,hH-5),4));}
-      const zl=10,zh=hH-5-1,m=Math.max(1,Math.ceil((zh-zl)/gap));let best=0;for(let i=1;i<=m;i++)if(Math.abs(zl+(zh-zl)*i/m-hk)<Math.abs(zl+(zh-zl)*best/m-hk))best=i;
-      for(let i=0;i<=m;i++){const zz=zl+(zh-zl)*i/m;for(let q=0;q+1<xs.length;q++)H.push(cyl(at(xs[q]+2,zz),at(xs[q+1]-2,zz),i===best?4.2:1.6));}}
+  const tubes=(segs,H)=>{let first=true;for(const [u0,v0,u1,v1,f] of segs){const L=Math.hypot(u1-u0,v1-v0);if(L<1)continue;const pu=(u1-u0)/L,pv=(v1-v0)/L,fx=x=>f(u0+pu*x,v0+pv*x),f0=fx(0),fL=fx(L);
+      /* borular düz çizgidir: taban çizgisi kırıklıysa (eğik kol + düz uç) çizgi her noktada tabandan aşağı düşmeyecek kadar yükseltilir (yükseklik ≥ hH) */
+      let off=0;for(let j=0;j<=40;j++){const x=L*j/40;off=Math.max(off,fx(x)-(f0+(fL-f0)*x/L));}
+      const ta=Math.abs(fL-f0)/(c*L),cs=1/Math.sqrt(1+ta*ta),sn=ta*cs,at=(x,zz)=>P3(u0+pu*x,v0+pv*x,f0+(fL-f0)*x/L+off+c*zz);
+      /* eğikte üst borunun dikme hizasındaki alt yüzü: eksen − 2,5/cos − 2·tan (dikme yarıçapı boyunca) */
+      const pt=hH-2.5-2.5/cs-2*ta;
+      H.push(cyl(at(first?0:2.5,hH-2.5),at(L,hH-2.5),5));first=false;const np=Math.max(1,Math.ceil((L-6)/100)),xs=[];for(let i=0;i<=np;i++){const x=3+(L-6)*i/np;xs.push(x);H.push(cyl(at(x,1),at(x,pt),4));}
+      const zl=10,zh=pt-1-2.1/cs,m=Math.max(1,Math.ceil((zh-zl)/gap));let best=0;for(let i=1;i<=m;i++)if(Math.abs(zl+(zh-zl)*i/m-hk)<Math.abs(zl+(zh-zl)*best/m-hk))best=i;
+      /* yatay borular dikmeler arasında; eğikte uç kapağı dikmeye girmesin diye r·sin kadar geri */
+      for(let i=0;i<=m;i++){const zz=zl+(zh-zl)*i/m,r=i===best?2.1:.8,e=2+r*sn+.05;for(let q=0;q+1<xs.length;q++)H.push(cyl(at(xs[q]+e,zz),at(xs[q+1]-e,zz),2*r));}}
     return H;};
   const mkT=(segs,L,tip)=>{const H=tubes(segs,[]);if(H.length)mk(H.length===1?H[0]:Kk.makeCompound(H),L,tip);};
   const f1=line1,f2=line2,fz=()=>z,fl1=z1;
