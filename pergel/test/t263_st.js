@@ -26,7 +26,7 @@ async function T(ev,log,W){
         for(const o of w.ar.ac){const c=o.s*s/L,p=[a[0]+d[0]*c,a[1]+d[1]*c],hw=o.w/200;const onLine=Math.abs((lo[0]===hi[0])?p[0]-lo[0]:p[1]-lo[1])<.3;if(!onLine)continue;const along=lo[0]===hi[0]?[p[1]-hw,p[1]+hw]:[p[0]-hw,p[0]+hw],r=lo[0]===hi[0]?[lo[1],hi[1]]:[lo[0],hi[0]];if(along[1]>r[0]+.01&&along[0]<r[1]-.01)out.push(b.ad+' / '+(o.ad||o.k));}}}
     const dir={x:B.filter(b=>b.stl.cl[0][1]===b.stl.cl[1][1]).length,y:B.filter(b=>b.stl.cl[0][0]===b.stl.cl[1][0]).length};return {n:B.length,dir,clash:out};})()`);
   log('çapraz: '+JSON.stringify(br));
-  const q=ev(`(()=>{try{const R=takeoffRows();return R.filter(r=>/[Çç]elik|kg/.test(JSON.stringify(r))).slice(0,6).map(r=>JSON.stringify(r).slice(0,200));}catch(e){return 'takeoff '+e.message;}})()`);log('metraj: '+JSON.stringify(q));
+  const q=ev(`(()=>{try{const R=takeoffRows().rows;return R.filter(r=>/[Çç]elik|kg/.test(JSON.stringify(r))).slice(0,6).map(r=>JSON.stringify(r).slice(0,200));}catch(e){return 'takeoff '+e.message;}})()`);log('metraj: '+JSON.stringify(q));
   /* hesap adımları penceresi */
   const hc=ev(`(()=>{const out={};for(const k of ['kolon','kiris','capraz']){const e=doc.entities.find(e=>e.stl&&e.stl.k===k);try{closeModal(false);showStCalc(e);out[k]=(document.querySelector('#modal')||{}).textContent.length;}catch(er){out[k]='HATA '+er.message;}}closeModal(false);return out;})()`);log('hesap adımları: '+JSON.stringify(hc));
   /* t9 kartı ve hesap kartı açılıyor mu */
