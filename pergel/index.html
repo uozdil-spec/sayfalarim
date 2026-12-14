@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261214-1106">
+<meta name="surum" content="20261214-1121">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261214-1106" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261214-1106" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-1106">
-<link rel="manifest" href="manifest.webmanifest?v=20261214-1106">
+<link rel="icon" href="ikon.svg?v=20261214-1121" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261214-1121" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261214-1121">
+<link rel="manifest" href="manifest.webmanifest?v=20261214-1121">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -462,7 +462,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261214-1106"></script>
+<script async src="../sayac.js?v=20261214-1121"></script>
 </head>
 <body>
 <div id="app">
@@ -1198,7 +1198,7 @@ async function putRecent(){
   const all=await listRecent();if(all.length>12)await dbTx('readwrite',st=>{for(const r of all.slice(12))st.delete(r.key);});
 }
 function listRecent(){return dbTx('readonly',st=>st.getAll()).then(a=>(a||[]).filter(r=>r.key!=='§set'&&r.key!=='§poz').map(r=>({key:r.key,name:r.name,time:r.time,n:r.n,units:r.units})).sort((x,y)=>y.time-x.time));}
-async function openRecent(key){await busy(L('loading'));try{const r=await dbTx('readonly',st=>st.get(key));if(!r)return;const d=JSON.parse(r.json);loadDoc(d);lastKey=key;log(L('recOpened',d.name||L('untitled')),'k');}catch(err){toast(L('errFile',err&&err.message||err),6000);}finally{busy('');}}
+async function openRecent(key){await busy(L('loading'));try{const r=await dbTx('readonly',st=>st.get(key));if(!r)return;const d=JSON.parse(r.json);loadDoc(d);lastKey=key;log(L('recOpened',d.name||L('untitled')),'k');smpCheck();}catch(err){toast(L('errFile',err&&err.message||err),6000);}finally{busy('');}}
 /* newer copy on the site: offer to load it (old copies can stick in the browser's memory) */
 let verShown='';
 function verCheck(){const me=document.querySelector('meta[name=surum]');if(!me||!/(github\.io$|^localhost$|^127\.)/.test(location.hostname)||!window.fetch)return;
@@ -1847,13 +1847,21 @@ let REALON=false;const REAL=()=>!!S.real&&!!renderer&&!PLAN();
 const GQ=()=>S.gq||'bal';
 function applyQuality(){
   if(!renderer)return;const q=GQ(),rl=REALON=REAL(),sh=q==='nice'||rl||!!(SUNS&&SUNS.on)||!!(typeof PRES!=='undefined'&&PRES.on&&PRES.sh);
-  if(rl){hemi.color.set(0xcfe3ff);hemi.groundColor.set(0x8a7f6e);hemi.intensity=.62;sun.color.set(0xfff0dc);sun.intensity=1.6;fill.intensity=.22;}
+  if(rl){const ev=realEnv();hemi.color.set(0xcfe3ff);hemi.groundColor.set(0x8a7f6e);hemi.intensity=ev?.12:.62;sun.color.set(0xfff0dc);sun.intensity=ev?2.1:1.6;fill.intensity=ev?0:.22;}
   else{hemi.color.set(0xffffff);hemi.groundColor.set(0x6f7a8c);sun.color.set(0xffffff);hemi.intensity=q==='fast'?.78:.6;sun.intensity=q==='fast'?.5:.62;fill.intensity=q==='fast'?0:.3;}
   renderer.toneMapping=rl?THREE.ACESFilmicToneMapping:THREE.NoToneMapping;renderer.toneMappingExposure=rl?(+S.realExp||1):1;renderer.outputEncoding=rl?THREE.sRGBEncoding:THREE.LinearEncoding;
-  if(renderer.shadowMap.enabled!==sh){renderer.shadowMap.enabled=sh;renderer.shadowMap.type=THREE.PCFSoftShadowMap;sun.castShadow=sh;sun.shadow.mapSize.set(2048,2048);sun.shadow.bias=-.0004;for(const k in meshMats)meshMats[k].needsUpdate=true;ground.material.needsUpdate=true;}
+  /* gerçekçi görünüm: yumuşak kenarlı gölge (PCF + yarıçap), masaüstünde daha ince gölge haritası; gökyüzü ortam ışığı (yansıma + dolaylı ışık) */
+  const sT=rl?THREE.PCFShadowMap:THREE.PCFSoftShadowMap,sZ=rl&&!matchMedia('(pointer:coarse)').matches&&renderer.capabilities.maxTextureSize>=8192?4096:2048;
+  if(renderer.shadowMap.enabled!==sh||renderer.shadowMap.type!==sT||sun.shadow.mapSize.x!==sZ){renderer.shadowMap.enabled=sh;renderer.shadowMap.type=sT;sun.castShadow=sh;if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}sun.shadow.mapSize.set(sZ,sZ);sun.shadow.bias=-.0004;for(const k in meshMats)meshMats[k].needsUpdate=true;ground.material.needsUpdate=true;}
+  sun.shadow.radius=rl?2.5:1;scene.environment=rl?realEnv():null;
   ground.visible=sh&&!rl;shKey='';meshMats={};resize();if(doc)rebuildAll();
   scene.traverse(o=>{const m=o.material;if(m)for(const x of [].concat(m))x.needsUpdate=true;});if(SUNS&&SUNS.on)sunApply();}
 /* grid, sky and haze follow the mode: presentation, realistic view or drawing */
+/* gökyüzü ortam haritası (bir kez): üstte mavi gök, ufukta açık pus, altta toprak; PMREM ile pürüzlülüğe göre bulanıklaştırılır. Z yukarı */
+let REALENV;function realEnv(){if(REALENV!==undefined)return REALENV;REALENV=null;try{const g=new THREE.SphereGeometry(10,48,24),p=g.attributes.position,c=[],A=new THREE.Color('#6f9fd8'),B=new THREE.Color('#e9eef2'),G=new THREE.Color('#6d6450'),t=new THREE.Color();
+    for(let i=0;i<p.count;i++){const z=p.getY(i)/10;p.setXYZ(i,p.getX(i),p.getZ(i),p.getY(i));if(z>=0)t.copy(B).lerp(A,Math.pow(z,.6));else t.copy(B).lerp(G,Math.min(1,-z*4));t.convertSRGBToLinear();c.push(t.r,t.g,t.b);}
+    g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));const sc=new THREE.Scene();sc.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide})));
+    const pm=new THREE.PMREMGenerator(renderer);REALENV=pm.fromScene(sc,.02).texture;pm.dispose();g.dispose();}catch(_){REALENV=null;}return REALENV;}
 function lookSync(){const pr=typeof PRES!=='undefined'&&PRES.on,rl=REALON;
   if(pr){const v=pvOf();gridGroup.visible=!!v.g;scene.background=v.s?skyTex(rl):null;}else if(rl){gridGroup.visible=false;scene.background=skyTex(true);}else{gridGroup.visible=true;scene.background=null;}
   if(rl&&sphC){if(!scene.fog)scene.fog=new THREE.Fog(new THREE.Color('#dfe8f1').convertSRGBToLinear(),1,2);const R=Math.max(sphC.r,1e-6);scene.fog.near=R*3;scene.fog.far=R*28;}else if(scene.fog)scene.fog=null;
@@ -1862,16 +1870,39 @@ function realGround(){if(!REALON||!sphC||S.realG===false){REALG.visible=false;re
   if(REALG.userData.k!==k){REALG.userData.k=k;let zg=null;const ks=doc.bld&&doc.bld.k&&doc.bld.k.length?doc.bld.k:null;
     if(ks){const k0=ks.reduce((a,b)=>Math.abs(b.kot)<Math.abs(a.kot)?b:a);zg=k0.kot/um()-5*ucm();}
     else{let zmin=Infinity;for(const e of doc.entities)if(!isWire(e)&&!FLAT[e.t]&&e.t!=='img'){const z=getZ(e);if(z<zmin)zmin=z;}zg=isFinite(zmin)?zmin-.5*ucm():null;}
-    REALG.userData.z=zg;if(zg!=null){const S2=Math.max(sphC.r,1e-6)*40,m=REALG.material;REALG.scale.set(S2,S2,1);REALG.position.set(sphC.x-O[0],sphC.y-O[1],zg-O[2]);
-      if(!m.map){const t=mkTex('grass');t.encoding=THREE.sRGBEncoding;m.map=t;m.needsUpdate=true;}const rp=S2/(MATS.grass*ucm());m.map.repeat.set(rp,rp);}}
+    REALG.userData.z=zg;if(zg!=null){const S2=Math.max(sphC.r,1e-6)*40,m=REALG.material,tile=MATS.grass*ucm();
+      if(!m.map){const t=mkTex('grass');t.encoding=THREE.sRGBEncoding;m.map=t;m.needsUpdate=true;}
+      /* bodrumlu binada çim, binanın oturduğu alanda kesilir (merdiven/asansör boşluğundan aşağı bakınca çim görünmesin) */
+      const bs=ks&&ks.some(q=>q.kot<0)?realFoot(zg-O[2]):null,g=realGroundGeo(sphC.x-O[0],sphC.y-O[1],S2,bs);
+      REALG.geometry.dispose();REALG.geometry=g;REALG.scale.set(1,1,1);REALG.position.set(0,0,zg-O[2]);m.map.repeat.set(1/tile,1/tile);}}
   REALG.visible=REALG.userData.z!=null;}
+/* binanın zemin kotundaki oturma alanı: zemin kotunu kesen nesnelerin kutuları ızgaraya işlenir, dışarıdan taşma (flood) ile iç bölge bulunur; {x0,y0,c,nx,ny,in} */
+function realFoot(zl){const B=[],e1=ucm();for(const e of doc.entities){if(isWire(e)||FLAT[e.t]||e.t==='text')continue;const o=objMap.get(e.id),b=o&&o.userData.bb;if(!b||b.isEmpty())continue;
+    if(b.min.z<zl-e1&&b.max.z>zl+e1)B.push(b);}
+  if(!B.length)return null;let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const b of B){x0=Math.min(x0,b.min.x);y0=Math.min(y0,b.min.y);x1=Math.max(x1,b.max.x);y1=Math.max(y1,b.max.y);}
+  const c=Math.max(20*e1,Math.max(x1-x0,y1-y0)/400),d=2;x0-=c*(d+2);y0-=c*(d+2);const nx=Math.ceil((x1-x0)/c)+d+3,ny=Math.ceil((y1-y0)/c)+d+3,G=new Uint8Array(nx*ny);
+  for(const b of B){const i0=Math.max(0,Math.floor((b.min.x-x0)/c)-d),i1=Math.min(nx-1,Math.ceil((b.max.x-x0)/c)-1+d),j0=Math.max(0,Math.floor((b.min.y-y0)/c)-d),j1=Math.min(ny-1,Math.ceil((b.max.y-y0)/c)-1+d);
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)G[j*nx+i]=1;}
+  /* dışarı: kenardan taşma; sonra d hücre geri genişlet (duvar yüzüne kadar çim) */
+  const out=new Uint8Array(nx*ny),st=[];for(let i=0;i<nx;i++)st.push(i,(ny-1)*nx+i);for(let j=0;j<ny;j++)st.push(j*nx,j*nx+nx-1);
+  while(st.length){const k=st.pop();if(out[k]||G[k])continue;out[k]=1;const i=k%nx,j=(k-i)/nx;if(i>0)st.push(k-1);if(i<nx-1)st.push(k+1);if(j>0)st.push(k-nx);if(j<ny-1)st.push(k+nx);}
+  const gr=out.slice();for(let r=0;r<d;r++){const q=gr.slice();for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){const k=j*nx+i;if(q[k])continue;if((i>0&&q[k-1])||(i<nx-1&&q[k+1])||(j>0&&q[k-nx])||(j<ny-1&&q[k+nx]))gr[k]=1;}}
+  return {x0,y0,c,nx,ny,g:gr};}
+/* çim geometrisi: büyük kare (merkez cx,cy, kenar S); bs varsa ızgara alanı delinir, ızgaranın çim hücreleri satır şeritleri olarak eklenir. UV = düzlem koordinatı */
+function realGroundGeo(cx,cy,S,bs){const P=[],Q=(a,b,c2,d2)=>{if(c2-a<=0||d2-b<=0)return;P.push(a,b,0,c2,b,0,c2,d2,0,a,b,0,c2,d2,0,a,d2,0);};
+  const X0=cx-S/2,Y0=cy-S/2,X1=cx+S/2,Y1=cy+S/2;
+  if(!bs)Q(X0,Y0,X1,Y1);
+  else{const gx0=bs.x0,gy0=bs.y0,gx1=bs.x0+bs.nx*bs.c,gy1=bs.y0+bs.ny*bs.c;Q(X0,Y0,X1,gy0);Q(X0,gy1,X1,Y1);Q(X0,gy0,gx0,gy1);Q(gx1,gy0,X1,gy1);
+    for(let j=0;j<bs.ny;j++){let i=0;while(i<bs.nx){if(!bs.g[j*bs.nx+i]){i++;continue;}let e=i;while(e<bs.nx&&bs.g[j*bs.nx+e])e++;Q(gx0+i*bs.c,gy0+j*bs.c,gx0+e*bs.c,gy0+(j+1)*bs.c);i=e;}}}
+  const g=new THREE.BufferGeometry(),uv=[];for(let i=0;i<P.length;i+=3)uv.push(P[i],P[i+1]);
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));const n=new Float32Array(P.length);for(let i=2;i<n.length;i+=3)n[i]=1;g.setAttribute('normal',new THREE.BufferAttribute(n,3));return g;}
 let shKey='',slowN=0;
 function updShadow(){
   if((GQ()!=='nice'&&!(SUNS&&SUNS.on)&&!REALON)||!sphC){ground.visible=false;return;}const k=[sphC.x,sphC.y,sphC.z,sphC.r,O[0],O[1],O[2]].join();if(k===shKey)return;shKey=k;
   const R=Math.max(sphC.r,1e-6)*1.15,cx=sphC.x-O[0],cy=sphC.y-O[1],cz=sphC.z-O[2],c=sun.shadow.camera;let zmin=Infinity;
   for(const e of doc.entities)if(!isWire(e)&&!FLAT[e.t]){const z=getZ(e);if(z<zmin)zmin=z;}if(!isFinite(zmin)){ground.visible=false;return;}
   sun.position.set(cx+SUN.x*R*2.2,cy+SUN.y*R*2.2,cz+SUN.z*R*2.2);sun.target.position.set(cx,cy,cz);sun.target.updateMatrixWorld();
-  c.left=-R;c.right=R;c.top=R;c.bottom=-R;c.near=R*.1;c.far=R*4.5;c.updateProjectionMatrix();sun.shadow.normalBias=R*.002;
+  c.left=-R;c.right=R;c.top=R;c.bottom=-R;c.near=R*.1;c.far=R*4.5;c.updateProjectionMatrix();sun.shadow.normalBias=2*R/sun.shadow.mapSize.x*((sun.shadow.radius||1)+1.5);
   ground.scale.set(R*7,R*7,1);ground.position.set(cx,cy,zmin-O[2]-R*1e-4);ground.visible=!REALON;}
 /* solid arrow that shows which way the selected face or edge moves */
 const arrowG=new THREE.Group();arrowG.visible=false;
@@ -3111,7 +3142,7 @@ function mkTex(k){const c=document.createElement('canvas'),N=256;c.width=c.heigh
    case 'gravel':fill('#a8a296');spk(1800,['#8f887c','#c4bdb0','#7b746a','#b8ab94','#d2ccc0'],1.5,4.5);break;
    case 'cobble':fill('#4a4844');for(let r=0;r<6;r++)for(let q=-1;q<7;q++){const x=q*42+(r%2)*21+R()*4,y=r*42.7+R()*3,v=95+((R()*45)|0),w=34+R()*5,h=34+R()*4;g.fillStyle=`rgb(${v},${v-3},${v-8})`;g.beginPath();g.ellipse(x+21,y+21,w/2,h/2,R()*.4,0,7);g.fill();}spk(400,['rgba(255,255,255,.08)','rgba(0,0,0,.12)'],.5,1.5);break;
    case 'tile':fill('#9a958c');for(let r=0;r<4;r++)for(let q=0;q<4;q++){const v=200+((R()*18)|0);g.fillStyle=`rgb(${v},${v-6},${v-14})`;g.fillRect(q*64+1.5,r*64+1.5,61,61);}spk(600,['rgba(0,0,0,.05)','rgba(255,255,255,.12)'],.5,1.2);break;
-   case 'marble':fill('#e8e5df');g.lineCap='round';for(let i=0;i<14;i++){g.strokeStyle=`rgba(${110+((R()*40)|0)},${110+((R()*40)|0)},${120+((R()*40)|0)},${.15+R()*.3})`;g.lineWidth=.6+R()*2.2;g.beginPath();let x=R()*N,y=R()*N;g.moveTo(x,y);for(let k=0;k<8;k++){x+=(R()-.3)*60;y+=(R()-.5)*50;g.lineTo(x,y);}g.stroke();}break;
+   case 'marble':fill('#ece9e3');spk(2500,['rgba(0,0,0,.025)','rgba(255,255,255,.25)'],.5,1.6);g.lineCap='round';for(let i=0;i<9;i++){g.strokeStyle=`rgba(${150+((R()*30)|0)},${150+((R()*30)|0)},${158+((R()*30)|0)},${.05+R()*.07})`;g.lineWidth=1.5+R()*3;g.beginPath();let x=R()*N,y=R()*N;g.moveTo(x,y);for(let k=0;k<6;k++){const x2=x+(R()-.3)*70,y2=y+(R()-.5)*40;g.quadraticCurveTo((x+x2)/2+(R()-.5)*20,(y+y2)/2+(R()-.5)*20,x2,y2);x=x2;y=y2;}g.stroke();}break;
    case 'granite':fill('#8d8a86');spk(5000,['#2f2d2b','#d8d4ce','#6b6661','#b0aaa2','#a0705a'],.6,2.1);break;
    case 'asphalt':fill('#3b3c3e');spk(6000,['#2a2b2d','#55575a','#4a4a48','#6a6b6d'],.4,1.4);break;
    case 'sand':fill('#d9c49a');spk(5000,['#c9b085','#e6d4ae','#bfa77a','#efe0bf'],.4,1.1);break;
@@ -3141,14 +3172,20 @@ const RMAT={},RTEX={plaster:['plaster',150,'#f1ece3',.95,0],paint:['plaster',150
 function realKind(e){if(e.fin)return e.fin;if(e.ar&&e.ar.cam)return 'glass';if(e.ar&&e.ar.tip==='kupeste')return 'steel';if(e.hcs)return 'galv';if(e.stl)return 'steel';if(e.ah)return 'wood';const a=e.ar&&e.ar.k,k=e.st&&e.st.k;
   if(a==='duvar')return 'plaster';if(a==='merdiven')return 'marble';if(a)return 'concrete';if(k==='kolon'||k==='kiris'||k==='perde'||k==='tabla')return 'paint';if(k==='doseme')return 'screed';if(k)return 'concrete';
   return e.mat&&MATS[e.mat]?e.mat:'';}
+/* OCC üçgenlerinin dönüş yönü yüz yönünü her zaman izlemez (ters yüzler); yüz normaline göre düzeltilir: ön yüz dışarı bakar,
+   böylece gölge haritası arka yüzlerden çizilebilir (gerçekçi görünümde kendi üstüne gölge çizgileri — 'shadow acne' — çıkmaz) */
+function occWind(e){const v=e.v,N=e.nm,F=e.f,o=new Uint32Array(F.length);for(let t=0;t<F.length;t+=3){const a=F[t]*3,b=F[t+1]*3,c=F[t+2]*3;
+    const ux=v[b]-v[a],uy=v[b+1]-v[a+1],uz=v[b+2]-v[a+2],wx=v[c]-v[a],wy=v[c+1]-v[a+1],wz=v[c+2]-v[a+2],nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;
+    const d=nx*(N[a]+N[b]+N[c])+ny*(N[a+1]+N[b+1]+N[c+1])+nz*(N[a+2]+N[b+2]+N[c+2]);o[t]=F[t];if(d<0){o[t+1]=F[t+2];o[t+2]=F[t+1];}else{o[t+1]=F[t+1];o[t+2]=F[t+2];}}
+  return new THREE.BufferAttribute(o,1);}
 function realMat(k,col){const key=k+'|'+(k?'':col)+'|'+doc.units;if(RMAT[key])return RMAT[key];const d=RTEX[k]||(k&&MATS[k]?[k,MATS[k],'#ffffff',.85,0]:[null,0,col,.75,0]);
-  const o={color:new THREE.Color(d[2]).convertSRGBToLinear(),roughness:d[3],metalness:d[4],side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
+  const o={color:new THREE.Color(d[2]).convertSRGBToLinear(),roughness:d[3],metalness:d[4],side:THREE.DoubleSide,shadowSide:THREE.BackSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1};
   if(d[0]){const t=(matTex[d[0]]||(matTex[d[0]]=mkTex(d[0]))).clone();t.needsUpdate=true;t.encoding=THREE.sRGBEncoding;const tile=d[1]*ucm();t.repeat.set(1/tile,1/tile);o.map=t;}
   if(k==='glass'){o.transparent=true;o.opacity=.3;o.depthWrite=false;o.polygonOffset=false;}
   return RMAT[key]=new THREE.MeshStandardMaterial(o);}
 /* doğrama: duvar boşluklarına kasa/kanat/cam (yalnız görüntü; katı ve metraj değişmez). Yerel eksen: x duvar boyunca a'dan, y duvara dik (eksen = off), z duvar tabanından */
 const DWM={};function dwMat(k){const key=k+(REALON?'r':'');if(DWM[key])return DWM[key];const d={fr:['#f2f2ef',.45,0],al:['#8e959c',.35,.6],gl:['#a8cad8',.05,.1],wd:['#9a6b43',.6,0],hd:['#b9c0c7',.3,.7],st:['#e9e4da',.4,0]}[k];
-  let m;if(REALON){const o={color:new THREE.Color(d[0]).convertSRGBToLinear(),roughness:d[1],metalness:d[2],side:THREE.DoubleSide};if(k==='gl'){o.transparent=true;o.opacity=.28;o.depthWrite=false;}m=new THREE.MeshStandardMaterial(o);}
+  let m;if(REALON){const o={color:new THREE.Color(d[0]).convertSRGBToLinear(),roughness:d[1],metalness:d[2],side:THREE.DoubleSide};if(k==='gl'){o.transparent=true;o.opacity=.28;o.depthWrite=false;}o.shadowSide=THREE.BackSide;m=new THREE.MeshStandardMaterial(o);}
   else{const o={color:d[0],side:THREE.DoubleSide,specular:0x222222,shininess:k==='gl'?80:24};if(k==='gl'){o.transparent=true;o.opacity=.35;o.depthWrite=false;}m=new THREE.MeshPhongMaterial(o);}return DWM[key]=m;}
 function dwGroup(e){const w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],c=stCm(1),G=new THREE.Group(),off=w.off||0,t=w.t;G.position.set(w.a[0]-O[0],w.a[1]-O[1],w.z-O[2]);G.rotation.z=Math.atan2(dy,dx);
   const bx=(x0,x1,y0,y1,z0,z1,k,nw)=>{if(!(x1-x0>1e-9&&y1-y0>1e-9&&z1-z0>1e-9))return;const m=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,z1-z0),dwMat(k));m.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);if(k!=='gl'){m.castShadow=true;m.receiveShadow=true;}if(nw)m.userData.nowk=true;G.add(m);return m;};
@@ -3189,7 +3226,7 @@ function buildObj(e,pv){
     case 'hatch':{const p0=e.pts[0],sh=new THREE.Shape();e.pts.forEach((p,i)=>i?sh.lineTo(p[0]-p0[0],p[1]-p0[1]):sh.moveTo(0,0));sh.closePath();for(const hl of e.holes||[]){const ph=new THREE.Path();hl.forEach((p,i)=>i?ph.lineTo(p[0]-p0[0],p[1]-p0[1]):ph.moveTo(p[0]-p0[0],p[1]-p0[1]));ph.closePath();sh.holes.push(ph);}const op=e.op||.5,col=disp(e.col||(LM.get(e.l)||{}).color||'#888888')+'|'+op;
       add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
     case 'mesh':{if(!e.v){g.userData.pend=1;break;}const geo=new THREE.BufferGeometry(),n=e.v.length,a=new Float32Array(n);for(let i=0;i<n;i+=3){a[i]=e.v[i]-O[0];a[i+1]=e.v[i+1]-O[1];a[i+2]=e.v[i+2]-O[2];}
-      geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.f);
+      geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.br&&e.nm&&e.nm.length===n?occWind(e):e.f);
       if(e.br){if(e.nm&&e.nm.length===n)geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(e.nm),3));else geo.computeVertexNormals();const m=add(geo,0,0,0,null,true),EA=[];
         for(const x of e.ex||[]){if(!x)continue;const q=x.p;for(let j=0;j+5<q.length;j+=3)EA.push(q[j]-O[0],q[j+1]-O[1],q[j+2]-O[2],q[j+3]-O[0],q[j+4]-O[1],q[j+5]-O[2]);}
         if(!RM){const eg=new THREE.BufferGeometry();eg.setAttribute('position',new THREE.BufferAttribute(new Float32Array(EA),3));m.add(new THREE.LineSegments(eg,pv?pvLine:edgeOf(C0)));}if(!pv&&e.wa&&e.ar&&e.ar.k==='duvar'&&(e.ar.ac||[]).length)try{g.add(dwGroup(e));}catch(_){}pos=null;break;}
@@ -11501,7 +11538,7 @@ function insSample(){if(!okNeed())return;const go=async()=>{const c=Object.assig
     const n=k=>doc.entities.filter(e=>e.st&&e.st.k===k&&e.st.zt==null&&e.st.tip!=='bag'&&e.st.tip!=='zemin').length;
     openModal(TRE('Örnek bina hazır','Sample ready'),`<p>${esc(TRE(`2 katlı, 3×2 açıklıklı (5 m × 4,5 m) betonarme çerçeve (TBDY 2018 Tablo 4.1 A11, R = 8, D = 3): ${n('kolon')} kolon 40/60, ${n('kiris')} kiriş 30/60, ${n('doseme')} döşeme 15 cm, 60 cm radye temel (her yönden 50 cm taşmalı), sahanlıklı U merdiven (çatıya çıkışlı, İmar Yön. md. 31), 19 cm tuğla duvar, kapı ve pencereler; C30 / B420C. Yükler TS 498:2021 konut (q = 2 kN/m²). Paftalar Proje setinde.`,`2-storey RC frame (TBDY 2018 Table 4.1 A11), 3×2 bays, with a 60 cm raft, U stair to the roof, walls, openings and drawings; C30 / B420C; loads TS 498:2021 residential.`))}</p><p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve zemin bilgisi yalnız örnektir/boştur: kendi parselinizin AFAD TDTH değerlerini ve zemin raporunu Analiz modeli ve Donatı › Temeller pencerelerine girin.','Earthquake values (SS 1.2, S1 0.35, ZC) are examples and soil data is empty: enter your own site values from AFAD and the soil report.'))}</p>`,
       [{label:TRE('İnşaat metrajı','Quantities'),fn:()=>{closeModal(false);showInsQ();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:TRE('Analiz et','Analyse'),pri:true,fn:()=>{closeModal(false);showSolve();}}]);};
-  if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+  if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
 /* ---------- ÖRNEK BİNALAR 3. aşama: betonarme apartman — 1 bodrum + zemin + 4 normal kat, perde-çerçeve (TBDY 2018 Tablo 4.1 A15), radye, çekirdekte U merdiven + asansör,
    her katta iki 3+1 daire (salon + açık mutfak, banyo, hol, iki yatak odası), balkon (konsol döşeme + cam korkuluk), betonarme çatı parapeti, eşya, mahal adları; analiz + tasarım hazır açılır ---------- */
 const INSRC={nk:5,nb:1,hz:3,hn:3,hb:3,dx:'4.5 4 4.2 4 4.5',dy:'4.8 2.7 4.8',sys:'A15',tem:'radye',temk:'',kh:'orta',bag:false,bagk:'30/50',zd:false,zdk:'10',kol:'50/50',kir:'30/60',dos:'15',per:'25',bc:'C30',sc:'B420C',duv:true,mer:true,pf:true,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,kul:'konut'};
@@ -11574,10 +11611,18 @@ function* rcSampPostG(c){const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot
   /* son: adlar (KP/PN), görünüm */
   let nk=0,np=0;for(const e of doc.entities)for(const o of (e.ar&&e.ar.ac)||[])o.ad=o.k==='kapi'?'KP'+String(++nk).padStart(2,'0'):'PN'+String(++np).padStart(2,'0');
   for(const K of ks)if(K.kot>=0)wallsRefresh(K.id);dirty();rebuildAll();return info;}
+/* örnek binalar kaydedilip sonra açılınca eski sürümün geometrisi kalır (program düzeltmeleri kayıtlı çizime işlemez).
+   SMPV örnek kurulumu her değiştiğinde artırılır; eski sürümle kurulmuş örnek açılınca yeniden kurmak önerilir */
+let SMPNA=false;const smpSkip=()=>{const r=SMPNA;SMPNA=false;return r;},SMPV=2,SMPF={rc:()=>insSampleRC(),hc:()=>insSampleHC(),st:()=>insSampleST()};
+function smpCheck(){if(!doc)return;let k=doc.smp&&doc.smp.k;const nm=doc.name||'';
+  if(!k){if(/^(Örnek betonarme apartman|Sample RC apartment)$/.test(nm))k='rc';else if(/^(Örnek hafif çelik ev|Sample light-steel house)$/.test(nm))k='hc';else if(/^(Örnek çelik ofis binası|Sample steel office)$/.test(nm))k='st';}
+  if(!k||!SMPF[k]||(doc.smp&&doc.smp.v>=SMPV))return;
+  setTimeout(()=>openModal(TRE('Bu örnek eski sürümle kurulmuş','This sample was built with an older version'),`<p>${esc(TRE('Açtığınız çizim, örnek binanın daha önce kaydedilmiş kopyası. Programdaki son düzeltmeler (ör. balkon kapıları, pencereler) kayıtlı çizime kendiliğinden işlemez. Görmek için örneği yeniden kurun; bu çizimdeki kendi değişiklikleriniz yeni örnekte olmaz.','The drawing you opened is a saved copy of the sample. The latest fixes do not apply to a saved drawing by themselves. Rebuild the sample to see them; your own changes in this drawing will not be in the new one.'))}</p>`,
+    [{label:TRE('Böyle kalsın','Keep as is'),val:false},{label:TRE('Yeniden kur','Rebuild'),pri:true,fn:()=>{closeModal(true);SMPNA=true;SMPF[k]();}}]),300);}
 function insSampleRC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('6 katlı betonarme apartman kuruluyor, analiz ve tasarım yapılıyor. Bu bir dakika kadar sürebilir…','Building the 6-storey RC apartment and running analysis and design. This can take about a minute…'))}</p>`,[]);
     (async()=>{try{const c=Object.assign({},BINA0,INSRC,{ad:TRE('Örnek betonarme apartman','Sample RC apartment'),perF:rcPerF,quiet:true}),P=progOpen(TRE('Örnek betonarme apartman hazırlanıyor','Preparing the sample RC apartment'));
       defStart();try{P(TRE('Akslar ve kolonlar yerleşiyor','Placing grids and columns'),.01);await pause(40);
-        await runG(binaBuildG(c),P.part(.01,.3,null));doc.name=c.ad;
+        await runG(binaBuildG(c),P.part(.01,.3,null));doc.name=c.ad;doc.smp={k:'rc',v:SMPV};
         P(TRE('İç duvarlar, kapı ve pencereler, balkonlar, eşyalar','Inner walls, doors, windows, balconies, furniture'),.3);await pause(0);
         await runG(rcSampPostG(c),P.part(.3,.42,null));
         P(TRE('Eleman birleşimleri kesiliyor (kolon, perde, kiriş, döşeme, duvar)','Cutting member joints (columns, walls, beams, slabs, walls)'),.42);await pause(0);
@@ -11593,7 +11638,7 @@ function insSampleRC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
         <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC), duvar yükleri (tuğla 2,5, gazbeton 1,5 kN/m²) ve zemin bilgisi yalnız örnektir: kendi parselinizinkileri girin. Elemanlar kullanım oranına göre renkli; birine dokunun, Özellikler’de Hesap adımları açılır.','Seismic values, wall loads and soil data are examples only: enter your own. Members are coloured by utilisation; tap one and open Calculation steps in Properties.'))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);wkGo();}},{label:TRE('Analiz raporu','Analysis report'),fn:()=>{closeModal(false);showSolve();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:L('ok'),val:true,pri:true}]);
     }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
-  if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+  if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
 /* ÖRNEK BİNALAR 4. aşama — hafif çelik. Eleman hesabı basit yük yolu ile (YORUM): döşeme kirişi Esaslar Bölüm 7 (hcFloor), dikme 4.5 eksenel (hcAxial),
    lento ve mertek 4.6–4.8 (hcFlex), duvar paneli TBDY 10 (hcbLat panel kuvveti / dayanımı). Sonuç m.r → e.hcs.r = {u, f (F|A|B|P|N), a (hesap girdisi), L (yük satırları), d (sehim mm), bad} */
 let HCLAST=null;const hcPc=pl=>[0,1,2].map(i=>pl.reduce((s,p)=>s+p[i],0)/pl.length);
@@ -11756,7 +11801,7 @@ function* hcSampPostG(R,c,sd){const s=1/um(),B=bldDoc(),u=stCm(1),xs=R.xs,ys=R.y
   dirty();rebuildAll();}
 function insSampleHC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('2 katlı hafif çelik ev kuruluyor, her eleman hesaplanıyor. Bu bir dakika kadar sürebilir…','Building the 2-storey light-steel house and checking every member. This can take about a minute…'))}</p>`,[]);
     (async()=>{try{const P=progOpen(TRE('Örnek hafif çelik ev hazırlanıyor','Preparing the sample light-steel house'));P(TRE('Akslar ve katlar','Grids and storeys'),.01);await pause(40);loadDoc(newDoc());const B=bldDoc();wsSet('ins');B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3},{id:2,ad:TRE('1. Kat','1st floor'),kot:3,h:3},{id:3,ad:TRE('Çatı','Roof'),kot:6,h:3}];B.nk=4;B.ak=1;katSet(1);
-      doc.name=TRE('Örnek hafif çelik ev','Sample light-steel house');S.axg={dx:INSHC.dx,dy:INSHC.dy,ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
+      doc.name=TRE('Örnek hafif çelik ev','Sample light-steel house');doc.smp={k:'hc',v:SMPV};S.axg={dx:INSHC.dx,dy:INSHC.dy,ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
       const d=stairDesign(3.0,{asn:true,amax:17.5}),y0=+(9-.12-d.L/100-.005).toFixed(4),c=Object.assign({},HCB0,INSHC,{mrd:{k:0,i:1,j:1,e:y0-(+HCB0.qb)/2000}});
       let n=0;defStart();try{P(TRE('Hafif çelik iskelet: dikmeler, raylar, lentolar, döşeme kirişleri, mertekler, levhalar; her eleman hesaplanıyor','Light-steel frame: studs, tracks, lintels, joists, rafters, sheets; checking every member'),.03);await pause(0);
         n=await runG(hcbBuildG(c),P.part(.03,.6,null));if(n){P(TRE('Duvar kaplamaları, kapı ve pencereler','Wall finishes, doors and windows'),.6);await pause(0);await runG(hcSampPostG(HCLAST.R,c,{y0,y:y0,d}),P.part(.6,.85,null));
@@ -11769,7 +11814,7 @@ function insSampleHC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
         <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve yükler (döşeme kaplaması 1, hareketli 2, çatı örtüsü 0,5, kar 0,75, duvar 0,5 kN/m²) yalnız örnektir. Eleman hesabı basit yük yolu ile yapıldı (YORUM). Bir elemana dokunun, Özellikler’de Hesap adımları açılır; İskeleti göster ile kaplamalar gizlenir.','Seismic and load values are examples only. Members use a simple load path (INTERPRETATION). Tap a member and open Calculation steps; Show the frame hides the finishes.'))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);if(hcSkelOn())hcSkel(false);wkGo();}},{label:TRE('İskeleti göster','Show the frame'),fn:()=>{closeModal(false);hcSkel(true);}},{label:TRE('Hesap raporu','Report'),fn:()=>{closeModal(false);showHcRep();}},{label:L('ok'),val:true,pri:true}]);
     }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
-  if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+  if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
 
 /* ---------- 5. aşama: ÇELİK ÖRNEK BİNA (A bölümü: iskelet, kompozit döşeme, duvarlar, merkezi çaprazlar, TBDY 2018 analizi ve eleman tasarımı; birleşim levhaları B bölümünde) ----------
    3 katlı ofis, 18 × 12 m, aks 6 m, kat 3,5 m. Kirişler mafsallı (kayma levhalı basit birleşim), yatay yük MÇÇ-Y (TBDY Tablo 4.1 C13, R 5, D 2) X çaprazlarla:
@@ -11951,7 +11996,7 @@ function showStCalc(e){if(!RESV||!RESV.R||RESV.stale){toast(TRE('Önce analiz ed
 function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('3 katlı çelik ofis binası kuruluyor, deprem analizi yapılıp her eleman boyutlandırılıyor. Bu bir dakika kadar sürebilir…','Building the 3-storey steel office, running the seismic analysis and sizing every member. This can take about a minute…'))}</p>`,[]);
     (async()=>{try{const P=progOpen(TRE('Örnek çelik ofis binası hazırlanıyor','Preparing the sample steel office'));P(TRE('Akslar ve katlar','Grids and storeys'),.01);await pause(40);loadDoc(newDoc());const B=bldDoc();wsSet('ins');
       B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3.5},{id:2,ad:TRE('1. Kat','1st floor'),kot:3.5,h:3.5},{id:3,ad:TRE('2. Kat','2nd floor'),kot:7,h:3.5}];B.nk=4;B.ak=1;katSet(1);
-      doc.name=TRE('Örnek çelik ofis binası','Sample steel office');S.axg={dx:'6 6 6',dy:'6 6',ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
+      doc.name=TRE('Örnek çelik ofis binası','Sample steel office');doc.smp={k:'st',v:SMPV};S.axg={dx:'6 6 6',dy:'6 6',ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
       const y=yukDoc();Object.assign(y,{g:1.5,q:2,kul:'konut',qc:'2',duv:{gazbeton:1.5,alcipan:.5},sys:'C13',ss:'1.2',s1:'0.35',zs:'ZC',bks:3,R:null,D:null});
       const d=stairDesign(3.5,{amax:17.5,umumi:true}),G0={};for(let k=0;k<INSST.n;k++)for(const g in INSST.g0)G0[g+k]=INSST.g0[g];
       let res=null,list=[];STTM=[];defStart();try{P(TRE('Duvarlar, kapı-pencereler, merdiven','Walls, doors-windows, stair'),.03);STTM.push(performance.now());await runG(stArchG(d),P.part(.03,.15,null));
@@ -11968,7 +12013,7 @@ function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
         <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve yükler yalnız örnektir. Birleşim levhaları, bulon ve kaynaklar ile temeller sonraki bölümde eklenecek. Bir elemana dokunun, Özellikler’de Hesap adımları açılır.','Seismic and load values are examples only. Connections and foundations come next. Tap a member and open Calculation steps.'))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);wkGo();}},{label:TRE('Analiz raporu','Analysis report'),fn:()=>{closeModal(false);showSolve();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:L('ok'),val:true,pri:true}]);
     }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
-  if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+  if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
 /* örnek bina seçici: türler (sonraki aşamalarda hafif çelik, çelik, yığma, ahşap eklenecek) */
 function showSamples(){const row=(t,d,fn)=>({t,d,fn});const L2=[row(TRE('Betonarme apartman','RC apartment'),TRE('1 bodrum + 5 kat, perde-çerçeve, iki 3+1 daire/kat, balkon, asansör, eşyalı; analiz ve tasarım hazır.','Basement + 5 storeys, two flats per floor, analysed and designed.'),insSampleRC),
     row(TRE('Hafif çelik ev','Light-steel house'),TRE('2 katlı müstakil ev, beşik çatı, OSB levha deprem panelleri; her dikme, kiriş, lento, mertek ve panel hesaplı, eşyalı.','2-storey house, gable roof, OSB shear panels; every member checked, furnished.'),insSampleHC),
@@ -11992,7 +12037,7 @@ function insSample1(){if(!okNeed())return;const go=()=>{loadDoc(newDoc());wsSet(
     dirty();rebuildAll();zoomFit(true);uiTree&&uiTree();
     openModal(TRE('Örnek bina hazır','Sample ready'),`<p>${esc(TRE('2 katlı, 3×2 açıklıklı (5 m × 4,5 m) betonarme çerçeve: kolon 40/60 (dış akslarda dışa hizalı, üst kata devam), kiriş 30/60, döşeme 15 cm, tekil temel 220/220/70, 19 cm tuğla dış duvar, kapı ve pencereler; kalıp/aplikasyon/temel paftaları Proje setinde. Deprem değerleri (SS 1,2, S1 0,35, ZC) yalnız örnektir — kendi parselinizin AFAD değerlerini girin.','2-storey RC frame, 3×2 bays (5 m × 4.5 m) with walls, openings, footings and drawings. Earthquake values are examples only.'))}</p>`,
       [{label:TRE('İnşaat metrajı','Quantities'),fn:()=>{closeModal(false);showInsQ();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:TRE('Analiz et','Analyse'),pri:true,fn:()=>{closeModal(false);showSolve();}}]);};
-  if(doc.entities.length)openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+  if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
 function strCommit(list){for(const e of list)delete e.ad;commit(list);for(const e of list)e.ad=strName(e.st.k,e.kat,e.st.tip);for(const k of new Set(list.map(e=>e.kat)))strRefresh(k);regToast(list);}
 function strBar(k,A,Bp,o){const K=strKat(),n=strNums(o.ks);if(Math.hypot(Bp[0]-A[0],Bp[1]-A[1])<1e-9)return null;let b,h;
   if(k==='kiris'){[b,h]=n;if(!(b>0&&h>0))return null;}else{b=n[0];h=K.k.h*100;if(!(b>0))return null;}
@@ -15144,7 +15189,7 @@ async function openFile(file){
   const name=file.name||'',ext=name.split('.').pop().toLowerCase(),base=name.replace(/\.[^.]+$/,'').replace(/\.pergel$/i,'');
   try{
     await busy(L('loading'));const buf=await file.arrayBuffer();
-    if(ext==='json'||ext==='pergel'){const d=JSON.parse(decodeText(buf));if(!d||!Array.isArray(d.entities))throw new Error('format');if(!d.name)d.name=base;const st=d.pgSet;delete d.pgSet;pushUndo();loadDoc(d,true);wfApplySet(st);putRecent();log(L('opened',name,d.entities.length),'k');}
+    if(ext==='json'||ext==='pergel'){const d=JSON.parse(decodeText(buf));if(!d||!Array.isArray(d.entities))throw new Error('format');if(!d.name)d.name=base;const st=d.pgSet;delete d.pgSet;pushUndo();loadDoc(d,true);wfApplySet(st);putRecent();log(L('opened',name,d.entities.length),'k');smpCheck();}
     else if(ext==='dxf'){const head=new TextDecoder('latin1').decode(new Uint8Array(buf,0,Math.min(22,buf.byteLength)));if(head.indexOf('AutoCAD Binary DXF')===0){toast(L('errBinDxf'),6000);return;}
       finishImport(importRaw(parseDXF(decodeText(buf)),base),name);}
     else if(ext==='dwg'){await busy(L('loadingDwg'));let R;
