@@ -11399,6 +11399,12 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
   const S4=SYS41[c.sys]||SYS41.A11,walls=S4[5]!=='c',mi=a=>Math.floor((a.length-2)/2),edge=(a,b)=>[[a[0],a[1]],[b[0],b[1]]];
   const midE=c.perF?c.perF(xs,ys):[];if(!c.perF&&walls){if(xs.length>1){const i=mi(xs);midE.push(edge([xs[i],Y0],[xs[i+1],Y0]),edge([xs[i],Y1],[xs[i+1],Y1]));}if(ys.length>1){const j=mi(ys);midE.push(edge([X0,ys[j]],[X0,ys[j+1]]),edge([X1,ys[j]],[X1,ys[j+1]]));}}
   const perim=G.E.map(([a,b])=>[G.N[a].p,G.N[b].p]).filter(([A,Bq])=>(Math.abs(A[0]-X0)<1e-6&&Math.abs(Bq[0]-X0)<1e-6)||(Math.abs(A[0]-X1)<1e-6&&Math.abs(Bq[0]-X1)<1e-6)||(Math.abs(A[1]-Y0)<1e-6&&Math.abs(Bq[1]-Y0)<1e-6)||(Math.abs(A[1]-Y1)<1e-6&&Math.abs(Bq[1]-Y1)<1e-6)).map(([A,Bq])=>edge(A,Bq));
+  /* bodrum çevre perdesi, üst katta aks ortasında biten perdelerin uçlarında bölünür: üst perdenin analiz düğümü bodrumdakiyle aynı yerde olur (çubuk modelde perde orta noktasından taşınır) */
+  {const cut=[];for(const [A,Bq] of midE)for(const P of [A,Bq])cut.push(P);
+    for(let i=0;i<perim.length;i++){const [A,Bq]=perim[i],d=[Bq[0]-A[0],Bq[1]-A[1]],L=Math.hypot(...d);if(L<1e-9)continue;
+      const ts=cut.map(P=>{const t=((P[0]-A[0])*d[0]+(P[1]-A[1])*d[1])/(L*L),q=[A[0]+d[0]*t,A[1]+d[1]*t];return Math.hypot(q[0]-P[0],q[1]-P[1])<1e-6&&t>1e-6&&t<1-1e-6?t:null;}).filter(t=>t!=null).sort((a,b)=>a-b);
+      if(!ts.length)continue;const T=[0,...[...new Set(ts.map(t=>Math.round(t*1e9)/1e9))],1],pc=[];for(let k=0;k+1<T.length;k++)pc.push(edge([A[0]+d[0]*T[k],A[1]+d[1]*T[k]],[A[0]+d[0]*T[k+1],A[1]+d[1]*T[k+1]]));
+      perim.splice(i,1,...pc);i+=pc.length-1;}}
   katSet(low.id);strBulk('kolon');yield {s:TRE('Kolonlar yerleşti','Columns placed')};
   const onPer=(A,Bq)=>[[0,X0],[0,X1],[1,Y0],[1,Y1]].some(([k,v])=>Math.abs(A[k]-v)<1e-6&&Math.abs(Bq[k]-v)<1e-6);/* bodrumda iç perdeler de temele iner */
   for(const K of ks){katSet(K.id);const pe=(K.kot<0?perim.concat(midE.filter(([A,Bq])=>!onPer(A,Bq))):midE).map(([A,Bq])=>strBar('perde',A,Bq,strSet('perde'))).filter(Boolean);if(pe.length)strCommit(pe);strBulk('kiris');yield {s:TRE(K.ad+': perde ve kirişler',K.ad+': walls and beams')};strBulk('doseme');yield {s:TRE(K.ad+': döşemeler',K.ad+': slabs')};}
