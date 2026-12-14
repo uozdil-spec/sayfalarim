@@ -297,3 +297,10 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - anaModel: kirişe oturmayan bölme duvarı alttaki döşemeye yayılı (XG), parapet çizgisel yük (onBeam).
 - Deneme: pergel/test/t258_rc.js (kosu.html, raw.githack): ents 1562, çakışma 0, lost 0, T 0.347/0.315/0.275, kiriş/kolon/perde kullanım ≤ 1. Tanı: t258_dg.js, t258_dg2.js (kosu.html'de işlevler IIFE içinde: yamalar `ad=eval(...)` ile, window.ad ile değil).
 - Sıradaki: 4 hafif çelik, 5 çelik, 6 yığma, 7 ahşap.
+
+## ÖRNEK BİNALAR 4. AŞAMA + DONMA/GEZİNTİ (14.12.2026, dev)
+- Donma uyarısı (kullanıcı 05:11): DEF erteleme + defFlushG, runG (MessageChannel ile ~40 ms dilim), üreteçler binaBuildG / rcSampPostG / hcbBuildG / hcSampPostG / rcPreG / rcAllColG; eski eşzamanlı adlar drainG ile çalışır. progOpen(başlık) ilerleme penceresi (adım + %). binaRun(c,başlık) sihirbaz ve 2 katlı örnek. Ölçüm t260_prof.js: betonarme 72 sn tek blok → ~32 sn, en uzun blok ~1,7 sn; hafif çelik ~14 sn, en uzun ~0,9 sn. t261_async.js eşzamanlı = eşzamansız (A.nb===B.nb).
+- Kat çubuğu (05:12): #katWk Binaya gir / Çık (her zaman), #katRp Rapor (örnekte), #katSk İskelet (hafif çelik); wkGo.
+- Gezinti sade görünüm (05:15): wkClean — aks/ölçü/ad yazıları gizli, gerçekçi görünüm açık, sonuçlar kapalı; gezinti panelinde Yazılar / Sonuçlar düğmeleri; çıkınca eski hal.
+- Hafif çelik ev insSampleHC (INSHC): 2 kat 11,4 × 9 m, C89 t1,2 dikme 600, kaset C200 qa 300, beşik 30° C200 t2,5 mertek, OSB 44 panel, vida 100/300, kd 0 = otomatik. hcbLat kd otomatik (nd), hcbEndStuds ek kenar dikmelerini panel uçlarına çizer (ek:1, normal dikmeyi kaldırır), hcbBrace en çok 3 tur yeniden hesap. t259_hc.js (5e9113d): 978 eleman hepsi yeterli (en büyük 0,995 levha), çakışma 0, kaydet-aç 1416, hata yok.
+- KALAN (hafif çelik): ankraj modeli, kalkan duvarı dikme yükleri, mahya hesabı. Sıradaki: 5 çelik, 6 yığma, 7 ahşap.
