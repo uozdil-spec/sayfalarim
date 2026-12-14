@@ -304,3 +304,12 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - Gezinti sade görünüm (05:15): wkClean — aks/ölçü/ad yazıları gizli, gerçekçi görünüm açık, sonuçlar kapalı; gezinti panelinde Yazılar / Sonuçlar düğmeleri; çıkınca eski hal.
 - Hafif çelik ev insSampleHC (INSHC): 2 kat 11,4 × 9 m, C89 t1,2 dikme 600, kaset C200 qa 300, beşik 30° C200 t2,5 mertek, OSB 44 panel, vida 100/300, kd 0 = otomatik. hcbLat kd otomatik (nd), hcbEndStuds ek kenar dikmelerini panel uçlarına çizer (ek:1, normal dikmeyi kaldırır), hcbBrace en çok 3 tur yeniden hesap. t259_hc.js (5e9113d): 978 eleman hepsi yeterli (en büyük 0,995 levha), çakışma 0, kaydet-aç 1416, hata yok.
 - KALAN (hafif çelik): ankraj modeli, kalkan duvarı dikme yükleri, mahya hesabı. Sıradaki: 5 çelik, 6 yığma, 7 ahşap.
+
+### 5. aşama ÇELİK ofis binası — A bölümü (14.12.2026)
+- Kullanıcı 07:15 "İkiye böl": A = bina + deprem analizi + eleman boyutlandırma; B = birleşim levhaları/bulon/kaynak 3B + hesap + metraj, sonra 5b görsel birleşim tasarımı.
+- insSampleST (INSST): 3 kat 18 × 12 m, kat 3,5; HE B kolon, IPE mafsallı kiriş, 12 cm kompozit döşeme (st.ow 'x', st.komp), C13 MÇÇ-Y R 5 D 2, boru X çaprazlar her doğrultuda karşılıklı iki cephe, yalnız dolu gözler; gazbeton cephe, alçıpan bölme, U merdiven, eşya.
+- Tasarım döngüsü stDesignG: stPlanM(G) → stDummies (geometrisiz çubuk + döşeme) → feSolve → stForces (tüm birleşimler, deprem eksenelinde D) → stSelectG (en hafif yeterli; stEval u ≤ .97, sehim L/300 YORUM, st9 TBDY 9; kolonlar üstten aşağı ağırlık ≥ üst) ≤ 5 tur.
+- stBuildG: stlEnt + OCC kesim (kolon < kiriş < tali < çapraz); kesim hacmi azaltmazsa ortak hacimle denetlenir (hızlı yol); bbox 1 mm pay; her eleman ayrı adım.
+- HATA (bulundu, düzeltildi): son denetim e.stl.ck'den okur, ck boştu → kiriş Lb tam boy (yanal burulma), çapraz K 1 → kirişler 1,6, çaprazlar 2,3 çıkıyordu. stBuildG ck = stPar(m).
+- stStore → e.stl.ck/t9 (kartlar dolu), stlUseParts/feUseParts renkleri, showStCalc Hesap adımları.
+- t263_st.js: kosu.html ile.
