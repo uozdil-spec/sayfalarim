@@ -287,3 +287,13 @@ YAPILDI:
 - BİLİNEN: başka kattaki eleman Model ağacından seçilince Özellikler 'Seçim yok' (mevcut offKat davranışı). Yükler bölümünde yamuk yük satırları parça parça tekrarlanıyor (doğru ama uzun).
 - DOĞRULANAMADI: WebGL yok → renkli elemanlar ve renk ölçeği kullanıcı gözüyle denetlenecek.
 SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
+
+
+## ÖRNEK BİNALAR 3. AŞAMA (14.12.2026, dev)
+- showSamples: Betonarme apartman (insSampleRC) + küçük bina (insSample).
+- INSRC: 1 bodrum + 5 kat, aks 4.5 4 4.2 4 4.5 × 4.8 2.7 4.8, A15, radye, kolon 50/50, kiriş 30/60, döşeme 15, perde 25, C30.
+- rcPerF çekirdek + köşe perdeleri; binaBuild bodrumda çevre perdesine ek olarak çevrede olmayan iç perdeleri de koyar (onPer). Önce koymuyordu → iç perde tabanı mesnetsiz, sistem kararsızdı.
+- rcSampPost: aynalı iki daire, iç duvarlar (tuğla 19, gazbeton 10, ar.ic), kapı/pencere, eşya, mahal adları, balkon (st.q 5, st.blk, cam korkuluk), çatı parapeti PR01–04, wallsRefresh.
+- anaModel: kirişe oturmayan bölme duvarı alttaki döşemeye yayılı (XG), parapet çizgisel yük (onBeam).
+- Deneme: pergel/test/t258_rc.js (kosu.html, raw.githack): ents 1562, çakışma 0, lost 0, T 0.347/0.315/0.275, kiriş/kolon/perde kullanım ≤ 1. Tanı: t258_dg.js, t258_dg2.js (kosu.html'de işlevler IIFE içinde: yamalar `ad=eval(...)` ile, window.ad ile değil).
+- Sıradaki: 4 hafif çelik, 5 çelik, 6 yığma, 7 ahşap.
