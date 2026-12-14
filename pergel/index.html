@@ -6201,6 +6201,12 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
     for(const c of cs){const P=planFoot(c);if(!P)continue;if(ptInPoly(p,P)||P.some((q,i)=>{const r=P[(i+1)%P.length],d=[r[0]-q[0],r[1]-q[1]],L2=d[0]*d[0]+d[1]*d[1],t=Math.max(0,Math.min(1,((p[0]-q[0])*d[0]+(p[1]-q[1])*d[1])/L2));return Math.hypot(q[0]+d[0]*t-p[0],q[1]+d[1]*t-p[1])<=tl;}))return jt(c.p[0],c.p[1],z1);}return jt(p[0],p[1],z1);};
   for(const K of ks)for(const e of doc.entities.filter(e=>e.kat===K.id&&e.st&&e.st.k==='kiris'&&isLM(e)&&e.st.zt==null)){const A=e.st.A,Bp=e.st.B;
     F.push({e,i:topJ(K,A),j:topJ(K,Bp),k:'kiris',sec:sec('kiris',+e.st.b,+e.st.h,+e.st.h,+e.st.b,e.st.bc||'C30'),ang:0,kat:K.id,A,B:Bp});}
+  /* ÇELİK (e.stl): kolon, kiriş, çapraz ekseni e.stl.cl (m). Uçlar en yakın kat kotuna oturtulur (kiriş ekseni döşeme altında, düğüm kat düzleminde — YORUM).
+     Kiriş uçları mafsallı (e.stl.pin !== false; kayma levhalı basit birleşim), çapraz kafes (yalnız eksenel). Kesit: profilin gerçek A, I, J değerleri, E = 200 000 MPa */
+  {const lv=ks.map(K=>K.kot+K.h).concat(low?[low.kot]:[]),snap=z=>{let b=z,d=.75;for(const v of lv)if(Math.abs(v-z)<d){d=Math.abs(v-z);b=v;}return b;};
+    for(const e of doc.entities){const s=e.stl;if(!s||!/^(kolon|kiris|capraz)$/.test(s.k)||!s.cl)continue;const p=stlGet(s.n);if(!p)continue;const [A,Bq]=s.cl,za=snap(A[2]),zb=snap(Bq[2]);
+      const i=jt(A[0]/m,A[1]/m,za),j=jt(Bq[0]/m,Bq[1]/m,zb);if(i===j)continue;const kl=(s.ck&&s.ck.kl)||'S275',nm='ST_'+s.n+'_'+kl;if(!SEC.has(nm))SEC.set(nm,{nm,t3:(p.h||p.D)/1000,t2:(p.b||p.D)/1000,mat:kl,pr:stlFeP(p),stl:s.n});
+      const vt=Math.hypot(Bq[0]-A[0],Bq[1]-A[1])<1e-6;F.push({e,i,j,k:s.k,sec:nm,ang:vt?(s.sw?0:90):0,kat:e.kat,A:[A[0]/m,A[1]/m],B:[Bq[0]/m,Bq[1]/m],w:stlProps(p).G*DEP2.g/1000,rel:s.k==='kiris'&&s.pin!==false?'pp':null,tr:s.k==='capraz',stl:1});}}
   F.forEach((f,i)=>f.id=i+1);
   const sup=low?J.map((j,i)=>Math.abs(j.z-low.kot)<1e-4?i+1:0).filter(Boolean):[];
   const dia=ks.map(K=>({nm:'D_'+K.ad.replace(/[^\w]+/g,''),js:J.map((j,i)=>Math.abs(j.z-(K.kot+K.h))<1e-4?i+1:0).filter(Boolean)})).filter(d=>d.js.length>1);
@@ -6233,7 +6239,8 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
      kova çatısında çatı yükü (y.qc, yoksa 2). Merdiven/rampa/korkuluk/kuyu: yarısı kat üstü, yarısı kat altı düğümlerine (en alt katın alt yarısı doğrudan temele — analiz dışı, W.fnd);
      kova/kuyu tepesi tümü çatı düğümlerine. Dağıtım: gözün en yakın 4 kolon/perde düğümüne eşit pay (yaklaşık; ayrıntılı merdiven mesnet çözümü yok) */
   W.fnd=0;W.ar={G:0,Q:0};{
-    const nodes=(K,c)=>vert(doc.entities.filter(q=>q.kat===K.id)).filter(q=>q.st.k==='kolon'||q.st.k==='perde').map(q=>[q,Math.hypot(q.p[0]-c[0],q.p[1]-c[1])]).sort((u,v)=>u[1]-v[1]).slice(0,4).map(u=>jt(u[0].p[0],u[0].p[1],K.kot+K.h));
+    const nodes=(K,c)=>{const Q=vert(doc.entities.filter(q=>q.kat===K.id)).filter(q=>q.st.k==='kolon'||q.st.k==='perde').map(q=>[q.p[0],q.p[1]]);for(const f of F)if(f.stl&&f.k==='kolon'&&f.kat===K.id){const T=J[f.j-1];Q.push([T.x/m,T.y/m]);}
+      return Q.map(q=>[q,Math.hypot(q[0]-c[0],q[1]-c[1])]).sort((u,v)=>u[1]-v[1]).slice(0,4).map(u=>jt(u[0][0],u[0][1],K.kot+K.h));};
     for(const e of doc.entities){const L0=e.ar?arLoad(e,y):null;if(!L0)continue;const K=katOf(e.kat);if(!K||ks.indexOf(K)<0)continue;const {G,Q,c,roof}=L0;
       W.G+=G;W.Q+=Q;W.ar.G+=G;W.ar.Q+=Q;const below=ks[ks.indexOf(K)-1];
       const put=(js,f)=>{for(const [P,pat] of [[G*f,'G'],[Q*f,'Q']])if(P>0)for(const j of js)PL.push({j,pat,P:P/js.length,e:e.id});};
@@ -6242,8 +6249,8 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
     if(below&&w>0&&!onBeam(below.id,e.wa.a,e.wa.b,[[0,w],[1,w]],'G'))lost++;}
   /* çatı parapeti (betonarme): 25 kN/m³ × net hacim, kendi katının (çatı) kirişlerine çizgisel yük */
   for(const e of doc.entities){if(!(e.ar&&e.ar.k==='parapet'&&e.ar.a))continue;const K=katOf(e.kat),v=okVol(e);if(!K||!v)continue;const Gp=25*v*m*m*m,Lw=Math.hypot(e.ar.b[0]-e.ar.a[0],e.ar.b[1]-e.ar.a[1])*m;W.G+=Gp;if(!(Lw>0)||!onBeam(K.id,e.ar.a,e.ar.b,[[0,Gp/Lw],[1,Gp/Lw]],'G'))lost++;}
-  for(const f of F){const e=f.e,v=okVol(e);if(v)W.self+=v*Math.pow(m,3)*25;}
-  for(const f of F){if(!f.e)continue;const v=okVol(f.e),sc=SEC.get(f.sec),A2=J[f.i-1],B2=J[f.j-1],Lel=Math.hypot(B2.x-A2.x,B2.y-A2.y,B2.z-A2.z),Ar=sc?sc.t3*sc.t2:0;if(v&&Ar>0&&Lel>1e-9)f.wf=Math.min(1.2,Math.max(.05,v*m*m*m/(Ar*Lel)));}
+  for(const f of F){const e=f.e;if(f.stl){const J1=J[f.i-1],J2=J[f.j-1];W.self+=f.w*Math.hypot(J2.x-J1.x,J2.y-J1.y,J2.z-J1.z);continue;}const v=okVol(e);if(v)W.self+=v*Math.pow(m,3)*25;}
+  for(const f of F){if(!f.e||f.stl)continue;const v=okVol(f.e),sc=SEC.get(f.sec),A2=J[f.i-1],B2=J[f.j-1],Lel=Math.hypot(B2.x-A2.x,B2.y-A2.y,B2.z-A2.z),Ar=sc?sc.t3*sc.t2:0;if(v&&Ar>0&&Lel>1e-9)f.wf=Math.min(1.2,Math.max(.05,v*m*m*m/(Ar*Lel)));}
   return {J,F,SEC,sup,dia,LD,PL,lost,W,ks,SL};}
 /* ---------- İnşaat 7: Pergel'in kendi çözücüsü — 3B çubuk sistem (6 serbestlik/düğüm), rijit kat diyaframı, doğrusal statik, mod analizi, TBDY 2018 4.7 eşdeğer deprem yükü ----------
    kN, m, t. Tam (çatlamamış) kesit; isteğe bağlı TBDY Tablo 4.2 etkin rijitlik (kiriş 0,35, kolon 0,70, perde 0,50 EI). */
@@ -6262,6 +6269,18 @@ function feAxes(A,B,k,ang){const d=[B.x-A.x,B.y-A.y,B.z-A.z],L=Math.hypot(...d),
   if(Math.abs(x[2])>.999){const a=(ang||0)*RAD;y=[Math.cos(a),Math.sin(a),0];}else{y=[-x[2]*x[0],-x[2]*x[1],1-x[2]*x[2]];const l=Math.hypot(...y);y=y.map(v=>v/l);}
   const z=[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]];return {L,R:[x,y,z]};}
 /* 3B çubuk (Timoshenko): As verilirse kesme şekil değiştirmesi dahil (SAP2000 gibi), Φ = 12EI/(G·As·L²); As yoksa Euler–Bernoulli */
+/* öz ağırlık kN/m: çelikte f.w (profil kütlesi × g), betonarmede 25·A·(net hacim oranı) */
+function feW(f,Ar){return f.w!=null?f.w:25*Ar*(f.wf||1);}
+/* yerel 12×12 rijitlikte serbest bırakılan serbestlikleri (rl) statik yoğuşturma: k ← k_kk − k_kr k_rr⁻¹ k_rk (yerinde; rl satır/sütunları 0).
+   Dönen işlev ankastre uç kuvvetini aynı biçimde yoğuşturur: f_k ← f_k − k_kr k_rr⁻¹ f_r, f_r ← 0 */
+function feCond(k,rl){const n=rl.length,kp=[...Array(12).keys()].filter(i=>!rl.includes(i)),M=rl.map(r=>rl.map(c=>k[r][c]));
+  const I=rl.map((_,i)=>rl.map((_,j)=>i===j?1:0));for(let c=0;c<n;c++){let p=c;for(let r=c+1;r<n;r++)if(Math.abs(M[r][c])>Math.abs(M[p][c]))p=r;[M[c],M[p]]=[M[p],M[c]];[I[c],I[p]]=[I[p],I[c]];const d=M[c][c];if(Math.abs(d)<1e-30)throw new Error('feCond: tekil');
+    for(let j=0;j<n;j++){M[c][j]/=d;I[c][j]/=d;}for(let r=0;r<n;r++){if(r===c)continue;const t=M[r][c];if(!t)continue;for(let j=0;j<n;j++){M[r][j]-=t*M[c][j];I[r][j]-=t*I[c][j];}}}
+  const Kkr=kp.map(a=>rl.map(r=>k[a][r])),T=kp.map((_,i)=>rl.map((_,j)=>{let s1=0;for(let m2=0;m2<n;m2++)s1+=Kkr[i][m2]*I[m2][j];return s1;}));
+  const old=k.map(r=>Float64Array.from(r));kp.forEach((a,i)=>kp.forEach(b=>{let s1=0;rl.forEach((r,j)=>s1+=T[i][j]*old[r][b]);k[a][b]=old[a][b]-s1;}));for(const r of rl)for(let c=0;c<12;c++){k[r][c]=0;k[c][r]=0;}
+  return v=>{const vr=rl.map(r=>v[r]);kp.forEach((a,i)=>{let s1=0;for(let j=0;j<n;j++)s1+=T[i][j]*vr[j];v[a]-=s1;});for(const r of rl)v[r]=0;};}
+/* mafsallı/kafes eleman için P-Δ: yalnız yanal ötelemelerde N/L (ip rijitliği) */
+function feKGs(L,N){const k=Array.from({length:12},()=>new Float64Array(12)),c=N/L;for(const [a,b] of [[1,7],[2,8]]){k[a][a]+=c;k[b][b]+=c;k[a][b]-=c;k[b][a]-=c;}return k;}
 function feK(L,E,G,A,Iy,Iz,J,As){const k=Array.from({length:12},()=>new Float64Array(12)),s=(i,j,v)=>{k[i][j]+=v;if(i!==j)k[j][i]+=v;},pz=As?12*E*Iz/(G*As*L*L):0,py=As?12*E*Iy/(G*As*L*L):0;
   const a=E*A/L;s(0,0,a);s(0,6,-a);s(6,6,a);const t=G*J/L;s(3,3,t);s(3,9,-t);s(9,9,t);
   const z1=12*E*Iz/L**3/(1+pz),z2=6*E*Iz/L**2/(1+pz),z3=(4+pz)*E*Iz/L/(1+pz),z4=(2-pz)*E*Iz/L/(1+pz);s(1,1,z1);s(1,5,z2);s(1,7,-z1);s(1,11,z2);s(5,5,z3);s(5,7,-z2);s(5,11,z4);s(7,7,z1);s(7,11,-z2);s(11,11,z3);
@@ -6462,17 +6481,19 @@ function feSolve(M,y,opt){opt=opt||{};const TM={t0:performance.now()};if(opt.fle
   const SK=skyNew(nr,fcK),Kadd=(ra,rb,v)=>{const pa=P[ra],pb=P[rb];if(pa>=pb)SK.a[SK.off[pa]+pb-SK.fc[pa]]+=v;},Kget=(ra,rb)=>{let pa=P[ra],pb=P[rb];if(pb>pa){const t=pa;pa=pb;pb=t;}return pb<SK.fc[pa]?0:SK.a[SK.off[pa]+pb-SK.fc[pa]];};
   const FG=new Float64Array(nr),FQ=new Float64Array(nr),FD=new Float64Array(nr),EL=[];
   const add=(F,gl,v)=>{for(const [r,c] of map[gl])F[r]+=c*v;};
-  for(const f of M.F){const A=J[f.i-1],B=J[f.j-1],sc=M.SEC.get(f.sec),fck=+String(sc.mat).replace(/\D/g,'')||30,E=ecMPa(fck)*1000,G=E/2.4,{L,R}=feAxes(A,B,f.k,f.ang),cm=opt.crack?(DEP2.crack[f.k]||1):1;
-    const Ar=sc.t3*sc.t2,Iz=sc.t2*sc.t3**3/12*cm,Iy=sc.t3*sc.t2**3/12*cm,k=feK(L,E,G,Ar,Iy,Iz,tJ(sc.t3,sc.t2),y&&y.shd===false?0:Ar*5/6*(opt.crack&&f.k==='perde'?DEP2.crack.perdeV:1));
+  for(const f of M.F){const A=J[f.i-1],B=J[f.j-1],sc=M.SEC.get(f.sec),pr=sc.pr,fck=+String(sc.mat).replace(/\D/g,'')||30,E=pr?pr.E:ecMPa(fck)*1000,G=pr?pr.G:E/2.4,{L,R}=feAxes(A,B,f.k,f.ang),cm=opt.crack&&!pr?(DEP2.crack[f.k]||1):1;
+    /* çelik (sc.pr): kesin kesit özellikleri; f.rel 'pp' iki uçta M2/M3 mafsal, f.tr kafes (çapraz) — serbest bırakılan dönmeler yoğuşturulur (feCond) */
+    const Ar=pr?pr.A:sc.t3*sc.t2,Iz=pr?pr.I3:sc.t2*sc.t3**3/12*cm,Iy=pr?pr.I2:sc.t3*sc.t2**3/12*cm,k=feK(L,E,G,Ar,Iy,Iz,pr?pr.J:tJ(sc.t3,sc.t2),y&&y.shd===false?0:pr?pr.As:Ar*5/6*(opt.crack&&f.k==='perde'?DEP2.crack.perdeV:1)),cnd=f.tr?feCond(k,[4,5,9,10,11]):f.rel==='pp'?feCond(k,[4,5,10,11]):null;
     const lam=(v)=>{const o=new Float64Array(12);for(let b=0;b<4;b++)for(let r=0;r<3;r++)o[b*3+r]=R[r][0]*v[b*3]+R[r][1]*v[b*3+1]+R[r][2]*v[b*3+2];return o;},lamT=(v)=>{const o=new Float64Array(12);for(let b=0;b<4;b++)for(let r=0;r<3;r++)o[b*3+r]=R[0][r]*v[b*3]+R[1][r]*v[b*3+1]+R[2][r]*v[b*3+2];return o;};
     const kg=Array.from({length:12},()=>new Float64Array(12));{const tmp=Array.from({length:12},()=>new Float64Array(12));for(let c=0;c<12;c++){const col=new Float64Array(12);for(let r=0;r<12;r++)col[r]=k[r][c];const g2=lamT(col);for(let r=0;r<12;r++)tmp[r][c]=g2[r];}
       for(let r=0;r<12;r++){const row=lamT(tmp[r]);for(let c=0;c<12;c++)kg[r][c]=row[c];}}
     const gd=[...Array(6).keys()].map(c=>(f.i-1)*6+c).concat([...Array(6).keys()].map(c=>(f.j-1)*6+c));
     for(let a=0;a<12;a++)for(const [ra,ca] of map[gd[a]])for(let b=0;b<12;b++){const v=kg[a][b];if(!v)continue;for(const [rb,cb] of map[gd[b]])Kadd(ra,rb,ca*cb*v);}
-    const wD=25*Ar*(f.wf||1),fe={D:feFixed(L,R,[[0,wD],[1,wD]]),G:new Float64Array(12),Q:new Float64Array(12)};
+    const wD=feW(f,Ar),fe={D:feFixed(L,R,[[0,wD],[1,wD]]),G:new Float64Array(12),Q:new Float64Array(12)};
     for(const l of M.LD)if(l.f===f.id){const ff=feFixed(L,R,[[l.ra,l.wa],[l.rb,l.wb]]);for(let a=0;a<12;a++)fe[l.pat][a]+=ff[a];}
+    if(cnd)for(const P of ['D','G','Q'])cnd(fe[P]);
     for(const [P,F2] of [['D',FD],['G',FG],['Q',FQ]]){const g2=lamT(fe[P]);for(let a=0;a<12;a++)if(g2[a])add(F2,gd[a],g2[a]);}
-    EL.push({f,L,R,k,kg,gd,fe,lam,lamT,Ar});}
+    EL.push({f,L,R,k,kg,gd,fe,lam,lamT,Ar,cnd});}
   /* kabuk elemanlar (perde kabuk modeli): rijitlik + öz ağırlık (düğümlere eşit dörtte bir, aşağı) */
   for(const e of SH){const Pn=e.n.map(i=>[J[i-1].x,J[i-1].y,J[i-1].z]),{K:ke}=shellK(Pn,e.E,e.nu,e.t,e.fm,e.fb),gd=e.n.flatMap(i=>[0,1,2,3,4,5].map(c=>(i-1)*6+c));e.gd=gd;e.ke=ke;
     for(let a=0;a<24;a++)for(const [ra,ca] of map[gd[a]])for(let b=0;b<24;b++){const v=ke[a][b];if(!v)continue;for(const [rb,cb] of map[gd[b]])Kadd(ra,rb,ca*cb*v);}
@@ -6484,7 +6505,7 @@ function feSolve(M,y,opt){opt=opt||{};const TM={t0:performance.now()};if(opt.fle
   let pdInfo=null;if(opt.pd){const a0=SK.a.slice(),nq=DEP.n[y.kul]||.3;skyFact(SK);const F0=new Float64Array(nr);for(let r=0;r<nr;r++)F0[r]=FD[r]+FG[r]+nq*FQ[r];
     const u0=cholS({sky:SK,P,m:nr},nr,F0),uf0=new Float64Array(nJ*6);for(let k=0;k<nJ*6;k++){let v=0;for(const [r,c] of map[k])v+=c*u0[r];uf0[k]=v;}SK.a=a0;let nmin=0,nE=0;
     for(const e of EL){const ug=new Float64Array(12);for(let a=0;a<12;a++)ug[a]=uf0[e.gd[a]];const ul=e.lam(ug),fl=new Float64Array(12);for(let a=0;a<12;a++){let s1=0;for(let b=0;b<12;b++)s1+=e.k[a][b]*ul[b];fl[a]=s1-e.fe.D[a]-e.fe.G[a]-nq*e.fe.Q[a];}
-      const N=(-fl[0]+fl[6])/2;if(Math.abs(N)<1e-9)continue;nE++;nmin=Math.min(nmin,N);const kl=feKG(e.L,N),tmp=Array.from({length:12},()=>new Float64Array(12)),kgP=Array.from({length:12},()=>new Float64Array(12));
+      const N=(-fl[0]+fl[6])/2;if(Math.abs(N)<1e-9)continue;nE++;nmin=Math.min(nmin,N);const kl=e.cnd?feKGs(e.L,N):feKG(e.L,N),tmp=Array.from({length:12},()=>new Float64Array(12)),kgP=Array.from({length:12},()=>new Float64Array(12));
       for(let c=0;c<12;c++){const col=new Float64Array(12);for(let r=0;r<12;r++)col[r]=kl[r][c];const g2=e.lamT(col);for(let r=0;r<12;r++)tmp[r][c]=g2[r];}for(let r=0;r<12;r++){const row=e.lamT(tmp[r]);for(let c=0;c<12;c++)kgP[r][c]=row[c];}
       for(let a=0;a<12;a++)for(let b=0;b<12;b++){e.k[a][b]+=kl[a][b];e.kg[a][b]+=kgP[a][b];}
       for(let a=0;a<12;a++)for(const [ra,ca] of map[e.gd[a]])for(let b=0;b<12;b++){const v=kgP[a][b];if(!v)continue;for(const [rb,cb] of map[e.gd[b]])Kadd(ra,rb,ca*cb*v);}}
@@ -6510,7 +6531,7 @@ function feSolve(M,y,opt){opt=opt||{};const TM={t0:performance.now()};if(opt.fle
   const uC={D:cholS(Lc,nr,FD),G:cholS(Lc,nr,FG),Q:cholS(Lc,nr,FQ)};let LsS=null,KmsS=null;
   /* storey masses: own weight (beams of the storey, half of the columns below and above) + G + nQ on its beams */
   const n=DEP.n[y.kul]||.3,ms=masters.map(()=>0),zs=masters.map(m=>m.z),lvl=z=>zs.findIndex(v=>Math.abs(v-z)<1e-4);
-  for(const e of EL){const w=25*e.Ar*e.L*(e.f.wf||1);const zi=J[e.f.i-1].z,zj=J[e.f.j-1].z;if(e.f.k==='kiris'){const l=lvl(zi);if(l>=0)ms[l]+=w;}else{const a=lvl(zi),b=lvl(zj);if(a>=0)ms[a]+=w/2;if(b>=0)ms[b]+=w/2;}
+  for(const e of EL){const w=feW(e.f,e.Ar)*e.L;const zi=J[e.f.i-1].z,zj=J[e.f.j-1].z;if(e.f.k==='kiris'){const l=lvl(zi);if(l>=0)ms[l]+=w;}else{const a=lvl(zi),b=lvl(zj);if(a>=0)ms[a]+=w/2;if(b>=0)ms[b]+=w/2;}
     if(e.f.k==='kiris'){const l=lvl(zi);if(l<0)continue;let G2=0,Q2=0;for(const ld of M.LD)if(ld.f===e.f.id){const q=(ld.wa+ld.wb)/2*(ld.rb-ld.ra)*e.L;if(ld.pat==='G')G2+=q;else Q2+=q;}ms[l]+=G2+n*Q2;}}
   for(const pl of M.PL||[]){const l=lvl(J[pl.j-1].z);if(l>=0)ms[l]+=pl.pat==='Q'?n*pl.P:pl.P;}
   for(const e of SH){const zc=e.n.reduce((s1,i)=>s1+J[i-1].z,0)/4,up=(zc-e.z0)/((e.z1-e.z0)||1),a=lvl(e.z0),b=lvl(e.z1);if(a>=0)ms[a]+=e.w*(1-up);if(b>=0)ms[b]+=e.w*up;if(e.qt&&a>=0)ms[a]+=e.qt.G+n*e.qt.Q;}
@@ -6518,7 +6539,7 @@ function feSolve(M,y,opt){opt=opt||{};const TM={t0:performance.now()};if(opt.fle
   /* esnek katta kat kütlesi düğümlere dağıtılır: ağırlıklar o kattaki düğümlere gelen eleman ağırlıklarıyla (kiriş/kolon uçları yarı, kabuk düğümü dörtte bir, döşeme basıncı düğüm yükü, düğüm yükleri); toplam = kat kütlesi */
   const dofOf=(j,c)=>{const mk=map[(j-1)*6+c];return mk&&mk.length===1&&mk[0][1]===1?mk[0][0]:-1;};
   if(anyFlex){const nq=n,wj=new Float64Array(nJ+1);
-    for(const e of EL){const w=25*e.Ar*e.L*(e.f.wf||1);let G2=0,Q2=0;if(e.f.k==='kiris')for(const ld of M.LD)if(ld.f===e.f.id){const q=(ld.wa+ld.wb)/2*(ld.rb-ld.ra)*e.L;if(ld.pat==='G')G2+=q;else Q2+=q;}const t=(w+G2+nq*Q2)/2;wj[e.f.i]+=t;wj[e.f.j]+=t;}
+    for(const e of EL){const w=feW(e.f,e.Ar)*e.L;let G2=0,Q2=0;if(e.f.k==='kiris')for(const ld of M.LD)if(ld.f===e.f.id){const q=(ld.wa+ld.wb)/2*(ld.rb-ld.ra)*e.L;if(ld.pat==='G')G2+=q;else Q2+=q;}const t=(w+G2+nq*Q2)/2;wj[e.f.i]+=t;wj[e.f.j]+=t;}
     for(const e of SH){e.n.forEach((jj,a)=>{wj[jj]+=e.w/4;if(e.fq)wj[jj]+=-(e.fq.G[a*6+2]+nq*e.fq.Q[a*6+2]);});}
     for(const pl of M.PL||[])wj[pl.j]+=pl.pat==='Q'?nq*pl.P:pl.P;
     masters.forEach((m,i)=>{if(!m.flex)return;for(const [j,jw] of slv)if(m.d.js.includes(j)){wj[jw]+=wj[j];wj[j]=0;}const js=m.d.js.filter(j=>!slv.has(j)&&dofOf(j,0)>=0&&dofOf(j,1)>=0);let sw=js.reduce((a,j)=>a+Math.max(0,wj[j]),0);const W=js.map(j=>[dofOf(j,0),dofOf(j,1),sw>0?Math.max(0,wj[j])/sw*mass[i]:mass[i]/js.length,J[j-1].x,J[j-1].y,j]);
@@ -6610,7 +6631,7 @@ function resEl(R,el,uf,f){if(el.vb){const sub=el.vb.map(s=>({s,r:resEl(R,s.el,uf
     const l0=sub[0].r.fl,l1=sub[sub.length-1].r.fl;o.fl=Float64Array.from([...l0.slice(0,6),...l1.slice(6,12)]);return o;}
   let fl;if(el.vw)fl=el.vw(uf,f);else{const ug=new Float64Array(12);for(let a=0;a<12;a++)ug[a]=uf[el.gd[a]];const ul=el.lam(ug);fl=new Float64Array(12);for(let a=0;a<12;a++){let s1=0;for(let b=0;b<12;b++)s1+=el.k[a][b]*ul[b];fl[a]=s1;}
   for(const [P,c] of Object.entries(f))if(el.fe[P])for(let a=0;a<12;a++)fl[a]-=c*el.fe[P][a];}
-  const segs=[];if(f.D)segs.push([f.D,[[0,25*el.Ar*(el.f.wf||1)],[1,25*el.Ar*(el.f.wf||1)]]]);for(const l of R.M.LD)if(l.f===el.f.id&&f[l.pat])segs.push([f[l.pat],[[l.ra,l.wa],[l.rb,l.wb]]]);
+  const segs=[];if(f.D){const w0=feW(el.f,el.Ar);segs.push([f.D,[[0,w0],[1,w0]]]);}for(const l of R.M.LD)if(l.f===el.f.id&&f[l.pat])segs.push([f[l.pat],[[l.ra,l.wa],[l.rb,l.wb]]]);
   const L=el.L,Rm=el.R,w=x=>{let s1=0;for(const [c,pts] of segs){const a=pts[0],b=pts[1];if(x>=a[0]-1e-12&&(x<b[0]-1e-12||(b[0]>=1-1e-12&&x<=b[0]+1e-12)))s1+=c*(a[1]+(b[1]-a[1])*(b[0]>a[0]?(x-a[0])/(b[0]-a[0]):0));}return s1;},q=x=>{const v=w(x);return [-v*Rm[0][2],-v*Rm[1][2],-v*Rm[2][2]];};
   const n=40,sub=8,o={x:[],N:[],V2:[],M3:[],V3:[],M2:[],fl};let Iq=[0,0,0],Iqx=[0,0,0];o.x.push(0);const put=(x)=>{o.N.push(-(fl[0]+Iq[0]));o.V2.push(fl[1]+Iq[1]);o.M3.push(-fl[5]+x*fl[1]+Iqx[1]);o.V3.push(fl[2]+Iq[2]);o.M2.push(-fl[4]-x*fl[2]-Iqx[2]);};put(0);
   for(let i=1;i<=n;i++){const x0=(i-1)/n,x1=i/n;for(let k=0;k<sub;k++){const a=x0+(x1-x0)*k/sub,b=x0+(x1-x0)*(k+1)/sub,qa=q(a),qb=q(b),dx=(b-a)*L;for(let c=0;c<3;c++){const avg=(qa[c]+qb[c])/2;Iqx[c]+=Iq[c]*dx+(qa[c]/3+qb[c]/6)*dx*dx;Iq[c]+=avg*dx;}}o.x.push(x1);put(x1*L);}
@@ -6690,7 +6711,7 @@ function feUseParts(e){const r=rcRes(e);if(!r)return null;const P=[];
       if(r.ort&&r.ort.Vr&&r.vmid!=null)P.push([TRE('Orta bölge kesmesi (V / V<sub>r</sub>)','Mid-zone shear (V / V<sub>r</sub>)'),Math.abs(r.vmid),r.ort.Vr,'kN']);}}
   else if(r.use!=null&&isFinite(r.use))P.push([TRE('Eksenel kuvvet + iki eksenli moment (P-M-M etkileşimi)','Axial force + biaxial moment (P-M-M interaction)'),r.use,1,'']);
   const u=P.length?Math.max(...P.map(p=>p[2]>0?p[1]/p[2]:Infinity)):NaN;return {r,P,u};}
-function feSec(R,el){const sc=R.M.SEC.get(el.f.sec);if(!sc)return null;const b=sc.t2,h=sc.t3;return {b,h,A:b*h,I3:b*h**3/12,I2:h*b**3/12,W3:b*h*h/6,W2:h*b*b/6};}
+function feSec(R,el){const sc=R.M.SEC.get(el.f.sec);if(!sc)return null;if(sc.pr){const q=sc.pr;return {b:sc.t2,h:sc.t3,A:q.A,I3:q.I3,I2:q.I2,W3:q.W3,W2:q.W2};}const b=sc.t2,h=sc.t3;return {b,h,A:b*h,I3:b*h**3/12,I2:h*b**3/12,W3:b*h*h/6,W2:h*b*b/6};}
 /* brüt kesitte doğrusal-elastik en büyük normal gerilme (MPa) ve yeri */
 function feSig(R,el,uf,f){const S2=feSec(R,el),best={s:0,i:0,x:0,N:0,M3:0,M2:0,S:S2};if(!S2)return best;const r=resEl(R,el,uf,f);
   r.x.forEach((x,i)=>{const s=(Math.abs(r.N[i])/S2.A+Math.abs(r.M3[i])/S2.W3+Math.abs(r.M2[i])/S2.W2)/1000;if(s>best.s)Object.assign(best,{s,i,x,N:r.N[i],M3:r.M3[i],M2:r.M2[i]});});return best;}
@@ -8999,6 +9020,13 @@ function stlBuild(c){if(!okNeed())return 0;const M=stlPlan(c);if(!M.length){toas
   for(const e of order){const B=bbOf(e),near=done.filter(q=>hit(B,q.bb)).map(q=>q.e);if(near.length)cutBy(e,near);done.push({e,bb:bbOf(e)});}
   commit(list);const cnt={};for(const e of list){const a=STN[e.stl.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}dirty();requestRender();zoomFit(true);return list.length;}
 /* ağırlık: gerçek OCC hacmi × 7850; eğik flanşlı (IPN/UPN) profilde çizim sade olduğundan tablo alanına oranlanır */
+/* çözücü için kesit (kN, m): A, I3 güçlü, I2 zayıf, J burulma, As güçlü eksen kesme alanı (gövde; YORUM), W elastik */
+function stlFeP(p){const q=stlProps(p),C=YON_CE,f=p.f;let J,As;
+  if(f==='Boru'){J=Math.PI*(p.D**4-(p.D-2*p.t)**4)/32/1e4;As=q.A/2;}
+  else if(f==='Kutu'){const hm=p.h-p.t,bm=p.b-p.t;J=4*(hm*bm)**2*p.t/(2*(hm+bm))/1e4;As=2*p.h*p.t/100;}
+  else if(f==='L'){J=(p.b+p.h-p.t)*p.t**3/3/1e4;As=p.h*p.t/100;}
+  else{J=/^(IPE|HE|HL|HD)$/.test(f)?stlJ(p):(2*p.b*p.tf**3+(p.h-2*p.tf)*p.tw**3)/3/1e4;As=p.h*p.tw/100;}
+  return {A:q.A*1e-4,I3:q.Iy*1e-8,I2:q.Iz*1e-8,J:J*1e-8,As:As*1e-4,W3:q.Wy*1e-6,W2:q.Wz*1e-6,E:C.E*1000,G:C.G*1000};}
 function stlKg(e){const p=stlGet(e.stl.n);let v=0;try{v=okVol(e)*um()**3;}catch(er){}const pr=p?stlProps(p):null;const f=pr&&pr.gA?pr.A/pr.gA:1;return v*STLRHO*f;}
 function stlRows(ents){const lay=TRE('Çelik','Steel'),by=new Map();
   for(const e of ents){const s=e.stl,nm=TRE(STN[s.k][1],STN[s.k][2])+' '+s.n;let r=by.get(nm);if(!r)by.set(nm,r={type:nm,n:0,len:0,area:0,vol:0,ton:0,key:lay+'\u0001'+nm,et:'stq',layer:lay});
@@ -11021,6 +11049,9 @@ const YON_T9={ref:'TBDY 2018 (RG 18.03.2018, 30364) Bölüm 9',
       blp:['bulonlu başlık levhalı','bolted flange plate','Tablo 9B.2',[9,7]],cjp:['tam penetrasyonlu küt kaynaklı','CJP welded flanges','Tablo 9B.3',[7,5]],rbs:['kaynaklı zayıflatılmış kiriş enkesitli','reduced beam section','Tablo 9B.4',[7,5]]},
     al:{a4:{db:[270,1400],tbf:[10,25],tp:[12,60],bp:[160,300],gb:[100,155],pf:[40,115]},a4s:{db:[270,610],tbf:[10,25],tp:[12,40],bp:[160,300],gb:[70,155],pf:[45,140]},a8s:{db:[450,950],tbf:[14,35],tp:[18,65],bp:[215,400],gb:[125,155],pf:[40,50],pb:[90,100]}},
     db:920,tbf:{blp:25,cjp:25,rbs:44},dcI:920,dcK:610,mmax:27,fill:6,kg:450,beff:25,lst:30,gap:25,ts:10,lev:['S235','S275','S355'],k06:.6,wl:2,k07:.7,rho:7850}};
+/* TBDY Tablo 4.1 C çelik sistemleri eşdeğer deprem yükü listesine; Ct (4.7.3.4): çelik çerçeve 0,08, diğer tüm yapılar 0,07
+   (web’den doğrulandı: dergipark 1075358 ‘Ct betonarme çerçeveler için 0.1, çelik yapılar için 0.08 ve diğer tüm yapılar için 0.07’; çelik çerçeve 0,08 dergipark 2878240 örneği) */
+for(const k in YON_T9.sys){const s=YON_T9.sys[k];DEP.sys[k]=[k+' · '+s[0],k+' · '+s[1],s[2],s[3]];DEP2.Ct[k]=s[5].every(a=>a[0]==='mac'||a[0]==='tek')?.08:.07;}
 /* Ek 9B (9B.2–9B.5): birleşim tipine göre ℓh ve Cpr. Pergel profilleri hadde ürünüdür; yapma kesit kaynakları (9B.1.3b) denetlenmez. */
 function t9Bh(o,B,GB){const T9=YON_T9,T=T9.b9,bc=T.tip[o.bc]?o.bc:o.bc==='cjp'?'cjp':'gen',cj=bc==='cjp',Cpr=cj?T9.cprCJP:Math.min(T9.cpr,(GB.Fy+GB.Fu)/(2*GB.Fy)),f=v=>fmt(+(+v).toFixed(1));let lh,lhD;
   if(bc[0]==='a'){lh=Math.min(B.d/2,3*B.bf);lhD='min(db/2, 3bbf) = min('+f(B.d/2)+', '+f(3*B.bf)+') mm ('+T.tip[bc][2]+')';}
