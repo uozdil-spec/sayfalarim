@@ -3160,11 +3160,11 @@ function dwGroup(e){const w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],c=stCm(1),G=n
       bx(x0+fw,x1-fw,y0,y1,zb,zb+fw,k);bx(x0-3*c,x1+3*c,off-t/2-4*c,off+t/2+4*c,zb-3*c,zb,'st');
       const nm=ow>120*c?2:1;for(let i=1;i<nm;i++){const xm=x0+(x1-x0)*i/nm;bx(xm-fw/2,xm+fw/2,y0,y1,zb+fw,zt-fw,k);}bx(x0+fw,x1-fw,off-1*c,off+1*c,zb+fw,zt-fw,'gl');continue;}
     /* kapı: kasa duvar kalınlığınca, kanat 4 cm açık (90°); giriş kapısı alüminyum + cam, iki kanat */
-    const fw=5*c,ft=Math.max(t,8*c),y0=off-ft/2,y1=off+ft/2,dk=!!o.dk,k=dk?'al':'wd';bx(x0,x0+fw,y0,y1,zb,zt,k);bx(x1-fw,x1,y0,y1,zb,zt,k);bx(x0+fw,x1-fw,y0,y1,zt-fw,zt,k);
+    const fw=5*c,ft=Math.max(t,8*c),y0=off-ft/2,y1=off+ft/2,dk=!!o.dk||!!o.bd,k=o.bd?'fr':dk?'al':'wd';bx(x0,x0+fw,y0,y1,zb,zt,k);bx(x1-fw,x1,y0,y1,zb,zt,k);bx(x0+fw,x1-fw,y0,y1,zt-fw,zt,k);
     const lw=ow-2*fw,lh=oh-fw,fy=off+sw*(t/2),leaf=(xh,L,dir)=>{const ya=fy,yb=fy+sw*L,yl=Math.min(ya,yb),yh=Math.max(ya,yb),xa=dir>0?xh:xh-4*c;
-      if(dk){bx(xa,xa+4*c,yl,yh,zb+1*c,zb+lh,'gl',true);bx(xa-.5*c,xa+4.5*c,yl,yh,zb+1*c,zb+10*c,'al',true);bx(xa-.5*c,xa+4.5*c,yl,yh,zb+lh-6*c,zb+lh,'al',true);}
+      if(dk){bx(xa,xa+4*c,yl,yh,zb+1*c,zb+lh,'gl',true);bx(xa-.5*c,xa+4.5*c,yl,yh,zb+1*c,zb+10*c,k,true);bx(xa-.5*c,xa+4.5*c,yl,yh,zb+lh-6*c,zb+lh,k,true);}
       else{bx(xa,xa+4*c,yl,yh,zb+1*c,zb+lh,'wd',true);const hy=fy+sw*(L-8*c);bx(xa-3*c,xa+7*c,Math.min(hy,hy+sw*2*c),Math.max(hy,hy+sw*2*c),zb+100*c,zb+102*c,'hd',true);}};
-    if(dk){leaf(x0+fw,lw/2,1);leaf(x1-fw,lw/2,-1);}else leaf(x0+fw,lw,1);}
+    if(dk&&!o.bd){leaf(x0+fw,lw/2,1);leaf(x1-fw,lw/2,-1);}else leaf(x0+fw,lw,1);}
   return G;}
 function buildObj(e,pv){
   const g=new THREE.Group();g.userData.id=e.id;
@@ -11500,8 +11500,10 @@ function insSample(){if(!okNeed())return;const go=async()=>{const c=Object.assig
    her katta iki 3+1 daire (salon + açık mutfak, banyo, hol, iki yatak odası), balkon (konsol döşeme + cam korkuluk), betonarme çatı parapeti, eşya, mahal adları; analiz + tasarım hazır açılır ---------- */
 const INSRC={nk:5,nb:1,hz:3,hn:3,hb:3,dx:'4.5 4 4.2 4 4.5',dy:'4.8 2.7 4.8',sys:'A15',tem:'radye',temk:'',kh:'orta',bag:false,bagk:'30/50',zd:false,zdk:'10',kol:'50/50',kir:'30/60',dos:'15',per:'25',bc:'C30',sc:'B420C',duv:true,mer:true,pf:true,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,kul:'konut'};
 /* perde yerleri: çekirdek (merdiven gözünün iki yanı), köşe gözlerinde ön/arka cephe, yan cephelerde orta bant (banyo duvarı) — iki doğrultuda dengeli, pencere/kapı açılan gözlere perde konmaz */
-function rcPerF(xs,ys){const E=(a,b)=>[[a[0],a[1]],[b[0],b[1]]],n=xs.length-1,m=ys.length-1,X0=xs[0],X1=xs[n],Y0=ys[0],Y1=ys[m];
-  return [E([xs[2],ys[2]],[xs[2],ys[3]]),E([xs[3],ys[2]],[xs[3],ys[3]]),E([xs[0],Y0],[xs[1],Y0]),E([xs[n-1],Y0],[xs[n],Y0]),E([xs[0],Y1],[xs[1],Y1]),E([xs[n-1],Y1],[xs[n],Y1]),E([X0,ys[1]],[X0,ys[2]]),E([X1,ys[1]],[X1,ys[2]])];}
+function rcPerF(xs,ys){const E=(a,b)=>[[a[0],a[1]],[b[0],b[1]]],n=xs.length-1,m=ys.length-1,X0=xs[0],X1=xs[n],Y0=ys[0],Y1=ys[m],Lc=stCm(220),Lb=stCm(240);
+  /* çekirdek perdeleri; köşelerde 2,20 m kısa perde (kalan bölmede salon/oda penceresi); banyo çevresinde U perde (yan cephe + iki iç aks, pencere gerektirmeyen duvarlar) */
+  return [E([xs[2],ys[2]],[xs[2],ys[3]]),E([xs[3],ys[2]],[xs[3],ys[3]]),E([X0,Y0],[X0+Lc,Y0]),E([X1-Lc,Y0],[X1,Y0]),E([X0,Y1],[X0+Lc,Y1]),E([X1-Lc,Y1],[X1,Y1]),
+    E([X0,ys[1]],[X0,ys[2]]),E([X1,ys[1]],[X1,ys[2]]),E([X0,ys[1]],[X0+Lb,ys[1]]),E([X0,ys[2]],[X0+Lb,ys[2]]),E([X1-Lb,ys[1]],[X1,ys[1]]),E([X1-Lb,ys[2]],[X1,ys[2]])];}
 function furnLayer(){return cubLayer(TRE('Eşyalar','Furniture'),'#a58a6a');}
 function roomLayer(){return cubLayer(TRE('Mahal adları','Room names'),'#555555');}
 function rcSampPost(c){return drainG(rcSampPostG(c));}
@@ -11518,7 +11520,13 @@ function* rcSampPostG(c){const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot
     const wX0=ow([X0,Y1],[X0,Y0]),wX1=ow([X1,Y0],[X1,Y1]),wY0=ow([X0,Y0],[X1,Y0]);
     if(wX0)wX0.ar.ac=(wX0.ar.ac||[]).concat([ac('pencere',Dc-b1/2,180,140,90),ac('pencere',Dc-(b2+Dc)/2,150,140,90)]);
     if(wX1)wX1.ar.ac=(wX1.ar.ac||[]).concat([ac('pencere',b1/2,180,140,90),ac('pencere',(b2+Dc)/2,150,140,90)]);
-    if(wY0)for(const o of wY0.ar.ac||[]){const xm=o.s/u;if(!gr&&o.k==='pencere'&&(Math.abs(xm-(a1+a2)/2)<5||Math.abs(xm-(Wc-(a1+a2)/2))<5))Object.assign(o,{k:'kapi',w:180,h:220,p:0,bk:1});else if(gr&&o.k==='kapi'){Object.assign(o,{w:140,h:230,dk:1});}}
+    /* ön ve arka cephe: köşe bölmesinde 2,20 m perde → kalan dolguya salon / çocuk odası penceresi; üst katlarda mutfak önünde balkon kapısı (90/220, PVC camlı) + yanında pencere */
+    const wY1=ow([X1,Y1],[X0,Y1]),xc=(220+a1-25)/2;
+    for(const w of [wY0,wY1]){if(!w)continue;const fw=Math.abs(w.wa.a[0]-X0)<u*2,toS=x=>(fw?x:Wc-x)*u,L=(w.ar.ac||[]).filter(o=>{const x=fw?o.s/u:Wc-o.s/u;return !(x<a1||x>Wc-a1)&&!(w===wY0&&!gr&&o.k==='pencere'&&(Math.abs(x-(a1+a2)/2)<5||Math.abs(x-(Wc-(a1+a2)/2))<5));});
+      for(const x of [xc,Wc-xc])L.push(ac('pencere',toS(x)/u,150,140,90));
+      if(w===wY0&&!gr)for(const [xd,xw] of [[535,720],[Wc-535,Wc-720]]){L.push(ac('kapi',toS(xd)/u,90,220,0,{bd:1,sw:xd>Wc/2?-1:1}));L.push(ac('pencere',toS(xw)/u,150,140,90));}
+      if(w===wY0&&gr)for(const o of L)if(o.k==='kapi')Object.assign(o,{w:140,h:230,dk:1});
+      w.ar.ac=L.sort((p,q)=>p.s-q.s);}
     for(const sd of [0,1]){const X=x=>Mx(sd,x),Q=(x,y)=>P(X(x),y),wl=(A,Bq,tip,t,acs)=>{const e=wallMake(Q(...A),Q(...Bq),{tip,t,al:'c'});if(e){e.ar.ac=(acs||[]).map(o=>sd&&o.k==='kapi'?Object.assign(o,{sw:-1}):o);e.ar.ic=1;ws.push(e);}return e;};
       /* daire giriş duvarı (kat holüne), çekirdek yanı */
       wl([a2,0],[a2,b1],'tugla',19,[ac('kapi',b1-95,100,210,0,{dd:1})]);wl([a2,b1],[a2,b2],'tugla',19);
