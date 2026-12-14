@@ -11839,10 +11839,11 @@ function stDummies(M,d){const s=1/um(),D=M.map((m,i)=>({id:9e8+i,kat:m.kat+1,stl
   return {D,S2};}
 function stSolve(M,d,y){const {D,S2}=stDummies(M,d),n0=doc.entities.length;doc.entities.push(...D,...S2);let R;try{R=feSolve(anaModel(),y,{});}finally{doc.entities.splice(n0,D.length+S2.length);}return {R,D};}
 /* tasarım döngüsü: analiz → en hafif yeterli profil → değiştiyse yeniden analiz (en çok 5 tur) */
-function* stDesignG(G,d,y){let last=null;
+let STDBG={},STTM=[];
+function* stDesignG(G,d,y){let last=null;STDBG={};
   for(let it=0;it<5;it++){yield {s:TRE('Deprem analizi ve eleman seçimi, tur '+(it+1),'Seismic analysis and member selection, round '+(it+1))};
-    const M=stPlanM(G),{R,D}=stSolve(M,d,y),FM=new Map();D.forEach(e=>FM.set(e,stForces(R,e,y)));yield {s:TRE('Elemanlar denetleniyor, tur '+(it+1),'Checking members, round '+(it+1))};
-    const {G2,info}=stSelect(G,M,D,FM);last={G,M,R,info,it};if(Object.keys(G).every(k=>G[k]===G2[k]))return last;G=G2;}
+    const t0=performance.now(),M=stPlanM(G),{R,D}=stSolve(M,d,y),FM=new Map();STDBG.solve=(STDBG.solve||0)+performance.now()-t0;const t2=performance.now();D.forEach(e=>FM.set(e,stForces(R,e,y)));STDBG.frc=(STDBG.frc||0)+performance.now()-t2;STDBG.it=it;yield {s:TRE('Elemanlar denetleniyor, tur '+(it+1),'Checking members, round '+(it+1))};
+    const t1=performance.now(),{G2,info}=stSelect(G,M,D,FM);STDBG.sel=(STDBG.sel||0)+performance.now()-t1;STDBG.dm=M.map((m,i)=>{const F=FM.get(D[i]);let mx=0;if(F)for(const t of F.T)if(t.ci===0)mx=Math.max(mx,Math.abs(t.M3));return m.g+' '+m.n+' '+mx.toFixed(1);});last={G,M,R,info,it};if(Object.keys(G).every(k=>G[k]===G2[k]))return last;G=G2;}
   return last;}
 /* çelik elemanları kur (OCC kesin): öncelik kolon > ana/cephe kirişi > tali kiriş > çapraz; her eleman öncekilerle gerçek geometriyle kesilir (çakışma hacmi 0) */
 function* stBuildG(M){const list=[];for(const m of M){const e=stlEnt(m);if(!e)continue;e.kat=m.kat+1;e.stl.g=m.g;e.stl.rol=m.rol;list.push(e);if(list.length%12===0)yield {s:TRE('Çelik elemanlar: ','Steel members: ')+list.length};}
@@ -11931,13 +11932,13 @@ function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
       doc.name=TRE('Örnek çelik ofis binası','Sample steel office');S.axg={dx:'6 6 6',dy:'6 6',ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
       const y=yukDoc();Object.assign(y,{g:1.5,q:2,kul:'konut',qc:'2',duv:{gazbeton:1.5,alcipan:.5},sys:'C13',ss:'1.2',s1:'0.35',zs:'ZC',bks:3,R:null,D:null});
       const d=stairDesign(3.5,{amax:17.5,umumi:true}),G0={};for(let k=0;k<INSST.n;k++)for(const g in INSST.g0)G0[g+k]=INSST.g0[g];
-      let res=null,list=[];defStart();try{P(TRE('Duvarlar, kapı-pencereler, merdiven','Walls, doors-windows, stair'),.03);await runG(stArchG(d),P.part(.03,.15,null));
+      let res=null,list=[];STTM=[];defStart();try{P(TRE('Duvarlar, kapı-pencereler, merdiven','Walls, doors-windows, stair'),.03);STTM.push(performance.now());await runG(stArchG(d),P.part(.03,.15,null));
         P(TRE('Deprem analizi ve eleman boyutlandırma (TBDY 2018 + Çelik Esaslar 2018)','Seismic analysis and member sizing'),.15);res=await runG(stDesignG(G0,d,y),P.part(.15,.5,null));
-        P(TRE('Çelik iskelet: kolonlar, kirişler, çaprazlar (kesin katı)','Steel frame: columns, beams, braces'),.5);list=await runG(stBuildG(stPlanM(res.G)),P.part(.5,.75,null));
-        P(TRE('Döşemeler','Floors'),.75);await runG(stSlabG(d),P.part(.75,.82,null));
-        for(const e of doc.entities)if(e.ar&&e.ar.k==='duvar'&&e.wa)wallRebuild(e);
-        P(TRE('Duvar ve döşeme birleşimleri','Wall and floor joints'),.82);await runG(defFlushG(),P.part(.82,.95,null));}finally{defEnd();}
-      stFurn();katSet(1);P(TRE('Son analiz','Final analysis'),.96);await pause(0);const R=resRun('GQ','use');stStore(list,R,y);if(RESV)RESV._st=null,RESV._stR=null;resDraw();uiProps();
+        P(TRE('Çelik iskelet: kolonlar, kirişler, çaprazlar (kesin katı)','Steel frame: columns, beams, braces'),.5);STTM.push(performance.now());list=await runG(stBuildG(stPlanM(res.G)),P.part(.5,.75,null));
+        P(TRE('Döşemeler','Floors'),.75);STTM.push(performance.now());await runG(stSlabG(d),P.part(.75,.82,null));
+        STTM.push(performance.now());for(const e of doc.entities)if(e.ar&&e.ar.k==='duvar'&&e.wa)wallRebuild(e);
+        P(TRE('Duvar ve döşeme birleşimleri','Wall and floor joints'),.82);STTM.push(performance.now());await runG(defFlushG(),P.part(.82,.95,null));}finally{defEnd();}
+      STTM.push(performance.now());stFurn();katSet(1);P(TRE('Son analiz','Final analysis'),.96);await pause(0);STTM.push(performance.now());const R=resRun('GQ','use');STTM.push(performance.now());stStore(list,R,y);STTM.push(performance.now());if(RESV)RESV._st=null,RESV._stR=null;resDraw();uiProps();
       let nU=0,nBad=0,uMax=0;for(const e of list){const o=stlUseParts(e);if(!o||!isFinite(o.u))continue;nU++;uMax=Math.max(uMax,o.u);if(o.u>1+1e-9)nBad++;}
       const kg=list.reduce((a,e)=>a+stlKg(e),0),T1=R&&R.modes&&R.modes[0]?R.modes[0].T:null,nm=k=>[...new Set(list.filter(e=>e.stl.k===k).map(e=>e.stl.n))].join(', ');zoomFit(true);
       openModal(TRE('Örnek çelik ofis binası hazır','Sample steel office ready'),`<p>${esc(TRE(`3 katlı ofis, 18 × 12 m, kat 3,5 m; kolonlar ${nm('kolon')}, kirişler ${nm('kiris')} (mafsallı), 12 cm kompozit döşeme; yatay yük merkezi çaprazlı çerçeve (TBDY C13 MÇÇ-Y, R 5, D 2): X çaprazlar (${nm('capraz')}) her doğrultuda karşılıklı iki cephede, yalnız kapı ve pencere olmayan dolu gözlerde. Gazbeton cephe, alçı levha bölmeler, U merdiven, ofis eşyaları. Çelik ${fmt(+(kg/1000).toFixed(1))} t.`,`3-storey office, 18 × 12 m; columns ${nm('kolon')}, pinned beams ${nm('kiris')}, 12 cm composite deck; lateral system high-ductility CBF (TBDY C13, R 5, D 2) with X braces (${nm('capraz')}) on two opposite facades in each direction, only in solid bays. Steel ${(+(kg/1000).toFixed(1))} t.`))}</p>
