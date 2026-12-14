@@ -1,6 +1,9 @@
 /* eski sürümle kaydedilmiş örnek açılınca yeniden kur önerisi; çim bina oturumunda delinir; OCC üçgen yönü düzeltmesi */
 async function T(ev,log,W){
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
+  /* boş yeni çizimde gerçekçi görünüm (gökyüzü, ızgarasız) açılmaz */
+  const b0=ev(`(()=>{loadDoc(newDoc());S.real=true;const a=REAL();lookSync();const r={real:a,grid:gridGroup.visible,bg:!!scene.background};S.real=false;return r;})()`);
+  log('boş çizim '+JSON.stringify(b0));if(b0.real||!b0.grid||b0.bg)throw new Error('boş çizimde gökyüzü');
   const r=ev(`(()=>{const c=Object.assign({},BINA0,INSRC,{ad:'Örnek betonarme apartman',perF:rcPerF});binaBuild(c);closeModal(false);rcSampPost(c);
     const o={};delete doc.smp;smpCheck();return {n:doc.entities.length,name:doc.name};})()`);
   log(JSON.stringify(r));await W(800);
@@ -25,4 +28,7 @@ async function T(ev,log,W){
         const d=(uy*wz-uz*wy)*(N[a]+N[b]+N[c])+(uz*wx-ux*wz)*(N[a+1]+N[b+1]+N[c+1])+(ux*wy-uy*wx)*(N[a+2]+N[b+2]+N[c+2]);tot++;if(d<0)bad++;}}
     return {tot,bad,ters:fl};})()`);
   log('üçgen yönü '+JSON.stringify(w));if(w.bad)throw new Error('yön');
+  /* yürüyüşün gerçekçi görünümü ayara yazılmaz, çıkınca kapanır */
+  const k=ev(`(()=>{S.real=false;wkClean(true);const a=[WKREAL,S.real];wkClean(false);return {ic:a,cik:[WKREAL,S.real]};})()`);
+  log('yürüyüş '+JSON.stringify(k));if(!k.ic[0]||k.ic[1]||k.cik[0]||k.cik[1])throw new Error('yürüyüş gerçekçi');
 }
