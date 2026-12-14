@@ -6,7 +6,7 @@ async function T(ev,log,W){
   log('boş çizim '+JSON.stringify(b0));if(b0.real||!b0.grid||b0.bg)throw new Error('boş çizimde gökyüzü');
   const r=ev(`(()=>{const c=Object.assign({},BINA0,INSRC,{ad:'Örnek betonarme apartman',perF:rcPerF});binaBuild(c);closeModal(false);rcSampPost(c);
     const o={};delete doc.smp;smpCheck();return {n:doc.entities.length,name:doc.name};})()`);
-  log(JSON.stringify(r));await W(800);
+  log(JSON.stringify(r));await new Promise(r=>setTimeout(r,800));
   /* örnek kurulunca Proje Seti penceresi kendiliğinden açılmaz (paftalar kayıtlı kalır) */
   const ps=ev(`({set:!!document.querySelector('#modal.on #ssPre'),n:(doc.sheets||[]).length})`);log('proje seti '+JSON.stringify(ps));if(ps.set||!ps.n)throw new Error('proje seti kendiliğinden açıldı ya da pafta yok');
   /* normal 3B: kat yazıları, mahal adları ve ölçüler gizli; planda görünür; seçili elemanın yazısı görünür */
@@ -21,7 +21,7 @@ async function T(ev,log,W){
   const m=ev(`(()=>{const t=document.querySelector('#modal.on h3,#modal.on .mh,#modal.on');return document.querySelector('#modal').classList.contains('on')?document.querySelector('#modal').innerText.slice(0,160):'yok';})()`);
   log('modal: '+m);if(!/eski sürüm/.test(m))throw new Error('öneri çıkmadı');
   ev(`closeModal(false)`);
-  const r2=ev(`(()=>{doc.smp={k:'rc',v:SMPV};smpCheck();return 1;})()`);await W(600);
+  const r2=ev(`(()=>{doc.smp={k:'rc',v:SMPV};smpCheck();return 1;})()`);await new Promise(r=>setTimeout(r,600));
   const m2=ev(`document.querySelector('#modal').classList.contains('on')?'açık':'kapalı'`);log('güncel örnekte: '+m2);if(m2!=='kapalı')throw new Error('güncelde öneri çıkmamalı');
   /* çim: bodrumlu binada oturum alanı delik */
   const g=ev(`(()=>{const b=extents(),q=b.getBoundingSphere(new THREE.Sphere());sphC={x:q.center.x,y:q.center.y,z:q.center.z,r:q.radius};REALON=true;S.real=true;REALG.userData.k='';realGround();
@@ -39,6 +39,19 @@ async function T(ev,log,W){
         const d=(uy*wz-uz*wy)*(N[a]+N[b]+N[c])+(uz*wx-ux*wz)*(N[a+1]+N[b+1]+N[c+1])+(ux*wy-uy*wx)*(N[a+2]+N[b+2]+N[c+2]);tot++;if(d<0)bad++;}}
     return {tot,bad,ters:fl};})()`);
   log('üçgen yönü '+JSON.stringify(w));if(w.bad)throw new Error('yön');
+  /* asansör kapısı (paslanmaz) ve merdiven korkulukları (paslanmaz boru) */
+  const ak=ev(`(()=>{const A=doc.entities.filter(e=>e.ar&&e.ar.k==='asansor'&&e.ar.kp);let n=0,ix=0;for(const e of A){const g=liftDoor(e);g.traverse(m=>{if(m.isMesh){n++;}});}
+    const K=doc.entities.filter(e=>e.ar&&e.ar.k==='korkuluk'&&e.ar.boru),by={};K.forEach(e=>{by[e.ar.tip]=(by[e.ar.tip]||0)+1;});
+    const bo=K.find(e=>e.ar.tip==='bosluk'),bb=bo?OK.getBoundingBox(occShape(bo)):null,hz=bb?((bb.max.z??bb.max[2])-(bb.min.z??bb.min[2]))/ucm():0;
+    const inox=K.every(e=>e.fin==='inox'&&realKind(e)==='inox'),v=K.map(e=>okVol(e)*Math.pow(um(),3)*1e6/(e.ar.L*100)).filter(x=>x>0);
+    return {asansor:A.length,parca:n,korkuluk:K.length,by,bosH:+hz.toFixed(1),inox,cm3m:[Math.min(...v)|0,Math.max(...v)|0]};})()`);
+  log('asansör/korkuluk '+JSON.stringify(ak));if(!ak.asansor||ak.parca<ak.asansor*6||!ak.korkuluk||!ak.inox||!ak.by.goz||!ak.by.kupeste||Math.abs(ak.bosH-109)>1)throw new Error('asansör kapısı / boru korkuluk');
+  /* gezinti tuşları, sade panel, kısayol listesi, telefon kumanda kolu ileri götürür */
+  const wk=ev(`(()=>{wkEnter();const b=document.querySelector('#walkBar'),e0=walkEye();const r={pad:!!b.querySelector('details.wkPad .wk [data-w=f]'),keys:b.querySelectorAll('.wkKeyL kbd').length,tip:(b.querySelector('[data-w=ku]')||{}).title||'',
+      map:[WKK.w,WKK.arrowup,WKK.a,WKK.d,WKK.arrowleft,WKK.r,WKK.f,WKK.pageup||null],joy:!!document.querySelector('#wkJoy i'),cross:!!document.querySelector('#wkCross')};
+    WALK.joy={x:0,y:-1};wkLoop(1000);wkLoop(1100);cancelAnimationFrame(WALK.raf);WALK.raf=0;WALK.joy=null;const e1=walkEye(),f=[-Math.cos(V.az),-Math.sin(V.az)];
+    r.ileri=+(((e1[0]-e0[0])*f[0]+(e1[1]-e0[1])*f[1])/ucm()).toFixed(1);r.yana=+(Math.abs((e1[0]-e0[0])*f[1]-(e1[1]-e0[1])*f[0])/ucm()).toFixed(1);walkStop();return r;})()`);
+  log('gezinti '+JSON.stringify(wk));if(!wk.pad||wk.keys<8||!/PgUp/.test(wk.tip)||wk.map.join()!=='f,f,sl,sr,l,lu,ld,'||!wk.joy||!wk.cross||Math.abs(wk.ileri-17)>.5||wk.yana>.5)throw new Error('gezinti kumandası');
   /* yürüyüşün gerçekçi görünümü ayara yazılmaz, çıkınca kapanır */
   const k=ev(`(()=>{S.real=false;wkClean(true);const a=[WKREAL,S.real];wkClean(false);return {ic:a,cik:[WKREAL,S.real]};})()`);
   log('yürüyüş '+JSON.stringify(k));if(!k.ic[0]||k.ic[1]||k.cik[0]||k.cik[1])throw new Error('yürüyüş gerçekçi');
