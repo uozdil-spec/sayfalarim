@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2323">
+<meta name="surum" content="20261219-2325">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2323" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2323" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2323">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2323">
+<link rel="icon" href="ikon.svg?v=20261219-2325" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2325" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2325">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2325">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2323"></script>
+<script async src="../sayac.js?v=20261219-2325"></script>
 </head>
 <body>
 <div id="app">
@@ -13878,17 +13878,17 @@ function roofKit(K,R,o){o=o||{};const u=stCm(1),U=YON.uyg,L=U.cat,zr=(K.kot+K.h)
   const rb=U.catBoru/2*u,dz=(U.catSzD/2)*u,pipes=[[ix0,iy0+40*u,-1,R.x0],[ix1,iy1-40*u,1,R.x1]];let zP=0;
   L.forEach(([k,tr,en,tt,w,lam,col])=>{let h=stPrism(rect(ix0,iy0,ix1,iy1),z,z+tt*u);h=cutA(h,kvS);
     if(k==='koruma'&&ring)h=cutA(h,[ring]);
-    if(k==='koruma'){const cs=[];for(const [px,py,sg,xf] of pipes){const cx=px-sg*(U.catSzD/2+5)*u;cs.push(tfAlong(OK,LL=>OK.makeCylinder(dz,LL),[cx,py,z-1e-6*u],[cx,py,z+tt*u+1e-6*u]));cs.push(tfAlong(OK,LL=>OK.makeCylinder(rb,LL),[cx,py,zSu+rb],[xf-sg*u,py,zSu+rb]));}h=cutA(h,cs);}
+    if(k==='koruma'){const cs=[];for(const [px,py,sg,xf] of pipes){const cx=px-sg*(U.catSzD/2+5)*u;cs.push(tfAlong(OK,LL=>OK.makeCylinder(dz,LL),[cx,py,z-1e-6*u],[cx,py,z+tt*u+1e-6*u]));cs.push(tfAlong(OK,LL=>OK.makeCylinder(rb+.1*u,LL),[cx,py,zSu+rb],[xf+sg*u,py,zSu+rb]));}h=cutA(h,cs);}
     const e=occEnt(h,catLayer(),col);if(e){e.kat=K.id;e.ar={k:'katman',yer:'cati',tip:k,t:tt,w,lam,ad:[tr,en]};e.ad='ÇK'+String(out.length+1).padStart(2,'0');out.push(e);}
-    if(k==='su'){zSu=z+tt*u;/* parapet iç yüzünde ve kova dış yüzünde yukarı kıvrım */const s2=tt*u,up=U.catUp*u;let rg=OK.cut(stPrism(rect(ix0,iy0,ix1,iy1),z,z+up),stPrism(rect(ix0+s2,iy0+s2,ix1-s2,iy1-s2),z-u,z+up+u));
-      for(const b of kb){const xs=b.P.map(p=>p[0]),ys=b.P.map(p=>p[1]),a0=Math.min(...xs),a1=Math.max(...xs),b0=Math.min(...ys),b1=Math.max(...ys);try{rg=OK.fuse(rg,OK.cut(stPrism(rect(a0-s2,b0-s2,a1+s2,b1+s2),z,z+up),stPrism(rect(a0,b0,a1,b1),z-u,z+up+u)));}catch(_){}}
-      rg=cutA(rg,kvS);ring=rg;const e2=occEnt(rg,catLayer(),col);if(e2){e2.kat=K.id;e2.ar={k:'katman',yer:'cati',tip:'su',t:tt,w,lam,ad:[tr+' — kıvrım '+U.catUp+' cm',en+' — upstand '+U.catUp+' cm'],kiv:1};e2.ad='ÇK'+String(out.length+1).padStart(2,'0');out.push(e2);}}
+    if(k==='su'){zSu=z+tt*u;/* parapet iç yüzünde ve kova dış yüzünde yukarı kıvrım */const s2=tt*u,up=U.catUp*u,z2=z+tt*u;let rg=OK.cut(stPrism(rect(ix0,iy0,ix1,iy1),z2,z2+up),stPrism(rect(ix0+s2,iy0+s2,ix1-s2,iy1-s2),z2-u,z2+up+u));
+      for(const b of kb){const xs=b.P.map(p=>p[0]),ys=b.P.map(p=>p[1]),a0=Math.min(...xs),a1=Math.max(...xs),b0=Math.min(...ys),b1=Math.max(...ys);try{rg=OK.fuse(rg,OK.cut(stPrism(rect(a0-s2,b0-s2,a1+s2,b1+s2),z2,z2+up),stPrism(rect(a0,b0,a1,b1),z2-u,z2+up+u)));}catch(_){}}
+      rg=cutA(rg,kvS.concat(doc.entities.concat(pp).filter(q=>q.kat===K.id&&q.ar&&q.ar.k==='parapet').map(q=>occShape(q)).filter(Boolean)));ring=rg;const e2=occEnt(rg,catLayer(),col);if(e2){e2.kat=K.id;e2.ar={k:'katman',yer:'cati',tip:'su',t:tt,w,lam,ad:[tr+' — kıvrım '+U.catUp+' cm',en+' — upstand '+U.catUp+' cm'],kiv:1};e2.ad='ÇK'+String(out.length+1).padStart(2,'0');out.push(e2);}}
     gr+=w;z+=tt*u;});
   /* süzgeç (Ø20 ızgara, koruma şapı içinde) + yatay boru (parapetten) + iniş borusu (cephede, dış yüzden catBoruA cm) */
   const zA=zSu+rb,zG=U.catBoruZ/um(),sp=[];pipes.forEach(([px,py,sg,xf],i)=>{const cx=px-sg*(U.catSzD/2+5)*u;const g=tfAlong(OK,LL=>OK.makeCylinder(dz,LL),[cx,py,zSu],[cx,py,z]);const eg=occEnt(g,catLayer(),'#5a5a5a');if(eg){eg.kat=K.id;eg.ar={k:'suzgec',d:U.catSzD,ad:[TRE('Yan çıkışlı çatı süzgeci Ø100','Side-outlet roof drain DN100'),'']};eg.ad='SZ'+String(i+1).padStart(2,'0');sp.push(eg);}
-    const xo=xf+sg*U.catBoruA*u,hz=tfAlong(OK,LL=>OK.makeCylinder(rb,LL),[cx-sg*dz,py,zA],[xo+sg*rb,py,zA]),vt=tfAlong(OK,LL=>OK.makeCylinder(rb,LL),[xo,py,zA+rb],[xo,py,zG]);let sh=OK.fuse(hz,vt);
-    const Lh=Math.abs(xo-(cx-sg*dz))*um(),Lv=(zA-zG)*um(),ep=occEnt(sh,catLayer(),'#7d7d7d');if(ep){ep.kat=K.id;ep.ar={k:'inis',d:U.catBoru,L:+(Lh+Lv).toFixed(3),ad:[TRE('PVC yağmur borusu Ø110 (yatay + iniş)','PVC rainwater pipe Ø110 (outlet + downpipe)'),'']};ep.ad='İB'+String(i+1).padStart(2,'0');sp.push(ep);}
-    /* boru parapetten ve kıvrımdan geçer: delik aç */const hole=tfAlong(OK,LL=>OK.makeCylinder(rb,LL),[cx,py,zA],[xf-sg*u,py,zA]);
+    const xo=xf+sg*U.catBoruA*u,hz=tfAlong(OK,LL=>OK.makeCylinder(rb,LL),[cx+sg*dz,py,zA],[xo+sg*rb,py,zA]),vt=tfAlong(OK,LL=>OK.makeCylinder(rb,LL),[xo,py,zA+rb],[xo,py,zG]);let sh=OK.fuse(hz,vt);
+    const Lh=Math.abs(xo-(cx+sg*dz))*um(),Lv=(zA-zG)*um(),ep=occEnt(sh,catLayer(),'#7d7d7d');if(ep){ep.kat=K.id;ep.ar={k:'inis',d:U.catBoru,L:+(Lh+Lv).toFixed(3),ad:[TRE('PVC yağmur borusu Ø110 (yatay + iniş)','PVC rainwater pipe Ø110 (outlet + downpipe)'),'']};ep.ad='İB'+String(i+1).padStart(2,'0');sp.push(ep);}
+    /* boru parapetten ve kıvrımdan geçer: delik aç */const hole=tfAlong(OK,LL=>OK.makeCylinder(rb+.1*u,LL),[cx,py,zA],[xf+sg*u,py,zA]);
     for(const q of doc.entities.concat(out))if(q.kat===K.id&&q.ar&&(q.ar.k==='parapet'||(q.ar.k==='katman'&&q.ar.kiv))){const h0=occShape(q);if(!h0)continue;try{const r=OK.cut(h0,hole);if(r&&OK.getSubShapes(r,'solid').length&&Math.abs(OK.getVolume(r)-OK.getVolume(h0))>1e-12)stEntSwap(q,r);}catch(_){}}});
   commit(out);if(sp.length)commit(sp);
   /* döşemeler: çatı katmanlarının öz ağırlığı kaplama yerine */
