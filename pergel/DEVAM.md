@@ -377,7 +377,7 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - 19.12 18:00: 5b-2b CANLIDA (48a8472, sürüm 20261219-1754), Uğur 'Al'. Sıradaki 5b-3 kendi binada tek düğmeyle birleşim.
 
 
-## 5b-3 kendi binada tek düğmeyle birleşim (19.12.2026, dev)
+## 5b-3 kendi binada tek düğmeyle birleşim (19.12.2026, CANLIDA 2529499)
 - Çelik yapı tasarımı › 'Birleşimleri kur' (stConnMine). Katlar kolon uç kotlarından (yalnız başka yapı elemanı yoksa), X çapraz K 0,5 (YORUM, kart değeri varsa korunur), sistem + SS/S1/zemin pencereden, elemanlar profilden yeniden kesilir (stCutG), resRun + stStore + stConnG, tek geri alma (UNDOX).
 - t281_mine.js: 68 kayma levhası, 64 düğüm, 16 X, 12 ayak, hepsi yeterli; çakışma 0; yeniden kurma ve geri al birebir.
 - KALAN: beşik çatılı sanayi (çatı kirişi, aşık analize girmiyor) engelli; kolon eki yalnız profil değişen yerde (sihirbaz tek kolon profili kurar).
