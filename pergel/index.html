@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1203">
+<meta name="surum" content="20261219-1209">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1203" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1203" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1203">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1203">
+<link rel="icon" href="ikon.svg?v=20261219-1209" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1209" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1209">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1209">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1203"></script>
+<script async src="../sayac.js?v=20261219-1209"></script>
 </head>
 <body>
 <div id="app">
@@ -12601,7 +12601,7 @@ function* stGusG(list,ly){const K=OK,u=1/um(),brs=list.filter(e=>e.stl&&e.stl.k=
 /* ---------- B-3a: kolon ayakları — taban levhası, ankraj çubukları, pul, somun (Çelik Esaslar 2018 13.7–13.8 → stlBase; delik/pul Tablo 13.12) ----------
    kuvvetler: zemin kat kolonunun alt ucu (deprem birleşimlerinde eksenel kuvvet D ile, stForces) + tabana inen çaprazın eksenel kuvveti (deprem birleşimlerinde D ile büyütüldü — YORUM, güvenli yön);
    çapraz yatay bileşeni kolon kesmesine mutlak değerce eklenir (YORUM, güvenli yön); zayıf eksen momenti M2 stlBase’de yok → uyarı satırı (eksik, gizlenmez) */
-const YON_TAB={tp:[16,20,25,30,35,40,45,50,60,70,80],d:[20,24,32,39],r:50,ea0:50,cl0:40,kl:'S275',ar:'S235',fck:25,h0:300,gm:25,na:[4,8,12],hK:[0,20,25,30,35],hMax:1500,lh:[150,250,350],lt:[25,30,40,50,60],lG:30,la:10,st:[[150,12],[200,15],[250,20],[300,20],[350,25]],sa:8};
+const YON_TAB={tp:[16,20,25,30,35,40,45,50,60,70,80],d:[20,24,32,39],r:50,ea0:50,cl0:40,kl:'S275',ar:'S235',fck:25,h0:300,gm:25,na:[4,8,12],hK:[0,20,25,30,35],hMax:1500,lh:[150,250,350],lt:[25,30,40,50,60],lG:30,la:10,st:[[150,12],[200,15],[250,20],[300,20],[350,25]],sa:[8,10,12,14,16]};/* sa: berkitme kaynağı a ≤ min(berkitme, başlık) kalınlığı (YORUM) */
 function stTabCases(R,e,y,list){const F=stForces(R,e,y);if(!F)return null;const A=e.stl.cl[0],Dk=F.kD||1;
   const brs=[];for(const b of list){if(!b.stl||b.stl.k!=='capraz')continue;const c=b.stl.cl;for(const end of [0,1]){const p=c[end],q=c[1-end];if(Math.hypot(p[0]-A[0],p[1]-A[1])<.05&&Math.abs(p[2]-A[2])<.05){const L=Math.hypot(...q.map((v,k)=>v-p[k]));brs.push({b,end,sz:(q[2]-p[2])/L,sh:Math.hypot(q[0]-p[0],q[1]-p[1])/L});}}}
   const BT=brs.map(o=>{const G=stForces(R,o.b,y),m=new Map();if(G)for(const t of G.T)if(o.end?t.x>.98:t.x<.02)m.set(t.ci,t);return {o,m};});
@@ -12624,7 +12624,7 @@ function stTabDesign(e,cs,ext){const p=stlGet(e.stl.n);if(!p)return null;const S
       for(const L of lugs){const ltL=L?Y.lt:[0];for(const lt of ltL){const o0=Object.assign({},base,L?{kes:'tak',lb:L.lb,lh:L.lh,lt}:{kes:'ank',lb:150,lh:100,lt:25});
           let w0=stTabRun(e.stl.n,Object.assign({},o0,{tp:Y.tp[Y.tp.length-1]}),cs);if(!w0||w0.err)continue;
           /* levha kalınlığı yetmiyorsa başlık düzleminde berkitme dene (hafiften ağıra) */
-          if(!w0.ok&&S.t==='I'&&B>S.bf+40)for(const [sh,sts] of Y.st){if(sts>S.tf+18)continue;const o1=Object.assign({},o0,{sh,sts,sa:Y.sa}),w1=stTabRun(e.stl.n,Object.assign({},o1,{tp:Y.tp[Y.tp.length-1]}),cs);if(w1&&!w1.err&&w1.ok){Object.assign(o0,{sh,sts,sa:Y.sa});w0=w1;break;}}
+          if(!w0.ok&&S.t==='I'&&B>S.bf+40)stl:for(const [sh,sts] of Y.st){if(sts>S.tf+18)continue;for(const sa of Y.sa){if(sa>Math.min(sts,S.tf))continue;const w1=stTabRun(e.stl.n,Object.assign({},o0,{sh,sts,sa,tp:Y.tp[Y.tp.length-1]}),cs);if(w1&&!w1.err&&w1.ok){Object.assign(o0,{sh,sts,sa});w0=w1;break stl;}}}
           if(!w0.ok){take(Object.assign({},o0,{tp:Y.tp[Y.tp.length-1]}),w0,t12,L);continue;}
           for(const tp of Y.tp){const o=Object.assign({},o0,{tp}),w=stTabRun(e.stl.n,o,cs);if(!w||w.err)continue;const D=take(o,w,t12,L);if(D)return D;}}}}}
   return best;}
