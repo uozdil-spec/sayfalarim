@@ -390,7 +390,7 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - Sonuç: en uzun donma 3 sn, toplam süre aynı (~165 sn bilgisayarda), 36/36 boşluk açık, döşeme–kolon/ayak çakışması 0, 234 birleşim yeterli.
 - KALAN: toplam süreyi kısaltmak (occDress 33 sn, stTabDesign 40 sn, kolon ekleri 45 sn).
 
-## Örnek çelik bina hızlandırma (19.12.2026, dev)
+## Örnek çelik bina hızlandırma (19.12.2026, CANLIDA 3f26972, sürüm 20261219-2154)
 - Uğur 'Önce hızlandır' (birleşim detay paftasından önce). Ölçüm t283_prof / t284_hiz (işlev + OCC çağrı süreleri, aşama başına).
 - Kolon ayağı araması: stTabRunF (STTF yalnız stTabDesignG içinde) en son yetmeyen yük durumunu önce dener, ilk yetmeyende durur; hepsi yeterliyse sonuç asıl sırayla seçilir. Hiçbir düzen yetmezse tam aramayla yeniden. 58 → 7 sn; 12/12 tam aramayla aynı.
 - Kolon eki: stSplGeoC aynı tasarımı (kuvvet/kat yüksekliği hariç anahtar) bir kez kurar, öteler; occEntShift ekran ağını kaydırır. Levha delikleri cutAll. 24/24 doğrudan kuruluşla aynı hacim/kutu.
