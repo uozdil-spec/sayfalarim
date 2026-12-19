@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1539">
+<meta name="surum" content="20261219-1550">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1539" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1539" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1539">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1539">
+<link rel="icon" href="ikon.svg?v=20261219-1550" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1550" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1550">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1550">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1539"></script>
+<script async src="../sayac.js?v=20261219-1550"></script>
 </head>
 <body>
 <div id="app">
@@ -12477,7 +12477,7 @@ function stFinEdit(c,ov){const X=stFinCtx(c);if(!X)return {err:TRE('Kiriş ya da
   {const bb=stShBB(bh);for(const q of doc.entities){if(!q.bir||X.fins.includes(q))continue;const hq=occShape(q);if(!hq||!hit(bb,stShBB(hq)))continue;let v=0;try{v=Math.abs(K.getVolume(K.common(bh,hq)))*u3;}catch(_){}if(v>1e-9)bh=cutKeep(bh,hq);}}
   const OS=new Set([X.beam,...res.map(r=>r.q)]),WS=doc.entities.filter(w=>w.wa&&w.ar&&w.ar.k==='duvar'&&wallJoin(w).cut.some(q=>OS.has(q)));
   pushUndoPart([X.beam,...res.map(r=>r.q),...WS]);stEntSwap(X.beam,bh);touch(X.beam);
-  for(const r of res){const D=r.D;stEntSwap(r.q,r.G.h);Object.assign(r.q.bir,{d:D.d,nr:D.nr,s:D.o.s,e1:D.o.e1,tp:D.tp,hp:D.hp,Lp:D.Lp,aw:D.aw,cope:D.cope,u:+(+D.r.u).toFixed(3),ok:D.r.ok,o:D.o,kg:+(D.tp*D.hp*D.Lp*7.85e-6).toFixed(2)});
+  for(const r of res){const D=r.D;stEntSwapC(r.q,r.G.h);Object.assign(r.q.bir,{d:D.d,nr:D.nr,s:D.o.s,e1:D.o.e1,tp:D.tp,hp:D.hp,Lp:D.Lp,aw:D.aw,cope:D.cope,u:+(+D.r.u).toFixed(3),ok:D.r.ok,o:D.o,kg:+(D.tp*D.hp*D.Lp*7.85e-6).toFixed(2)});
     if(r.q===c){if(ov)r.q.bir.ov=Object.assign({},ov);else delete r.q.bir.ov;}touch(r.q);}
   for(const w of WS)wallRebuild(w);
   dirty();return {ok:true,res};}
@@ -12509,7 +12509,7 @@ function stTabEdit(c,ov){const X=stTabCtx(c);if(!X)return {err:TRE('Kolon buluna
   let G=null;try{G=stTabGeo(X.A,D,b.ax);}catch(er){console.warn('taban edit',er);}if(!G)return {err:TRE('Levha geometrisi kurulamadı','Plate geometry failed')};
   const SL0=doc.entities.filter(q=>q.st&&q.st.k==='doseme'&&stlOvl(q,c)),OS=new Set([c]),WS=doc.entities.filter(w=>w.wa&&w.ar&&w.ar.k==='duvar'&&wallJoin(w).cut.some(q=>OS.has(q)));
   /* yeni levhanın değdiği döşemeler de */const tmp={t:'mesh',br:b64e(OK.toBREPBinary(G.h)),bo:1},SL=SL0.concat(doc.entities.filter(q=>q.st&&q.st.k==='doseme'&&!SL0.includes(q)&&stlOvl(q,tmp)));
-  pushUndoPart([c,X.col,...SL,...WS]);stEntSwap(c,G.h);const w=D.w;
+  pushUndoPart([c,X.col,...SL,...WS]);stEntSwapC(c,G.h);const w=D.w;
   Object.assign(b,{B:D.o.B,N:D.o.N,tp:D.o.tp,d:D.o.d,na:D.o.na,hef:D.o.hef,u:+(isFinite(w.u)?w.u:99).toFixed(3),ok:ov?D.ok:w.ok,o:D.o,gc:w.c,Lr:+(D.o.hef+G.top*1000).toFixed(0),kg:+(D.kg+D.o.na*(Math.PI/4*D.o.d**2*(D.o.hef+G.top*1000))*7.85e-6).toFixed(2)});
   if(ov){b.ov=Object.assign({},ov);b.fit=D.fit;}else{delete b.ov;delete b.fit;}
   X.col.stl.tb=Object.assign({},D.o,{P:w.c.P,M:w.c.M,V:w.c.V});touch(c);
@@ -12537,7 +12537,7 @@ function stSplEdit(c,ov){const b=c.bir;if(!b||b.k!=='ek')return {err:'?'};const 
     NH.set(k,h);}
   const OS=new Set([...cols,...eks]),WS=doc.entities.filter(w=>w.wa&&w.ar&&w.ar.k==='duvar'&&wallJoin(w).cut.some(q=>OS.has(q)));
   pushUndoPart([...cols,...eks,...WS]);for(const k of cols){stEntSwap(k,NH.get(k));touch(k);}
-  for(const q of eks){const {D:Dq,g}=G.get(q),r=Dq.r,o=Dq.o;stEntSwap(q,g.h);Object.assign(q.bir,{d:o.d,tp:o.tp,g:o.g,nr:o.nr,nx:o.nx,tpw:o.tpw,nl:o.nl,nwr:o.nwr,tfil:+r.tfil.toFixed(1),twfil:+r.twfil.toFixed(2),nb:g.nb,u:+(isFinite(r.u)?r.u:99).toFixed(3),ok:q===c&&ov?Dq.ok:r.ok,o,kg:+Dq.kg});
+  for(const q of eks){const {D:Dq,g}=G.get(q),r=Dq.r,o=Dq.o;stEntSwapC(q,g.h);Object.assign(q.bir,{d:o.d,tp:o.tp,g:o.g,nr:o.nr,nx:o.nx,tpw:o.tpw,nl:o.nl,nwr:o.nwr,tfil:+r.tfil.toFixed(1),twfil:+r.twfil.toFixed(2),nb:g.nb,u:+(isFinite(r.u)?r.u:99).toFixed(3),ok:q===c&&ov?Dq.ok:r.ok,o,kg:+Dq.kg});
     if(q===c){if(ov){q.bir.ov=Object.assign({},ov);q.bir.fit=D.fit;}else{delete q.bir.ov;delete q.bir.fit;}}touch(q);}
   for(const w of WS)wallRebuild(w);dirty();return {ok:true,D};}
 /* düğüm levhası elle düzenleme: levha kalınlığı, kaynak kalınlığı ve boyu; geri çekme sc en küçük uygun değerden aranır. Çapraz profilden yeniden kurulur, iki ucun kısaltması ve yarıkları, X kesişimi yeniden uygulanır */
@@ -12574,9 +12574,10 @@ function stGusEdit(c,ov){const b=c.bir;if(!b||b.k!=='gus')return {err:'?'};const
   const tmp=E.map(x=>({t:'mesh',br:b64e(OK.toBREPBinary(x.G.h)),bo:1})),tb={t:'mesh',br:b64e(OK.toBREPBinary(h)),bo:1},near=q=>stlOvl(q,e)||stlOvl(q,tb)||E.some((x,i)=>stlOvl(q,x.q)||stlOvl(q,tmp[i]));
   const SL=doc.entities.filter(q=>q.st&&q.st.k==='doseme'&&near(q)),OS=new Set([e,...E.map(x=>x.q)]),WS=doc.entities.filter(w=>w.wa&&w.ar&&w.ar.k==='duvar'&&wallJoin(w).cut.some(q=>OS.has(q)));
   pushUndoPart([e,...E.map(x=>x.q),...SL,...WS]);stEntSwap(e,h);touch(e);
-  for(const x of E){const D=x.Dz,r=D.r;stEntSwap(x.q,x.G.h);Object.assign(x.q.bir,{tg:D.tg,aw:D.aw,Lw:D.Lw,Lb:D.g.Lb,Lc:D.g.Lc,sc:D.g.sc,Tu:+r.Tu.toFixed(1),Cu:+r.Cu.toFixed(1),u:+r.u.toFixed(3),ok:r.ok&&(x.q!==c||fit.every(f=>f.ok)),o:D.o,kg:+(D.g.area*D.tg*7.85e-6).toFixed(2)});
+  for(const x of E){const D=x.Dz,r=D.r;stEntSwapC(x.q,x.G.h);Object.assign(x.q.bir,{tg:D.tg,aw:D.aw,Lw:D.Lw,Lb:D.g.Lb,Lc:D.g.Lc,sc:D.g.sc,Tu:+r.Tu.toFixed(1),Cu:+r.Cu.toFixed(1),u:+r.u.toFixed(3),ok:r.ok&&(x.q!==c||fit.every(f=>f.ok)),o:D.o,kg:+(D.g.area*D.tg*7.85e-6).toFixed(2)});
     if(x.q===c){if(ov){x.q.bir.ov=Object.assign({},ov);x.q.bir.fit=fit;}else{delete x.q.bir.ov;delete x.q.bir.fit;}}touch(x.q);}
   for(const q of SL)stSlabRe(q);for(const w of WS)wallRebuild(w);dirty();return {ok:true};}
+function stEntSwapC(e,h){const n=occEntC(h,e.l,e.col);if(!n)return false;const keep={};for(const k of Object.keys(e))if(!(k in n))keep[k]=e[k];for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);return true;}
 function stEntSwap(e,h){const n=occEnt(h,e.l,e.col);if(!n)return false;const keep={};for(const k of Object.keys(e))if(!(k in n))keep[k]=e[k];for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);return true;}
 /* uç kuvvetleri: tüm birleşimlerde x ≈ 0 ya da 1'deki en büyük |V2|, |P| */
 function stEndF(R,e,y){const F=R?stForces(R,e,y):null,o=[{V:0,P:0},{V:0,P:0}];if(!F)return o;for(const t of F.T){const i=t.x<.02?0:t.x>.98?1:-1;if(i<0)continue;o[i].V=Math.max(o[i].V,Math.abs(t.V2));o[i].P=Math.max(o[i].P,Math.abs(t.P));}return o;}
@@ -12858,8 +12859,9 @@ function stGusGeo(N,Dz){const m=v=>v/1000,nF=[-N.dH[1],N.dH[0],0],W=(h,v,n)=>[N.
     F2=(s,t,n)=>W(N.ch*s-N.cv*t,N.cv*s+N.ch*t,n),sc=(a,k)=>a.map(x=>x*k),g=Dz.g,tg=Dz.tg,lg=g.lg,R=N.D/2,w0=Math.sqrt(Math.max(0,R*R-tg*tg/4)),U3=[N.dH[0]*N.ch,N.dH[1]*N.ch,N.vS*N.cv],nm=m(1);
   const plate=stGPrism(g.poly.map(p=>W(p[0],p[1],-tg/2)),sc(nF,m(tg))),welds=[];
   for(const ws of [1,-1])for(const ns of [1,-1])welds.push(stGPrism([F2(g.sc,ws*w0,ns*tg/2),F2(g.sc,ws*(w0+lg),ns*tg/2),F2(g.sc,ws*w0,ns*(tg/2+lg))],sc(U3,m(Dz.Lw))));
-  for(const ns of [1,-1]){const h0=N.ec+N.g;welds.push(stGPrism([W(h0,N.eb,ns*tg/2),W(h0,N.eb+lg,ns*tg/2),W(h0,N.eb,ns*(tg/2+lg))],[N.dH[0]*m(g.Lb),N.dH[1]*m(g.Lb),0]));
-    welds.push(stGPrism([W(N.ec,N.eb,ns*tg/2),W(N.ec+lg,N.eb,ns*tg/2),W(N.ec,N.eb,ns*(tg/2+lg))],[0,0,N.vS*m(g.Lc)]));}
+  for(const ns of [1,-1]){const h0=N.ec+N.g;let wb=stGPrism([W(h0,N.eb,ns*tg/2),W(h0,N.eb+lg,ns*tg/2),W(h0,N.eb,ns*(tg/2+lg))],[N.dH[0]*m(g.Lb),N.dH[1]*m(g.Lb),0]);
+    const wc=stGPrism([W(N.ec,N.eb,ns*tg/2),W(N.ec+lg,N.eb,ns*tg/2),W(N.ec,N.eb,ns*(tg/2+lg))],[0,0,N.vS*m(g.Lc)]);
+    /* tabanda (g = 0) iki kaynak köşede üst üste biner: ortak parça bir kez sayılsın */if(!(N.g>0)){try{const r=OK.cut(wb,wc);if(r&&OK.getSubShapes(r,'solid').length)wb=r;}catch(_){}}welds.push(wb,wc);}
   const ws=tg+YON_GUS.sl,slot=stGPrism([F2(g.sc-1,-R-2,-ws/2),F2(g.sf+YON_GUS.sl,-R-2,-ws/2),F2(g.sf+YON_GUS.sl,R+2,-ws/2),F2(g.sc-1,R+2,-ws/2)],sc(nF,m(ws)));
   return {h:OK.makeCompound([plate,...welds]),slot};}
 function stXkGeo(X,u1,nF,Dx){const m=v=>v/1000,w1=[nF[1]*u1[2]-nF[2]*u1[1],nF[2]*u1[0]-nF[0]*u1[2],nF[0]*u1[1]-nF[1]*u1[0]],F3=(s,t,n)=>[0,1,2].map(i=>X[i]+u1[i]*m(s)+w1[i]*m(t)+nF[i]*m(n)),sc=(a,k)=>a.map(x=>x*k),
