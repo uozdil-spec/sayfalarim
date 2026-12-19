@@ -364,3 +364,4 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - BIRK türler, birRows (katı ağırlığı okVol·7,85; bulon M·sınıf adet; ankraj adet + toplam boy (bir.Lr = hef + üst çıkıntı); köşe kaynak boyu a'ya göre: fin 2·hp, gus 4·Lw + 2·Lb + 2·Lc, xk 8·Lw), insXRows/showInsQ X ve takeoffRows'a bağlandı (generic katı satırı artık yok), showBirList (tür özeti + satır → showBirCalc), örnek pencerede 'Birleşimler', Özellikler'de 'Tüm birleşimler'.
 - t275_birmet: örnek binada 8,8 t, 1488 M20 bulon (356 kayma levhası + 1132 ek), 112 ankraj (124,82 m), 242,18 m kaynak — elle sayımla aynı; liste 234 satır, tıklayınca kart; hata yok.
 - EKSİK: kolon ayağı kolon–levha kaynağı ve kolon eki dolgu levhası ayrı satır değil (katı ağırlığında). Sıradaki: Uğur'a sor, canlıya al; sonra 5b görsel birleşim tasarımı.
+- 19.12 14:40: B-4 CANLIDA (8ca12dc), Uğur 'Canlıya al'. Çelik B bölümü bitti. Sıradaki 5b görsel birleşim tasarımı: önce kısa plan + onay.
