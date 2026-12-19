@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2321">
+<meta name="surum" content="20261219-2323">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2321" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2321" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2321">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2321">
+<link rel="icon" href="ikon.svg?v=20261219-2323" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2323" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2323">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2323">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2321"></script>
+<script async src="../sayac.js?v=20261219-2323"></script>
 </head>
 <body>
 <div id="app">
@@ -13870,7 +13870,7 @@ function catLayer(){return cubLayer(TRE('Çatı katmanları','Roof layers'),'#b9
 /* düz çatı takımı: K = en üst kat (döşeme üstü K.kot + K.h), R = dış yüz dikdörtgeni {x0,y0,x1,y1} (çizim birimi), o.mk parapet kur (t 15 cm, h 100 cm, betonarme), o.pt mevcut parapet kalınlığı,
    o.ax parapet yük hattı uçları [[a,b] × 4] (yoksa dış yüzden t/2 içeride). Katmanlar parapet iç yüzü ile merdiven evleri (kova) arasında; döşemelere st.gr = Σ öz ağırlık. */
 function roofKit(K,R,o){o=o||{};const u=stCm(1),U=YON.uyg,L=U.cat,zr=(K.kot+K.h)/um(),t=o.pt||15,out=[],P2=(x,y)=>[x,y],rect=(a,b,c,d)=>[P2(a,b),P2(c,b),P2(c,d),P2(a,d)];
-  const kv=doc.entities.filter(q=>q.kat===K.id&&q.ar&&q.ar.k==='kova'),kvS=kv.map(q=>occShape(q)).filter(Boolean),cutA=(h,cs)=>{for(const c of cs){try{const r=OK.cut(h,c);if(r&&OK.getSubShapes(r,'solid').length)h=r;}catch(_){}}return h;};
+  /* merdiven evleri (kova): tabanı çatı döşemesi üstünde olanlar; içleri (merdiven boşluğu + kova zemini) katmansız → tam izleriyle kesilir */const kv=doc.entities.filter(q=>{if(!q.ar||q.ar.k!=='kova')return false;const b=occBB(q);return b&&b.z&&Math.abs(b.z[0]-zr)<stCm(2);}),kvS=kv.map(q=>{const b=occBB(q),X=b.P.map(p=>p[0]),Y=b.P.map(p=>p[1]);return stPrism(rect(Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)),zr-stCm(1),zr+stCm(500));}),cutA=(h,cs)=>{for(const c of cs){try{const r=OK.cut(h,c);if(r&&OK.getSubShapes(r,'solid').length)h=r;}catch(_){}}return h;};
   const pp=[];if(o.mk){const T=t*u,H=(o.ph||100)*u,S=[[R.x0,R.y0,R.x1,R.y0+T],[R.x0,R.y1-T,R.x1,R.y1],[R.x0,R.y0+T,R.x0+T,R.y1-T],[R.x1-T,R.y0+T,R.x1,R.y1-T]],ax=o.ax||[[[R.x0,R.y0+T/2],[R.x1,R.y0+T/2]],[[R.x1,R.y1-T/2],[R.x0,R.y1-T/2]],[[R.x0+T/2,R.y1],[R.x0+T/2,R.y0]],[[R.x1-T/2,R.y0],[R.x1-T/2,R.y1]]];
     let np=doc.entities.filter(q=>q.ar&&q.ar.k==='parapet').length;S.forEach((q,i)=>{const sh=cutA(stPrism(rect(...q),zr,zr+H),kvS),e=occEnt(sh,arLayer('parapet'),null);if(e){e.kat=K.id;e.mat='concrete';e.ar={k:'parapet',a:ax[i][0].slice(),b:ax[i][1].slice(),t,h:o.ph||100};e.ad='PR'+String(++np).padStart(2,'0');pp.push(e);}});if(pp.length)commit(pp);}
   const ix0=R.x0+t*u,iy0=R.y0+t*u,ix1=R.x1-t*u,iy1=R.y1-t*u;let z=zr,zSu=0,gr=0,ring=null;const kb=kv.map(q=>occBB(q)).filter(Boolean);
@@ -15501,7 +15501,7 @@ function insQ(ents){const u2=um()*um(),u3=u2*um(),I=new Map(),add=(ty,f)=>{let r
   /* çatı parapeti (betonarme beton + iki yüz kalıp), çatı katmanları (alan = hacim / kalınlık, kıvrımlar dahil), süzgeç (adet), yağmur borusu (boy) */
   for(const e of ar){const k=e.ar.k;if(k!=='parapet'&&k!=='katman'&&k!=='suzgec'&&k!=='inis')continue;const v=okVol(e);if(!v&&k!=='inis')continue;const nm=a=>a?(S.lang==='tr'?a[0]:(a[1]||a[0])):'';
     if(k==='parapet'){const bc=(S.str&&S.str.bc)||'C30',A=v/stCm(+e.ar.t||15)*u2;add(tr('Betonarme betonu ','Structural concrete ')+bc,r=>{r.vol+=v*u3;r.pz=INSPOZ[bc];});add(tr('Kalıp (çatı parapeti, iki yüz)','Formwork (roof parapet, both faces)'),r=>{r.area+=2*A;r.pz=INSPOZ.kalip;});}
-    else if(k==='katman'){const A=v/stCm(+e.ar.t||1)*u2;add(nm(e.ar.ad).replace(/ — .*$/,'')+' '+fmt(+e.ar.t)+' cm',r=>{r.n++;r.area+=A;r.vol+=v*u3;});}
+    else if(k==='katman'){const A=v/stCm(+e.ar.t||1)*u2;add(nm(e.ar.ad).replace(/ — .*$/,'')+' '+fmt(+e.ar.t)+' cm',r=>{r.area+=A;r.vol+=v*u3;});}
     else if(k==='suzgec')add(nm(e.ar.ad)||tr('Çatı süzgeci','Roof drain'),r=>r.n++);
     else add(nm(e.ar.ad)||tr('Yağmur borusu','Rainwater pipe'),r=>{r.n++;r.len+=+e.ar.L||0;});}
   for(const e of ar){if(e.ar.k!=='duvar')continue;const v=okVol(e);if(!v)continue;const T2=DUVT[e.ar.tip]||[e.ar.tip,e.ar.tip],A=v/e.wa.t*u2,nm=(S.lang==='tr'?T2[0]:T2[1])+' '+tr('duvar ','wall ')+e.ar.t+' cm';
