@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2359">
+<meta name="surum" content="20261220-0001">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2359" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2359" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2359">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2359">
+<link rel="icon" href="ikon.svg?v=20261220-0001" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-0001" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-0001">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-0001">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2359"></script>
+<script async src="../sayac.js?v=20261220-0001"></script>
 </head>
 <body>
 <div id="app">
@@ -13944,7 +13944,7 @@ function mntPro(R,T){return doc.entities.filter(q=>{if(q.ar&&q.ar.yer==='cephe')
     if(c<R.x0-T||a>R.x1+T||f<R.y0-T||d>R.y1+T)return false;return a<R.x0-1e-6||c>R.x1+1e-6||d<R.y0-1e-6||f>R.y1+1e-6;});}
 /* sonradan eklenen ve cepheden taşan katılar (ör. çelik kolon taban levhası) mantolamadan kesilir */
 function mntRecut(){const MT=doc.entities.filter(e=>e.ar&&e.ar.yer==='cephe'&&e.ar.R);if(!MT.length)return 0;const r=MT[0].ar.R,R={x0:r[0],y0:r[1],x1:r[2],y1:r[3]},T=YON.uyg.mnt.reduce((a,q)=>a+q[3],0)*stCm(1),P=mntPro(R,T).map(q=>({q,b:occBB(q)}));let n=0;
-  for(const e of MT){const b=occBB(e);if(!b||!b.z)continue;let h=occShape(e);if(!h)continue;const v0=OK.getVolume(h),C=[];for(const x of P){if(x.b.z[1]<=b.z[0]||x.b.z[0]>=b.z[1])continue;const sh=occShape(x.q);if(sh)C.push(sh);}if(!C.length)continue;
+  for(const e of MT){const b=occBB(e);if(!b||!b.z)continue;let h=occShape(e);if(!h)continue;const v0=OK.getVolume(h),C=[];for(const x of P){if(x.b.z[1]<=b.z[0]||x.b.z[0]>=b.z[1])continue;/* birleşim parçası (levha + ankraj): kutusuyla kesilir — ince çok parçalı kesim sonucu bozuk katı veriyordu */const X=x.b.P.map(p=>p[0]),Y=x.b.P.map(p=>p[1]),sh=x.q.bir?stPrism([[Math.min(...X),Math.min(...Y)],[Math.max(...X),Math.min(...Y)],[Math.max(...X),Math.max(...Y)],[Math.min(...X),Math.max(...Y)]],x.b.z[0],x.b.z[1]):occShape(x.q);if(sh)C.push(sh);}if(!C.length)continue;
     let ok=false;if(C.length>1){try{const c=OK.cutAll(h,C);if(c&&OK.getSubShapes(c,'solid').length){h=c;ok=true;}}catch(_){}}
     /* tek tek (ve çok parçalı sonuçtan sonra kalan kesişimi bir kez daha kes) */for(let pass=0;pass<(ok?1:2);pass++)for(const sh of C){try{const cm=OK.common(h,sh);if(!cm||!(Math.abs(OK.getVolume(cm))>1e-12*Math.abs(v0)))continue;const c=OK.cut(h,sh);if(c&&OK.getSubShapes(c,'solid').length)h=c;}catch(_){}}
     if(Math.abs(OK.getVolume(h)-v0)>1e-9*Math.abs(v0)){stEntSwap(e,h);n++;}}return n;}
