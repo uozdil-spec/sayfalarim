@@ -3,7 +3,7 @@ async function T(ev,log,W){
   const errs=[];W.addEventListener('error',e=>errs.push(e.message));
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   const run=async(fn,nm)=>{ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}loadDoc(newDoc());})()`);await wait(300);ev(fn+'()');
-    for(let i=0;i<600;i++){await wait(1000);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&m.textContent||''})()`);if(/hazır|ready/i.test(s)&&!/hazırlanıyor/.test(s))break;if(i>3&&!s&&doc.entities&&0)break;}
+    let em=0;for(let i=0;i<600;i++){await wait(1000);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&m.offsetParent&&m.textContent||''})()`);if(/hazır|ready/i.test(s)&&!/hazırlanıyor/.test(s))break;em=s?0:em+1;if(em>=4&&+ev('doc.entities.length')>0)break;}
     await wait(500);
     log(nm+': '+ev(`(()=>{try{closeModal(false);}catch(e){}const R=archCheck();const mer=R.filter(x=>/serbest derinlik/.test(x.msg));const bad=R.filter(x=>x.ok===false);
       return 'nesne '+doc.entities.length+' · merdiven satırı '+mer.length+' · '+mer.map(x=>(x.ok?'✓ ':'✗ ')+x.kn+': '+x.msg.slice(0,140)).join(' | ')+' ·· yetmeyen '+bad.length+': '+bad.slice(0,12).map(x=>x.kn+': '+x.msg.slice(0,120)).join(' | ');})()`));};
