@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2330">
+<meta name="surum" content="20261219-2337">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2330" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2330" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2330">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2330">
+<link rel="icon" href="ikon.svg?v=20261219-2337" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2337" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2337">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2337">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2330"></script>
+<script async src="../sayac.js?v=20261219-2337"></script>
 </head>
 <body>
 <div id="app">
@@ -12061,7 +12061,7 @@ function hcbRes(c,R){if(!R||!R.M||!R.xs)return;const ld=Object.assign({},HCLD0,c
     if(X!==R.spanX){const tw=X?(py(ln-1)+py(ln))/2:(px(ln-1)+px(ln))/2;for(let l=k+1;l<=nk;l++){const top=l===nk,g=(top?ld.tg:ld.fg)+gj,q=top?ld.tq:ld.fq;G+=g*tw;Q+=q*tw;
         L.push(TRE(`${top?'Çatı arası döşemesi':l+'. kat döşemesi'}: G ${f(g,3)} (kaplama + kiriş çeliği) + Q ${f(q,2)} kN/m², yük genişliği ${f(tw,3)} m (iki yandaki açıklığın yarısı)`,`${top?'Attic floor':'Floor '+l}: G ${f(g,3)} (finishes + joist steel) + Q ${f(q,2)} kN/m², tributary width ${f(tw,3)} m (half of each adjacent span)`));}}
     if(RF&&(RF.aX?X:!X)&&(ln===0||ln===(X?ny:nx))){const tr=RF.run/2,g=(ld.rg+gm)/cs;G+=g*tr;S+=ld.rs*tr;
-      L.push(TRE(`Çatı (saçak): G (${f(ld.rg,2)} örtü + ${f(gm,3)} mertek) / cos ${+c.ca}° = ${f(g,3)} kN/m², kar S ${f(ld.rs,2)} kN/m² (plan), yük genişliği ${f(tr,3)} m = mertek açıklığının yarısı (öbür yarısı mahyaya; YORUM)`,`Roof (eave): G (${f(ld.rg,2)} cover + ${f(gm,3)} rafters) / cos ${+c.ca}° = ${f(g,3)} kN/m², snow S ${f(ld.rs,2)} kN/m² (plan), width ${f(tr,3)} m = half the rafter span (other half to the ridge; INTERPRETATION)`));}
+      L.push(TRE(`Çatı (saçak): G (${f(ld.rg,3)} örtü ve yalıtım + ${f(gm,3)} mertek) / cos ${+c.ca}° = ${f(g,3)} kN/m², kar S ${f(ld.rs,2)} kN/m² (plan), yük genişliği ${f(tr,3)} m = mertek açıklığının yarısı (öbür yarısı mahyaya; YORUM)`,`Roof (eave): G (${f(ld.rg,3)} cover and insulation + ${f(gm,3)} rafters) / cos ${+c.ca}° = ${f(g,3)} kN/m², snow S ${f(ld.rs,2)} kN/m² (plan), width ${f(tr,3)} m = half the rafter span (other half to the ridge; INTERPRETATION)`));}
     const nA=nk-1-k;G+=ld.wg*h*(nA+.5);L.push(TRE(`Duvar ağırlığı: ${f(ld.wg,2)} kN/m² × ${f(h,2)} m × ${f(nA+.5,1)} kat (üstteki duvarlar + kendi duvarının yarısı; YORUM)`,`Wall weight: ${f(ld.wg,2)} kN/m² × ${f(h,2)} m × ${f(nA+.5,1)} storeys (walls above + half of its own; INTERPRETATION)`));
     if(RF&&(RF.aX?!X:X)&&(ln===0||ln===(X?ny:nx))&&k===nk-1){G+=ld.wg*rise/2;L.push(TRE(`Kalkan duvarı: ${f(ld.wg,2)} kN/m² × ${f(rise/2,3)} m (ortalama yükseklik)`,`Gable wall: ${f(ld.wg,2)} kN/m² × ${f(rise/2,3)} m (average height)`));}
     const wu=Math.max(1.4*G,1.2*G+1.6*Q+.5*S,1.2*G+1.6*S+Q);
@@ -12105,7 +12105,7 @@ function hcbRes(c,R){if(!R||!R.M||!R.xs)return;const ld=Object.assign({},HCLD0,c
       if(X.err||X.none||!X.res||!X.res.x)mc[kk]={f:'N',L:[X.err||'']};
       else{const I=P.mertek.G.Ix*1e4,Lmm=Ls*1000,d=5*(gH+sH)*cs*cs*Lmm**4/(384*E*I),x=X.res.x,lim=250;
         mc[kk]={f:'B',u:Math.max(x.Mu/x.Md,V*1000/X.Vd,d/(Lmm/lim)),a,d,bad:X.rows.some(r=>r.ok===false)||undefined,L:[TRE(`Mertek aralığı ${+c.ma} mm, eğim ${+c.ca}°, yatay açıklık ${f(run,3)} m (eğik ${f(Ls,3)} m)`,`Rafter spacing ${+c.ma} mm, pitch ${+c.ca}°, horizontal span ${f(run,3)} m (sloped ${f(Ls,3)} m)`),
-          TRE(`Yük (yatay m başına): G = (${f(ld.rg,2)} örtü + ${f(gm,3)} mertek)/cos θ × aralık = ${f(gH,3)}, kar S = ${f(ld.rs,2)} × aralık = ${f(sH,3)} kN/m → w̄ = max(1,4G ; 1,2G + 1,6S) = ${f(wu,3)} kN/m`,`Load (per horizontal m): G = (${f(ld.rg,2)} cover + ${f(gm,3)} rafter)/cos θ × spacing = ${f(gH,3)}, snow S = ${f(ld.rs,2)} × spacing = ${f(sH,3)} kN/m → w̄ = max(1.4G ; 1.2G + 1.6S) = ${f(wu,3)} kN/m`),
+          TRE(`Yük (yatay m başına): G = (${f(ld.rg,3)} örtü ve yalıtım + ${f(gm,3)} mertek)/cos θ × aralık = ${f(gH,3)}, kar S = ${f(ld.rs,2)} × aralık = ${f(sH,3)} kN/m → w̄ = max(1,4G ; 1,2G + 1,6S) = ${f(wu,3)} kN/m`,`Load (per horizontal m): G = (${f(ld.rg,3)} cover and insulation + ${f(gm,3)} rafter)/cos θ × spacing = ${f(gH,3)}, snow S = ${f(ld.rs,2)} × spacing = ${f(sH,3)} kN/m → w̄ = max(1.4G ; 1.2G + 1.6S) = ${f(wu,3)} kN/m`),
           TRE(`M̄ = w̄·L²/8 = ${f(M,3)} kN·m (yatay açıklıkla), V̄ = w̄·L/2·cos θ = ${f(V,2)} kN; mertek boyunca eksenel bileşen ve mahya itkisi hesaplanmadı (YORUM)`,`M̄ = w̄·L²/8 = ${f(M,3)} kN·m (horizontal span), V̄ = w̄·L/2·cos θ = ${f(V,2)} kN; axial component and ridge thrust not computed (INTERPRETATION)`),
           TRE(`Sehim (G + S, eğime dik): ${f(d,2)} mm ≤ ℓ/${lim} = ${f(Lmm/lim,2)} mm (Esaslar 7.5 Tablo 7.1); yanal bağ ℓ/2 (çatı kaplama altlığı; YORUM)`,`Deflection (G + S, normal to slope): ${f(d,2)} mm ≤ ℓ/${lim} = ${f(Lmm/lim,2)} mm (Esaslar 7.5 Table 7.1); lateral bracing ℓ/2 (roof deck; INTERPRETATION)`)]};}}
     m.r=mc[kk];}
@@ -12156,7 +12156,8 @@ function showHcRep(){const R=hcRepR();if(!R){toast(TRE('Hafif çelik bina hesab�
 const INSHC={kw:150,dx:'4.2 3 4.2',dy:'4 5.5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:3,qy:'x',qa:300,st:1.2,vs:75,vp:300,kd:0,br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
   ld:{fg:1,fq:2,tg:.5,tq:.5,rg:.5,rs:.75,wg:.5},no:[[0,1,2,1]],
   dl:[[0,1,1,1,'a'],[0,1,1,2,'m'],[0,0,1,0,'m'],[0,0,2,0,'m'],[0,0,1,1,'a'],[0,0,2,1,'a'],[1,1,1,1,'a'],[1,0,1,0,'a'],[1,0,2,0,'a'],[1,0,1,1,'a'],[1,0,2,1,'a']]};
-function hcFinLayer(k){const T={dos:['Döşeme kaplaması','Floor finish','#b08a5a'],tav:['Tavanlar','Ceilings','#eeeeea'],cat:['Çatı örtüsü','Roof covering','#9c4a32'],cep:['Cephe kaplaması','Cladding','#e9e4da'],zb:['Zemin betonu','Ground slab','#9a9a96']}[k];return cubLayer(TRE(T[0],T[1]),T[2]);}
+function hcKat(tip,ad,t,A){return Object.assign({k:'katman',yer:'hc',tip,t:+(+t).toFixed(3),ad},A?{A}:{});}
+function hcFinLayer(k){const T={dos:['Döşeme kaplaması','Floor finish','#b08a5a'],tav:['Tavanlar','Ceilings','#eeeeea'],cat:['Çatı örtüsü','Roof covering','#9c4a32'],yal:['Çatı yalıtımı','Roof insulation','#d9c27a'],olk:['Oluk ve iniş boruları','Gutters and downpipes','#7d7d7d'],cep:['Cephe kaplaması','Cladding','#e9e4da'],zb:['Zemin betonu','Ground slab','#9a9a96']}[k];return cubLayer(TRE(T[0],T[1]),T[2]);}
 function hcSampPost(R,c,sd){return drainG(hcSampPostG(R,c,sd));}
 function* hcSampPostG(R,c,sd){const s=1/um(),B=bldDoc(),u=stCm(1),xs=R.xs,ys=R.ys,nx=R.nx,ny=R.ny,h=R.h,hw=R.hw,X1=xs[nx],Y1=ys[ny],te=.12,ti=.14,K1=B.k[0].id,K2=B.k[1].id,K3=B.k[2].id,KS=[K1,K2,K3];
   const P=(x,y)=>[x*s,y*s],ex=(P4,z0,z1)=>stPrism(P4.map(q=>P(q[0],q[1])),z0*s,z1*s);
@@ -12176,17 +12177,36 @@ function* hcSampPostG(R,c,sd){const s=1/um(),B=bldDoc(),u=stCm(1),xs=R.xs,ys=R.y
   /* oda sınırları, döşeme kaplaması (22 mm; ıslak hacimde seramik), tavan (12,5 mm alçı levha, bir üst katın planında) */
   const bx=(i,j)=>[i===0?te:xs[i]+ti/2,i===nx-1?X1-te:xs[i+1]-ti/2,j===0?te:ys[j]+ti/2,j===ny-1?Y1-te:ys[j+1]-ti/2],rect=(x0,x1,y0,y1)=>[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],fin=[],sy=sd.y0,sh=sy+((sd.d&&sd.d.hole0)||0)/100;
   for(let k=0;k<2;k++)for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const [x0,x1,y0,y1]=bx(i,j),z=k*h,st=i===1&&j===1;
-    const y1d=st&&k===1?sh:y1;if(y1d>y0+.05){const e=occEnt(ex(rect(x0,x1,y0,y1d),z,z+.022),hcFinLayer('dos'),null);if(e){e.kat=KS[k];e.mat=(k===0&&i===2&&j===0)||(k===1&&i===0&&j===1)?'tile':'deck';e.fin=e.mat==='tile'?'ceramic':'parquet';fin.push(e);}}
-    const y1c=st&&k===0?sh:y1;if(y1c>y0+.05){const e=occEnt(ex(rect(x0,x1,y0,y1c),z+hw-.0125,z+hw),hcFinLayer('tav'),'#eeeeea');if(e){e.kat=KS[k+1];e.fin='ceiling';fin.push(e);}}}
-  {const e=occEnt(ex(rect(0,X1,0,Y1),-.2,0),hcFinLayer('zb'),null);if(e){e.kat=K1;e.mat='concrete';fin.push(e);}}
+    const y1d=st&&k===1?sh:y1;if(y1d>y0+.05){const e=occEnt(ex(rect(x0,x1,y0,y1d),z,z+.022),hcFinLayer('dos'),null);if(e){e.kat=KS[k];e.mat=(k===0&&i===2&&j===0)||(k===1&&i===0&&j===1)?'tile':'deck';e.fin=e.mat==='tile'?'ceramic':'parquet';e.ar=hcKat('dos',e.fin==='ceramic'?['Seramik döşeme kaplaması (yapıştırıcı dahil)','Ceramic floor tiles (with adhesive)']:['Lamine parke (şilte dahil)','Laminate flooring (with underlay)'],2.2);fin.push(e);}}
+    const y1c=st&&k===0?sh:y1;if(y1c>y0+.05){const e=occEnt(ex(rect(x0,x1,y0,y1c),z+hw-.0125,z+hw),hcFinLayer('tav'),'#eeeeea');if(e){e.kat=KS[k+1];e.fin='ceiling';e.ar=hcKat('tav',['Asma tavan (alçı levha 12,5 mm)','Suspended ceiling (12.5 mm plasterboard)'],1.25);fin.push(e);}}}
+  {const e=occEnt(ex(rect(0,X1,0,Y1),-.2,0),hcFinLayer('zb'),null);if(e){e.kat=K1;e.mat='concrete';e.ar=hcKat('zb',['Zemin betonu','Ground slab concrete'],20);fin.push(e);}}
   yield {s:TRE('Çatı örtüsü ve kalkan duvarları','Roof covering and gables')};
-  /* çatı örtüsü (40 mm, kiremit): mertek üst yüzünde, mahyada düz; kalkan dolgusu ve saçak alnı (sıva) */
-  const RF=R.roof;if(RF){const zR=2*h,D=+c.mh/1000,tn=RF.tn,cs=Math.cos(Math.atan(tn)),zt0=zR+D/cs,sb=+c.sb/1000,d=.04/cs,V0=RF.V0,V1=RF.V1,Vm=RF.Vm,zrt=RF.zrt;
+  /* çatı (içten dışa): buhar kesici (mertek altı), taş yünü (mertek arası: çelik, kalkan ve saçak dolgusu kesilir), su yalıtım örtüsü (mertek üstü), kiremit (40 mm, mahyada düz);
+     örtü ve membran oluğun ortasına kadar uzar (saçak taşıyıcısı yok, dış aks kuralı); oluk ve iniş borusu mantolamanın dışında. Değerler YON.uyg.hcCat/hcOl (uygulama, YORUM) */
+  const RF=R.roof;if(RF){const zR=2*h,D=+c.mh/1000,tn=RF.tn,cs=Math.cos(Math.atan(tn)),zt0=zR+D/cs,sb=+c.sb/1000,d=.04/cs,V0=RF.V0,V1=RF.V1,Vm=RF.Vm,zrt=RF.zrt,UY=YON.uyg,HCL=UY.hcCat,
+      tOf=k=>{const q=HCL.find(r=>r[0]===k);return q[3]==null?D*100:q[3];},nmOf=k=>{const q=HCL.find(r=>r[0]===k);return [q[1],q[2]];},lamOf=k=>HCL.find(r=>r[0]===k)[5],
+      tU=tOf('su')/100,dd=tU/cs,tB=tOf('buhar')/100,db=tB/cs,rg=UY.hcOl/200,ovh=mntT()/100+.01+rg,zb1=zrt-D/cs,zE=zt0-ovh*tn,cat=[];
     const pl=(Q,x0,x1)=>{let pts=Q.map(q=>V3([x0*s,q[0]*s,q[1]*s]));const n=Q.reduce((a,q,i)=>{const r=Q[(i+1)%Q.length];return a+(q[0]-r[0])*(q[1]+r[1]);},0);if(n<0)pts=pts.reverse();const E=pts.map((q,i)=>OK.makeLineEdge(q,pts[(i+1)%pts.length]));return OK.extrude(OK.makeFace(OK.makeWire(E)),(x1-x0)*s,0,0);};
-    const add=(h2,ly,kind)=>{const e=occEnt(h2,ly,null);if(e){e.kat=K3;if(kind==='roof')e.mat='roof';else e.fin='plaster';fin.push(e);}};
-    add(pl([[V0,zt0],[Vm-sb,zrt],[Vm+sb,zrt],[V1,zt0],[V1,zt0+d],[Vm,zrt+sb*tn+d],[V0,zt0+d]],0,X1),hcFinLayer('cat'),'roof');
-    const gab=[[V0,zR],[V1,zR],[V1,zt0],[Vm+sb,zrt],[Vm-sb,zrt],[V0,zt0]];add(pl(gab,0,te),hcFinLayer('cep'));add(pl(gab,X1-te,X1),hcFinLayer('cep'));
-    for(const [a,b] of [[V0,V0+te],[V1-te,V1]]){const Q=a===V0?[[a,zR],[b,zR],[b,zt0+te*tn],[a,zt0]]:[[a,zR],[b,zR],[b,zt0],[a,zt0+te*tn]];add(pl(Q,te,X1-te),hcFinLayer('cep'));}}
+    const add=(h2,ly,kind,ar,col)=>{const e=occEnt(h2,ly,col||null);if(e){e.kat=K3;if(kind==='roof')e.mat='roof';else if(kind!=='yal')e.fin='plaster';if(ar)e.ar=ar;fin.push(e);if(ar&&ar.hcr)cat.push(e);}return e;};
+    /* çeliği ve kaplamaları (bu adımda eklenen çatı katmanları hariç) kes: yalnız kutusu çakışanlar */
+    const cutAll=(h0,x0,x1,z0,z1)=>{let h1=h0;for(const q of doc.entities.concat(fin)){if(q.ar&&q.ar.hcr)continue;const b=occBB(q);if(!b||!b.z||b.z[1]<=z0*s||b.z[0]>=z1*s)continue;const X=b.P.map(p=>p[0]);if(Math.max(...X)<=x0*s||Math.min(...X)>=x1*s)continue;const sh=occShape(q);if(!sh)continue;try{const r=OK.cut(h1,sh);if(r&&OK.getSubShapes(r,'solid').length)h1=r;}catch(_){}}return h1;};
+    const Ac=+(2*(Vm-V0+ovh)/cs*X1).toFixed(4);
+    add(pl([[V0-ovh,zE+dd],[Vm-sb,zrt+dd],[Vm+sb,zrt+dd],[V1+ovh,zE+dd],[V1+ovh,zE+dd+d],[Vm,zrt+sb*tn+d+dd],[V0-ovh,zE+dd+d]],0,X1),hcFinLayer('cat'),'roof',Object.assign(hcKat('cat',['Kiremit çatı örtüsü (çıta dahil)','Clay roof tiles (with battens)'],4,Ac),{hcr:1}));
+    add(pl([[V0-ovh,zE],[Vm-sb,zrt],[Vm+sb,zrt],[V1+ovh,zE],[V1+ovh,zE+dd],[Vm+sb,zrt+dd],[Vm+sb,zrt+tU],[Vm-sb,zrt+tU],[Vm-sb,zrt+dd],[V0-ovh,zE+dd]],0,X1),hcFinLayer('yal'),'yal',Object.assign(hcKat('su',nmOf('su'),tOf('su')),{lam:lamOf('su'),hcr:1}),HCL[2][6]);
+    const gab=[[V0,zR],[V1,zR],[V1,zt0],[Vm+sb,zrt],[Vm-sb,zrt],[V0,zt0]],gNm=['Kalkan duvarı dolgusu (sıvalı)','Gable infill (plastered)'],fNm=['Saçak alnı dolgusu (sıvalı)','Eave infill (plastered)'];
+    add(pl(gab,0,te),hcFinLayer('cep'),null,hcKat('cep',gNm,te*100));add(pl(gab,X1-te,X1),hcFinLayer('cep'),null,hcKat('cep',gNm,te*100));
+    for(const [a,b] of [[V0,V0+te],[V1-te,V1]]){const Q=a===V0?[[a,zR],[b,zR],[b,zt0+te*tn],[a,zt0]]:[[a,zR],[b,zR],[b,zt0],[a,zt0+te*tn]];add(pl(Q,te,X1-te),hcFinLayer('cep'),null,hcKat('cep',fNm,te*100));}
+    /* taş yünü: mertek alt ve üst düzlemi arası (mahyada mahya C'lerinin altı dahil) */
+    add(cutAll(pl([[V0,zR],[Vm-sb,zb1],[Vm+sb,zb1],[V1,zR],[V1,zt0],[Vm+sb,zrt],[Vm-sb,zrt],[V0,zt0]],te,X1-te),te,X1-te,zR-.01,zrt+.01),hcFinLayer('yal'),'yal',Object.assign(hcKat('tasy',nmOf('tasy'),tOf('tasy')),{lam:lamOf('tasy'),hcr:1}),HCL[1][6]);
+    /* buhar kesici: mertek altında (sıcak taraf); mahyada düz, kalınlık tB */
+    add(cutAll(pl([[V0,zR-db],[Vm-sb,zb1-db],[Vm-sb,zb1-tB],[Vm+sb,zb1-tB],[Vm+sb,zb1-db],[V1,zR-db],[V1,zR],[Vm+sb,zb1],[Vm-sb,zb1],[V0,zR]],te,X1-te),te,X1-te,zR-.01,zrt),hcFinLayer('yal'),'yal',Object.assign(hcKat('buhar',nmOf('buhar'),tOf('buhar')),{lam:lamOf('buhar'),hcr:1}),HCL[0][6]);
+    /* oluk (yarım yuvarlak, sac kalınlığı hcOlT, uçları kapaksız — YORUM) ve iniş borusu (oluğun altında, köşeden 30 cm) */
+    const tg=UY.hcOlT/100,ri=UY.hcIn/200;[[V0,-1,.3],[V1,1,X1-.3]].forEach(([Vb,o,xp],i)=>{const vc=Vb+o*(mntT()/100+.01+rg),zc=zE-.02;
+      let g=OK.cut(tfAlong(OK,LL=>OK.makeCylinder(rg*s,LL),[0,vc*s,zc*s],[X1*s,vc*s,zc*s]),tfAlong(OK,LL=>OK.makeCylinder((rg-tg)*s,LL),[-.01*s,vc*s,zc*s],[(X1+.01)*s,vc*s,zc*s]));
+      g=OK.cut(g,ex(rect(-.1,X1+.1,vc-rg-.1,vc+rg+.1),zc,zc+rg+.1));
+      add(g,hcFinLayer('olk'),'yal',{k:'oluk',d:UY.hcOl,L:+X1.toFixed(3),ad:['Yarım yuvarlak oluk Ø'+fmt(UY.hcOl*10)+' (galvaniz sac)','Half-round gutter Ø'+fmt(UY.hcOl*10)+' (galvanised)'],hcr:1},'#8a8f93').ad='OL'+String(i+1).padStart(2,'0');
+      add(tfAlong(OK,LL=>OK.makeCylinder(ri*s,LL),[xp*s,vc*s,0],[xp*s,vc*s,(zc-rg)*s]),hcFinLayer('olk'),'yal',{k:'inis',d:UY.hcIn,L:+(zc-rg).toFixed(3),ad:['Galvaniz iniş borusu Ø'+fmt(UY.hcIn*10),'Galvanised downpipe Ø'+fmt(UY.hcIn*10)],hcr:1},'#8a8f93').ad='İB'+String(i+1).padStart(2,'0');});
+    let nC=0;for(const e of cat)if(e.ar.k==='katman')e.ad='ÇK'+String(++nC).padStart(2,'0');}
   commit(fin);
   yield {s:TRE('Merdiven ve korkuluklar','Stair and railings')};
   /* U merdiven (ahşap kaplı), korkuluklar */
@@ -12210,7 +12230,7 @@ function* hcSampPostG(R,c,sd){const s=1/um(),B=bldDoc(),u=stCm(1),xs=R.xs,ys=R.y
 function insSampleHC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('2 katlı hafif çelik ev kuruluyor, her eleman hesaplanıyor. Bu bir dakika kadar sürebilir…','Building the 2-storey light-steel house and checking every member. This can take about a minute…'))}</p>`,[]);
     (async()=>{try{const P=progOpen(TRE('Örnek hafif çelik ev hazırlanıyor','Preparing the sample light-steel house'));P(TRE('Akslar ve katlar','Grids and storeys'),.01);await pause(40);loadDoc(newDoc());const B=bldDoc();wsSet('ins');B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3},{id:2,ad:TRE('1. Kat','1st floor'),kot:3,h:3},{id:3,ad:TRE('Çatı','Roof'),kot:6,h:3}];B.nk=4;B.ak=1;B.tek=1;/* müstakil konut: tek bağımsız bölüm (İmar denetimi) */katSet(1);
       doc.name=TRE('Örnek hafif çelik ev','Sample light-steel house');doc.smp={k:'hc',v:SMPV};S.axg={dx:INSHC.dx,dy:INSHC.dy,ex:1.5,r:.45,nx:'1',ny:'A'};commit([axgMake([0,0,0])]);
-      const d=stairDesign(3.0,{}),y0=+(axParse(INSHC.dy).reduce((a,b)=>a+b,0)-.12-d.L/100-.005).toFixed(4),c=Object.assign({},HCB0,INSHC,{mrd:{k:0,i:1,j:1,e:y0+d.hole0/100-(+HCB0.qb)/2000}});
+      const d=stairDesign(3.0,{}),y0=+(axParse(INSHC.dy).reduce((a,b)=>a+b,0)-.12-d.L/100-.005).toFixed(4),c=Object.assign({},HCB0,INSHC,{mrd:{k:0,i:1,j:1,e:y0+d.hole0/100-(+HCB0.qb)/2000},ld:Object.assign({},HCLD0,HCB0.ld||{},{rg:+(HCLD0.rg+hcCatW(INSHC.mh)).toFixed(4)})});
       let n=0;defStart();try{P(TRE('Hafif çelik iskelet: dikmeler, raylar, lentolar, döşeme kirişleri, mertekler, levhalar; her eleman hesaplanıyor','Light-steel frame: studs, tracks, lintels, joists, rafters, sheets; checking every member'),.03);await pause(0);
         n=await runG(hcbBuildG(c),P.part(.03,.6,null));if(n){P(TRE('Duvar kaplamaları, kapı ve pencereler','Wall finishes, doors and windows'),.6);await pause(0);await runG(hcSampPostG(HCLAST.R,c,{y0,y:y0,d}),P.part(.6,.85,null));
         P(TRE('Duvar birleşimleri','Wall joints'),.85);await runG(defFlushG(),P.part(.85,.97,null));}}finally{defEnd();}
@@ -13864,8 +13884,19 @@ function stairRail(K,S0,du,dv,d,o){if(d.Lf){const f=stCm(d.Lf);S0=[S0[0]+du[0]*f
    eğim şapı ortalama kalınlıkla düz çizilir (YAKLAŞIK: gerçekte süzgece doğru %2 eğimli, en ince yerde ≈ 3 cm); su yalıtımı parapet ve merdiven evi yüzünde catUp cm yukarı kıvrılır;
    süzgeç yan çıkışlı (parapetten geçen yatay boru + cephede iniş borusu), çatı başına en az iki (uygulama, YORUM — debi hesabı yapılmadı). */
 YON.uyg=Object.assign(YON.uyg||{},{cat:[['egim','Eğim şapı (ortalama)','Sloping screed (mean)',5,1.1,1.4,'#b9b4a8'],['buhar','Buhar kesici (bitümlü örtü)','Vapour barrier (bitumen sheet)',.3,.03,.17,'#3a3a3a'],
-    ['isi','Isı yalıtımı (XPS)','Thermal insulation (XPS)',8,.003,.035,'#8fcbe0'],['su','Su yalıtımı (2 kat bitümlü membran)','Waterproofing (2-ply bitumen membrane)',.8,.08,.17,'#2b2b2b'],['koruma','Koruma şapı','Protective screed',5,1.1,1.4,'#cfc9bc']],
-  catUp:30,catSzD:20,catBoru:11,catBoruA:15,catBoruZ:0});
+    ['isi','Isı yalıtımı (XPS)','Thermal insulation (XPS)',8,.025,.035,'#8fcbe0'],['su','Su yalıtımı (2 kat bitümlü membran)','Waterproofing (2-ply bitumen membrane)',.8,.08,.17,'#2b2b2b'],['koruma','Koruma şapı','Protective screed',5,1.1,1.4,'#cfc9bc']],
+  catUp:30,catSzD:20,catBoru:11,catBoruA:15,catBoruZ:0,
+  /* HAFİF ÇELİK BEŞİK ÇATI (içten dışa) [anahtar, ad TR, ad EN, kalınlık cm (null: mertek derinliği), yoğunluk kg/m³, λ W/mK, renk] — UYGULAMA / ÜRETİCİ DEĞERLERİ (YORUM) */
+  hcCat:[['buhar','Buhar kesici (PE folyo 0,2 mm)','Vapour barrier (PE film 0.2 mm)',.02,920,.33,'#7fa8c9'],['tasy','Taş yünü levha (mertek arası)','Stone wool batts (between rafters)',null,40,.04,'#d9c27a'],
+    ['su','Su yalıtım örtüsü (nefes alan membran)','Breathable roof underlay',.06,250,.17,'#2f4f6f']],
+  /* yarım yuvarlak oluk Ø (cm), sac kalınlığı (cm), iniş borusu Ø (cm), örtü oluğun ortasına kadar uzar (YORUM) */
+  hcOl:12.5,hcOlT:.06,hcIn:10,
+  /* DIŞ CEPHE ISI YALITIMI (mantolama), duvar yüzünden dışa [anahtar, ad TR, ad EN, kalınlık cm, yoğunluk kg/m³, λ W/mK, renk] — UYGULAMA (YORUM) */
+  mnt:[['yap','Yapıştırma harcı','Adhesive mortar',.5,1400,.8,'#cfc8b8'],['eps','Isı yalıtım levhası (EPS)','EPS insulation board',5,18,.039,'#f2f2ee'],
+    ['siv','Donatılı sıva (file ile)','Base coat with mesh',.5,1400,.8,'#dcd6c8'],['son','Son kat ince sıva','Finish render',.2,1600,.7,'#efe7d6']]});
+function mntT(){return (YON.uyg.mnt||[]).reduce((a,q)=>a+q[3],0);}
+/* hafif çelik çatı katmanlarının öz ağırlığı (kN/m²) — mertek derinliği D (mm) */
+function hcCatW(D){return (YON.uyg.hcCat||[]).reduce((a,q)=>a+q[4]*9.80665/1000*((q[3]==null?D/10:q[3])/100),0);}
 function catLayer(){return cubLayer(TRE('Çatı katmanları','Roof layers'),'#b9b4a8');}
 /* düz çatı takımı: K = en üst kat (döşeme üstü K.kot + K.h), R = dış yüz dikdörtgeni {x0,y0,x1,y1} (çizim birimi), o.mk parapet kur (t 15 cm, h 100 cm, betonarme), o.pt mevcut parapet kalınlığı,
    o.ax parapet yük hattı uçları [[a,b] × 4] (yoksa dış yüzden t/2 içeride). Katmanlar parapet iç yüzü ile merdiven evleri (kova) arasında; döşemelere st.gr = Σ öz ağırlık. */
@@ -15499,11 +15530,11 @@ function insQ(ents){const u2=um()*um(),u3=u2*um(),I=new Map(),add=(ty,f)=>{let r
       add(tr('Donatılı yığma: yatay derz donatısı (en az %0,05)','Reinforced masonry: bed-joint steel (min 0.05%)'),r=>{r.ton=(r.ton||0)+kh/1000;r.pz=pz;});add(tr('Donatılı yığma: düşey donatı (en az %0,08) + boşluk kenarı 2Ø12','Reinforced masonry: vertical steel (min 0.08%) + 2Ø12 at openings'),r=>{r.ton=(r.ton||0)+(kv+ko)/1000;r.pz=pz;});}}
   for(const e of ar)if(e.ar.k==='korkuluk')add(e.ar.tip==='kupeste'?(e.ar.boru?tr('Küpeşte (paslanmaz boru Ø42, duvar, h 0,90 m)','Wall handrail (stainless tube Ø42, h 0.90 m)'):tr('Küpeşte (duvar, h 0,90 m)','Wall handrail (h 0.90 m)')):e.ar.boru?tr('Korkuluk (paslanmaz boru: üst Ø50, dikme Ø40, yatay Ø16, h 1,10 m)','Railing (stainless tube: top Ø50, post Ø40, rails Ø16, h 1.10 m)'):tr('Korkuluk (cam panel + küpeşte, h 1,10 m)','Railing (glass panel + handrail, h 1.10 m)'),r=>{r.n++;r.len+=e.ar.L;});
   /* çatı parapeti (betonarme beton + iki yüz kalıp), çatı katmanları (alan = hacim / kalınlık, kıvrımlar dahil), süzgeç (adet), yağmur borusu (boy) */
-  for(const e of ar){const k=e.ar.k;if(k!=='parapet'&&k!=='katman'&&k!=='suzgec'&&k!=='inis')continue;const v=okVol(e);if(!v&&k!=='inis')continue;const nm=a=>a?(S.lang==='tr'?a[0]:(a[1]||a[0])):'';
+  for(const e of ar){const k=e.ar.k;if(k!=='parapet'&&k!=='katman'&&k!=='suzgec'&&k!=='inis'&&k!=='oluk')continue;const v=okVol(e);if(!v&&k!=='inis'&&k!=='oluk')continue;const nm=a=>a?(S.lang==='tr'?a[0]:(a[1]||a[0])):'';
     if(k==='parapet'){const bc=(S.str&&S.str.bc)||'C30',A=v/stCm(+e.ar.t||15)*u2;add(tr('Betonarme betonu ','Structural concrete ')+bc,r=>{r.vol+=v*u3;r.pz=INSPOZ[bc];});add(tr('Kalıp (çatı parapeti, iki yüz)','Formwork (roof parapet, both faces)'),r=>{r.area+=2*A;r.pz=INSPOZ.kalip;});}
-    else if(k==='katman'){const A=v/stCm(+e.ar.t||1)*u2;add(nm(e.ar.ad).replace(/ — .*$/,'')+' '+fmt(+e.ar.t)+' cm',r=>{r.area+=A;r.vol+=v*u3;});}
+    else if(k==='katman'){const A=e.ar.A?+e.ar.A:v/stCm(+e.ar.t||1)*u2;add(nm(e.ar.ad).replace(/ — .*$/,'')+' '+fmt(+e.ar.t)+' cm',r=>{r.area+=A;r.vol+=v*u3;});}
     else if(k==='suzgec')add(nm(e.ar.ad)||tr('Çatı süzgeci','Roof drain'),r=>r.n++);
-    else add(nm(e.ar.ad)||tr('Yağmur borusu','Rainwater pipe'),r=>{r.n++;r.len+=+e.ar.L||0;});}
+    else add(nm(e.ar.ad)||(k==='oluk'?tr('Oluk','Gutter'):tr('Yağmur borusu','Rainwater pipe')),r=>{r.n++;r.len+=+e.ar.L||0;});}
   for(const e of ar){if(e.ar.k!=='duvar')continue;const v=okVol(e);if(!v)continue;const T2=DUVT[e.ar.tip]||[e.ar.tip,e.ar.tip],A=v/e.wa.t*u2,nm=(S.lang==='tr'?T2[0]:T2[1])+' '+tr('duvar ','wall ')+e.ar.t+' cm';
     add(nm,r=>{r.n++;r.area+=A;r.vol+=v*u3;const z=(INSPOZ.duvar[e.ar.tip]||{})[+e.ar.t];if(z)r.pz=z;});add(tr('İç sıva (duvar, iki yüz)','Interior plaster (walls, both faces)'),r=>r.area+=2*A);add(tr('İç boya (duvar, iki yüz)','Interior paint (walls, both faces)'),r=>r.area+=2*A);
     for(const o of e.ar.ac||[]){const nm2=(o.k==='kapi'?tr('Kapı ','Door '):tr('Pencere ','Window '))+o.w+'/'+o.h;add(nm2,r=>{r.n++;r.area+=o.w*o.h/1e4;});}}
