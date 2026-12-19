@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2102">
+<meta name="surum" content="20261219-2115">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2102" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2102" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2102">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2102">
+<link rel="icon" href="ikon.svg?v=20261219-2115" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2115" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2115">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2115">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2102"></script>
+<script async src="../sayac.js?v=20261219-2115"></script>
 </head>
 <body>
 <div id="app">
@@ -12715,7 +12715,7 @@ function stSplPairs(list){const tol=.003,cols=list.filter(e=>e.stl&&e.stl.k==='k
     const L=cols.find(q=>{if(q===U)return false;const t=q.stl.cl[0][2]>=q.stl.cl[1][2]?q.stl.cl[0]:q.stl.cl[1];return Math.abs(t[0]-ua[0])<tol&&Math.abs(t[1]-ua[1])<tol&&Math.abs(t[2]-ua[2])<tol;});
     if(L)P.push({L,U,z0:ua[2],zt:ub[2],same:L.stl.n===U.stl.n&&!!L.stl.sw===!!U.stl.sw});}
   return P;}
-function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=stSplPairs(list),info=[],SLX=new Map();const GC=new Map();let i=0;const fy=()=>({s:TRE('Kolon ekleri: ','Column splices: ')+(i+1)+' / '+pairs.length,f:.9*i/Math.max(1,pairs.length)});
+function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=stSplPairs(list),info=[],SLX=new Map();const GC=new Map(),DC=new Map();let i=0;const fy=()=>({s:TRE('Kolon ekleri: ','Column splices: ')+(i+1)+' / '+pairs.length,f:.9*i/Math.max(1,pairs.length)});
   for(const q of pairs){const {L,U,z0,zt}=q;if(q.same){info.push({L,U,same:true});continue;}const pL=stlGet(L.stl.n);if(!pL)continue;
     /* kat üstündeki kirişin başlığı kat seviyesinde: net yükseklik üst kattaki en derin kirişe göre */
     const bms=list.filter(b=>b.stl&&b.stl.k==='kiris'&&b.stl.cl.some(c=>Math.abs(c[0]-U.stl.cl[0][0])<.003&&Math.abs(c[1]-U.stl.cl[0][1])<.003&&Math.abs(c[2]-zt)<.6)),hb=Math.max(0,...bms.map(b=>(stlGet(b.stl.n)||{}).h||0))/1000,Hc=zt-z0-hb;
@@ -12742,7 +12742,7 @@ function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=st
       if(stYT())yield fy();try{G=stSplGeoC(x,yv,zs,ax,D,GC);}catch(er){console.warn('ek levha',er);G=null;}if(stYT())yield fy();
       if(G){try{if(G.hL){const r=OK.cut(hL,G.hL);if(r&&OK.getSubShapes(r,'solid').length)hL=r;}if(G.hU){const r=OK.cut(hU,G.hU);if(r&&OK.getSubShapes(r,'solid').length)hU=r;}}catch(er){console.warn('ek delik',er);}}}
     stEntSwap(L,hL);if(stYT())yield fy();stEntSwap(U,hU);if(stYT())yield fy();
-    if(G){const c=occEntC(G.h,ly,'#7a828c');if(c){c.kat=U.kat;const r=D.r;c.bir={k:'ek',L:L.ad||'',U:U.ad||'',nL:L.stl.n,nU:U.stl.n,zs,z0,Hc:+Hc.toFixed(3),ax,d:D.o.d,tp:D.o.tp,bp:D.o.bp,g:D.o.g,nr:D.o.nr,nx:D.o.nx,tpw:D.o.tpw,hw:D.o.hw,nl:D.o.nl,nwr:D.o.nwr,
+    if(G){let E0=null;if(G.G0){if(!DC.has(G.G0.ck)){const z={};DC.set(G.G0.ck,occDress(z,G.G0.h)?z:null);}E0=DC.get(G.G0.ck);}const c=E0?occEntShift(G.h,ly,'#7a828c',E0,G.d):occEntC(G.h,ly,'#7a828c');if(c){c.kat=U.kat;const r=D.r;c.bir={k:'ek',L:L.ad||'',U:U.ad||'',nL:L.stl.n,nU:U.stl.n,zs,z0,Hc:+Hc.toFixed(3),ax,d:D.o.d,tp:D.o.tp,bp:D.o.bp,g:D.o.g,nr:D.o.nr,nx:D.o.nx,tpw:D.o.tpw,hw:D.o.hw,nl:D.o.nl,nwr:D.o.nwr,
         tfil:+r.tfil.toFixed(1),twfil:+r.twfil.toFixed(2),nb:G.nb,u:+(isFinite(r.u)?r.u:99).toFixed(3),ok:r.ok,o:D.o,Dk:C.Dk,kg:D.kg};out.push(c);}}
     else if(!D)why.push('tasarim-yok');
     L.stl.spl=Object.assign({},L.stl.spl,{up:{ad:U.ad||'',z0,zs,ext:+(zs-z0).toFixed(3)}});U.stl.spl=Object.assign({},U.stl.spl,{dn:{ad:L.ad||'',z0,zs}});mod.push(L,U);info.push({L,U,z0,zs,why,Hc});
@@ -12839,8 +12839,12 @@ function stSplDesign(L,U,C,Hc){const Y=YON_SPLC,B=YON_CEB,SU=t9Sec(U.stl.n),SL=t
   return null;}
 /* 3B: levhalar, dolgular, bulon (baş, gövde, somun); kolonlar delinir. ax: profil derinliği x ekseninde */
 /* aynı tasarımlı ekler: levha ve bulonlar bir kez kurulur, yerine taşınır (öteleme kesin; her ek ~1 sn sürüyordu) */
-function stSplGeoC(x,yv,zs,ax,D,GC){if(!GC)return stSplGeo(x,yv,zs,ax,D);const k=JSON.stringify([D.o,D.SU,D.SL,D.r&&D.r.tfil,D.r&&D.r.twfil,!!ax]);let G0=GC.get(k);if(G0===undefined){G0=stSplGeo(0,0,0,ax,D)||null;GC.set(k,G0);}if(!G0)return stSplGeo(x,yv,zs,ax,D);
-  const u=1/um(),T=h=>h?OK.translate(h,x*u,yv*u,zs*u):null;return Object.assign({},G0,{h:T(G0.h),hL:T(G0.hL),hU:T(G0.hU)});}
+function stSplGeoC(x,yv,zs,ax,D,GC){if(!GC)return stSplGeo(x,yv,zs,ax,D);const k=JSON.stringify([Object.assign({},D.o,{cs:0,Dk:0,Hc:0}),D.SU,D.SL,D.r&&D.r.tfil,D.r&&D.r.twfil,!!ax]);/* kuvvetler ve kat yüksekliği şekli değiştirmez */let G0=GC.get(k);if(G0===undefined){G0=stSplGeo(0,0,0,ax,D)||null;if(G0)G0.ck=k;GC.set(k,G0);}if(!G0)return stSplGeo(x,yv,zs,ax,D);
+  const u=1/um(),T=h=>h?OK.translate(h,x*u,yv*u,zs*u):null;return Object.assign({},G0,{h:T(G0.h),hL:T(G0.hL),hU:T(G0.hU),G0,d:[x*u,yv*u,zs*u]});}
+/* ötelenmiş kopya: ekran ağı bir kez örülür, noktalar kaydırılır (ağ yalnız görüntü içindir; katı kesin kalır) */
+function occEntShift(h,l,col,E0,d){if(!E0||!E0.v)return occEntC(h,l,col);if(!OK.getSubShapes(h,'solid').length)return null;const e={t:'mesh',l,br:b64e(OK.toBREPBinary(h)),bo:1};if(col)e.col=col;
+  const sh=(a,r6)=>{const r=new Array(a.length);for(let i=0;i<a.length;i+=3){r[i]=a[i]+d[0];r[i+1]=a[i+1]+d[1];r[i+2]=a[i+2]+d[2];if(r6){r[i]=+r[i].toFixed(6);r[i+1]=+r[i+1].toFixed(6);r[i+2]=+r[i+2].toFixed(6);}}return r;};
+  e.v=sh(E0.v);e.f=E0.f.slice();e.nm=E0.nm.slice();e.fi=E0.fi.slice();e.ft=E0.ft.slice();e.ex=E0.ex.map(x=>x&&Object.assign({},x,{p:sh(x.p,1),fa:x.fa.slice()}));okc.set(e,{key:e.br,h});return e;}
 function stSplGeo(x,yv,zs,ax,D){if(D.o&&D.o.ty==='kk')return stSpkGeo(x,yv,zs,ax,D);const K=OK,u=1/um(),m=1/um()/1000,o=D.o,Y=YON_SPLC,SU=D.SU,SL=D.SL,dh=(stcHole(o.d,'std')||[o.d+2])[0],iso=YON_FIN.iso[o.d],Z=zs*1000,
     W=(a,b,c)=>ax?[(x*1000+a)*m,(yv*1000+b)*m,c*m]:[(x*1000+b)*m,(yv*1000+a)*m,c*m],
     box=(a0,a1,b0,b1,c0,c1)=>{const P=W(Math.min(a0,a1),Math.min(b0,b1),Math.min(c0,c1)),Q=W(Math.max(a0,a1),Math.max(b0,b1),Math.max(c0,c1));return K.translate(K.makeBox(Math.abs(Q[0]-P[0]),Math.abs(Q[1]-P[1]),Math.abs(Q[2]-P[2])),Math.min(P[0],Q[0]),Math.min(P[1],Q[1]),Math.min(P[2],Q[2]));},
