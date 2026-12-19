@@ -358,3 +358,4 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - Dolgu > 6 mm: YABANCI AISC 360-22 J5.2(b) geliştirilmiş dolgu, ek sıra nx = ⌈nr·t/(tf+t)⌉; YERLİ satır: Esaslar dolgu maddesi doğrulanamadı (metin yok) → ek bulonsuz. EKSİK: Esaslar 2018 dolgu maddesi metni (kullanıcıdan ya da resmî kaynaktan).
 - t274: 24 ek, hepsi yeterli (en büyük 0,998), kolon hacmi (delikler düşülmüş) ve levha+bulon hacmi formülle 0,0000 %, çakışma boş, hata yok. Örnek bina süresi ~95 → ~175 s (ayak + ek tasarımı); hızlandırma adayı.
 - Sıradaki: B-4 birleşim metrajı + hesap kartı (canlıya almadan Uğur'a sor).
+- 19.12 10:50: B-3a + B-3b CANLIDA (35b28ff), Uğur 'Canlıya al'. Sıradaki B-4 metraj + toplu hesap kartı.
