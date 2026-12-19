@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1533">
+<meta name="surum" content="20261219-1539">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1533" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1533" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1533">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1533">
+<link rel="icon" href="ikon.svg?v=20261219-1539" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1539" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1539">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1539">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1533"></script>
+<script async src="../sayac.js?v=20261219-1539"></script>
 </head>
 <body>
 <div id="app">
@@ -12540,6 +12540,43 @@ function stSplEdit(c,ov){const b=c.bir;if(!b||b.k!=='ek')return {err:'?'};const 
   for(const q of eks){const {D:Dq,g}=G.get(q),r=Dq.r,o=Dq.o;stEntSwap(q,g.h);Object.assign(q.bir,{d:o.d,tp:o.tp,g:o.g,nr:o.nr,nx:o.nx,tpw:o.tpw,nl:o.nl,nwr:o.nwr,tfil:+r.tfil.toFixed(1),twfil:+r.twfil.toFixed(2),nb:g.nb,u:+(isFinite(r.u)?r.u:99).toFixed(3),ok:q===c&&ov?Dq.ok:r.ok,o,kg:+Dq.kg});
     if(q===c){if(ov){q.bir.ov=Object.assign({},ov);q.bir.fit=D.fit;}else{delete q.bir.ov;delete q.bir.fit;}}touch(q);}
   for(const w of WS)wallRebuild(w);dirty();return {ok:true,D};}
+/* düğüm levhası elle düzenleme: levha kalınlığı, kaynak kalınlığı ve boyu; geri çekme sc en küçük uygun değerden aranır. Çapraz profilden yeniden kurulur, iki ucun kısaltması ve yarıkları, X kesişimi yeniden uygulanır */
+function stGusOv(N,ov){const Y=YON_GUS,d=stGusDem(N.n,N.ck);if(!d)return null;const P=d.S.P,D=P.D;N.D=D;const tg=+ov.tg,aw=+ov.aw,Lw=c5(Math.max(+ov.Lw,1));let last=null;
+  const s0=c5(Math.max((N.eb+Y.clr)/N.cv+D/2*N.ch/N.cv,(N.ec+N.g+Y.clr)/N.ch+D/2*N.cv/N.ch,2*tg+N.eb*N.cv+N.ch*(N.ec+N.g+Y.Lmin),2*tg+N.ec*N.ch+N.cv*(N.eb+Y.Lmin)));
+  for(let sc=s0;sc<=s0+900;sc+=Y.step){const g=stGusPoly(N,tg,aw,Lw,sc);if(!g)continue;const o={kind:'uc',n:N.n,ck:N.ck,tg,Lw,aw,Bp:g.Bp,ch:N.ch,cv:N.cv,eb:N.eb,ec:N.ec,g:N.g,Lb:g.Lb,Lc:g.Lc,c2:g.c2,L:g.L,sup:N.sup},r=stGusCalc(o);last={tg,aw,Lw,g,o,r};
+    const geo=r.rows.filter(x=>(x.ok===false||(x.u===''&&x.v>1+1e-9))&&x.k&&/Bp|Bw|Kolon|Kiriş|Taban|Column|Beam|Base|9C/.test(x.k));if(!geo.length)return last;}
+  return last;}
+function stXkCuts(e,list){const brs=list.filter(q=>q.stl&&q.stl.k==='capraz'),res={mid:null,sl:[]};
+  for(const o of brs){if(o===e||o.kat!==e.kat)continue;const [A,B]=brs.indexOf(e)<brs.indexOf(o)?[e,o]:[o,e],p=A.stl.cl,q=B.stl.cl,d1=p[1].map((v,k)=>v-p[0][k]),d2=q[1].map((v,k)=>v-q[0][k]),
+      n=[d1[1]*d2[2]-d1[2]*d2[1],d1[2]*d2[0]-d1[0]*d2[2],d1[0]*d2[1]-d1[1]*d2[0]],nl=Math.hypot(...n);if(nl<1e-9)continue;const w=q[0].map((v,k)=>v-p[0][k]);if(Math.abs((w[0]*n[0]+w[1]*n[1]+w[2]*n[2])/nl)>.002)continue;
+    const c2=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],dt=(x,y)=>x[0]*y[0]+x[1]*y[1]+x[2]*y[2],sa=dt(c2(w,d2),n)/(nl*nl),sb=dt(c2(w,d1),n)/(nl*nl);if(sa<.2||sa>.8||sb<.2||sb>.8)continue;
+    const X=p[0].map((v,k)=>v+sa*d1[k]),Ec=A,Ei=B,ci=Ei.stl.cl,cc=Ec.stl.cl,ui0=ci[1].map((v,k)=>v-ci[0][k]),uc0=cc[1].map((v,k)=>v-cc[0][k]),li=Math.hypot(...ui0),lc=Math.hypot(...uc0),u1=ui0.map(v=>v/li),u0=uc0.map(v=>v/lc);
+    const nh=[-(cc[1][1]-cc[0][1]),cc[1][0]-cc[0][0],0],nhl=Math.hypot(nh[0],nh[1]);if(nhl<1e-9)continue;const nF=[nh[0]/nhl,nh[1]/nhl,0],phi=Math.acos(Math.min(1,Math.abs(u1[0]*u0[0]+u1[1]*u0[1]+u1[2]*u0[2])));
+    const pi=stlGet(Ei.stl.n),pc=stlGet(Ec.stl.n);if(!pi||!pc)continue;const Dx=stXkDesign({n:Ei.stl.n,ck:Ei.stl.ck||{},nc:Ec.stl.n,ckc:Ec.stl.ck||{},Dc:pc.D,phi});if(!Dx)continue;Dx.D1=pi.D;let G=null;try{G=stXkGeo(X,u1,nF,Dx);}catch(_){}if(!G)continue;
+    if(Ei===e){res.mid={X,r0:Dx.r0,u1};res.sl.push(...G.slots);}else res.sl.push(G.cslot);}
+  return res;}
+function stGusEdit(c,ov){const b=c.bir;if(!b||b.k!=='gus')return {err:'?'};const list=doc.entities.filter(q=>q.stl&&q.stl.cl),e=list.find(q=>q.stl.k==='capraz'&&q.ad===b.br);if(!e)return {err:TRE('Çapraz bulunamadı','Brace not found')};
+  const K=OK,u=1/um(),u3=um()**3,gus=doc.entities.filter(q=>q.bir&&q.bir.k==='gus'&&q.bir.br===b.br),E=[];
+  for(const end of [0,1]){const N=stGusNode(list,e,end);if(!N)continue;let q=null,bd=1e9;for(const x of gus){const B0=occBB(x);if(!B0)continue;const cx=(B0.P[0][0]+B0.P[2][0])/2/u,cy=(B0.P[0][1]+B0.P[2][1])/2/u,cz=(B0.z[0]+B0.z[1])/2/u,dd=Math.hypot(cx-N.P[0],cy-N.P[1],cz-N.P[2]);if(dd<bd){bd=dd;q=x;}}
+    if(!q)continue;const Dz=q===c&&ov?stGusOv(N,ov):q!==c&&q.bir.ov?stGusOv(N,q.bir.ov):stGusDesign(N);if(!Dz)return {err:'?'};let G=null;try{G=stGusGeo(N,Dz);}catch(er){console.warn('gus düzenle',er);}if(!G)return {err:TRE('Levha geometrisi kurulamadı','Plate geometry failed')};E.push({end,N,q,Dz,G});}
+  if(!E.some(x=>x.q===c))return {err:TRE('Levhanın ucu bulunamadı','Plate end not found')};
+  /* çapraz: profilden, uçlardan kısaltılmış, X kesişiminde bölünmüş, yarıklı */
+  const p=stlGet(e.stl.n);if(!p)return {err:'?'};const [A,B]=e.stl.cl,dv=B.map((v,k)=>v-A[k]),L=Math.hypot(...dv),uu=dv.map(v=>v/L),pt=s=>A.map((v,k)=>(v+uu[k]*s)*u),sc=[0,0];for(const x of E)sc[x.end]=x.Dz.g.sc;
+  const X=stXkCuts(e,list),s0=sc[0]/1000,s1=L-sc[1]/1000,segs=[];if(X.mid){const sm=Math.hypot(...X.mid.X.map((v,k)=>v-A[k])),r=X.mid.r0/1000;segs.push([s0,sm-r],[sm+r,s1]);}else segs.push([s0,s1]);
+  let h=null;try{const sol=segs.filter(q=>q[1]-q[0]>.05).map(q=>stlSolidAlong(p,pt(q[0]),pt(q[1]),!!e.stl.sw));h=sol.length>1?K.makeCompound(sol):sol[0];
+    for(const sl of E.map(x=>x.G.slot).concat(X.sl)){if(!sl)continue;try{const r=K.cut(h,sl);if(r&&K.getSubShapes(r,'solid').length)h=r;}catch(_){}}}catch(er){h=null;}if(!h)return {err:TRE('Çapraz yeniden kurulamadı','Could not rebuild the brace')};
+  /* yerleşim denetimi: tabanda levha, üstte kolon eki */
+  const Dc=E.find(x=>x.q===c),fit=[];if(ov){const bb=stShBB(Dc.G.h),U=um(),P0=Dc.N.P,colAd=Dc.N.cAd;
+    if(Dc.N.sup==='taban'){const tb=doc.entities.find(q=>q.bir&&q.bir.k==='taban'&&q.bir.col===colAd);if(tb){const hx=Math.max(Math.abs(bb[0]*U-P0[0]),Math.abs(bb[3]*U-P0[0]))*1000,hy=Math.max(Math.abs(bb[1]*U-P0[1]),Math.abs(bb[4]*U-P0[1]))*1000,hN=tb.bir.ax?hx:hy,hB=tb.bir.ax?hy:hx,gm=YON_TAB.gm;
+        fit.push({k:TRE('Düğüm levhası taban levhasının üstünde kalır (+25 mm)','Gusset stays on the base plate (+25 mm)'),v:null,u:'',d:'N '+tb.bir.N+' ≥ '+fmt(+(2*hN+2*gm).toFixed(0))+' · B '+tb.bir.B+' ≥ '+fmt(+(2*hB+2*gm).toFixed(0)),ok:tb.bir.N>=2*hN+2*gm-1e-9&&tb.bir.B>=2*hB+2*gm-1e-9});}}
+    for(const q of doc.entities){if(!q.bir||q.bir.k!=='ek'||q.bir.U!==colAd)continue;const Ll=(YON_SPLC.ej+(q.bir.nr-1)*YON_SPLC.s+YON_SPLC.e1)/1000,top=bb[5]*U;if(top<q.bir.z0+.01||bb[2]*U>q.bir.z0+q.bir.Hc/2)continue;
+      fit.push({k:TRE('Kolon ekinin alt örtü levhası düğüm levhasının üstünde kalır (+20 mm)','Splice lower cover stays above the gusset (+20 mm)'),v:null,u:'',d:fmt(+(q.bir.zs-Ll).toFixed(3))+' m ≥ '+fmt(+(top+.02).toFixed(3))+' m',ok:q.bir.zs-Ll>=top+.02-1e-9});}}
+  const tmp=E.map(x=>({t:'mesh',br:b64e(OK.toBREPBinary(x.G.h)),bo:1})),tb={t:'mesh',br:b64e(OK.toBREPBinary(h)),bo:1},near=q=>stlOvl(q,e)||stlOvl(q,tb)||E.some((x,i)=>stlOvl(q,x.q)||stlOvl(q,tmp[i]));
+  const SL=doc.entities.filter(q=>q.st&&q.st.k==='doseme'&&near(q)),OS=new Set([e,...E.map(x=>x.q)]),WS=doc.entities.filter(w=>w.wa&&w.ar&&w.ar.k==='duvar'&&wallJoin(w).cut.some(q=>OS.has(q)));
+  pushUndoPart([e,...E.map(x=>x.q),...SL,...WS]);stEntSwap(e,h);touch(e);
+  for(const x of E){const D=x.Dz,r=D.r;stEntSwap(x.q,x.G.h);Object.assign(x.q.bir,{tg:D.tg,aw:D.aw,Lw:D.Lw,Lb:D.g.Lb,Lc:D.g.Lc,sc:D.g.sc,Tu:+r.Tu.toFixed(1),Cu:+r.Cu.toFixed(1),u:+r.u.toFixed(3),ok:r.ok&&(x.q!==c||fit.every(f=>f.ok)),o:D.o,kg:+(D.g.area*D.tg*7.85e-6).toFixed(2)});
+    if(x.q===c){if(ov){x.q.bir.ov=Object.assign({},ov);x.q.bir.fit=fit;}else{delete x.q.bir.ov;delete x.q.bir.fit;}}touch(x.q);}
+  for(const q of SL)stSlabRe(q);for(const w of WS)wallRebuild(w);dirty();return {ok:true};}
 function stEntSwap(e,h){const n=occEnt(h,e.l,e.col);if(!n)return false;const keep={};for(const k of Object.keys(e))if(!(k in n))keep[k]=e[k];for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);return true;}
 /* uç kuvvetleri: tüm birleşimlerde x ≈ 0 ya da 1'deki en büyük |V2|, |P| */
 function stEndF(R,e,y){const F=R?stForces(R,e,y):null,o=[{V:0,P:0},{V:0,P:0}];if(!F)return o;for(const t of F.T){const i=t.x<.02?0:t.x>.98?1:-1;if(i<0)continue;o[i].V=Math.max(o[i].V,Math.abs(t.V2));o[i].P=Math.max(o[i].P,Math.abs(t.P));}return o;}
@@ -13002,9 +13039,19 @@ function stTabEdWire(c){const m=$('#modal'),g=id=>m.querySelector('#'+id);if(!g(
 function showGusCalc(e){const b=e.bir,r=stGusCalc(b.o),xk=b.k==='xk',sk={kf:TRE('kolon başlığına','the column flange'),kw:TRE('kolon gövdesine','the column web'),taban:TRE('kolon ayağına (taban levhası)','the column base (base plate)')}[b.sup]||'';
   const h=`<p>${esc(xk?TRE(`X kesişim levhası: ${b.br} çaprazı kesişimde kesilir, ${b.supAd} sürekli; levha ${b.tg} × ${b.Wg} × ${b.Lp} mm S275 sürekli çaprazın yarığından geçer. ${b.n} borusunun iki yarısı levhaya yarıklı uçla, her yarıda dört ${b.aw} mm köşe kaynak (boy ${b.Lw} mm).`,`Crossing plate: brace ${b.br} is cut at the crossing, ${b.supAd} is continuous; plate ${b.tg} × ${b.Wg} × ${b.Lp} mm passes through a slot. Four ${b.aw} mm fillets (${b.Lw} mm) on each half.`)
     :TRE(`Çapraz düğüm levhası: ${b.br} (${b.n}) ucu ${b.supAd} ${sk}${b.bmAd?` ve ${b.bmAd} kirişine`:''}. Levha ${b.tg} mm S275; boru ucu yarıklı, dört ${b.aw} mm köşe kaynak (boy ${b.Lw} mm); levha – kolon kaynağı ${fmt(+b.Lc.toFixed(0))} mm, levha – ${b.sup==='taban'?'taban':'kiriş'} kaynağı ${fmt(+b.Lb.toFixed(0))} mm, iki yanlı.`,`Brace gusset: ${b.br} (${b.n}) to ${b.supAd} ${sk}${b.bmAd?` and beam ${b.bmAd}`:''}. Plate ${b.tg} mm S275; slotted tube, four ${b.aw} mm fillets (${b.Lw} mm); gusset welds ${fmt(+b.Lc.toFixed(0))} / ${fmt(+b.Lb.toFixed(0))} mm, double.`))}</p>
-    <p><b style="color:${r.ok?'#2b8a3e':'#e03131'}">${esc(TRE('En büyük oran ','Max ratio '))}${fmt(+r.u.toFixed(2))} — ${esc(r.ok?TRE('yeterli','OK'):TRE('yetersiz','fails'))}</b></p>`+stBirRowsHtml(r)+
+    ${xk?'':stGusEdHtml(b)}<div id="bgRes">${stTabResHtml(b.fit,r,r.ok&&(!b.fit||b.fit.every(f=>f.ok)),r.u)}</div>`+
     `<p class="muted">${esc(TRE('Kaynak: TBDY 2018 Bölüm 9 (9.6.3.4, 9.6.6, Ek 9C) ve Çelik Yapıların Tasarım, Hesap ve Yapım Esasları 2018 Bölüm 13. Levha yayılma genişliği, burkulma boyu ve ara yüz kuvvetleri için YABANCI STANDART AISC Çelik Yapı El Kitabı (Bölüm 9, 13) ayrı satırlarda, yerli (kuralsız) sonuçla birlikte. Kuvvetler çaprazın beklenen dayanımından (kapasite tasarımı).','Source: TBDY 2018 Ch. 9 and Steel Esaslar 2018 Ch. 13. FOREIGN STANDARD AISC Manual Parts 9 and 13 on separate rows beside the domestic rule-free results. Forces from the brace expected strength (capacity design).'))}</p>`;
-  openModal(TRE('Çapraz birleşim hesabı','Brace connection calculation')+' · '+(e.ad||''),h,[{label:L('ok'),val:true,pri:true}]);}
+  openModal(TRE('Çapraz birleşim hesabı','Brace connection calculation')+' · '+(e.ad||''),h,[{label:L('ok'),val:true,pri:true}]);if(!xk)stGusEdWire(e);}
+function stGusEdHtml(b){const Y=YON_GUS;return stEdBox('bgEd',b.ov,stEdRow(TRE('Levha kalınlığı (mm)','Plate thickness (mm)'),stEdSel('bgT',Y.tg,b.tg))+stEdRow(TRE('Boru kaynağı a (mm)','Tube weld a (mm)'),stEdSel('bgA',Y.aw,b.aw))+stEdRow(TRE('Kaynak boyu (mm)','Weld length (mm)'),stEdNum('bgL',b.Lw,Y.Lmin,1500,5)),'bg');}
+function stGusEdWire(c){const m=$('#modal'),g=id=>m.querySelector('#'+id);if(!g('bgEd'))return;const b=c.bir,list=doc.entities.filter(q=>q.stl&&q.stl.cl),e=list.find(q=>q.stl.k==='capraz'&&q.ad===b.br);
+  let N=null;if(e){const u=1/um(),B0=occBB(c);if(B0){const cx=(B0.P[0][0]+B0.P[2][0])/2/u,cy=(B0.P[0][1]+B0.P[2][1])/2/u,cz=(B0.z[0]+B0.z[1])/2/u;let bd=1e9;for(const end of [0,1]){const n=stGusNode(list,e,end);if(!n)continue;const dd=Math.hypot(cx-n.P[0],cy-n.P[1],cz-n.P[2]);if(dd<bd){bd=dd;N=n;}}}}
+  if(!N){g('bgEd').style.display='none';return;}
+  const ov=()=>({tg:+g('bgT').value,aw:+g('bgA').value,Lw:+g('bgL').value}),
+    sz=(o,D)=>{g('bgSz').textContent=TRE(`Levha ${o.tg} mm, kaynak a${o.aw} × ${o.Lw} mm`,`Plate ${o.tg} mm, weld a${o.aw} × ${o.Lw} mm`)+(D&&D.g?TRE(`, geri çekme ${fmt(D.g.sc)} mm, levha kaynakları ${fmt(+D.g.Lc.toFixed(0))} / ${fmt(+D.g.Lb.toFixed(0))} mm`,`, setback ${fmt(D.g.sc)} mm, plate welds ${fmt(+D.g.Lc.toFixed(0))} / ${fmt(+D.g.Lb.toFixed(0))} mm`):'');},
+    upd=()=>{const o=ov();if(!(o.Lw>0))return;const D=stGusOv(N,o);sz(o,D);if(!D){g('bgRes').innerHTML='<p style="color:#e03131">⚠ '+esc(TRE('Bu ölçülerle levha kurulamıyor','No plate fits these sizes'))+'</p>';return;}g('bgRes').innerHTML=stTabResHtml(null,D.r,D.r.ok,D.r.u)+`<p class="muted">${esc(TRE('(önizleme: 3B için Uygula; taban levhası ve kolon eki ile yerleşim Uygula sonrası denetlenir)','(preview: Apply for 3D; fit with base plate and splice is checked on Apply)'))}</p>`;};
+  for(const id of ['bgT','bgA','bgL']){g(id).oninput=upd;g(id).onchange=upd;}sz(ov(),null);
+  const run=o=>{const R=stGusEdit(c,o);if(R.err){toast('⚠ '+R.err,5000);return;}rebuildAll();uiProps();toast((c.bir.ok?'✓ ':'⚠ ')+TRE(`${c.ad||''} yenilendi, oran ${fmt(+(+c.bir.u).toFixed(2))}`,`${c.ad||''} rebuilt, ratio ${fmt(+(+c.bir.u).toFixed(2))}`),4000);showBirCalc(c);};
+  g('bgAp').onclick=()=>run(ov());g('bgAu').onclick=()=>run(null);}
 function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('3 katlı çelik ofis binası kuruluyor, deprem analizi yapılıp her eleman boyutlandırılıyor. Bu bir dakika kadar sürebilir…','Building the 3-storey steel office, running the seismic analysis and sizing every member. This can take about a minute…'))}</p>`,[]);
     (async()=>{try{const P=progOpen(TRE('Örnek çelik ofis binası hazırlanıyor','Preparing the sample steel office'));P(TRE('Akslar ve katlar','Grids and storeys'),.01);await pause(40);loadDoc(newDoc());const B=bldDoc();wsSet('ins');
       B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3.5},{id:2,ad:TRE('1. Kat','1st floor'),kot:3.5,h:3.5},{id:3,ad:TRE('2. Kat','2nd floor'),kot:7,h:3.5}];B.nk=4;B.ak=1;katSet(1);
