@@ -359,3 +359,8 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - t274: 24 ek, hepsi yeterli (en büyük 0,998), kolon hacmi (delikler düşülmüş) ve levha+bulon hacmi formülle 0,0000 %, çakışma boş, hata yok. Örnek bina süresi ~95 → ~175 s (ayak + ek tasarımı); hızlandırma adayı.
 - Sıradaki: B-4 birleşim metrajı + hesap kartı (canlıya almadan Uğur'a sor).
 - 19.12 10:50: B-3a + B-3b CANLIDA (35b28ff), Uğur 'Canlıya al'. Sıradaki B-4 metraj + toplu hesap kartı.
+
+### 19.12.2026 — B-4 birleşim metrajı + toplu liste YAPILDI (dev, canlı değil)
+- BIRK türler, birRows (katı ağırlığı okVol·7,85; bulon M·sınıf adet; ankraj adet + toplam boy (bir.Lr = hef + üst çıkıntı); köşe kaynak boyu a'ya göre: fin 2·hp, gus 4·Lw + 2·Lb + 2·Lc, xk 8·Lw), insXRows/showInsQ X ve takeoffRows'a bağlandı (generic katı satırı artık yok), showBirList (tür özeti + satır → showBirCalc), örnek pencerede 'Birleşimler', Özellikler'de 'Tüm birleşimler'.
+- t275_birmet: örnek binada 8,8 t, 1488 M20 bulon (356 kayma levhası + 1132 ek), 112 ankraj (124,82 m), 242,18 m kaynak — elle sayımla aynı; liste 234 satır, tıklayınca kart; hata yok.
+- EKSİK: kolon ayağı kolon–levha kaynağı ve kolon eki dolgu levhası ayrı satır değil (katı ağırlığında). Sıradaki: Uğur'a sor, canlıya al; sonra 5b görsel birleşim tasarımı.
