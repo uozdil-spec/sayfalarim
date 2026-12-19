@@ -370,3 +370,4 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - Plan: 1 elle düzenleme, 2 tür değiştirme, 3 kendi binada tek düğme, 4 detay paftası; her adım canlıdan önce sor.
 - 5b-1a kayma levhası elle düzenleme YAPILDI dev'de (t276_finedit). Geri alma bellek taşması düzeltildi (pushUndoPart). Sıradaki: düğüm levhası / kolon ayağı / kolon eki elle düzenleme.
 - 19.12 15:25: 5b-1a + geri alma belleği CANLIDA (3e78744), Uğur 'Canlıya al'. 5b-1b kolon ayağı elle düzenleme dev'de (dca83dd, t277_tabedit), deneniyor.
+- 19.12 15:50: 5b-1b kolon ayağı, 5b-1c kolon eki, 5b-1d düğüm levhası elle düzenleme dev'de (8c81bcf; t277, t278). Taban düğüm levhası köşe kaynağı çift sayımı düzeltildi. Sıradaki 5b-2 tür değiştirme (canlıya almadan önce sor).
