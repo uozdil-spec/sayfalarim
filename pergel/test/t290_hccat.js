@@ -6,7 +6,7 @@ async function T(ev,log,W){
   for(let i=0;i<600;i++){await wait(1000);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/i.test(s)&&!/hazırlanıyor/.test(s))break;}
   await wait(800);
   log(ev(`(()=>{try{closeModal(false);}catch(e){}const u=um(),s=1/u,m3=v=>v*u*u*u,R=HCLAST.R,RF=R.roof,c=Object.assign({},HCB0,INSHC),h=+c.h,zR=2*h,D=+c.mh/1000,tn=RF.tn,cs=Math.cos(Math.atan(tn)),zt0=zR+D/cs,sb=+c.sb/1000,V0=RF.V0,V1=RF.V1,Vm=RF.Vm,zrt=RF.zrt,te=.12,X1=R.xs[R.nx],UY=YON.uyg;
-    const N=doc.entities.filter(e=>e.ar&&e.ar.yer==='hc'||(e.ar&&(e.ar.k==='oluk'||(e.ar.k==='inis'&&e.ar.hcr))));const by={};for(const e of N){const k=e.ar.k+':'+(e.ar.tip||'');by[k]=by[k]||{n:0,v:0};by[k].n++;by[k].v+=m3(okVol(e)||0);}
+    const N=doc.entities.filter(e=>e.ar&&(e.ar.yer==='hc'||e.ar.yer==='cephe')||(e.ar&&(e.ar.k==='oluk'||(e.ar.k==='inis'&&e.ar.hcr))));const by={};for(const e of N){const k=e.ar.k+':'+(e.ar.tip||'');by[k]=by[k]||{n:0,v:0};by[k].n++;by[k].v+=m3(okVol(e)||0);}
     const one=t=>N.find(e=>e.ar.tip===t&&e.ar.hcr),tU=.0006,dd=tU/cs,tB=.0002,db=tB/cs,rg=UY.hcOl/200,tg=UY.hcOlT/100,ri=UY.hcIn/200,ovh=mntT()/100+.01+rg,zb1=zrt-D/cs,zE=zt0-ovh*tn;
     /* alan formülleri (m²), boy ile hacim */
     const fU=(2*(Vm-sb-V0+ovh)*dd+2*sb*tU)*X1,fT=(2*(Vm-sb-V0+ovh)*(.04/cs)+2*sb*(.04/cs)+sb*sb*tn)*X1,gI=(2*(Vm-sb-V0)*(D/cs)+2*sb*(zrt-zb1))*(X1-2*te),gB=(2*(Vm-sb-V0)*db+2*sb*tB)*(X1-2*te);
@@ -23,7 +23,7 @@ async function T(ev,log,W){
     let cl=[],nt=0;const all=doc.entities.filter(e=>e.t==='mesh'||e.br);for(const a of N){const ba=occBB(a),ha=occShape(a);if(!ba||!ha)continue;const ax=ba.P.map(p=>p[0]),ay=ba.P.map(p=>p[1]);
       for(const b of all){if(b===a)continue;const bq=occBB(b);if(!bq)continue;const bx=bq.P.map(p=>p[0]),by2=bq.P.map(p=>p[1]);if(Math.max(...bx)<Math.min(...ax)||Math.min(...bx)>Math.max(...ax)||Math.max(...by2)<Math.min(...ay)||Math.min(...by2)>Math.max(...ay))continue;if(bq.z&&ba.z&&(bq.z[1]<ba.z[0]||bq.z[0]>ba.z[1]))continue;
         const hb=occShape(b);if(!hb)continue;nt++;try{const cc=OK.common(ha,hb),v=cc?Math.abs(OK.getVolume(cc)):0;if(m3(v)>1e-7)cl.push((a.ad||a.ar.tip||a.ar.k)+'×'+(b.ad||(b.ar&&(b.ar.tip||b.ar.k))||(b.hcs&&b.hcs.k)||b.l)+' '+(m3(v)*1e6).toFixed(1)+'cm³');}catch(_){}}}
-    const q=insQ(doc.entities.filter(e=>e.ar||e.st)).filter(r=>/parke|Seramik|tavan|Zemin betonu|Kiremit|Kalkan|Saçak|yünü|Buhar|örtü|oluk|boru/i.test(r.type)).map(r=>r.type+' '+(r.area?fmt(+r.area.toFixed(2))+' m² ':'')+(r.vol?fmt(+r.vol.toFixed(3))+' m³ ':'')+(r.len?fmt(+r.len.toFixed(2))+' m ':'')+(r.n?r.n+' ad':''));
+    const q=insQ(doc.entities.filter(e=>e.ar||e.st)).filter(r=>/EPS|Yapıştırma|Donatılı|ince sıva|parke|Seramik|tavan|Zemin betonu|Kiremit|Kalkan|Saçak|yünü|Buhar|örtü|oluk|boru/i.test(r.type)).map(r=>r.type+' '+(r.area?fmt(+r.area.toFixed(2))+' m² ':'')+(r.vol?fmt(+r.vol.toFixed(3))+' m³ ':'')+(r.len?fmt(+r.len.toFixed(2))+' m ':'')+(r.n?r.n+' ad':''));
     let nU=0,nB=0,uM=0;for(const mm of R.M){const r=mm.r;if(!r||r.u==null||!isFinite(r.u))continue;nU++;uM=Math.max(uM,r.u);if(r.u>1+1e-9||r.bad)nB++;}
     return JSON.stringify(by)+' ·· '+out.join(' | ')+' ·· çakışma '+cl.length+'/'+nt+': '+cl.slice(0,12).join(', ')+' ·· metraj: '+q.join(' | ')+' ·· eleman '+nU+' yetmeyen '+nB+' en büyük '+uM.toFixed(3)+' ·· rg '+HCLAST.c?.ld?.rg+' ·· mimari yetmeyen '+archCheck().filter(x=>x.ok===false).length+' ·· clashFind '+clashFind().length;})()`));
   log('hatalar: '+JSON.stringify(errs));
