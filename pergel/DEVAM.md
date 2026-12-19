@@ -365,3 +365,7 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - t275_birmet: örnek binada 8,8 t, 1488 M20 bulon (356 kayma levhası + 1132 ek), 112 ankraj (124,82 m), 242,18 m kaynak — elle sayımla aynı; liste 234 satır, tıklayınca kart; hata yok.
 - EKSİK: kolon ayağı kolon–levha kaynağı ve kolon eki dolgu levhası ayrı satır değil (katı ağırlığında). Sıradaki: Uğur'a sor, canlıya al; sonra 5b görsel birleşim tasarımı.
 - 19.12 14:40: B-4 CANLIDA (8ca12dc), Uğur 'Canlıya al'. Çelik B bölümü bitti. Sıradaki 5b görsel birleşim tasarımı: önce kısa plan + onay.
+
+### 19.12.2026 — 5b görsel birleşim tasarımı (Uğur 'Evet, başla')
+- Plan: 1 elle düzenleme, 2 tür değiştirme, 3 kendi binada tek düğme, 4 detay paftası; her adım canlıdan önce sor.
+- 5b-1a kayma levhası elle düzenleme YAPILDI dev'de (t276_finedit). Geri alma bellek taşması düzeltildi (pushUndoPart). Sıradaki: düğüm levhası / kolon ayağı / kolon eki elle düzenleme.
