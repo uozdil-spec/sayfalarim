@@ -375,3 +375,9 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - 19.12 16:15: 5b-1b/c/d + 5b-2a CANLIDA (beff52e, sürüm 20261219-1612), Uğur 'İkisini de al'. Sıradaki 5b-2b kolon eki bulonlu ↔ kaynaklı: TBDY 9 kolon eki kaynak maddeleri metni gerekli (resmî PDF'ler buradan açılamadı).
 - 19.12 18:00: 5b-2b köşe kaynaklı kolon eki dev'de (t280_spk, t280b geçti). Not: AISC 358-22 ücretsiz PDF bağlantısı bulundu (aisc.org/globalassets/aisc/publications/standards/a358-22w.pdf) — Bölüm 6 katsayılarını doğrulamak için sonra oku. Sıradaki 5b-3 kendi binada tek düğme (canlıya almadan önce sor).
 - 19.12 18:00: 5b-2b CANLIDA (48a8472, sürüm 20261219-1754), Uğur 'Al'. Sıradaki 5b-3 kendi binada tek düğmeyle birleşim.
+
+
+## 5b-3 kendi binada tek düğmeyle birleşim (19.12.2026, dev)
+- Çelik yapı tasarımı › 'Birleşimleri kur' (stConnMine). Katlar kolon uç kotlarından (yalnız başka yapı elemanı yoksa), X çapraz K 0,5 (YORUM, kart değeri varsa korunur), sistem + SS/S1/zemin pencereden, elemanlar profilden yeniden kesilir (stCutG), resRun + stStore + stConnG, tek geri alma (UNDOX).
+- t281_mine.js: 68 kayma levhası, 64 düğüm, 16 X, 12 ayak, hepsi yeterli; çakışma 0; yeniden kurma ve geri al birebir.
+- KALAN: beşik çatılı sanayi (çatı kirişi, aşık analize girmiyor) engelli; kolon eki yalnız profil değişen yerde (sihirbaz tek kolon profili kurar).
