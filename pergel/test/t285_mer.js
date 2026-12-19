@@ -7,9 +7,10 @@ async function T(ev,log,W){
     await wait(500);
     log(nm+': '+ev(`(()=>{try{closeModal(false);}catch(e){}const R=archCheck();const mer=R.filter(x=>/serbest derinlik/.test(x.msg));const bad=R.filter(x=>x.ok===false);
       const ST=doc.entities.filter(e=>e.ar&&e.ar.k==='merdiven').map(e=>{const A=e.ar,b=+A.g,r1=(A.n1-1)*b,r2=(A.n2-1)*b;return (e.ad||'')+'@'+((katOf(e.kat)||{}).ad||'')+' tip '+A.tip+' kw '+A.kw+' goz '+A.goz+' W '+A.w+' n '+A.n1+'/'+A.n2+' b '+b+' run '+r1.toFixed(0)+'/'+r2.toFixed(0)+' dH '+A.dH+' L '+A.L+' La '+A.La;}).join(' ; ');return 'nesne '+doc.entities.length+' · '+ST+' · merdiven satırı '+mer.length+' · '+mer.map(x=>(x.ok?'✓ ':'✗ ')+x.kn+': '+x.msg.slice(0,140)).join(' | ')+' ·· yetmeyen '+bad.length+': '+bad.slice(0,12).map(x=>x.kn+': '+x.msg.slice(0,120)).join(' | ');})()`));};
-  await run('insSample','küçük betonarme',1);
-  await run('insSampleRC','betonarme apartman');
-  await run('insSampleHC','hafif çelik ev');
-  await run('insSampleST','çelik ofis');
+  const Q=(W.parent&&W.parent.location.search.match(/only=([a-z,]+)/)||[])[1],on=k=>!Q||Q.split(',').includes(k);
+  if(on('ks'))await run('insSample','küçük betonarme',1);
+  if(on('rc'))await run('insSampleRC','betonarme apartman');
+  if(on('hc'))await run('insSampleHC','hafif çelik ev');
+  if(on('st'))await run('insSampleST','çelik ofis');
   log('hatalar: '+JSON.stringify(errs.slice(0,5)));
 }
