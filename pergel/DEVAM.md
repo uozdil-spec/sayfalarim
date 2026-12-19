@@ -381,3 +381,11 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - Çelik yapı tasarımı › 'Birleşimleri kur' (stConnMine). Katlar kolon uç kotlarından (yalnız başka yapı elemanı yoksa), X çapraz K 0,5 (YORUM, kart değeri varsa korunur), sistem + SS/S1/zemin pencereden, elemanlar profilden yeniden kesilir (stCutG), resRun + stStore + stConnG, tek geri alma (UNDOX).
 - t281_mine.js: 68 kayma levhası, 64 düğüm, 16 X, 12 ayak, hepsi yeterli; çakışma 0; yeniden kurma ve geri al birebir.
 - KALAN: beşik çatılı sanayi (çatı kirişi, aşık analize girmiyor) engelli; kolon eki yalnız profil değişen yerde (sihirbaz tek kolon profili kurar).
+
+
+## Örnek çelik bina donması (19.12.2026, dev)
+- Uğur: %99'da uzun bekleme + 'Pergel durdu' + görüntü eksik. Ölçüm (t282_perf, t282b_prof): 174 sn'nin 131'i birleşimler, hepsi %97–99'da; en uzun donma kolon ayakları 30 sn (stTabDesign 3,4 sn/ayak, 4 ayakta bir mola) + zemin döşemesinin her ayakta ayrı kesilmesi 17 sn.
+- Düzeltme: stYT (30 ms) zaman molası, stPh/stPf ilerleme payı, stTabDesignG (stTabDesign eşzamanlı sarmalayıcı), zemin döşemesi ve kat döşemeleri tek bileşik kesimle (stTabG, stSplG SLX), örnekte UNDOX (her commit dev anlık görüntü alıyordu) + sonda geri alma belleği boş, yüzde: birleşimler %27–99.
+- HATA: wallShape pencere/kapı kesicisi duvar ofsetini (wa.off) yok sayıyordu → kolon aksı dışındaki cephede (off 0,25 > t) boşluk dışta 5 cm kapalı (Uğur'un fotoğrafı: düz turuncu cephe, yalnız denizlikler). Kesici off kadar kaydırıldı.
+- Sonuç: en uzun donma 3 sn, toplam süre aynı (~165 sn bilgisayarda), 36/36 boşluk açık, döşeme–kolon/ayak çakışması 0, 234 birleşim yeterli.
+- KALAN: toplam süreyi kısaltmak (occDress 33 sn, stTabDesign 40 sn, kolon ekleri 45 sn).
