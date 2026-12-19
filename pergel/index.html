@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2244">
+<meta name="surum" content="20261219-2251">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2244" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2244" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2244">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2244">
+<link rel="icon" href="ikon.svg?v=20261219-2251" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2251" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2251">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2251">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2244"></script>
+<script async src="../sayac.js?v=20261219-2251"></script>
 </head>
 <body>
 <div id="app">
@@ -6437,10 +6437,17 @@ function archStairFrame(e){const A=e.ar,k=stCm(1);if(A.tip==='U'){if(A.S0&&A.du&
     const r=[A.a[0]-A.sa[0]-du[0]*dH*k,A.a[1]-A.sa[1]-du[1]*dH*k],dv=[r[0]/c,r[1]/c],n=Math.hypot(...dv)||1;dv[0]/=n;dv[1]/=n;
     const S0=[A.sa[0]-dv[0]*(kw+g+kw/2)*k,A.sa[1]-dv[1]*(kw+g+kw/2)*k];return {S0,du,dv};}
   if(!A.a||!A.b)return null;const L0=Math.hypot(A.b[0]-A.a[0],A.b[1]-A.a[1])||1,du=[(A.b[0]-A.a[0])/L0,(A.b[1]-A.a[1])/L0];return {S0:A.a,du,dv:[-du[1],du[0]]};}
+/* kat ızgarası + engeller (korkuluk, merdiven, rampa) — denetim boyunca bir kez (GC) */
+function archGridC(GC,id){if(!GC.has(id)){let g=null;try{g=archGrid(id);}catch(_){g=null;}const ob=[],Kz=katOf(id),z0=Kz?Kz.kot/um():0;for(const q of doc.entities){if(q.kat!==id||!q.ar||!(q.ar.k==='korkuluk'||q.ar.k==='merdiven'||q.ar.k==='rampa'))continue;const b=occBB(q),h=occShape(q);if(b&&h)ob.push({id:q.id,P:b.P,h});}GC.set(id,{g,ob,z0});}return GC.get(id);}
+/* engel: kutusunun içindeyse katının içinde mi (döşemeden 0,1 / 0,5 / 1,2 m yukarıda); kendi gövdesi sayılmaz */
+function archHit(C,q,self){return C.ob.some(o=>{if(o.id===self||!ptInPoly(q,o.P))return false;for(const z of [.1,.5,1.2]){try{if(OK.containsPoint(o.h,V3([q[0],q[1],C.z0+z/um()])))return true;}catch(_){return true;}}return false;});}
+/* asansör kapısı önünde serbest derinlik (İmar Yön. md. 34): kapı ortasından kuyunun dışına doğru, kapı genişliğinde 5 ışın */
+function archLiftClear(e,K,GC){const q=e.ar&&e.ar.kp;if(!q||!q.m||!q.n)return null;const k=stCm(1),n=q.n,dv=[-n[1],n[0]],P=(u,v)=>[q.m[0]+n[0]*u*k+dv[0]*v*k,q.m[1]+n[1]*u*k+dv[1]*v*k];
+  const C=archGridC(GC,K.id);if(!C.g)return null;const G=C.g,w=(+q.w||0)/k,u0=-(+q.t||0)/k/2,st=5;let best=Infinity,at=null;
+  for(let i=0;i<5;i++){const v=-w/2+5+(w-10)*i/4;let d=0;for(;d<=405;d+=st){const p=P(u0-d-2.5,v),c=G.cell(p[0],p[1]);if(c<0||G.G[c]===1||G.G[c]===2)break;if(archHit(C,p,e.id))break;}if(d<best){best=d;at=P(u0-d,v);}}
+  return {d:Math.min(best,405),at,w};}
 function archStairClear(e,K,ks,GC){const A=e.ar,F=archStairFrame(e);if(!F)return [];const k=stCm(1),P=(u,v)=>[F.S0[0]+F.du[0]*u*k+F.dv[0]*v*k,F.S0[1]+F.du[1]*u*k+F.dv[1]*v*k];
-  const grid=id=>{if(!GC.has(id)){let g=null;try{g=archGrid(id);}catch(_){g=null;}const ob=[],Kz=katOf(id),z0=Kz?Kz.kot/um():0;for(const q of doc.entities){if(q===e||q.kat!==id||!q.ar||!(q.ar.k==='korkuluk'||q.ar.k==='merdiven'||q.ar.k==='rampa'))continue;const b=occBB(q),h=occShape(q);if(b&&h)ob.push({P:b.P,h});}GC.set(id,{g,ob,z0});}return GC.get(id);};
-  /* engel: kutusunun içindeyse katının içinde mi (döşemeden 0,1 / 0,5 / 1,2 m yukarıda) */
-  const hit=(C,q)=>C.ob.some(o=>{if(!ptInPoly(q,o.P))return false;for(const z of [.1,.5,1.2]){try{if(OK.containsPoint(o.h,V3([q[0],q[1],C.z0+z/um()])))return true;}catch(_){return true;}}return false;});
+  const grid=id=>archGridC(GC,id),hit=(C,q)=>archHit(C,q,e.id);
   /* (u0, v0..v1) başlangıç çizgisi, -du yönünde ışın; bina dışı ya da engel → uzaklık (cm) */
   const ray=(id,u0,v0,v1,dmax)=>{const C=grid(id);if(!C.g)return null;const G=C.g,st=5,ins=Math.min(10,(v1-v0)/4);let best=Infinity,at=null;
     for(let i=0;i<5;i++){const v=v0+ins+(v1-v0-2*ins)*i/4;let d=0;for(;d<=dmax+st;d+=st){const q=P(u0-d-2.5,v),c=G.cell(q[0],q[1]);if(c<0||G.G[c]===1||G.G[c]===2)break;if(hit(C,q))break;}
@@ -6497,6 +6504,10 @@ function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=archKon(),out
         const req=Math.max(kw,kl);for(const c of archStairClear(e,K,ks,GCS)){const d=c.r.d,ok=d>=req-2.5,wh=c.w==='alt'?TRE('ilk basamağın önünde (bu kat)','in front of the first step (this storey)'):TRE('son basamaktan sonra (üst kat)','after the last step (upper storey)');
           out.push({e,ok,kat:c.kat,kn:(katOf(c.kat)||{}).ad||K.ad,at:c.r.at,msg:TRE(`${e.ad||'merdiven'}: ${wh} serbest derinlik ${d>=400?'≥ 4':m(d)} m — en az ${m(req)} m (Yangın Yön. md. 41/4: sahanlık merdiven genişliğinden az olamaz; İmar Yön. md. 31: ≥ ${m(kl)} m)${ok?'':' · ✗ duvar, kolon ya da korkuluk ilk basamağa çok yakın'}`,
             `${e.ad||'stair'}: clear depth ${c.w==='alt'?'in front of the first step':'after the last step (upper storey)'} ${d>=400?'≥ 4':m(d)} m — min ${m(req)} m (Fire Reg. art. 41/4; Zoning Reg. art. 31)${ok?'':' · ✗ wall, column or railing too close'}`)});}}}
+    /* asansör kapısı önü (md. 34: sürme kapı ≥ 1,20 m, dışa açılan ≥ 1,50 m) */
+    for(const e of doc.entities){if(e.kat!==K.id||!e.ar||e.ar.k!=='asansor'||!e.ar.kp)continue;const r=archLiftClear(e,K,GCS);if(!r)continue;const dis=e.ar.kp.ty==='dis',req=dis?I.asnOnD:I.asnOnS,ok=r.d>=req-2.5;
+      out.push({e,ok,kat:K.id,kn:K.ad,at:r.at,msg:TRE(`${e.ad||'asansör'}: kapı önünde serbest derinlik ${r.d>=400?'≥ 4':m(r.d)} m — en az ${m(req)} m (İmar Yön. md. 34: ${dis?'dışa açılan':'sürme'} kapı)${ok?'':' · ✗ kapının önündeki duvar, kolon ya da merdiven çok yakın'}`,
+        `${e.ad||'lift'}: clear depth in front of the door ${r.d>=400?'≥ 4':m(r.d)} m — min ${m(req)} m (Zoning Reg. art. 34: ${dis?'outward-opening':'sliding'} door)${ok?'':' · ✗ wall, column or stair too close to the door'}`)});}
     for(const e of doc.entities)if(e.kat===K.id&&e.ar&&e.ar.k==='korkuluk'&&e.ar.tip!=='kupeste'&&e.ar.h){const ok=e.ar.h>=I.korH-.5;add(e,ok,TRE(`korkuluk yüksekliği ${m(e.ar.h)} m — en az ${m(I.korH)} m (İmar Yön. korkuluk maddesi)`,`railing height ${m(e.ar.h)} m — min ${m(I.korH)} m`));}}
   return out;}
 /* ---------- İnşaat 6: analiz modeli (ETABS / SAP2000 gibi) — çubuk eksen modeli, yükler (TS 498), TBDY 2018 spektrumu, birleşimler, .s2k ----------
