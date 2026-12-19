@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2251">
+<meta name="surum" content="20261219-2257">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2251" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2251" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2251">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2251">
+<link rel="icon" href="ikon.svg?v=20261219-2257" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2257" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2257">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2257">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2251"></script>
+<script async src="../sayac.js?v=20261219-2257"></script>
 </head>
 <body>
 <div id="app">
@@ -13835,7 +13835,7 @@ function stairRail(K,S0,du,dv,d,o){if(d.Lf){const f=stCm(d.Lf);S0=[S0[0]+du[0]*f
     {const H=[],vk=U.kupA+dk/2,L=d.run2,at=(u,v)=>P3(u,v,f2(u)+c*hk),u0=d.Lr-d.run2,u1=d.Lr;H.push(cyl(at(u0,vk),at(u1,vk),4.2));const nb=Math.max(1,Math.ceil(L/100));for(let i=0;i<=nb;i++){const u=u0+5+(L-10)*i/nb;H.push(cyl(at(u,0),at(u,vk-2.1),1.6));}
       mk(Kk.makeCompound(H),d.run2,'kupeste');}}
   if(o.hole){/* döşeme boşluğu kenarları: göz ucu (2. kolun vardığı yer) + kat holü yanı (1. kolun bittiği yerden sahanlık ucuna) */
-    const dH=d.Lr-d.run2;if(g>0)mkT([[dH-t/2,w,dH-t/2,w+g,fz]],g,'bosluk');
+    const dH=d.Lr-d.run2;/* uçlar komşu göz korkuluklarının borularına girmesin: 2. kol korkuluğu v = w − t/2 (üst boru r 2,5), 1. kol korkuluğu v = w + g + t/2 (r ≤ 2,5) → 0,5 cm pay */const gv0=w-t/2+3,gv1=w+g+t/2-3;if(gv1-gv0>=1)mkT([[dH-t/2,gv0,dH-t/2,gv1,fz]],gv1-gv0,'bosluk');
     if(!o.roof&&!o.kor){mkT([[d.Lr,W+t/2,d.L,W+t/2,fz]],d.L-d.Lr,'bosluk');out[out.length-1].ar.side='hol';}}
   return out;}
 function korLayer(){return cubLayer(S.lang==='tr'?'Korkuluklar':'Railings','#8fb8c9');}
