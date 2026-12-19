@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2344">
+<meta name="surum" content="20261219-2348">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2344" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2344" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2344">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2344">
+<link rel="icon" href="ikon.svg?v=20261219-2348" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2348" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2348">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2348">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2344"></script>
+<script async src="../sayac.js?v=20261219-2348"></script>
 </head>
 <body>
 <div id="app">
@@ -12157,7 +12157,7 @@ function showHcRep(){const R=hcRepR();if(!R){toast(TRE('Hafif çelik bina hesab�
   openModal(TRE('Hafif çelik bina — hesap raporu','Light-steel building — report'),`<h4 style="margin:0 0 4px;font-size:13px">${esc(TRE('Eleman denetimi (basit yük yolu, YORUM)','Member checks (simple load path, INTERPRETATION)'))}</h4>${tb}${hcbLatHtml(R.L)}${hcbPnHtml(R)}${hcbVidaHtml(R.V)}<h4 style="margin:10px 0 4px;font-size:13px">${esc(TRE('Metraj','Quantities'))}</h4>${hcbQtyHtml(hcbQty(R))}${(R.nt||[]).length?`<p class="muted" style="font-size:12px">${R.nt.map(esc).join('<br>')}</p>`:''}`,
     [...(RESV&&RESV.hc?[]:[{label:TRE('Sonuçları renkli göster','Colour the results'),fn:()=>{closeModal(false);hcResOn();}}]),{label:L('ok'),val:true,pri:true}]);}
 /* hafif çelik örnek ev: 2 katlı, beşik çatı, OSB levha (Esaslar 2026 + TBDY 2018 Bölüm 10). dl = iç kapılar [kat, X hattı mı, hat, göz, yer a|m|b], no = pencere konmayan dış göz */
-const INSHC={kw:150,dx:'4.2 3 4.2',dy:'4 5.5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:3,qy:'x',qa:300,st:1.2,vs:75,vp:300,kd:0,br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
+const INSHC={lt:1.5,kw:150,dx:'4.2 3 4.2',dy:'4 5.5',nk:2,h:3,cat:'besik',ca:30,cy:'x',mh:200,mt:3,qy:'x',qa:300,st:1.2,vs:75,vp:300,kd:0,br:'levha',lk:'osb',lkt:11,bs:'sec',ac:1,ay:1,iw:90,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,yg:1,yq:2,yn:.3,
   ld:{fg:1,fq:2,tg:.5,tq:.5,rg:.5,rs:.75,wg:.5},no:[[0,1,2,1]],
   dl:[[0,1,1,1,'a'],[0,1,1,2,'m'],[0,0,1,0,'m'],[0,0,2,0,'m'],[0,0,1,1,'a'],[0,0,2,1,'a'],[1,1,1,1,'a'],[1,0,1,0,'a'],[1,0,2,0,'a'],[1,0,1,1,'a'],[1,0,2,1,'a']]};
 function hcKat(tip,ad,t,A){return Object.assign({k:'katman',yer:'hc',tip,t:+(+t).toFixed(3),ad},A?{A}:{});}
@@ -15580,13 +15580,38 @@ function ahRows(ents){const lay=TRE('Ahşap','Timber'),by=new Map(),KN={kiris:'K
 function insRows(ents){const lay=TRE('İnşaat','Structure');return insQ(ents).map(r=>Object.assign(r,{key:lay+'\u0001'+r.type,et:'insq',layer:lay}));}
 /* per-storey table + totals, with the way to the take-off / estimate window */
 function insXRows(X){const h=X.filter(e=>e.hcs),s=X.filter(e=>e.stl&&!e.hcs),a=X.filter(e=>e.ah&&!e.stl&&!e.hcs),b=X.filter(e=>e.bir&&!e.stl&&!e.hcs);return [].concat(h.length?hcsRows(h):[],s.length?stlRows(s):[],a.length?ahRows(a):[],b.length?birRows(b):[]);}
+/* ISI GEÇİRGENLİK KATSAYISI U (W/m²K) — modeldeki katmanlardan: U = 1 / (Rsi + Σ d/λ + Rse). Yüzey dirençleri TS EN ISO 6946 (duvar 0,13/0,04, çatı ısı yukarı 0,10/0,04);
+   λ değerleri üretici beyanı mertebesinde (YORUM); TS 825 en çok U sınırı ve yoğuşma DENETLENMEDİ (standart Pergel'de yok). Çelik mertek/dikme ve betonarme ısı köprüleri ayrı satırda ya da yok (YAKLAŞIK). */
+YON.uyg=Object.assign(YON.uyg||{},{lamW:{tugla:.45,gazbeton:.13,bims:.32,briket:.87,alcipan:.25,beton:2.5,siva:.87,kiremit:1},Rsi:{w:.13,r:.1},Rse:.04,hava:.18});
+function envU(){const U=YON.uyg,lw=U.lamW,cm=1/stCm(1),rows=[],nm=a=>a?(S.lang==='tr'?a[0]:(a[1]||a[0])):'';
+  const calc=(el,L,ty,nt)=>{const Rs=(ty==='r'?U.Rsi.r:U.Rsi.w)+U.Rse,ly=L.map(([n,t,lam,R])=>[n,t,lam,R!=null?R:t/100/lam]),Rt=Rs+ly.reduce((a,q)=>a+q[3],0);rows.push({el,ly,Rs,Rt,U:1/Rt,nt});};
+  const MT=doc.entities.filter(e=>e.ar&&e.ar.yer==='cephe'),mt=[];for(const q of YON.uyg.mnt){if(MT.some(e=>e.ar.tip===q[0]))mt.push([TRE(q[1],q[2]),q[3],q[5]]);}
+  /* cephe duvarları: dış yüzü bina dış kutusunda olan duvar türleri */
+  const W=doc.entities.filter(e=>e.ar&&e.ar.k==='duvar'&&e.wa);if(W.length){let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;const bb=W.map(e=>[e,occBB(e)]).filter(q=>q[1]);for(const [,b] of bb)for(const p of b.P){x0=Math.min(x0,p[0]);y0=Math.min(y0,p[1]);x1=Math.max(x1,p[0]);y1=Math.max(y1,p[1]);}
+    const tol=stCm(2),ty=new Map();for(const [e,b] of bb){const X=b.P.map(p=>p[0]),Y=b.P.map(p=>p[1]);if(Math.min(...X)-x0<tol||x1-Math.max(...X)<tol||Math.min(...Y)-y0<tol||y1-Math.max(...Y)<tol)ty.set(e.ar.tip+'|'+e.ar.t,e);}
+    for(const e of ty.values()){const T2=DUVT[e.ar.tip]||[e.ar.tip,e.ar.tip],t=+e.ar.t,L=[];
+      if(e.ar.tip==='alcipan'){L.push([TRE('Alçı levha (iç)','Plasterboard (inner)'),1.25,lw.alcipan],[TRE('Hava boşluğu (kapalı, yalıtımsız)','Air cavity (closed, uninsulated)'),Math.max(0,t-2.5),null,U.hava],[TRE('Alçı levha (dış)','Plasterboard (outer)'),1.25,lw.alcipan]);}
+      else{L.push([TRE('İç sıva','Interior plaster'),2,lw.siva],[TRE(T2[0],T2[1]),t,lw[e.ar.tip]||lw.tugla]);}
+      calc(TRE('Dış duvar: ','External wall: ')+TRE(T2[0],T2[1])+' '+t+' cm',L.concat(mt),'w',e.ar.tip==='alcipan'?TRE('Dikme boşluğunda yalıtım modelde yok; çelik dikme ısı köprüsü hesaba katılmadı (YAKLAŞIK).','No cavity insulation in the model; steel stud thermal bridging not included (APPROXIMATE).'):'');
+      if(e.ar.tip!=='alcipan'&&doc.entities.some(q=>q.st&&(q.st.k==='kolon'||q.st.k==='kiris')))calc(TRE('Dış duvar, betonarme kolon/kiriş önü','External wall at RC column/beam'),[[TRE('İç sıva','Interior plaster'),2,lw.siva],[TRE('Betonarme','Reinforced concrete'),t,lw.beton]].concat(mt),'w',TRE('Isı köprüsü bölgesi (kesit kalınlığı duvar kadar alındı, YORUM).','Thermal-bridge zone (section depth taken as the wall, INTERPRETATION).'));}}
+  /* düz çatı: en üst döşeme + çatı katmanları */
+  const CK=doc.entities.filter(e=>e.ar&&e.ar.k==='katman'&&e.ar.yer==='cati'&&!e.ar.kiv);if(CK.length){const K=katOf(CK[0].kat),sl=doc.entities.find(q=>q.kat===(K&&K.id)&&q.st&&q.st.k==='doseme'&&!q.st.blk&&q.st.zt==null),z=sl?slZ(sl):null,ts=z?+(Math.abs(z[1]-z[0])*cm).toFixed(1):15;
+    const L=[[TRE('Tavan sıvası','Ceiling plaster'),2,lw.siva],[TRE('Betonarme döşeme','RC slab'),ts,lw.beton]];for(const q of YON.uyg.cat){const e=CK.find(x=>x.ar.tip===q[0]);if(e)L.push([TRE(q[1],q[2]),+e.ar.t,+e.ar.lam||q[5]]);}calc(TRE('Düz çatı (teras)','Flat roof (terrace)'),L,'r','');}
+  /* hafif çelik beşik çatı: mertek arası bölge */
+  const HK=doc.entities.filter(e=>e.ar&&e.ar.yer==='hc'&&e.ar.hcr);if(HK.length){const L=[];for(const tp of ['buhar','tasy','su','cat']){const e=HK.find(x=>x.ar.tip===tp);if(e)L.push([nm(e.ar.ad),+e.ar.t,tp==='cat'?lw.kiremit:+e.ar.lam]);}
+    calc(TRE('Beşik çatı (mertek arası)','Pitched roof (between rafters)'),L,'r',TRE('Çelik mertek ısı köprüsü hesaba katılmadı (YAKLAŞIK); kiremit altı havalandırma boşluğu ayrı alınmadı (YORUM).','Steel rafter thermal bridging not included (APPROXIMATE); ventilated cavity under the tiles not taken separately (INTERPRETATION).'));}
+  return rows;}
+function envUHtml(){const R=envU();if(!R.length)return '';const f=(v,d)=>fmt(+(+v).toFixed(d));
+  return `<details class="ckSec" style="margin-top:.6em"><summary><b>${esc(TRE('Isı geçirgenlik katsayısı U (katmanlardan)','Thermal transmittance U (from the layers)'))}</b></summary><table class="iqT"><tr><th style="text-align:left">${esc(TRE('Yapı elemanı ve katmanlar (içten dışa)','Element and layers (inside to outside)'))}</th><th>d cm</th><th>λ W/mK</th><th>R m²K/W</th></tr>
+    ${R.map(r=>`<tr><td colspan="4"><b>${esc(r.el)}</b> · U = <b>${f(r.U,3)}</b> W/m²K (ΣR ${f(r.Rt,3)}, ${esc(TRE('yüzeyler','surfaces'))} ${f(r.Rs,2)})${r.nt?`<br><span class="muted">${esc(r.nt)}</span>`:''}</td></tr>`+r.ly.map(q=>`<tr><td>${esc(q[0])}</td><td>${q[2]==null?'–':f(q[1],2)}</td><td>${q[2]==null?'–':f(q[2],3)}</td><td>${f(q[3],3)}</td></tr>`).join('')).join('')}</table>
+    <p class="muted">${esc(TRE('U = 1 / (Rsi + Σ d/λ + Rse); yüzey dirençleri TS EN ISO 6946 (duvar 0,13 + 0,04, çatı 0,10 + 0,04). Katman kalınlıkları ve λ değerleri uygulama/üretici değerleri (YORUM). TS 825 en çok U değeri ve yoğuşma denetimi YAPILMADI: standart Pergel\u2019de yok.','U = 1 / (Rsi + Σ d/λ + Rse); surface resistances TS EN ISO 6946 (wall 0.13 + 0.04, roof 0.10 + 0.04). Layer thicknesses and λ are practice/manufacturer values (INTERPRETATION). The TS 825 maximum U and condensation check is NOT done: the standard is not in Pergel.'))}</p></details>`;}
 function showInsQ(){const B=bldDoc(),ks=B.k.slice().sort((a,c)=>a.kot-c.kot),E=doc.entities.filter(e=>(e.st||e.ar)&&layerOn(e)),X=doc.entities.filter(e=>!e.st&&!e.ar&&(e.hcs||e.stl||e.ah||e.bir)&&layerOn(e));if(!E.length&&!X.length){toast(TRE('Henüz taşıyıcı ya da duvar yok','No members or walls yet'),4000);return;}
   /* çelik, hafif çelik, ahşap: kat bilgisi varsa kat sütununa, yoksa yalnız toplama (ağırlık = boy × birim ağırlık) */
   const iq=L=>(L.length?insQ(L):[]).concat(insXRows(X.filter(e=>L===E||e.kat!=null&&L.kat===e.kat))),per=ks.map(k=>{const L=E.filter(e=>e.kat===k.id);L.kat=k.id;return iq(L);}),tot=iq(E),types=tot.map(r=>r.type),un=r=>r.ton>1e-9?['ton','ton']:r.vol>1e-9?['vol','m³']:r.area>1e-9?['area','m²']:r.len>1e-9?['len','m']:['n',TRE('adet','pcs')];
   const f=v=>v?fmt(+v.toFixed(3)):'–';
   const head=`<tr><th style="text-align:left">${esc(TRE('İş kalemi','Item'))}</th><th>${esc(TRE('Birim','Unit'))}</th>${ks.map(k=>`<th>${esc(k.ad)}</th>`).join('')}<th>${esc(TRE('Toplam','Total'))}</th></tr>`;
   const body=tot.map(r=>{const [q,u]=un(r);return `<tr><td>${esc(r.type)}</td><td>${u}</td>${per.map(P=>{const x=P.find(y=>y.type===r.type);return `<td>${f(x?x[q]:0)}</td>`;}).join('')}<td><b>${f(r[q])}</b></td></tr>`;}).join('');
-  openModal(TRE('İnşaat metrajı','Structural quantities'),`<div style="overflow:auto;max-height:60vh"><table class="iqT">${head}${body}</table></div>
+  openModal(TRE('İnşaat metrajı','Structural quantities'),`<div style="overflow:auto;max-height:60vh"><table class="iqT">${head}${body}</table>${envUHtml()}</div>
     <p class="muted">${esc(TRE('Beton net: kirişten kolon/perde, döşemeden kolon/perde/kiriş payı düşülür. Kalıp: açıkta kalan beton yüzleri (üst yüzler ve kat tabanında oturan alt yüzler hariç), temelde yan yüzler. Duvar alanı kolon/kiriş kesimi ve kapı/pencere boşlukları düşülmüş net alandır. Poz ve birim fiyatı Metraj penceresinde yazın; Hakediş Pozlar sekmesi Keşiften al ile bunları alır.','Concrete is net (beam minus column/shear wall, slab minus column/shear wall/beam). Formwork: exposed concrete faces (no tops, no bearing bottoms), foundation sides. Wall areas are net of cuts and openings. Enter work item numbers and prices in the take-off window; Progress payment › Items takes them.'))}</p>${X.length?`<p class="muted">${esc(TRE('Çelik, hafif çelik ve ahşap satırları: ağırlık = boy × birim ağırlık (ton). Kata bağlı olmayan elemanlar (ör. Hafif çelik bina sihirbazı) yalnız Toplam sütununda görünür.','Steel, light-gauge steel and timber rows: weight = length × unit weight (ton). Members not tied to a storey (e.g. the light-gauge building wizard) appear only in the Total column.'))}</p>`:''}`,
     [{label:TRE('Metraj / keşif penceresi','Take-off / estimate'),fn:()=>{closeModal(false);showTakeoff();}},{label:L('ok'),val:true,pri:true}]);}
 function takeoffRows(onlySel){
