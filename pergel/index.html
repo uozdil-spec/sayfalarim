@@ -12715,7 +12715,7 @@ function stSplPairs(list){const tol=.003,cols=list.filter(e=>e.stl&&e.stl.k==='k
     const L=cols.find(q=>{if(q===U)return false;const t=q.stl.cl[0][2]>=q.stl.cl[1][2]?q.stl.cl[0]:q.stl.cl[1];return Math.abs(t[0]-ua[0])<tol&&Math.abs(t[1]-ua[1])<tol&&Math.abs(t[2]-ua[2])<tol;});
     if(L)P.push({L,U,z0:ua[2],zt:ub[2],same:L.stl.n===U.stl.n&&!!L.stl.sw===!!U.stl.sw});}
   return P;}
-function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=stSplPairs(list),info=[],SLX=new Map();let i=0;const fy=()=>({s:TRE('Kolon ekleri: ','Column splices: ')+(i+1)+' / '+pairs.length,f:.9*i/Math.max(1,pairs.length)});
+function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=stSplPairs(list),info=[],SLX=new Map();const GC=new Map();let i=0;const fy=()=>({s:TRE('Kolon ekleri: ','Column splices: ')+(i+1)+' / '+pairs.length,f:.9*i/Math.max(1,pairs.length)});
   for(const q of pairs){const {L,U,z0,zt}=q;if(q.same){info.push({L,U,same:true});continue;}const pL=stlGet(L.stl.n);if(!pL)continue;
     /* kat üstündeki kirişin başlığı kat seviyesinde: net yükseklik üst kattaki en derin kirişe göre */
     const bms=list.filter(b=>b.stl&&b.stl.k==='kiris'&&b.stl.cl.some(c=>Math.abs(c[0]-U.stl.cl[0][0])<.003&&Math.abs(c[1]-U.stl.cl[0][1])<.003&&Math.abs(c[2]-zt)<.6)),hb=Math.max(0,...bms.map(b=>(stlGet(b.stl.n)||{}).h||0))/1000,Hc=zt-z0-hb;
@@ -12739,7 +12739,7 @@ function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=st
     try{const bx=OK.translate(OK.makeBox(2*u,2*u,(zs-z0+.0005)*u),(x-1)*u,(yv-1)*u,(z0-.0005)*u);hU=OK.cut(occShape(U),bx);}catch(er){}
     if(!hL||!hU||!OK.getSubShapes(hU,'solid').length)continue;
     /* ek levhaları ve bulon delikleri */let G=null,ax=false;if(D){const B0=occBB(U),uu=um(),h0=D.SU.d;if(B0){const dx=(B0.P[2][0]-B0.P[0][0])*uu*1000,dy=(B0.P[2][1]-B0.P[0][1])*uu*1000;ax=Math.abs(dx-h0)<Math.abs(dy-h0)-1e-6;}
-      if(stYT())yield fy();try{G=stSplGeo(x,yv,zs,ax,D);}catch(er){console.warn('ek levha',er);G=null;}if(stYT())yield fy();
+      if(stYT())yield fy();try{G=stSplGeoC(x,yv,zs,ax,D,GC);}catch(er){console.warn('ek levha',er);G=null;}if(stYT())yield fy();
       if(G){try{if(G.hL){const r=OK.cut(hL,G.hL);if(r&&OK.getSubShapes(r,'solid').length)hL=r;}if(G.hU){const r=OK.cut(hU,G.hU);if(r&&OK.getSubShapes(r,'solid').length)hU=r;}}catch(er){console.warn('ek delik',er);}}}
     stEntSwap(L,hL);if(stYT())yield fy();stEntSwap(U,hU);if(stYT())yield fy();
     if(G){const c=occEntC(G.h,ly,'#7a828c');if(c){c.kat=U.kat;const r=D.r;c.bir={k:'ek',L:L.ad||'',U:U.ad||'',nL:L.stl.n,nU:U.stl.n,zs,z0,Hc:+Hc.toFixed(3),ax,d:D.o.d,tp:D.o.tp,bp:D.o.bp,g:D.o.g,nr:D.o.nr,nx:D.o.nx,tpw:D.o.tpw,hw:D.o.hw,nl:D.o.nl,nwr:D.o.nwr,
@@ -12838,6 +12838,9 @@ function stSplDesign(L,U,C,Hc){const Y=YON_SPLC,B=YON_CEB,SU=t9Sec(U.stl.n),SL=t
         if(best)return best;}}}
   return null;}
 /* 3B: levhalar, dolgular, bulon (baş, gövde, somun); kolonlar delinir. ax: profil derinliği x ekseninde */
+/* aynı tasarımlı ekler: levha ve bulonlar bir kez kurulur, yerine taşınır (öteleme kesin; her ek ~1 sn sürüyordu) */
+function stSplGeoC(x,yv,zs,ax,D,GC){if(!GC)return stSplGeo(x,yv,zs,ax,D);const k=JSON.stringify([D.o,D.SU,D.SL,D.r&&D.r.tfil,D.r&&D.r.twfil,!!ax]);let G0=GC.get(k);if(G0===undefined){G0=stSplGeo(0,0,0,ax,D)||null;GC.set(k,G0);}if(!G0)return stSplGeo(x,yv,zs,ax,D);
+  const u=1/um(),T=h=>h?OK.translate(h,x*u,yv*u,zs*u):null;return Object.assign({},G0,{h:T(G0.h),hL:T(G0.hL),hU:T(G0.hU)});}
 function stSplGeo(x,yv,zs,ax,D){if(D.o&&D.o.ty==='kk')return stSpkGeo(x,yv,zs,ax,D);const K=OK,u=1/um(),m=1/um()/1000,o=D.o,Y=YON_SPLC,SU=D.SU,SL=D.SL,dh=(stcHole(o.d,'std')||[o.d+2])[0],iso=YON_FIN.iso[o.d],Z=zs*1000,
     W=(a,b,c)=>ax?[(x*1000+a)*m,(yv*1000+b)*m,c*m]:[(x*1000+b)*m,(yv*1000+a)*m,c*m],
     box=(a0,a1,b0,b1,c0,c1)=>{const P=W(Math.min(a0,a1),Math.min(b0,b1),Math.min(c0,c1)),Q=W(Math.max(a0,a1),Math.max(b0,b1),Math.max(c0,c1));return K.translate(K.makeBox(Math.abs(Q[0]-P[0]),Math.abs(Q[1]-P[1]),Math.abs(Q[2]-P[2])),Math.min(P[0],Q[0]),Math.min(P[1],Q[1]),Math.min(P[2],Q[2]));},
@@ -13134,11 +13137,20 @@ function stTabCases(R,e,y,list){const F=stForces(R,e,y);if(!F)return null;const 
     cs.push({ci:t.ci,eq:t.eq,P:+P.toFixed(2),M:+Math.abs(t.M3).toFixed(2),M2:+Math.abs(t.M2).toFixed(2),V:+V.toFixed(2)});}
   return {cs,brs:brs.map(o=>o.b.ad||''),Dk};}
 function stTabU(r){let u=0;for(const x of r.rows)if(x.u===''&&typeof x.v==='number'&&isFinite(x.v))u=Math.max(u,x.v);else if(x.u===''&&x.v===Infinity)u=Infinity;return u;}
-function stTabRun(n,o,cs){let w=null;for(const c of cs){const r=stlBase(Object.assign({n},o,{P:c.P,M:c.M,V:c.V}));if(r.err)return {err:r.err,c};const u=stTabU(r),ok=r.ok!==false&&u<=1+1e-9;if(!w||!ok&&w.ok||ok===w.ok&&u>w.u)w={u,ok,c,r};}return w;}
+/* hızlı yol (yalnız tasarım aramasında): en son yetmeyen birleşim önce denenir, ilk yetmeyende durulur; hepsi yeterliyse sonuç asıl sırayla seçilir (aynı sonuç) */
+let STTF=false;
+function stTabRunF(n,o,cs){const ord=cs._o||(cs._o=cs.map((_,i)=>i)),R=new Array(cs.length);
+  for(let k=0;k<ord.length;k++){const i=ord[k],c=cs[i],r=stlBase(Object.assign({n},o,{P:c.P,M:c.M,V:c.V}));if(r.err)return {err:r.err,c};const u=stTabU(r),ok=r.ok!==false&&u<=1+1e-9;
+    if(!ok){if(k){ord.splice(k,1);ord.unshift(i);}return {u,ok,c,r,fast:1};}R[i]={u,ok,c,r};}
+  let w=null;for(const q of R)if(!w||q.u>w.u)w=q;return w;}
+function stTabRun(n,o,cs){if(STTF&&cs.length>1)return stTabRunF(n,o,cs);let w=null;for(const c of cs){const r=stlBase(Object.assign({n},o,{P:c.P,M:c.M,V:c.V}));if(r.err)return {err:r.err,c};const u=stTabU(r),ok=r.ok!==false&&u<=1+1e-9;if(!w||!ok&&w.ok||ok===w.ok&&u>w.u)w={u,ok,c,r};}return w;}
 /* tasarım: levha ölçüsü çubuk, pul ve kolon başlığına göre; en ince levha, sonra en küçük çubuk (ilk yeterli olan) */
 function stTabDesign(e,cs,ext){const g=stTabDesignG(e,cs,ext);let r;while(!(r=g.next()).done);return r.value;}
 /* aynı arama, ara ara mola vererek (örnek binada 12 ayak × ~3 sn donma yapıyordu) */
-function* stTabDesignG(e,cs,ext){const p=stlGet(e.stl.n);if(!p)return null;const S=['IPE','HE','HL','HD','IPN'].includes(p.f)?{t:'I',d:p.h,bf:p.b,tf:p.tf}:p.f==='Kutu'?{t:'Kutu',d:p.h,bf:p.b,tf:p.t}:p.f==='Boru'?{t:'Boru',d:p.D,bf:p.D,tf:p.t}:null;if(!S)return null;
+function* stTabDesignG(e,cs,ext){const f0=STTF;let D=null;STTF=true;try{D=yield* stTabDesignG0(e,cs,ext);}finally{STTF=f0;}
+  /* hiçbir düzen yetmediyse en iyi yetmeyen düzen tam denetimle yeniden seçilir (hızlı yol yetmeyen oranı tam hesaplamaz) */
+  if(D&&!D.w.ok&&!f0)D=yield* stTabDesignG0(e,cs,ext);return D;}
+function* stTabDesignG0(e,cs,ext){const p=stlGet(e.stl.n);if(!p)return null;const S=['IPE','HE','HL','HD','IPN'].includes(p.f)?{t:'I',d:p.h,bf:p.b,tf:p.tf}:p.f==='Kutu'?{t:'Kutu',d:p.h,bf:p.b,tf:p.t}:p.f==='Boru'?{t:'Boru',d:p.D,bf:p.D,tf:p.t}:null;if(!S)return null;
   const Y=YON_TAB,c50=v=>Math.ceil(v/Y.r-1e-9)*Y.r,c5=v=>Math.ceil(v/5-1e-9)*5,c10=v=>Math.ceil(v/10-1e-9)*10;let best=null;
   const take=(o,w,t12,lug)=>{const kg=o.B*o.N*o.tp*7.85e-6+(lug?(2*o.lb-o.lt)*o.lt*(o.lh+o.lG)*7.85e-6:0)+(o.sh?4*o.sh*o.sts*(o.B-S.bf)/2*7.85e-6:0),D={o,w,kg,t12,S,lug};if(w.ok)return D;if(!best||w.u<best.w.u)best=D;return null;};
   /* sıra: çubuk sayısı 4 → 8 → 12, çap, gömme, kesme yolu (ankraj → takoz); her düzende önce en kalın levhayla dene, yeterliyse en ince yeterli levhayı bul */

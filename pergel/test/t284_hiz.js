@@ -1,0 +1,26 @@
+/* örnek çelik bina hızlandırma: süreler + hızlı yolların aynı sonucu verdiği (kolon ayağı tasarımı, ek levhası önbelleği) */
+async function T(ev,log,W){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}window.PF={};window.TABR=[];window.SPLR=[];window.DRS=new Map();
+    const rec=(k,dt)=>{const r=PF[k]||(PF[k]={n:0,t:0});r.n++;r.t+=dt;};
+    const W2=(nm,f)=>function(){const t=performance.now();try{return f.apply(this,arguments);}finally{rec(nm,performance.now()-t);}};
+    const WG=(nm,f)=>function*(){const t=performance.now();try{return yield* f.apply(this,arguments);}finally{rec('G.'+nm,performance.now()-t);}};
+    for(const nm of ['stTabRun','stlBase','stSplGeo','stSplGeoC','stFinGeo','stGusGeo','stEntSwap','occEntC','occEnt','wallRebuild','wallShape','occDress','b64e','stTabGeo','memRebuild','stSlabRe'])try{eval(nm+'=W2(nm,'+nm+')');}catch(e){}
+    for(const nm of ['stArchG','stDesignG','stBuildG','stCutG','stSlabG','defFlushG','stConnG','stGusG','stTabG','stSplG'])try{eval(nm+'=WG(nm,'+nm+')');}catch(e){}
+    const od=occDress;occDress=function(e,h){DRS.set(e,(DRS.get(e)||0)+1);return od.apply(this,arguments);};
+    const tg=stTabDesignG;stTabDesignG=function*(e,cs,ext){const D=yield* tg(e,cs,ext);TABR.push({e,cs,ext,D});return D;};
+    const sg=stSplGeoC;stSplGeoC=function(x,yv,zs,ax,D,GC){const G=sg(x,yv,zs,ax,D,GC);SPLR.push({x,yv,zs,ax,D,G});return G;};
+    window.T0=performance.now();insSampleST();})()`);
+  let s='';for(let i=0;i<900;i++){await wait(1000);s=ev(`(()=>{const m=document.querySelector('#modal');return m&&m.textContent||''})()`);if(/hazır|ready/.test(s)&&!/hazırlanıyor/.test(s))break;}
+  log('toplam sn: '+ev(`((performance.now()-T0)/1000).toFixed(1)`));
+  log('profil (ms, sayı): '+ev(`JSON.stringify(Object.entries(PF).filter(a=>a[1].t>200).sort((a,b)=>b[1].t-a[1].t).map(([k,v])=>[k,Math.round(v.t),v.n]))`));
+  log('occDress tekrar: '+ev(`(()=>{let n=0,d=0,mx=0;const by={};for(const [e,c] of DRS){n++;d+=c;mx=Math.max(mx,c);if(c>1){const k=e.stl?e.stl.k:e.ar?e.ar.k:e.st?e.st.k:e.bir?'bir':'?';by[k]=(by[k]||0)+c-1;}}return 'nesne '+n+' çağrı '+d+' en çok '+mx+' fazla '+JSON.stringify(by);})()`));
+  /* kolon ayağı: hızlı arama = tam arama */
+  log('ayak karşılaştırma: '+ev(`(()=>{let same=0,diff=[];const t=performance.now();for(const q of TABR){const F=drainG(stTabDesignG0(q.e,q.cs,q.ext));const a=JSON.stringify(q.D&&[q.D.o,q.D.kg,q.D.w.u,q.D.w.ok,q.D.w.c]),b=JSON.stringify(F&&[F.o,F.kg,F.w.u,F.w.ok,F.w.c]);if(a===b)same++;else diff.push((q.e.ad||'?')+' '+a.slice(0,200)+' | '+b.slice(0,200));}return same+'/'+TABR.length+' aynı, tam arama '+((performance.now()-t)/1000).toFixed(1)+' sn '+diff.join(' ;; ');})()`));
+  /* ek levhası: önbellekten taşınan = doğrudan kurulan */
+  log('ek karşılaştırma: '+ev(`(()=>{let same=0,bad=[];const V=h=>h?Math.abs(OK.getVolume(h)):0,B=h=>{if(!h)return [0,0,0,0,0,0];const b=OK.getBoundingBox(h);return [b.xmin,b.ymin,b.zmin,b.xmax,b.ymax,b.zmax];};
+    for(const q of SPLR){const G0=stSplGeo(q.x,q.yv,q.zs,q.ax,q.D);if(!G0||!q.G){bad.push('yok');continue;}let ok=true,info='';for(const k of ['h','hL','hU']){const v1=V(q.G[k]),v0=V(G0[k]),b1=B(q.G[k]),b0=B(G0[k]),dv=Math.abs(v1-v0)/Math.max(v0,1e-12),db=Math.max(...b1.map((x,i)=>Math.abs(x-b0[i])));if(dv>1e-9||db>1e-6){ok=false;info+=k+' dv '+dv.toExponential(2)+' db '+db.toExponential(2)+' ';}}if(q.G.nb!==G0.nb){ok=false;info+='nb';}if(ok)same++;else bad.push(info);}
+    return same+'/'+SPLR.length+' aynı '+bad.slice(0,4).join(' ;; ');})()`));
+  log('özet: '+ev(`(()=>{const L=doc.entities.filter(e=>e.bir);const c={},u={};for(const e of L){c[e.bir.k]=(c[e.bir.k]||0)+1;if(e.bir.u!=null)u[e.bir.k]=Math.max(u[e.bir.k]||0,e.bir.u);}const bad=L.filter(e=>e.bir.ok===false).length;return JSON.stringify(c)+' en büyük '+JSON.stringify(u)+' yetmeyen '+bad+' ent '+doc.entities.length})()`));
+  log('hata: '+ev(`String((window.__errs||[]).length)`));
+}
