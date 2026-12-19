@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1600">
+<meta name="surum" content="20261219-1606">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1600" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1600" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1600">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1600">
+<link rel="icon" href="ikon.svg?v=20261219-1606" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1606" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1606">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1606">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1600"></script>
+<script async src="../sayac.js?v=20261219-1606"></script>
 </head>
 <body>
 <div id="app">
@@ -12533,10 +12533,7 @@ function stSplEdit(c,ov){const b=c.bir;if(!b||b.k!=='ek')return {err:'?'};const 
   const K=OK,u3=um()**3,ep=.0005/um(),cols=[L,U],eks=doc.entities.filter(q=>q.bir&&q.bir.k==='ek'&&(cols.some(k=>k.ad===q.bir.L||k.ad===q.bir.U))),G=new Map();
   for(const q of eks){let Dq=q===c?D:stSplD(q.bir,q.bir.o);if(!Dq)return {err:'?'};let g=null;try{g=stSplGeo(...(()=>{const X=byAd(q.bir.U);return [X.stl.cl[0][0],X.stl.cl[0][1]];})(),q.bir.zs,q.bir.ax,Dq);}catch(er){console.warn('ek düzenle',er);}if(!g)return {err:TRE('Ek geometrisi kurulamadı','Splice geometry failed')};G.set(q,{D:Dq,g});}
   const hit=(P,Q)=>!(P[0]>Q[3]-ep||Q[0]>P[3]-ep||P[1]>Q[4]-ep||Q[1]>P[4]-ep||P[2]>Q[5]-ep||Q[2]>P[5]-ep),NH=new Map();
-  for(const k of cols){let h;try{h=stColFresh(k);}catch(er){h=null;}if(!h)return {err:TRE('Kolon yeniden kurulamadı','Could not rebuild the column')};
-    for(const q of eks){const g=G.get(q).g,hh=q.bir.L===k.ad?g.hL:q.bir.U===k.ad?g.hU:null;if(!hh)continue;try{const r=K.cut(h,hh);if(r&&K.getSubShapes(r,'solid').length)h=r;}catch(er){}}
-    /* başka birleşimlerin kertikleri */const bb=stShBB(h);for(const q of doc.entities){if(!q.bir||eks.includes(q))continue;const hq=occShape(q);if(!hq||!hit(bb,stShBB(hq)))continue;let v=0;try{v=Math.abs(K.getVolume(K.common(h,hq)))*u3;}catch(_){}if(v>1e-9){try{const r=K.cut(h,hq);if(r&&K.getSubShapes(r,'solid').length)h=r;}catch(_){}}}
-    NH.set(k,h);}
+  for(const k of cols){let h;try{h=stColRe(k,null,G);}catch(er){h=null;}if(!h)return {err:TRE('Kolon yeniden kurulamadı','Could not rebuild the column')};NH.set(k,h);}
   const OS=new Set([...cols,...eks]),WS=doc.entities.filter(w=>w.wa&&w.ar&&w.ar.k==='duvar'&&wallJoin(w).cut.some(q=>OS.has(q)));
   pushUndoPart([...cols,...eks,...WS]);for(const k of cols){stEntSwap(k,NH.get(k));touch(k);}
   for(const q of eks){const {D:Dq,g}=G.get(q),r=Dq.r,o=Dq.o;stEntSwapC(q,g.h);Object.assign(q.bir,{d:o.d,tp:o.tp,g:o.g,nr:o.nr,nx:o.nx,tpw:o.tpw,nl:o.nl,nwr:o.nwr,tfil:+r.tfil.toFixed(1),twfil:+r.twfil.toFixed(2),nb:g.nb,u:+(isFinite(r.u)?r.u:99).toFixed(3),ok:q===c&&ov?Dq.ok:r.ok,o,kg:+Dq.kg});
@@ -12643,12 +12640,13 @@ function stEndGeo(E,D){return D.kind==='ep'?stEpGeo(E,D):stFinGeo(E,D);}
 function stEndBir(q,D){const o=D.o;if(D.kind==='ep')return {k:'ep',bm:q.bir.bm,end:q.bir.end,sup:q.bir.sup,supAd:q.bir.supAd,d:D.d,bs:YON_FIN.bs,nr:D.nr,s:o.s,e1:o.e1,g:D.g,bp:D.bp,tp:D.tp,hp:D.hp,aw:D.aw,V:q.bir.V,P:q.bir.P,u:+(+D.r.u).toFixed(3),ok:D.r.ok,o,kg:+D.kg.toFixed(2)};
   return {k:'fin',bm:q.bir.bm,end:q.bir.end,sup:q.bir.sup,supAd:q.bir.supAd,d:D.d,bs:YON_FIN.bs,nr:D.nr,s:o.s,e1:o.e1,tp:D.tp,hp:D.hp,Lp:D.Lp,aw:D.aw,cope:D.cope,V:q.bir.V,P:q.bir.P,u:+(+D.r.u).toFixed(3),ok:D.r.ok,o,kg:+(D.tp*D.hp*D.Lp*7.85e-6).toFixed(2)};}
 /* kolonu profilden yeniden kur: ek delikleri + bu kolona bağlanan alın levhalarının delikleri + başka birleşimlerin kertikleri. EP: [{q,E,D}] bu işlemde yeni durumları verilen uçlar */
-function stColRe(col,EP){let h=stColFresh(col);if(!h)return null;const K=OK,u3=um()**3,ep=.0005/um(),hit=(P,Q)=>!(P[0]>Q[3]-ep||Q[0]>P[3]-ep||P[1]>Q[4]-ep||Q[1]>P[4]-ep||P[2]>Q[5]-ep||Q[2]>P[5]-ep),cut=t=>{try{const r=K.cut(h,t);if(r&&K.getSubShapes(r,'solid').length)h=r;}catch(_){}};
+function stColRe(col,EP,EKG){let h=stColFresh(col);if(!h)return null;const K=OK,u3=um()**3,ep=.0005/um(),hit=(P,Q)=>!(P[0]>Q[3]-ep||Q[0]>P[3]-ep||P[1]>Q[4]-ep||Q[1]>P[4]-ep||P[2]>Q[5]-ep||Q[2]>P[5]-ep),cut=t=>{try{const r=K.cut(h,t);if(r&&K.getSubShapes(r,'solid').length)h=r;}catch(_){}};
   const byAd=a=>doc.entities.find(q=>q.stl&&q.stl.k==='kolon'&&q.ad===a);
-  for(const q of doc.entities){if(!q.bir||q.bir.k!=='ek'||(q.bir.L!==col.ad&&q.bir.U!==col.ad))continue;const D=stSplD(q.bir,q.bir.o),X=byAd(q.bir.U);if(!D||!X)continue;let g=null;try{g=stSplGeo(X.stl.cl[0][0],X.stl.cl[0][1],q.bir.zs,q.bir.ax,D);}catch(_){}const hh=g&&(q.bir.L===col.ad?g.hL:g.hU);if(hh)cut(hh);}
-  const done=new Set();for(const x of EP||[]){done.add(x.q);if(x.D.kind==='ep'&&x.E.sup.e===col)cut(x.G.sh);}
-  for(const q of doc.entities){if(!q.bir||q.bir.k!=='ep'||q.bir.supAd!==col.ad||done.has(q))continue;const X=stFinCtx(q);if(!X)continue;const D=stEpDesign(X.me.E,q.bir.V,q.bir.P,q.bir.ov||{d:q.bir.d,g:q.bir.g,tp:q.bir.tp,nr:q.bir.nr,s:q.bir.s,e1:q.bir.e1,aw:q.bir.aw});if(!D||D.err)continue;D.beam=X.beam;D.bsh=occShape(X.beam);let G=null;try{G=stEpGeo(X.me.E,D);}catch(_){}if(G)cut(G.sh);}
-  const bb=stShBB(h);for(const q of doc.entities){if(!q.bir)continue;const hq=occShape(q);if(!hq||!hit(bb,stShBB(hq)))continue;let v=0;try{v=Math.abs(K.getVolume(K.common(h,hq)))*u3;}catch(_){}if(v>1e-9)cut(hq);}
+  const done=new Set();for(const q of doc.entities){if(!q.bir||q.bir.k!=='ek'||(q.bir.L!==col.ad&&q.bir.U!==col.ad))continue;done.add(q);let g=EKG&&EKG.has(q)?EKG.get(q).g:null;if(!g){const D=stSplD(q.bir,q.bir.o),X=byAd(q.bir.U);if(!D||!X)continue;try{g=stSplGeo(X.stl.cl[0][0],X.stl.cl[0][1],q.bir.zs,q.bir.ax,D);}catch(_){}}const hh=g&&(q.bir.L===col.ad?g.hL:g.hU);if(hh)cut(hh);}
+  for(const x of EP||[]){done.add(x.q);if(x.D.kind==='ep'&&x.E.sup.e===col)cut(x.G.sh);}
+  for(const q of doc.entities){if(!q.bir||q.bir.k!=='ep'||q.bir.supAd!==col.ad||done.has(q))continue;done.add(q);const X=stFinCtx(q);if(!X)continue;const D=stEpDesign(X.me.E,q.bir.V,q.bir.P,q.bir.ov||{d:q.bir.d,g:q.bir.g,tp:q.bir.tp,nr:q.bir.nr,s:q.bir.s,e1:q.bir.e1,aw:q.bir.aw});if(!D||D.err)continue;D.beam=X.beam;D.bsh=occShape(X.beam);let G=null;try{G=stEpGeo(X.me.E,D);}catch(_){}if(G)cut(G.sh);}
+  /* başka birleşimlerin kertikleri (delikleri yukarıda açılan ek ve alın levhaları hariç: eski bulonları kolonu delmesin) */
+  const bb=stShBB(h);for(const q of doc.entities){if(!q.bir||done.has(q))continue;const hq=occShape(q);if(!hq||!hit(bb,stShBB(hq)))continue;let v=0;try{v=Math.abs(K.getVolume(K.common(h,hq)))*u3;}catch(_){}if(v>1e-9)cut(hq);}
   return h;}
 function stEndEdit(c,kind,ov){const X=stFinCtx(c);if(!X)return {err:TRE('Kiriş ya da mesnet bulunamadı','Beam or support not found')};const K=OK,u3=um()**3;
   let bh;try{bh=stFinFresh(X.beam);}catch(er){bh=null;}if(!bh)return {err:TRE('Kiriş yeniden kurulamadı','Could not rebuild the beam')};
