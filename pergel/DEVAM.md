@@ -389,3 +389,14 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - HATA: wallShape pencere/kapı kesicisi duvar ofsetini (wa.off) yok sayıyordu → kolon aksı dışındaki cephede (off 0,25 > t) boşluk dışta 5 cm kapalı (Uğur'un fotoğrafı: düz turuncu cephe, yalnız denizlikler). Kesici off kadar kaydırıldı.
 - Sonuç: en uzun donma 3 sn, toplam süre aynı (~165 sn bilgisayarda), 36/36 boşluk açık, döşeme–kolon/ayak çakışması 0, 234 birleşim yeterli.
 - KALAN: toplam süreyi kısaltmak (occDress 33 sn, stTabDesign 40 sn, kolon ekleri 45 sn).
+
+## Örnek çelik bina hızlandırma (19.12.2026, dev)
+- Uğur 'Önce hızlandır' (birleşim detay paftasından önce). Ölçüm t283_prof / t284_hiz (işlev + OCC çağrı süreleri, aşama başına).
+- Kolon ayağı araması: stTabRunF (STTF yalnız stTabDesignG içinde) en son yetmeyen yük durumunu önce dener, ilk yetmeyende durur; hepsi yeterliyse sonuç asıl sırayla seçilir. Hiçbir düzen yetmezse tam aramayla yeniden. 58 → 7 sn; 12/12 tam aramayla aynı.
+- Kolon eki: stSplGeoC aynı tasarımı (kuvvet/kat yüksekliği hariç anahtar) bir kez kurar, öteler; occEntShift ekran ağını kaydırır. Levha delikleri cutAll. 24/24 doğrudan kuruluşla aynı hacim/kutu.
+- Duvarlar: wallShape kesenleri OCC cutAll ile tek işlemde (WCALL; olmazsa tek tek), örnekte duvar birleşimleri yalnız birleşimlerden sonra bir kez (STALLW/STWD). 33/33 duvar hacmi tek tek kesimle aynı.
+- stConnG: birleşim sırasında stEntSwap katıyı hemen değiştirir, BREP + ekran ağı sonda bir kez (SWLZ, stLzOne; okc anahtarı geçici); autoSave bu sırada ve UNDOX'ta bekler (yarım örnek son çizimlere kaydediliyordu).
+- occBB: tutamak başına kutu önbelleği (OBB; OCC tutamakları serbest bırakılmıyor).
+- DENENDİ, BIRAKILDI: stCutG çerçeve kesiminde cutAll + ortak hacim denetimi (28 → 46 sn, daha yavaş).
+- Doğrulama: t284b_eski (eski yollar) ile t284_hiz hacim imzası 3704606631 aynı (duvar, kolon, kiriş, çapraz, döşeme, 234 birleşim parçası). t282_perf: 167,5 → 87 sn, en uzun donma 2,95 sn (sondaki görüntü hazırlığında tek büyük döşeme), 36/36 pencere açık, çakışma 0, tüm birleşimler yeterli, hata yok.
+- KALAN (hız): stCutG 28 sn (çerçeve OCC kesimleri), ekran ağı örme (meshShape ~18 sn), kiriş birleşimleri ~13 sn.
