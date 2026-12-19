@@ -1,0 +1,8 @@
+/* çelik ofis: mantolama × taban levhası çakışması incelemesi */
+async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}loadDoc(newDoc());})()`);await wait(300);ev('insSampleST()');
+  for(let i=0;i<600;i++){await wait(1000);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/i.test(s)&&!/hazırlanıyor/.test(s))break;}
+  log(ev(`(()=>{const u=um(),MT=doc.entities.filter(e=>e.ar&&e.ar.yer==='cephe'),r=MT[0].ar.R,R={x0:r[0],y0:r[1],x1:r[2],y1:r[3]},T=6.2*stCm(1),P=mntPro(R,T),o=[];
+    for(const ad of ['TL011','TL012','TL001']){const q=doc.entities.find(e=>e.ad===ad);if(!q){o.push(ad+' yok');continue;}const b=occBB(q),X=b.P.map(p=>p[0]*u),Y=b.P.map(p=>p[1]*u);o.push(ad+' pro '+P.includes(q)+' x '+Math.min(...X).toFixed(4)+'..'+Math.max(...X).toFixed(4)+' y '+Math.min(...Y).toFixed(4)+'..'+Math.max(...Y).toFixed(4)+' z '+(b.z[0]*u).toFixed(3)+'..'+(b.z[1]*u).toFixed(3)+' bir '+!!q.bir+' lz '+!!(SWLZ&&SWLZ.has&&SWLZ.has(q)));
+      const m=doc.entities.find(e=>e.ad==='MT02');const hm=occShape(m),hq=occShape(q);try{const c=OK.common(hm,hq);o.push(' common '+(c?Math.abs(OK.getVolume(c))*u*u*u*1e6:0).toFixed(1)+' cm³');const k=OK.cut(hm,hq);o.push(' cut solids '+OK.getSubShapes(k,'solid').length+' dv '+((OK.getVolume(hm)-OK.getVolume(k))*u*u*u*1e6).toFixed(1));}catch(er){o.push(' hata '+er.message);}}
+    o.push('R '+r.map(v=>(v*u).toFixed(3)).join(','));const m=doc.entities.find(e=>e.ad==='MT02');o.push('MT02 kat '+m.kat+' ar '+JSON.stringify({tip:m.ar.tip,par:m.ar.par}));return o.join(' | ');})()`));}
