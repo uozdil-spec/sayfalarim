@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1313">
+<meta name="surum" content="20261219-1318">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1313" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1313" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1313">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1313">
+<link rel="icon" href="ikon.svg?v=20261219-1318" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1318" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1318">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1318">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1313"></script>
+<script async src="../sayac.js?v=20261219-1318"></script>
 </head>
 <body>
 <div id="app">
@@ -12459,14 +12459,19 @@ function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=st
     const bms=list.filter(b=>b.stl&&b.stl.k==='kiris'&&b.stl.cl.some(c=>Math.abs(c[0]-U.stl.cl[0][0])<.003&&Math.abs(c[1]-U.stl.cl[0][1])<.003&&Math.abs(c[2]-zt)<.6)),hb=Math.max(0,...bms.map(b=>(stlGet(b.stl.n)||{}).h||0))/1000,Hc=zt-z0-hb;
     let zs=Hc<Y.hc?z0+Hc/2:z0+Y.h;const why=[Hc<Y.hc?'mid':'1.2'];
     /* bu düğümdeki üst kat düğüm levhalarının üstü */
-    let gt=-1e9;for(const g of GS||[]){if(!g.bir||g.bir.k!=='gus'||g.bir.supAd!==U.ad)continue;const b=occBB(g);if(!b)continue;const top=b.z[1]*um();if(top>z0+.01&&top<zt-.01)gt=Math.max(gt,top);}
+    /* yalnız kat tabanındaki (alt düğüm) levhalar; üst düğümdeki levhalar kat ortasının üstündedir */
+    let gt=-1e9;for(const g of GS||[]){if(!g.bir||g.bir.k!=='gus'||g.bir.supAd!==U.ad)continue;const b=occBB(g);if(!b)continue;const bot=b.z[0]*um(),top=b.z[1]*um();if(bot<z0+Hc/2&&top>z0+.01&&top<zt-.01)gt=Math.max(gt,top);}
     if(gt>-1e8&&gt+Y.gap>zs){zs=gt+Y.gap;why.push('gus');}
-    zs=Math.ceil(zs/Y.r-1e-9)*Y.r;if(zs>zt-Y.h)why.push('top');
+    zs=Math.ceil(zs/Y.r-1e-9)*Y.r;
+    /* üst kirişin altından en az gap aşağıda kalır */
+    const zmax=Math.floor((z0+Hc-Y.gap)/Y.r+1e-9)*Y.r;if(zs>zmax){zs=zmax;why.push('top');}
+    zs=+zs.toFixed(3);
+    if(zs<=z0+Y.gap){info.push({L,U,z0,zs,why:why.concat('yok'),Hc,skip:true});continue;}
     const x=U.stl.cl[0][0],yv=U.stl.cl[0][1];let ext=null;try{ext=stlSolidAlong(pL,[x*u,yv*u,z0*u],[x*u,yv*u,zs*u],!!L.stl.sw);}catch(er){console.warn('ek uzatma',er);}
     if(!ext)continue;let hL=null,hU=null;try{hL=OK.fuse(occShape(L),ext);}catch(er){}
     try{const bx=OK.translate(OK.makeBox(2*u,2*u,(zs-z0+.0005)*u),(x-1)*u,(yv-1)*u,(z0-.0005)*u);hU=OK.cut(occShape(U),bx);}catch(er){}
     if(!hL||!hU||!OK.getSubShapes(hU,'solid').length)continue;stEntSwap(L,hL);stEntSwap(U,hU);
-    L.stl.spl={up:U.ad||'',z0,zs,ext:+(zs-z0).toFixed(3)};U.stl.spl={dn:L.ad||'',z0,zs};mod.push(L,U);info.push({L,U,z0,zs,why,Hc});
+    L.stl.spl=Object.assign({},L.stl.spl,{up:{ad:U.ad||'',z0,zs,ext:+(zs-z0).toFixed(3)}});U.stl.spl=Object.assign({},U.stl.spl,{dn:{ad:L.ad||'',z0,zs}});mod.push(L,U);info.push({L,U,z0,zs,why,Hc});
     /* uzatılan parçanın geçtiği döşeme: profil kadar oyulur */
     for(const sl of doc.entities){if(!sl.st||sl.st.k!=='doseme'||!stlOvl(sl,L))continue;const hq=occShape(sl);if(!hq)continue;let v=0;try{v=Math.abs(OK.getVolume(OK.common(hq,ext)));}catch(_){}
       if(v>1e-12){try{const r=OK.cut(hq,ext);if(r&&OK.getSubShapes(r,'solid').length)stEntSwap(sl,r);}catch(_){}}}
@@ -12961,7 +12966,7 @@ let WLITE=false;
 /* joins of a wall: ends that meet another wall's axis are lengthened by half its thickness (L, T corners close);
    at a T the wall is cut back by the through-wall, at an L the later wall is cut by the earlier one; columns, shear walls and beams it overlaps are cut away */
 function wallJoin(e){const w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=Math.hypot(dx,dy),u=[dx/L2,dy/L2],tol=stCm(2),out={ea:0,eb:0,cut:[]},cut=new Set(),z0=w.z,z1=w.z+w.h;
-  for(const q of doc.entities){if(q===e||q.kat!==e.kat||(q.id!=null&&q.id===e.id))continue;
+  for(const q of doc.entities){if(q===e||(q.id!=null&&q.id===e.id))continue;if(q.kat!==e.kat&&!(q.stl&&q.stl.spl&&q.stl.spl.up&&q.stl.spl.up.zs>z0+1e-6&&q.stl.spl.up.z0<z1))continue;/* ekte uzatılan alt kolon üst kattaki duvarı da oyar */
     if(q.ar&&q.ar.k==='lento'){if(e.id!=null&&q.ar.wid===e.id)cut.add(q);continue;}
     if(q.wa&&q.ar&&q.ar.k==='duvar'){const v=q.wa,vx=v.b[0]-v.a[0],vy=v.b[1]-v.a[1],vl=Math.hypot(vx,vy);if(vl<1e-9)continue;if(Math.abs(u[0]*vy/vl-u[1]*vx/vl)<.02)continue;
       for(const [P,k] of [[w.a,'ea'],[w.b,'eb']]){const t=((P[0]-v.a[0])*vx+(P[1]-v.a[1])*vy)/(vl*vl);if(t<-.01||t>1.01)continue;if(Math.abs((P[0]-v.a[0])*vy-(P[1]-v.a[1])*vx)/vl>tol)continue;
