@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1527">
+<meta name="surum" content="20261219-1533">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1527" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1527" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1527">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1527">
+<link rel="icon" href="ikon.svg?v=20261219-1533" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1533" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1533">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1533">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1527"></script>
+<script async src="../sayac.js?v=20261219-1533"></script>
 </head>
 <body>
 <div id="app">
@@ -12981,7 +12981,7 @@ function showTabCalc(e){const b=e.bir,c=b.gc||{},r=stlBase(Object.assign({n:b.n}
     (b.M2>.05?`<p style="color:#e67e22">${esc(TRE(`Eksik: zayıf eksen momenti M2 en çok ${fmt(b.M2)} kNm; taban levhası hesabı (stlBase) yalnız kuvvetli eksende, M2 hesaba katılmadı.`,`Missing: weak-axis moment M2 up to ${fmt(b.M2)} kNm is not included (strong-axis check only).`))}</p>`:'')+
     `<p class="muted">${esc(TRE(`Kaynak: Çelik Yapıların Tasarım, Hesap ve Yapım Esasları (RG 15.02.2018, 30333) 13.7–13.8, Tablo 13.12. Kuvvetler son analizden; deprem birleşimlerinde kolon ve çaprazın deprem payı D = ${b.Dk} ile büyütüldü (düşey yük payı büyütülmez), çapraz yatay bileşeni kolon kesmesine mutlak değerce eklendi (YORUM, güvenli yön). Ayak betonu fck ${b.o.fck} MPa, çubuğun beton kenarına uzaklığı ${b.o.ce} mm${b.o.ce>YON_CEP.ce*b.o.d+10?' (= 1,5·gömme; beton koni tam açılsın diye)':' (6d)'} — YORUM: temel ya da ayak betonu örnekte çizilmedi; temel bu kenar uzaklığını sağlayacak büyüklükte yapılmalı. Ölçüler: levha en ince yeterli kalınlıktan, çubuk en küçük yeterli çaptan; pul ve somun çubuk ile kolon başlığı arasına sığacak kadar açıklık.`,`Source: Steel Esaslar 2018 13.7–13.8, Table 13.12. Forces from the final analysis; seismic axial forces of column and brace amplified by D = ${b.Dk}, brace horizontal component added to the column shear (INTERPRETATION, safe side). Pedestal concrete fck ${b.o.fck} MPa, rod edge distance ${b.o.ce} mm (INTERPRETATION: foundation not drawn; it must provide this edge distance).`))}</p>`;
   openModal(TRE('Kolon ayağı hesabı','Column base calculation')+' · '+(e.ad||''),h,[{label:L('ok'),val:true,pri:true}]);stTabEdWire(e);}
-function stTabResHtml(fit,r,ok,u){return `<p><b style="color:${ok?'#2b8a3e':'#e03131'}">${esc(TRE('En büyük oran ','Max ratio '))}${fmt(+(+u).toFixed(2))} — ${esc(ok?TRE('yeterli','OK'):TRE('yetersiz','fails'))}</b></p>`+(fit&&fit.length?stBirRowsHtml({rows:[{h:TRE('Yerleşim (elle verilen ölçüler)','Layout (manual sizes)')}].concat(fit)}):'')+stBirRowsHtml(r);}
+function stTabResHtml(fit,r,ok,u){return `<p><b style="color:${ok?'#2b8a3e':'#e03131'}">${esc(TRE('En büyük oran ','Max ratio '))}${fmt(+(+u).toFixed(2))} — ${esc(ok?TRE('yeterli','OK'):TRE('yetersiz','fails'))}</b></p>`+(fit&&fit.length?stBirRowsHtml({rows:[{h:TRE('Yerleşim (elle verilen ölçüler)','Layout (manual sizes)')}].concat(fit),uy:[]}):'')+stBirRowsHtml(r);}
 function stEdRow(l,x){return `<label style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin:2px 0"><span>${esc(l)}</span>${x}</label>`;}
 function stEdSel(id,L,v){return `<select id="${id}">${L.map(x=>`<option value="${x}"${+x===+v?' selected':''}>${x}</option>`).join('')}</select>`;}
 function stEdNum(id,v,mn,mx,st){return `<input id="${id}" type="number" value="${v}" min="${mn}" max="${mx}" step="${st}" style="width:6em">`;}
@@ -12995,7 +12995,7 @@ function stTabEdWire(c){const m=$('#modal'),g=id=>m.querySelector('#'+id);if(!g(
   const ov=()=>({B:+g('btB').value,N:+g('btN').value,tp:+g('btT').value,na:+g('btA').value,d:+g('btD').value,hef:+g('btH').value}),
     sz=o=>{g('btSz').textContent=TRE(`Levha ${o.B} × ${o.N} × ${o.tp} mm, ${o.na} × M${o.d}, gömme ${o.hef} mm`,`Plate ${o.B} × ${o.N} × ${o.tp} mm, ${o.na} × M${o.d}, embedment ${o.hef} mm`);},
     upd=()=>{const o=ov();if(!(o.B>0&&o.N>0&&o.hef>0))return;sz(o);const D=stTabOv(X,b,o);if(!D){g('btRes').innerHTML='<p style="color:#e03131">⚠ ?</p>';return;}
-      if(D.err){g('btRes').innerHTML='<p style="color:#e03131">⚠ '+esc(D.err)+'</p>'+(D.fit?stBirRowsHtml({rows:D.fit}):'');return;}g('btRes').innerHTML=stTabResHtml(D.fit,D.w.r,D.ok,D.w.u)+`<p class="muted">${esc(TRE('(önizleme: 3B için Uygula)','(preview: Apply for 3D)'))}</p>`;};
+      if(D.err){g('btRes').innerHTML='<p style="color:#e03131">⚠ '+esc(D.err)+'</p>'+(D.fit?stBirRowsHtml({rows:D.fit,uy:[]}):'');return;}g('btRes').innerHTML=stTabResHtml(D.fit,D.w.r,D.ok,D.w.u)+`<p class="muted">${esc(TRE('(önizleme: 3B için Uygula)','(preview: Apply for 3D)'))}</p>`;};
   for(const id of ['btB','btN','btT','btA','btD','btH']){g(id).oninput=upd;g(id).onchange=upd;}sz(ov());
   const run=o=>{const R=stTabEdit(c,o);if(R.err){toast('⚠ '+R.err,5000);return;}rebuildAll();uiProps();toast((c.bir.ok?'✓ ':'⚠ ')+TRE(`${c.ad||''} yenilendi, oran ${fmt(+(+c.bir.u).toFixed(2))}`,`${c.ad||''} rebuilt, ratio ${fmt(+(+c.bir.u).toFixed(2))}`),4000);showBirCalc(c);};
   g('btAp').onclick=()=>run(ov());g('btAu').onclick=()=>run(null);}
