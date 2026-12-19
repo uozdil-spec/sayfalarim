@@ -371,3 +371,4 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - 5b-1a kayma levhası elle düzenleme YAPILDI dev'de (t276_finedit). Geri alma bellek taşması düzeltildi (pushUndoPart). Sıradaki: düğüm levhası / kolon ayağı / kolon eki elle düzenleme.
 - 19.12 15:25: 5b-1a + geri alma belleği CANLIDA (3e78744), Uğur 'Canlıya al'. 5b-1b kolon ayağı elle düzenleme dev'de (dca83dd, t277_tabedit), deneniyor.
 - 19.12 15:50: 5b-1b kolon ayağı, 5b-1c kolon eki, 5b-1d düğüm levhası elle düzenleme dev'de (8c81bcf; t277, t278). Taban düğüm levhası köşe kaynağı çift sayımı düzeltildi. Sıradaki 5b-2 tür değiştirme (canlıya almadan önce sor).
+- 19.12 16:40: 5b-2a kiriş ucunda mafsallı alın levhası (kayma levhası ↔ alın levhası tür değiştirme) dev'de; t279_ep geçti (hacimler %0, geri dönüş/geri al birebir). Yalnız kolon başlığına bağlanan kirişte. Sıradaki 5b-2b kolon eki bulonlu ↔ kaynaklı (madde numaraları doğrulanacak). Canlıya almadan önce sor; 1b–1d onayı bekleniyor.
