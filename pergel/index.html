@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2154">
+<meta name="surum" content="20261219-2210">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2154" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2154" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2154">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2154">
+<link rel="icon" href="ikon.svg?v=20261219-2210" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2210" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2210">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2210">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2154"></script>
+<script async src="../sayac.js?v=20261219-2210"></script>
 </head>
 <body>
 <div id="app">
@@ -6429,7 +6429,27 @@ function archIcH(kat,x,y){const K=katOf(kat);if(!K)return null;const u=um(),z0=K
     if(e.st&&(e.st.k==='kolon'||e.st.k==='perde'))continue;
     if(b.max.z<=z0+stCm(60)&&b.max.z>=z0-stCm(80))fl=Math.max(fl,b.max.z);else if(b.min.z>=z0+stCm(150))cl=Math.min(cl,b.min.z);}
   if(!isFinite(fl)||!isFinite(cl))return null;return Math.round((cl-fl)*u*100);}
-function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=archKon(),out=[],ks=B.k.slice().sort((a,b)=>a.kot-b.kot);
+/* merdiven başı ve sonu serbest alanı (Yangın Yön. md. 41/4: sahanlığın en az genişliği ve uzunluğu merdiven genişliğinden az olamaz; İmar Yön. md. 31: kol ve sahanlık ≥ kl):
+   ilk basamağın önünde (bu kat) ve son basamağın önünde (üst kat) kol genişliği boyunca duvar, kolon, perde, korkuluk ya da bina dışına kadar olan en kısa uzaklık.
+   U merdivende yerel çerçeve S0/du/dv (stairUMake); eski çizimde sa/sb ve a'dan çıkarılır. Tek kol: a başlangıç, a→b yön, L kol boyu. Eşya hesaba katılmaz (YORUM). */
+function archStairFrame(e){const A=e.ar,k=stCm(1);if(A.tip==='U'){if(A.S0&&A.du&&A.dv)return {S0:A.S0,du:A.du,dv:A.dv};if(!A.sa||!A.sb||!A.a)return null;
+    const L0=Math.hypot(A.sb[0]-A.sa[0],A.sb[1]-A.sa[1])||1,du=[(A.sb[0]-A.sa[0])/L0,(A.sb[1]-A.sa[1])/L0],kw=+A.kw,g=+A.goz||0,W=+A.w,dH=+A.dH||0,c=(W/2-kw-g-kw/2)*k;if(!c)return null;
+    const r=[A.a[0]-A.sa[0]-du[0]*dH*k,A.a[1]-A.sa[1]-du[1]*dH*k],dv=[r[0]/c,r[1]/c],n=Math.hypot(...dv)||1;dv[0]/=n;dv[1]/=n;
+    const S0=[A.sa[0]-dv[0]*(kw+g+kw/2)*k,A.sa[1]-dv[1]*(kw+g+kw/2)*k];return {S0,du,dv};}
+  if(!A.a||!A.b)return null;const L0=Math.hypot(A.b[0]-A.a[0],A.b[1]-A.a[1])||1,du=[(A.b[0]-A.a[0])/L0,(A.b[1]-A.a[1])/L0];return {S0:A.a,du,dv:[-du[1],du[0]]};}
+function archStairClear(e,K,ks,GC){const A=e.ar,F=archStairFrame(e);if(!F)return [];const k=stCm(1),P=(u,v)=>[F.S0[0]+F.du[0]*u*k+F.dv[0]*v*k,F.S0[1]+F.du[1]*u*k+F.dv[1]*v*k];
+  const grid=id=>{if(!GC.has(id)){let g=null;try{g=archGrid(id);}catch(_){g=null;}const ob=[];for(const q of doc.entities){if(q===e||q.kat!==id||!q.ar||!(q.ar.k==='korkuluk'||q.ar.k==='merdiven'||q.ar.k==='rampa'))continue;const b=occBB(q);if(b)ob.push(b.P);}GC.set(id,{g,ob});}return GC.get(id);};
+  /* (u0, v0..v1) başlangıç çizgisi, -du yönünde ışın; bina dışı ya da engel → uzaklık (cm) */
+  const ray=(id,u0,v0,v1,dmax)=>{const C=grid(id);if(!C.g)return null;const G=C.g,st=5,ins=Math.min(10,(v1-v0)/4);let best=Infinity,at=null;
+    for(let i=0;i<5;i++){const v=v0+ins+(v1-v0-2*ins)*i/4;let d=0;for(;d<=dmax+st;d+=st){const q=P(u0-d-2.5,v),c=G.cell(q[0],q[1]);if(c<0||G.G[c]===1||G.G[c]===2)break;if(C.ob.some(o=>ptInPoly(q,o)))break;}
+      if(d<best){best=d;at=P(u0-d,v);}}return {d:Math.min(best,dmax+st),at};};
+  const out=[];if(A.tip==='U'){const b=+A.g||0,n1=+A.n1||0,n2=+A.n2||0,run1=(n1-1)*b,run2=(n2-1)*b,Lr=Math.max(run1,run2),kw=+A.kw,g=+A.goz||0,W=+A.w;
+    out.push({w:'alt',kat:K.id,r:ray(K.id,Lr-run1,kw+g,W,400)});const up=ks.find(x=>Math.abs(x.kot-(K.kot+K.h))<.02);if(up)out.push({w:'ust',kat:up.id,r:ray(up.id,Lr-run2,0,kw,400)});}
+  else{const w=+A.w||100,L=(+A.L||0)*100;out.push({w:'alt',kat:K.id,r:ray(K.id,0,-w/2,w/2,400)});const up=ks.find(x=>Math.abs(x.kot-(K.kot+K.h))<.02);
+    if(up&&L>0){/* üst kat: son basamağın ötesi (+du yönü) */const F2={S0:P(L,0),du:[-F.du[0],-F.du[1]],dv:[-F.dv[0],-F.dv[1]]};const P2=(u,v)=>[F2.S0[0]+F2.du[0]*u*k+F2.dv[0]*v*k,F2.S0[1]+F2.du[1]*u*k+F2.dv[1]*v*k];
+      const C=grid(up.id);if(C.g){const G=C.g;let best=Infinity,at=null;for(let i=0;i<5;i++){const v=-w/2+10+(w-20)*i/4;let d=0;for(;d<=405;d+=5){const q=P2(-d-2.5,v),c=G.cell(q[0],q[1]);if(c<0||G.G[c]===1||G.G[c]===2)break;if(C.ob.some(o=>ptInPoly(q,o)))break;}if(d<best){best=d;at=P2(-d,v);}}out.push({w:'ust',kat:up.id,r:{d:Math.min(best,405),at}});}}}
+  return out.filter(x=>x.r);}
+function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=archKon(),out=[],ks=B.k.slice().sort((a,b)=>a.kot-b.kot);const GCS=new Map();
   const f2=v=>fmt(+(+v).toFixed(2)),m=v=>fmt(+(v/100).toFixed(2));
   for(const K of ks){if(kat!=null&&K.id!==kat)continue;const R=archRooms(K.id);if(!R.length&&!doc.entities.some(e=>e.kat===K.id&&e.ar&&(e.ar.k==='korkuluk'||e.ar.k==='merdiven')))continue;
     const add=(e,ok,msg)=>out.push({e,ok,msg,kat:K.id,kn:K.ad});
@@ -6470,7 +6490,11 @@ function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=archKon(),out
         if(la!=null&&la<kl-.5)er.push(TRE(`sahanlık ${m(la)} < ${m(kl)} m`,`landing ${m(la)} < ${m(kl)} m`));
         const ty=B.tek?TRE('bağımsız bölüm içi','inside the dwelling'):kon?TRE('konut ortak merdiveni','common residential stair'):TRE('konut dışı yapı','non-residential');
         add(e,!er.length,TRE(`${e.ad||'merdiven'}: rıht ${c1(a)} cm (≤ ${am}, ${asn?'asansörlü':'asansörsüz'}), basamak ${c1(bq)} cm (≥ ${I.bMin}), 2a+b = ${c1(2*a+bq)} (60–64), kol ${m(kw)} m${la!=null?`, sahanlık ${m(la)} m`:''} (≥ ${m(kl)}, ${ty}) — md. 31${er.length?' · ✗ '+er.join('; '):''}`,
-          `${e.ad||'stair'}: riser ${c1(a)} cm (≤ ${am}), tread ${c1(bq)} cm (≥ ${I.bMin}), 2a+b = ${c1(2*a+bq)} (60–64), flight ${m(kw)} m${la!=null?`, landing ${m(la)} m`:''} (≥ ${m(kl)}, ${ty}) — art. 31${er.length?' · ✗ '+er.join('; '):''}`));}}
+          `${e.ad||'stair'}: riser ${c1(a)} cm (≤ ${am}), tread ${c1(bq)} cm (≥ ${I.bMin}), 2a+b = ${c1(2*a+bq)} (60–64), flight ${m(kw)} m${la!=null?`, landing ${m(la)} m`:''} (≥ ${m(kl)}, ${ty}) — art. 31${er.length?' · ✗ '+er.join('; '):''}`));
+        /* başta ve sonda serbest sahanlık (Yangın Yön. md. 41/4 + İmar Yön. md. 31) */
+        const req=Math.max(kw,kl);for(const c of archStairClear(e,K,ks,GCS)){const d=c.r.d,ok=d>=req-2.5,wh=c.w==='alt'?TRE('ilk basamağın önünde (bu kat)','in front of the first step (this storey)'):TRE('son basamaktan sonra (üst kat)','after the last step (upper storey)');
+          out.push({e,ok,kat:c.kat,kn:(katOf(c.kat)||{}).ad||K.ad,at:c.r.at,msg:TRE(`${e.ad||'merdiven'}: ${wh} serbest derinlik ${d>=400?'≥ 4':m(d)} m — en az ${m(req)} m (Yangın Yön. md. 41/4: sahanlık merdiven genişliğinden az olamaz; İmar Yön. md. 31: ≥ ${m(kl)} m)${ok?'':' · ✗ duvar, kolon ya da korkuluk ilk basamağa çok yakın'}`,
+            `${e.ad||'stair'}: clear depth ${c.w==='alt'?'in front of the first step':'after the last step (upper storey)'} ${d>=400?'≥ 4':m(d)} m — min ${m(req)} m (Fire Reg. art. 41/4; Zoning Reg. art. 31)${ok?'':' · ✗ wall, column or railing too close'}`)});}}}
     for(const e of doc.entities)if(e.kat===K.id&&e.ar&&e.ar.k==='korkuluk'&&e.ar.tip!=='kupeste'&&e.ar.h){const ok=e.ar.h>=I.korH-.5;add(e,ok,TRE(`korkuluk yüksekliği ${m(e.ar.h)} m — en az ${m(I.korH)} m (İmar Yön. korkuluk maddesi)`,`railing height ${m(e.ar.h)} m — min ${m(I.korH)} m`));}}
   return out;}
 /* ---------- İnşaat 6: analiz modeli (ETABS / SAP2000 gibi) — çubuk eksen modeli, yükler (TS 498), TBDY 2018 spektrumu, birleşimler, .s2k ----------
@@ -13807,7 +13831,7 @@ function stairUMake(K,S0,du,dv,d){const k=stCm(1),P=(u,v)=>[S0[0]+du[0]*u*k+dv[0
   const e=occEnt(h,arLayer('merdiven'),null);if(!e)return null;e.kat=K.id;e.mat='concrete';
   /* döşeme boşluğu: kısa kol (2.) üst kata vardığı yerden başlar — boşluk uzunluğu L − (Lr − run2); 1. kolun ilk basamakları üstünde döşeme kalır (baş yüksekliği denetlenir) */
   const dH=d.Lr-d.run2,A=P(dH,d.W/2),B=P(dH+1,d.W/2);
-  e.ar={k:'merdiven',tip:'U',a:A,b:B,L:+((d.L-dH)/100).toFixed(3),dH,w:d.W,kw:d.w,goz:d.goz,La:d.La,n:d.n,n1:d.n1,n2:d.n2,rr:+d.a.toFixed(2),r:+d.a.toFixed(2),g:d.b,ts:d.ts,asn:d.asn,
+  e.ar={k:'merdiven',tip:'U',S0:[S0[0],S0[1]],du:[du[0],du[1]],dv:[dv[0],dv[1]],a:A,b:B,L:+((d.L-dH)/100).toFixed(3),dH,w:d.W,kw:d.w,goz:d.goz,La:d.La,n:d.n,n1:d.n1,n2:d.n2,rr:+d.a.toFixed(2),r:+d.a.toFixed(2),g:d.b,ts:d.ts,asn:d.asn,
     sa:P(0,d.w+d.goz+d.w/2),sb:P(1,d.w+d.goz+d.w/2)};e.ad='M'+String(doc.entities.filter(q=>q.ar&&q.ar.k==='merdiven').length+1).padStart(2,'0');return e;}
 /* sihirbaz: merdiven yeri ve gerekirse aks aralığı değişikliği (tasarım sığmıyorsa) — mimari ölçüt: merdiven evi cepheye bitişik (doğrudan ışık, md. 31),
    kollar cepheye paralel, iç tarafta ≥1,20 m kat holü (md. 29/3); öncelik giriş cephesinin karşısı, orta göz; giriş kapısı aynı doğrultuda */
