@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2115">
+<meta name="surum" content="20261219-2121">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2115" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2115" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2115">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2115">
+<link rel="icon" href="ikon.svg?v=20261219-2121" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2121" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2121">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2121">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2115"></script>
+<script async src="../sayac.js?v=20261219-2121"></script>
 </head>
 <body>
 <div id="app">
@@ -6340,7 +6340,9 @@ function zRange(e){if(e.wa)return [e.wa.z,e.wa.z+e.wa.h];if(isLM(e)){const g=lmG
   if(e.ar&&e.ar.z)return e.ar.z;
   if(e.ar&&(e.ar.k==='merdiven'||e.ar.k==='rampa')&&e.kat!=null){const K=katOf(e.kat);if(K)return [K.kot/um(),(K.kot+K.h)/um()];}return null;}
 /* plan ayak izi ya da kot aralığı bilinmeyen eleman (korkuluk, kuyu dibi, istinat…) için kesin katının sınır kutusu — önce bunlar çakışma denetiminden sessizce düşüyordu */
-function occBB(e){let b;try{const h=occShape(e);if(!h)return null;b=OK.getBoundingBox(h);}catch(er){return null;}const mn=b.min?[b.min.x??b.min[0],b.min.y??b.min[1],b.min.z??b.min[2]]:[b.xmin,b.ymin,b.zmin],mx=b.max?[b.max.x??b.max[0],b.max.y??b.max[1],b.max.z??b.max[2]]:[b.xmax,b.ymax,b.zmax];
+/* kutu önbelleği: şekil tutamağı değişmez (OCC tutamakları serbest bırakılmaz), aynı şeklin kutusu bir kez ölçülür */
+const OBB=new Map();
+function occBB(e){let b;try{const h=occShape(e);if(!h)return null;b=OBB.get(h);if(!b){b=OK.getBoundingBox(h);if(OBB.size>2e5)OBB.clear();OBB.set(h,b);}}catch(er){return null;}const mn=b.min?[b.min.x??b.min[0],b.min.y??b.min[1],b.min.z??b.min[2]]:[b.xmin,b.ymin,b.zmin],mx=b.max?[b.max.x??b.max[0],b.max.y??b.max[1],b.max.z??b.max[2]]:[b.xmax,b.ymax,b.zmax];
   return {P:[[mn[0],mn[1]],[mx[0],mn[1]],[mx[0],mx[1]],[mn[0],mx[1]]],z:[mn[2],mx[2]]};}
 function ovlBB(a,L){const A=occBB(a);if(!A)return false;const ax=A.P.map(p=>p[0]),ay=A.P.map(p=>p[1]);return L.some(b=>{const B=occBB(b);if(!B)return false;const bx=B.P.map(p=>p[0]),by=B.P.map(p=>p[1]);return Math.min(...ax)<Math.max(...bx)&&Math.min(...bx)<Math.max(...ax)&&Math.min(...ay)<Math.max(...by)&&Math.min(...by)<Math.max(...ay)&&A.z[0]<B.z[1]&&B.z[0]<A.z[1];});}
 function bbHit(a,b){let A=planFoot(a),B=planFoot(b),za=zRange(a),zb=zRange(b);if(!A||!za){const o=occBB(a);if(!o)return false;A=A||o.P;za=za||o.z;}if(!B||!zb){const o=occBB(b);if(!o)return false;B=B||o.P;zb=zb||o.z;}if(za[1]<=zb[0]+1e-9||zb[1]<=za[0]+1e-9)return false;
@@ -13637,8 +13639,12 @@ function wallShape(e){const K=OK,w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=Mat
   for(const o of e.ar.ac||[]){const ow=stCm(o.w),oh=stCm(o.h),op=stCm(o.p||0);const c=K.translate(K.makeBox(ow,w.t*3,oh),o.s-ow/2,-w.t*1.5+(w.off||0),op);h=occSolid(K.cut(h,c));}/* kesici duvarla birlikte kaydırılır: kolon aksı dışındaki cephe duvarında (off > t) pencere dış yüzde kapalı kalıyordu */
   h=K.rotate(h,{point:V3([0,0,0]),direction:V3([0,0,1])},ang);h=K.translate(h,w.a[0],w.a[1],w.z);
   /* the wall stops at column / shear wall / beam faces and at the walls it runs into (exact OCC cut) */
-  for(const q of J.cut){const t=q.bir?birBox(q):occShape(q);if(!t)continue;try{const r=K.cut(h,t);if(r&&OK.getSubShapes(r,'solid').length)h=r;}catch(_){}}
+  /* tüm kesenler tek işlemde (OCC çok araçlı kesim); olmazsa eskisi gibi tek tek */
+  const T=[];for(const q of J.cut){const t=q.bir?birBox(q):occShape(q);if(t)T.push(t);}
+  if(T.length>1&&WCALL){try{const r=K.cutAll(h,T);if(r&&OK.getSubShapes(r,'solid').length){h=r;T.length=0;}}catch(_){}}
+  for(const t of T){try{const r=K.cut(h,t);if(r&&OK.getSubShapes(r,'solid').length)h=r;}catch(_){}}
   return h;}
+let WCALL=true;
 let WLITE=false;
 /* joins of a wall: ends that meet another wall's axis are lengthened by half its thickness (L, T corners close);
    at a T the wall is cut back by the through-wall, at an L the later wall is cut by the earlier one; columns, shear walls and beams it overlaps are cut away */

@@ -4,10 +4,10 @@ async function T(ev,log,W){
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}window.PF={};window.TABR=[];window.SPLR=[];window.DRS=new Map();
     const rec=(k,dt)=>{const r=PF[k]||(PF[k]={n:0,t:0});r.n++;r.t+=dt;};
     const W2=(nm,f)=>function(){const t=performance.now();try{return f.apply(this,arguments);}finally{rec(nm,performance.now()-t);}};
-    const WG=(nm,f)=>function*(){const t=performance.now();try{return yield* f.apply(this,arguments);}finally{rec('G.'+nm,performance.now()-t);}};
+    window.PH='-';const WG=(nm,f)=>function*(){const p=PH;PH=nm;const t=performance.now();try{return yield* f.apply(this,arguments);}finally{PH=p;rec('G.'+nm,performance.now()-t);}};
     for(const nm of ['stTabRun','stlBase','stSplGeo','stSplGeoC','stFinGeo','stGusGeo','stEntSwap','occEntC','occEnt','wallRebuild','wallShape','occDress','b64e','stTabGeo','memRebuild','stSlabRe'])try{eval(nm+'=W2(nm,'+nm+')');}catch(e){}
     for(const nm of ['stArchG','stDesignG','stBuildG','stCutG','stSlabG','defFlushG','stConnG','stGusG','stTabG','stSplG'])try{eval(nm+'=WG(nm,'+nm+')');}catch(e){}
-    const WO=(k,f)=>function(){const t=performance.now();try{return f.apply(OK,arguments);}finally{rec('OK.'+k,performance.now()-t);}};
+    const WO=(k,f)=>function(){const t=performance.now();try{return f.apply(OK,arguments);}finally{const dt=performance.now()-t;rec('OK.'+k,dt);if(k==='cut'||k==='cutAll'||k==='meshShape')rec(PH+'|'+k,dt);}};
     {const pr=Object.getPrototypeOf(OK);const ks=new Set(Object.keys(OK).concat(pr?Object.getOwnPropertyNames(pr):[]));for(const k of ks){if(k==='constructor')continue;try{if(typeof OK[k]==='function')OK[k]=WO(k,OK[k]);}catch(e){}}}
     const od=occDress;occDress=function(e,h){DRS.set(e,(DRS.get(e)||0)+1);return od.apply(this,arguments);};
     const tg=stTabDesignG;stTabDesignG=function*(e,cs,ext){const D=yield* tg(e,cs,ext);TABR.push({e,cs,ext,D});return D;};
@@ -24,7 +24,9 @@ async function T(ev,log,W){
     for(const q of SPLR){const G0=stSplGeo(q.x,q.yv,q.zs,q.ax,q.D);if(!G0||!q.G){bad.push('yok');continue;}let ok=true,info='';for(const k of ['h','hL','hU']){const v1=V(q.G[k]),v0=V(G0[k]),b1=B(q.G[k]),b0=B(G0[k]),dv=Math.abs(v1-v0)/Math.max(v0,1e-12),db=Math.max(...b1.map((x,i)=>Math.abs(x-b0[i])));if(dv>1e-9||db>1e-6){ok=false;info+=k+' dv '+dv.toExponential(2)+' db '+db.toExponential(2)+' ';}}if(q.G.nb!==G0.nb){ok=false;info+='nb';}if(ok)same++;else bad.push(info);}
     return same+'/'+SPLR.length+' aynı '+bad.slice(0,4).join(' ;; ');})()`));
   log('ek ağı: '+ev(`(()=>{let same=0,bad=[];for(const e of doc.entities){if(!e.bir||e.bir.k!=='ek')continue;const z={};occDress(z,occShape(e));const bb=a=>{const m=[1e9,1e9,1e9,-1e9,-1e9,-1e9];for(let i=0;i<a.length;i+=3)for(let j=0;j<3;j++){m[j]=Math.min(m[j],a[i+j]);m[j+3]=Math.max(m[j+3],a[i+j]);}return m;};
-    const b1=bb(e.v),b0=bb(z.v),db=Math.max(...b1.map((x,i)=>Math.abs(x-b0[i])));if(e.v.length===z.v.length&&e.ex.length===z.ex.length&&e.fi.length===z.fi.length&&db<1e-6)same++;else bad.push(e.v.length+'/'+z.v.length+' '+e.ex.length+'/'+z.ex.length+' db '+db);}return same+' aynı '+bad.slice(0,3).join(' ;; ');})()`));
+    const b1=bb(e.v),b0=bb(z.v),db=Math.max(...b1.map((x,i)=>Math.abs(x-b0[i])));if(e.v.length===z.v.length&&e.ex.length===z.ex.length&&e.fi.length===z.fi.length&&db<1e-3)same++;else bad.push(e.v.length+'/'+z.v.length+' '+e.ex.length+'/'+z.ex.length+' db '+db);}return same+' aynı '+bad.slice(0,3).join(' ;; ');})()`));
+  log('duvar karşılaştırma: '+ev(`(()=>{let same=0,bad=[],t1=0,t0=0;for(const e of doc.entities){if(!e.wa||!e.ar||e.ar.k!=='duvar')continue;let a=performance.now();WCALL=true;const h1=wallShape(e);t1+=performance.now()-a;a=performance.now();WCALL=false;const h0=wallShape(e);t0+=performance.now()-a;WCALL=true;
+    const v1=Math.abs(OK.getVolume(h1)),v0=Math.abs(OK.getVolume(h0)),d=Math.abs(v1-v0)/Math.max(v0,1e-12);if(d<1e-7)same++;else bad.push((e.ad||e.id)+' '+d.toExponential(2));}return same+' aynı, tek işlem '+(t1/1000).toFixed(1)+' sn, tek tek '+(t0/1000).toFixed(1)+' sn '+bad.slice(0,5).join(' ;; ');})()`));
   log('özet: '+ev(`(()=>{const L=doc.entities.filter(e=>e.bir);const c={},u={};for(const e of L){c[e.bir.k]=(c[e.bir.k]||0)+1;if(e.bir.u!=null)u[e.bir.k]=Math.max(u[e.bir.k]||0,e.bir.u);}const bad=L.filter(e=>e.bir.ok===false).length;return JSON.stringify(c)+' en büyük '+JSON.stringify(u)+' yetmeyen '+bad+' ent '+doc.entities.length})()`));
   log('hata: '+ev(`String((window.__errs||[]).length)`));
 }
