@@ -13,7 +13,7 @@ async function T(ev,log,W){
     const ab=[...md.querySelectorAll('[data-a]')].find(b=>{const a=A[+b.dataset.a];return a&&a.at;});
     const fbt=fb.find(b=>A[+b.dataset.f]&&A[+b.dataset.f].e===w);if(fbt)fbt.click();const v2=okVol(w);r+=' · sonra '+ac.w+'×'+ac.h+' v2 '+v2.toFixed(1)+' fark(v2-v1) '+(v2-v1).toFixed(1)+' beklenen '+(-stCm(ac.w-70)*stCm(ac.h)*w.wa.t+ -stCm(70)*stCm(ac.h-h0)*w.wa.t).toFixed(1);
     const A2=archCheck(w.kat);r+=' · yeniden: '+A2.filter(a=>a.e===w&&/kapı/.test(a.msg)).map(a=>(a.ok?'✓':'✗')+a.msg.slice(0,60)).join(' | ');
-    undo();r+=' · geri al '+w.ar.ac.find(o=>o.k==='kapi').w;
+    undo();r+=' · geri al '+byId(w.id).ar.ac.find(o=>o.k==='kapi').w;
     const md2=document.querySelector('#modal');const ab2=[...md2.querySelectorAll('[data-a]')];let ok=0;try{showCheck();const m3=document.querySelector('#modal');const A3=archCheck(null);const b3=[...m3.querySelectorAll('[data-a]')].find(b=>A3[+b.dataset.a]&&A3[+b.dataset.a].at);if(b3){b3.click();ok=CKMK?1:0;}}catch(e){r+=' HATA '+e.message;}
     r+=' · halka '+ok+' toast '+document.querySelector('#toast').textContent.slice(0,80);return r;})()`));
   log('hatalar: '+JSON.stringify(errs));
