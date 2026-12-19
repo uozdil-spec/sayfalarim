@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2030">
+<meta name="surum" content="20261219-2034">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2030" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2030" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2030">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2030">
+<link rel="icon" href="ikon.svg?v=20261219-2034" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2034" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2034">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2034">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2030"></script>
+<script async src="../sayac.js?v=20261219-2034"></script>
 </head>
 <body>
 <div id="app">
@@ -12715,7 +12715,7 @@ function stSplPairs(list){const tol=.003,cols=list.filter(e=>e.stl&&e.stl.k==='k
     const L=cols.find(q=>{if(q===U)return false;const t=q.stl.cl[0][2]>=q.stl.cl[1][2]?q.stl.cl[0]:q.stl.cl[1];return Math.abs(t[0]-ua[0])<tol&&Math.abs(t[1]-ua[1])<tol&&Math.abs(t[2]-ua[2])<tol;});
     if(L)P.push({L,U,z0:ua[2],zt:ub[2],same:L.stl.n===U.stl.n&&!!L.stl.sw===!!U.stl.sw});}
   return P;}
-function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=stSplPairs(list),info=[];let i=0;
+function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=stSplPairs(list),info=[],SLX=new Map();let i=0;const fy=()=>({s:TRE('Kolon ekleri: ','Column splices: ')+(i+1)+' / '+pairs.length,f:.9*i/Math.max(1,pairs.length)});
   for(const q of pairs){const {L,U,z0,zt}=q;if(q.same){info.push({L,U,same:true});continue;}const pL=stlGet(L.stl.n);if(!pL)continue;
     /* kat üstündeki kirişin başlığı kat seviyesinde: net yükseklik üst kattaki en derin kirişe göre */
     const bms=list.filter(b=>b.stl&&b.stl.k==='kiris'&&b.stl.cl.some(c=>Math.abs(c[0]-U.stl.cl[0][0])<.003&&Math.abs(c[1]-U.stl.cl[0][1])<.003&&Math.abs(c[2]-zt)<.6)),hb=Math.max(0,...bms.map(b=>(stlGet(b.stl.n)||{}).h||0))/1000,Hc=zt-z0-hb;
@@ -12733,22 +12733,27 @@ function* stSplG(list,R,y,ly,GS){const u=1/um(),Y=YON_SPL,mod=[],out=[],pairs=st
     const Hcm=Hc*1000;let C=stSplCases(R,U,y,zs),D=C&&C.cs.length?stSplDesign(L,U,C,Hcm):null;
     if(D&&gt>-1e8){const Ll=(YON_SPLC.ej+(D.o.nr-1)*YON_SPLC.s+YON_SPLC.e1)/1000,need=Math.ceil((gt+.02+Ll)/Y.r-1e-9)*Y.r;if(need>zs+1e-9&&need<=zmax+1e-9){zs=+need.toFixed(3);why.push('lev');C=stSplCases(R,U,y,zs);D=C&&C.cs.length?stSplDesign(L,U,C,Hcm):null;}}
     if(D){const Lu=(YON_SPLC.ej+(D.o.nr+D.o.nx-1)*YON_SPLC.s+YON_SPLC.e1)/1000;if(zs+Lu>z0+Hc+1e-9)why.push('ust-lev');}
+    if(stYT())yield fy();
     const x=U.stl.cl[0][0],yv=U.stl.cl[0][1];let ext=null;try{ext=stlSolidAlong(pL,[x*u,yv*u,z0*u],[x*u,yv*u,zs*u],!!L.stl.sw);}catch(er){console.warn('ek uzatma',er);}
     if(!ext)continue;let hL=null,hU=null;try{hL=OK.fuse(occShape(L),ext);}catch(er){}
     try{const bx=OK.translate(OK.makeBox(2*u,2*u,(zs-z0+.0005)*u),(x-1)*u,(yv-1)*u,(z0-.0005)*u);hU=OK.cut(occShape(U),bx);}catch(er){}
     if(!hL||!hU||!OK.getSubShapes(hU,'solid').length)continue;
     /* ek levhaları ve bulon delikleri */let G=null,ax=false;if(D){const B0=occBB(U),uu=um(),h0=D.SU.d;if(B0){const dx=(B0.P[2][0]-B0.P[0][0])*uu*1000,dy=(B0.P[2][1]-B0.P[0][1])*uu*1000;ax=Math.abs(dx-h0)<Math.abs(dy-h0)-1e-6;}
-      try{G=stSplGeo(x,yv,zs,ax,D);}catch(er){console.warn('ek levha',er);G=null;}
+      if(stYT())yield fy();try{G=stSplGeo(x,yv,zs,ax,D);}catch(er){console.warn('ek levha',er);G=null;}if(stYT())yield fy();
       if(G){try{if(G.hL){const r=OK.cut(hL,G.hL);if(r&&OK.getSubShapes(r,'solid').length)hL=r;}if(G.hU){const r=OK.cut(hU,G.hU);if(r&&OK.getSubShapes(r,'solid').length)hU=r;}}catch(er){console.warn('ek delik',er);}}}
-    stEntSwap(L,hL);stEntSwap(U,hU);
+    stEntSwap(L,hL);if(stYT())yield fy();stEntSwap(U,hU);if(stYT())yield fy();
     if(G){const c=occEntC(G.h,ly,'#7a828c');if(c){c.kat=U.kat;const r=D.r;c.bir={k:'ek',L:L.ad||'',U:U.ad||'',nL:L.stl.n,nU:U.stl.n,zs,z0,Hc:+Hc.toFixed(3),ax,d:D.o.d,tp:D.o.tp,bp:D.o.bp,g:D.o.g,nr:D.o.nr,nx:D.o.nx,tpw:D.o.tpw,hw:D.o.hw,nl:D.o.nl,nwr:D.o.nwr,
         tfil:+r.tfil.toFixed(1),twfil:+r.twfil.toFixed(2),nb:G.nb,u:+(isFinite(r.u)?r.u:99).toFixed(3),ok:r.ok,o:D.o,Dk:C.Dk,kg:D.kg};out.push(c);}}
     else if(!D)why.push('tasarim-yok');
     L.stl.spl=Object.assign({},L.stl.spl,{up:{ad:U.ad||'',z0,zs,ext:+(zs-z0).toFixed(3)}});U.stl.spl=Object.assign({},U.stl.spl,{dn:{ad:L.ad||'',z0,zs}});mod.push(L,U);info.push({L,U,z0,zs,why,Hc});
     /* uzatılan parçanın geçtiği döşeme: profil kadar oyulur */
+    /* döşemeler sonda tek seferde kesilir (her ekte bütün kat döşemesini yeniden kesip ağ örmek ekleri 1–4 sn donduruyordu) */
     for(const sl of doc.entities){if(!sl.st||sl.st.k!=='doseme'||!stlOvl(sl,L))continue;const hq=occShape(sl);if(!hq)continue;let v=0;try{v=Math.abs(OK.getVolume(OK.common(hq,ext)));}catch(_){}
-      if(v>1e-12){try{const r=OK.cut(hq,ext);if(r&&OK.getSubShapes(r,'solid').length)stEntSwap(sl,r);}catch(_){}}}
-    ++i;if(stYT())yield {s:TRE('Kolon ekleri: ','Column splices: ')+i+' / '+pairs.length,f:i/Math.max(1,pairs.length)};}
+      if(v>1e-12){if(!SLX.has(sl))SLX.set(sl,[]);SLX.get(sl).push(ext);}}
+    ++i;if(stYT())yield {s:TRE('Kolon ekleri: ','Column splices: ')+i+' / '+pairs.length,f:.9*i/Math.max(1,pairs.length)};}
+  let si=0;for(const [sl,xs] of SLX){si++;const hq=occShape(sl);if(!hq)continue;let r=null;try{r=OK.cut(hq,xs.length>1?OK.makeCompound(xs):xs[0]);}catch(_){r=null;}
+    if(!r||!OK.getSubShapes(r,'solid').length){r=hq;for(const x of xs){try{const q=OK.cut(r,x);if(q&&OK.getSubShapes(q,'solid').length)r=q;}catch(_){}}}
+    if(r!==hq)stEntSwap(sl,r);if(stYT())yield {s:TRE('Döşemeler kolon eklerine göre oyuluyor','Trimming floors around splices'),f:.9+.1*si/SLX.size};}
   if(out.length){commit(out);out.forEach((c,k)=>c.ad='EK'+String(k+1).padStart(3,'0'));}
   return {mod,out,info};}
 /* ---------- B-3b adım 3: kolon eki levhaları (Çelik Esaslar 2018 Bölüm 13; TBDY 2018 9.2.10, 9.6.7) ----------
