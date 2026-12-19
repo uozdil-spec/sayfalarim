@@ -1,5 +1,6 @@
 /* 5b-1: kayma levhasını elle düzenleme — otomatik yeniden kurulum aynı hacmi verir, elle değerde hacimler formülle aynı, geri al, kart */
-async function T(ev,log,W){
+async function T(ev,log0,W){
+  localStorage.setItem('T276','');const log=x=>{log0(x);try{localStorage.setItem('T276',localStorage.getItem('T276')+'\n'+x);}catch(e){}};
   const errs=[];W.addEventListener('error',e=>errs.push(e.message));W.addEventListener('unhandledrejection',e=>errs.push(String(e.reason&&e.reason.message||e.reason)));
   const ce=W.console.error.bind(W.console);W.console.error=(...a)=>{errs.push('CE '+a.map(x=>x&&x.stack||x&&x.message||String(x)).join(' ').slice(0,400));ce(...a);};
   const cw=W.console.warn.bind(W.console);W.console.warn=(...a)=>{errs.push('CW '+a.map(x=>x&&x.stack||x&&x.message||String(x)).join(' ').slice(0,300));cw(...a);};
@@ -8,6 +9,7 @@ async function T(ev,log,W){
   const t0=Date.now();ev(`insSampleST()`);
   for(let i=0;i<500;i++){await wait(500);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&m.textContent||''})()`);if(/hazır|ready/.test(s)&&!/hazırlanıyor/.test(s))break;if(errs.length&&i>4&&!/hazırlanıyor|bekleyin/.test(s))break;}
   log('süre '+(Date.now()-t0)+' ms');ev(`closeModal(false)`);
+  log('anlık görüntü '+ev(`(()=>{const t=performance.now(),n=snapshot().length;return n+' karakter, '+Math.round(performance.now()-t)+' ms, yığın '+undoStack.length+(performance.memory?' bellek '+Math.round(performance.memory.usedJSHeapSize/1e6)+' MB':'');})()`));
   /* yardımcılar sayfada */
   ev(`window.TT={u3:()=>um()**3,vol:e=>okVol(e)*um()**3*1e9,
     exp:(c,beam)=>{const b=c.bir,iso=YON_FIN.iso[b.d],dh=(stcHole(b.d,'std')||[b.d+2])[0],tw=stlGet(beam.stl.n).tw,A=Math.sqrt(3)/2*iso[0]**2,r=b.d/2,lg=b.aw*Math.SQRT2;
