@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-2133">
+<meta name="surum" content="20261219-2138">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-2133" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-2133" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2133">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-2133">
+<link rel="icon" href="ikon.svg?v=20261219-2138" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-2138" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-2138">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-2138">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-2133"></script>
+<script async src="../sayac.js?v=20261219-2138"></script>
 </head>
 <body>
 <div id="app">
@@ -12274,14 +12274,7 @@ function* stCutG(list){
         inQ=x=>{const b=bbOf(null,x),c=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2];return c[0]>=qb[0]-tl&&c[0]<=qb[3]+tl&&c[1]>=qb[1]-tl&&c[1]<=qb[4]+tl&&c[2]>=qb[2]-tl&&c[2]<=qb[5]+tl;};
         const K=P.filter(p=>!(p.v<.1*tot&&inQ(p.x)));S=(K.length?K:[P.sort((a,b)=>b.v-a.v)[0]]).map(p=>p.x);}
       let nh=S[0];for(let i=1;i<S.length;i++)nh=OK.fuse(nh,S[i]);const nv=Math.abs(OK.getVolume(nh)),red=nv<hv-ep;h=nh;hv=nv;return red;}catch(er){return false;}},
-    /* hızlı yol: tüm kesenler tek işlemde; sonra her kesenle ortak hacim kalmadığı denetlenir, kalırsa eski yol */
-    fast=()=>{if(!STCALL||others.length<2)return false;let r;try{r=OK.cutAll(h,others.map(q=>occShape(q.e)));}catch(er){return false;}let S=r?OK.getSubShapes(r,'solid'):[];if(!S.length)return false;
-      if(S.length>1){const P=S.map(x=>({x,v:Math.abs(OK.getVolume(x))})),tot=P.reduce((a,p)=>a+p.v,0),inQ=x=>{const b=bbOf(null,x),c=[(b[0]+b[3])/2,(b[1]+b[4])/2,(b[2]+b[5])/2];return others.some(Q=>{const qb=Q.bb;return c[0]>=qb[0]-tl&&c[0]<=qb[3]+tl&&c[1]>=qb[1]-tl&&c[1]<=qb[4]+tl&&c[2]>=qb[2]-tl&&c[2]<=qb[5]+tl;});};
-        const K=P.filter(p=>!(p.v<.1*tot&&inQ(p.x)));S=(K.length?K:[P.sort((a,b)=>b.v-a.v)[0]]).map(p=>p.x);}
-      let nh=S[0];try{for(let i=1;i<S.length;i++)nh=OK.fuse(nh,S[i]);}catch(er){return false;}
-      for(const q of others){let v=0;try{v=Math.abs(OK.getVolume(OK.common(nh,occShape(q.e))));}catch(er){return false;}if(v>1e-9*Math.max(1,v0))return false;}
-      h=nh;hv=Math.abs(OK.getVolume(nh));return true;},
-    sus=fast()?[]:others.filter(q=>!cut1(q));
+    sus=others.filter(q=>!cut1(q));
     for(let it=0;it<2&&sus.length;it++){const left=[];for(const q of sus){let v=0;try{v=Math.abs(OK.getVolume(OK.common(h,occShape(q.e))));}catch(er){}if(v>1e-9*Math.max(1,v0)){left.push(q);cut1(q);}}sus.length=0;sus.push(...left);}
     if(Math.abs(hv-v0)>1e-12){const n=occEnt(h,e.l,null);if(n){const keep={l:e.l,stl:e.stl,kat:e.kat};for(const k of ['id','ad','col','hid'])if(e[k]!=null)keep[k]=e[k];for(const k of Object.keys(e))delete e[k];Object.assign(e,n,keep);}}};
   const order=list.slice().sort((a,b)=>ord(a)-ord(b)),done=[];let i=0;
@@ -13657,7 +13650,7 @@ function wallShape(e){const K=OK,w=e.wa,dx=w.b[0]-w.a[0],dy=w.b[1]-w.a[1],L2=Mat
   if(T.length>1&&WCALL){try{const r=K.cutAll(h,T);if(r&&OK.getSubShapes(r,'solid').length){h=r;T.length=0;}}catch(_){}}
   for(const t of T){try{const r=K.cut(h,t);if(r&&OK.getSubShapes(r,'solid').length)h=r;}catch(_){}}
   return h;}
-let WCALL=true,STALLW=false,STWD=true,STCALL=true;
+let WCALL=true,STALLW=false,STWD=true;
 let WLITE=false;
 /* joins of a wall: ends that meet another wall's axis are lengthened by half its thickness (L, T corners close);
    at a T the wall is cut back by the through-wall, at an L the later wall is cut by the earlier one; columns, shear walls and beams it overlaps are cut away */
