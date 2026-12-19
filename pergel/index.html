@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-0001">
+<meta name="surum" content="20261220-0011">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-0001" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-0001" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-0001">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-0001">
+<link rel="icon" href="ikon.svg?v=20261220-0011" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-0011" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-0011">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-0011">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-0001"></script>
+<script async src="../sayac.js?v=20261220-0011"></script>
 </head>
 <body>
 <div id="app">
@@ -7612,15 +7612,18 @@ function rcAllWall(R,kat,o){const y=yukDoc(),Tb=YON.tbdy,J=R.M.J,D=(depSp(y)||{}
     if(lw/t<6)w.push(TRE('lw/t < 6: perde değil kolon sayılır (TBDY 7.6.1.2)','lw/t < 6: counts as a column (TBDY 7.6.1.2)'));
     if(t<Math.max(H/Tb.perTH,Tb.perT))w.push(TRE('Kalınlık < max(H/16, 250 mm) (TBDY 7.6.1.2)','Thickness < max(H/16, 250 mm) (TBDY 7.6.1.2)'));
     const Ndm=dm.Ndm>-1e17?dm.Ndm:dm.Nmax;if(Ndm*1e3>Tb.perAc*Ag*m.fck)w.push(TRE('Ac ≥ Ndm/(0,35·fck) sağlanmıyor ('+fmt(+Ndm.toFixed(0))+' kN)','Ac ≥ Ndm/(0.35 fck) fails'));
-    const Hcr=Math.min(Tb.perHcr*lw,Math.max(lw,Hw/6)),crit=!res.slender||(zb>=zc-1e-6||why==='bod'&&zb>=zc-bs.hB1-1e-6)&&(zb-zc)*1000<Hcr-1,k=Tb.perUcK,Lb0=crit?Math.max(k[0]*lw,k[1]*t):Math.max(k[2]*lw,k[3]*t),Lb=Math.min(Math.ceil(Lb0/50)*50,lw*.4);
-    res.Hcr=Hcr;res.crit=crit;res.Lb=Lb;
+    const Hcr=Math.min(Tb.perHcr*lw,Math.max(lw,Hw/6)),crit=!res.slender||(zb>=zc-1e-6||why==='bod'&&zb>=zc-bs.hB1-1e-6)&&(zb-zc)*1000<Hcr-1,k=Tb.perUcK,Lb0=crit?Math.max(k[0]*lw,k[1]*t):Math.max(k[2]*lw,k[3]*t),Lb1=Math.min(Math.ceil(Lb0/50)*50,lw*.4);
+    res.Hcr=Hcr;res.crit=crit;res.Lb=Lb1;
     /* tasarım momenti: kritik yükseklikte tabandaki değer sabit; üstünde doğrusal */
     const base=dem.get(bEl.f.id),Mb=base?base.dm.Mmax:dm.Mmax,Ht=Math.max(ch.zt-zc,1e-6)*1000;let Md=dm.Mmax;
     if(res.slender){if(crit)Md=Math.max(dm.Mmax,Mb);else if(zb<zc-1e-6)Md=dm.Mmax;else{const z=(zb-zc)*1000,lin=Mb*Math.max(0,1-(z-Hcr)/Math.max(Ht-Hcr,1));Md=Math.max(dm.Mmax,lin);}}
     const f=dm.Mmax>1e-9?Md/dm.Mmax:1;res.Md=Md;res.f=f;
-    const web=rcWebV(lw-2*Lb,t,cc,pe,Tb.perGov,Tb.perGovS);res.web=web;
-    const cds=rcWallCands(lw,t,Lb,cc,pe,crit,Ag);res.cds=cds;if(!cds.length){w.push(TRE('Uç bölgesi donatısı yönetmelik sınırlarında yerleşmiyor','Boundary steel does not fit within code limits'));res.w0=w.slice();out.push(res);continue;}
-    const use=i=>rcWallUse(m,lw,t,rcWallBars(lw,t,Lb,cds[i],web,cc,pe),dm.pts,f);let lo=0,hi=cds.length-1,ans=-1;while(lo<=hi){const mid=(lo+hi)>>1;if(use(mid)<=1){ans=mid;hi=mid-1;}else lo=mid+1;}
+    /* uç bölgesi en az boydan başlar; en çok donatıda yetmezse 50 mm adımlarla 0,4·lw'ye kadar uzatılır (yönetmelik en az boyu verir, uzun uç bölgesi serbest) */
+    let web,cds,ans=-1,Lb=Lb1;for(;;){web=rcWebV(lw-2*Lb,t,cc,pe,Tb.perGov,Tb.perGovS);cds=rcWallCands(lw,t,Lb,cc,pe,crit,Ag);if(!cds.length)break;
+      const use=i=>rcWallUse(m,lw,t,rcWallBars(lw,t,Lb,cds[i],web,cc,pe),dm.pts,f);let lo=0,hi=cds.length-1;ans=-1;while(lo<=hi){const mid=(lo+hi)>>1;if(use(mid)<=1){ans=mid;hi=mid-1;}else lo=mid+1;}
+      if(ans>=0||Lb+50>lw*.4+1e-6)break;Lb+=50;}
+    if(Lb>Lb1)w.push(TRE('Uç bölgesi boyu en az '+Lb1+' mm yerine '+Lb+' mm alındı (en çok donatıda yetmiyordu)','Boundary zone length '+Lb+' mm instead of the minimum '+Lb1+' mm (max steel was not enough)'));
+    res.Lb=Lb;res.web=web;res.cds=cds;if(!cds.length){w.push(TRE('Uç bölgesi donatısı yönetmelik sınırlarında yerleşmiyor','Boundary steel does not fit within code limits'));res.w0=w.slice();out.push(res);continue;}
     if(ans<0){ans=cds.length-1;w.push(TRE('Uç donatısı en çok değerde de yetersiz: perdeyi uzatın/kalınlaştırın','Insufficient even at max boundary steel: lengthen/thicken the wall'));}
     res.idx=ans;res.w0=w.slice();res.dm=dm;res.cc=cc;res.pe=pe;res.Ag=Ag;res.below=!!below(el);res.above=!!above(el);res.zb=(zb-ch.zb);res.sN=sN;out.push(res);}
   for(const res of out){if(res.idx==null)continue;rcWallFinish(res,y,sy);let g=0;while(res.sf&&!res.sf.ok&&res.sf.V1<res.sf.V2&&res.idx<res.cds.length-1&&g++<60){res.idx++;rcWallFinish(res,y,sy);}}
