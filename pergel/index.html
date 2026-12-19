@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261219-1806">
+<meta name="surum" content="20261219-1813">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261219-1806" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261219-1806" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1806">
-<link rel="manifest" href="manifest.webmanifest?v=20261219-1806">
+<link rel="icon" href="ikon.svg?v=20261219-1813" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261219-1813" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261219-1813">
+<link rel="manifest" href="manifest.webmanifest?v=20261219-1813">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261219-1806"></script>
+<script async src="../sayac.js?v=20261219-1813"></script>
 </head>
 <body>
 <div id="app">
@@ -804,12 +804,13 @@ function progOpen(title){const st={t0:Date.now(),p:0,s:''};openModal(title,`<p i
   const f=(s2,p)=>{if(s2!=null)st.s=s2;if(p!=null&&isFinite(p))st.p=Math.max(st.p,Math.min(.99,p));const a=document.getElementById('pgS');if(!a)return;a.textContent=st.s;document.getElementById('pgB').style.width=Math.round(st.p*100)+'%';const sec=Math.round((Date.now()-st.t0)/1000),pc=Math.round(st.p*100);
     document.getElementById('pgT').textContent=TRE(`%${pc} · ${sec} sn · devam ediyor, lütfen bekleyin`,`${pc}% · ${sec} s · still working, please wait`);};
   f.part=(a,b,lab)=>{let n=0;return v=>{n++;f(v.s!=null?v.s:lab,a+(b-a)*(v.p!=null?v.p:1-Math.exp(-n/12)));};};return f;}
-function pushUndo(){if(typeof TFQ!=='undefined'&&TFQ)return;if(DEF)return;if(isRO()){roNo();const er=new Error('ro');er.ro=1;throw er;}const s=snapshot();undoStack.push(s);const max=Math.max(s.length>1.5e8?1:3,Math.min(60,Math.floor(6e7/(s.length+1))));while(undoStack.length>max)undoStack.shift();redoStack.length=0;uiHist();}
+let UNDOX=false;/* tek işlemde birden çok commit: yalnız baştaki geri alma kaydı (stMineRun) */
+function pushUndo(){if(typeof TFQ!=='undefined'&&TFQ)return;if(DEF||UNDOX)return;if(isRO()){roNo();const er=new Error('ro');er.ro=1;throw er;}const s=snapshot();undoStack.push(s);const max=Math.max(s.length>1.5e8?1:3,Math.min(60,Math.floor(6e7/(s.length+1))));while(undoStack.length>max)undoStack.shift();redoStack.length=0;uiHist();}
 function restore(s){const o=JSON.parse(s);if('ti' in o){if(o.ti)doc.tfIds=o.ti;else delete doc.tfIds;}if('b' in o){if(o.b)doc.blocks=o.b;else delete doc.blocks;}doc.entities=o.e;doc.layers=o.l;doc.active=o.a;doc.nextId=o.n;if(o.u){doc.units=o.u[0];doc.dimUnit=o.u[1];doc.prec=o.u[2];doc.dimSuf=o.u[3];doc.geo=o.u[4]!==false;}if('ds' in o){if(o.ds)doc.ds=o.ds;else delete doc.ds;}if('c' in o){if(o.c)doc.cons=o.c;else delete doc.cons;doc.cnN=o.cn||0;CNS=null;}sel.clear();indexLayers();syncUnits();O[0]=O[1]=O[2]=0;rebuildAll();setOrigin();if(O[0]||O[1]||O[2])rebuildAll();uiLayers();uiProps();uiStatus();}
 function undo(){if(!undoStack.length)return;if(bedit&&undoStack.length<=bedit.u){bedit=null;$('#beBar').classList.remove('on');}const s=undoStack[undoStack.length-1];if(typeof s==='object'){undoStack.pop();redoStack.push(restorePart(s));uiHist();return;}redoStack.push(snapshot());restore(undoStack.pop());uiHist();}
 function redo(){if(!redoStack.length)return;const s=redoStack[redoStack.length-1];if(typeof s==='object'){redoStack.pop();undoStack.push(restorePart(s));uiHist();return;}undoStack.push(snapshot());restore(redoStack.pop());uiHist();}
 /* yerel geri alma: büyük çizimde (ör. örnek çelik bina, anlık görüntü yüzlerce MB) yalnız değişen nesneler saklanır */
-function pushUndoPart(ents){if(typeof TFQ!=='undefined'&&TFQ)return;if(DEF)return;if(isRO()){roNo();const er=new Error('ro');er.ro=1;throw er;}const P={part:ents.filter(Boolean).map(e=>[e.id,JSON.stringify(e)])};undoStack.push(P);
+function pushUndoPart(ents){if(UNDOX)return;if(typeof TFQ!=='undefined'&&TFQ)return;if(DEF)return;if(isRO()){roNo();const er=new Error('ro');er.ro=1;throw er;}const P={part:ents.filter(Boolean).map(e=>[e.id,JSON.stringify(e)])};undoStack.push(P);
   const n=P.part.reduce((a,x)=>a+x[1].length,0),max=Math.max(3,Math.min(60,Math.floor(6e7/(n+1))));while(undoStack.length>max)undoStack.shift();redoStack.length=0;uiHist();}
 function restorePart(P){const cur={part:P.part.map(([id])=>{const e=byId(id);return [id,e?JSON.stringify(e):null];})};
   for(const [id,j] of P.part){const i=doc.entities.findIndex(q=>q.id===id),o=j?JSON.parse(j):null;if(i>=0){if(o)doc.entities[i]=o;else doc.entities.splice(i,1);}else if(o)doc.entities.push(o);}
@@ -13313,18 +13314,25 @@ function stMineKat(list){const ks=bldDoc().k;for(const e of list){const z=e.stl.
     let f=ks.find(k=>zr>=k.kot-1e-6&&zr<k.kot+k.h-1e-6);if(!f){let d=1e9;for(const k of ks){const q=Math.min(Math.abs(zr-k.kot),Math.abs(zr-k.kot-k.h));if(q<d){d=q;f=k;}}}if(f)e.kat=f.id;}}
 function stMineAd(list){const seen=new Set();if(list.every(e=>e.ad&&!seen.has(e.ad)&&seen.add(e.ad)))return;const cnt={};
   for(const e of list){const a=STN[e.stl.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}}
+/* kartta hiç denetlenmemiş çaprazlar: X çaprazda (eksenler aynı düzlemde, boyun %20–80’inde kesişir) burkulma boyu katsayısı K = 0,5 (örnek binadaki gibi, YORUM); tek çaprazda K = 1 */
+function stMineK(list){const br=list.filter(e=>e.stl.k==='capraz');for(const e of br){const s=e.stl;if(s.ck&&(+s.ck.Kx||+s.ck.K))continue;const p=s.cl,d1=p[1].map((v,k)=>v-p[0][k]);
+    const X=br.some(o=>{if(o===e||o.kat!==e.kat)return false;const q=o.stl.cl,d2=q[1].map((v,k)=>v-q[0][k]),n=[d1[1]*d2[2]-d1[2]*d2[1],d1[2]*d2[0]-d1[0]*d2[2],d1[0]*d2[1]-d1[1]*d2[0]],nl=Math.hypot(...n);if(nl<1e-9)return false;
+      const w=q[0].map((v,k)=>v-p[0][k]);if(Math.abs((w[0]*n[0]+w[1]*n[1]+w[2]*n[2])/nl)>.002)return false;const c2=(x,y)=>[x[1]*y[2]-x[2]*y[1],x[2]*y[0]-x[0]*y[2],x[0]*y[1]-x[1]*y[0]],dt=(x,y)=>x[0]*y[0]+x[1]*y[1]+x[2]*y[2],
+        t=dt(c2(w,d2),n)/(nl*nl),r=dt(c2(w,d1),n)/(nl*nl);return t>.2&&t<.8&&r>.2&&r<.8;});
+    const L=+(+s.len).toFixed(4),K=X?.5:1;s.ck=Object.assign({},s.ck||{},{L,Kx:K,Ky:K,Kz:K,Lb:L,Lv:L});}}
 function* stMineFreshG(list){let i=0;for(const e of list){const s=e.stl,n=stlEnt({k:s.k,n:s.n,A:s.cl[0],B:s.cl[1],sw:s.sw}),h=n&&occShape(n);if(h)stEntSwap(e,h);
     if(++i%10===0)yield {s:TRE('Elemanlar profilden yeniden kuruluyor: ','Rebuilding members: ')+i+' / '+list.length};}
   yield* stCutG(list);}
 function stConnMine(){if(!okNeed())return;const list=stMineList(),sk=doc.entities.filter(e=>e.stl&&/^(cati|asik|ruzgar)$/.test(e.stl.k)).length;
   if(!list.length){toast(TRE('Çizimde çelik kolon, kiriş ya da çapraz yok. Önce Çelik yapı tasarımı penceresinde Kur ile çerçeveyi kurun.','No steel columns, beams or braces. Build a frame first in Steel structure design.'),7000);return;}
+  if(sk){openModal(TRE('Çelik birleşimler','Steel connections'),`<p>${esc(TRE(`Çizimde ${sk} çatı kirişi, aşık ya da rüzgâr çaprazı var. Bunlar bu sürümde analize ve birleşim kurmaya girmiyor; sonuç yanlış olacağı için beşik çatılı sanayi yapısında birleşimleri kurmadım. Çok katlı çelik çerçevede (kolon, kiriş, çapraz) çalışır.`,`The drawing has ${sk} rafters, purlins or wind braces. They are not in the analysis or connection builder yet, so connections are not built for the gable hall. Multi-storey frames (columns, beams, braces) work.`))}</p>`,[{label:L('close'),val:false}]);return;}
   const F=stMineFl(list);if(F.err){toast('⚠ '+F.err,6000);return;}const zt=F.z.map(v=>fmt(+v.toFixed(3))).join(' · ');
   if(!F.ok&&!F.can){openModal(TRE('Çelik birleşimler','Steel connections'),`<p>${esc(TRE(`Katların kotları çelik kolonların uç kotlarıyla uyuşmuyor (kolon uçları: ${zt} m). Çizimde başka yapı elemanları da olduğu için katları kendiliğimden değiştirmedim. Kat yöneticisinde katları kolonlara göre düzenleyip yeniden deneyin.`,`Storey levels do not match the steel column ends (${zt} m). Other structural members exist, so storeys were not changed automatically. Edit them in the storey manager and try again.`))}</p>`,
     [{label:TRE('Kat yöneticisi','Storeys'),fn:()=>{closeModal(false);showFloors();}},{label:L('close'),val:false}]);return;}
-  const y=yukDoc(),n=k=>list.filter(e=>e.stl.k===k).length,nx=n('capraz'),old=doc.entities.filter(e=>e.bir&&BIRK[e.bir.k]).length,Cs=Object.keys(SYS41).filter(k=>/^C/.test(k)),sys0=/^C/.test(y.sys)?y.sys:(nx?'C13':'C11');
+  const y=yukDoc(),n=k=>list.filter(e=>e.stl.k===k).length,nx=n('capraz'),old=doc.entities.filter(e=>e.bir&&BIRK[e.bir.k]).length,Cs=Object.keys(YON_T9.sys),sys0=YON_T9.sys[y.sys]?y.sys:(nx?'C13':'C11');
   const body=`<p>${esc(TRE(`${n('kolon')} kolon, ${n('kiris')} kiriş, ${nx} çapraz. Elemanlar profillerinden yeniden kurulup birbirine göre kesilecek, analiz yapılacak, her eleman denetlenecek ve birleşimler kurulacak: kirişlerde kayma levhası, çaprazlarda düğüm ve X kesişim levhası, kolon ayakları, profil değişen yerlerde kolon eki. Profiller değişmez.`,`${n('kolon')} columns, ${n('kiris')} beams, ${nx} braces. Members are rebuilt from their profiles, analysed and checked, and connections are built (shear tabs, gussets and X plates, column bases, splices where the profile changes). Profiles are not changed.`))}</p>
     <p>${esc(F.ok?TRE(`Katlar kolonlarla uyuşuyor (${zt} m).`,`Storeys match the columns (${zt} m).`):TRE(`Katlar kolon uç kotlarından kurulacak: ${zt} m.`,`Storeys will be set from the column ends: ${zt} m.`))}${old?' '+esc(TRE(`Önceki ${old} birleşim silinip yeniden kurulacak (elle değiştirdikleriniz de).`,`The ${old} existing connections (manual edits too) will be replaced.`)):''}${sk?' '+esc(TRE(`${sk} çatı kirişi, aşık ve rüzgâr çaprazının birleşimleri bu sürümde kurulmaz.`,`Connections of ${sk} rafters, purlins and wind braces are not built in this version.`)):''}</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;max-width:520px"><label style="grid-column:1/3">${esc(TRE('Taşıyıcı sistem (TBDY Tablo 4.1)','Structural system (TBDY Table 4.1)'))}: <select id="smSy" style="max-width:100%">${Cs.map(k=>`<option value="${k}"${k===sys0?' selected':''}>${k} · ${esc(TRE(SYS41[k][0],SYS41[k][1]))} (R ${fmt(SYS41[k][2])}, D ${fmt(SYS41[k][3])})</option>`).join('')}</select></label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;max-width:520px"><label style="grid-column:1/3">${esc(TRE('Taşıyıcı sistem (TBDY Tablo 4.1)','Structural system (TBDY Table 4.1)'))}: <select id="smSy" style="max-width:100%">${Cs.map(k=>`<option value="${k}"${k===sys0?' selected':''}>${k} · ${esc(TRE(YON_T9.sys[k][0],YON_T9.sys[k][1]))} (R ${fmt(YON_T9.sys[k][2])}, D ${fmt(YON_T9.sys[k][3])})</option>`).join('')}</select></label>
      <label>SS <input id="smSs" size="6" value="${esc(String(y.ss||''))}"></label><label>S1 <input id="smS1" size="6" value="${esc(String(y.s1||''))}"></label>
      <label>${esc(TRE('Yerel zemin sınıfı','Soil class'))} <select id="smZs">${['ZA','ZB','ZC','ZD','ZE'].map(z=>`<option${z===y.zs?' selected':''}>${z}</option>`).join('')}</select></label></div>
     <p class="muted" style="font-size:12px">${esc(TRE('SS ve S1 AFAD Türkiye Deprem Tehlike Haritaları’ndan. Boş bırakılırsa birleşimler yalnız düşey yüklerle (G, Q) hesaplanır. Döşeme çizilmediyse kirişlere yalnız öz ağırlık gelir; döşeme ve duvar yükleri, kullanım ve diğer veriler Analiz modeli penceresindedir. Geri al ile önceki hâline dönersiniz.','SS and S1 from the AFAD hazard map; left empty, connections are designed for gravity loads only. Without slabs the beams carry self-weight only; loads and other data are in the Analysis model window. Undo restores the previous state.'))}</p>`;
@@ -13332,7 +13340,7 @@ function stConnMine(){if(!okNeed())return;const list=stMineList(),sk=doc.entitie
       const ss=num(g('smSs').value),s1=num(g('smS1').value);if((ss&&!(+ss>0))||(s1&&!(+s1>0))||(!ss)!==(!s1)){toast(TRE('SS ve S1 ikisi birlikte, sıfırdan büyük sayı olmalı','Give both SS and S1 as positive numbers'),5000);return false;}
       Object.assign(y,{sys:g('smSy').value,ss,s1,zs:g('smZs').value,R:null,D:null});closeModal(false);stMineRun(list,F,sk);}}]);}
 async function stMineRun(list,F,sk){let BIR=[],R=null;const P=progOpen(TRE('Çelik birleşimler kuruluyor','Building steel connections'));
-  try{P(TRE('Katlar ve elemanlar','Storeys and members'),.01);await pause(40);pushUndo();if(!F.ok){stMineSetFl(F.z);katBar();}stMineKat(list);stMineAd(list);
+  try{P(TRE('Katlar ve elemanlar','Storeys and members'),.01);await pause(40);pushUndo();UNDOX=true;if(!F.ok){stMineSetFl(F.z);katBar();}stMineKat(list);stMineAd(list);stMineK(list);
     const old=doc.entities.filter(e=>e.bir&&BIRK[e.bir.k]).map(e=>e.id);if(old.length)removeIds(old);
     P(TRE('Elemanlar profilden yeniden kuruluyor, birleşim yerleri kesiliyor','Rebuilding members and trimming joints'),.04);await runG(stMineFreshG(list),P.part(.04,.3,null));
     for(const q of doc.entities)if(q.ar&&q.ar.k==='duvar'&&q.wa)wallRebuild(q);
@@ -13340,15 +13348,16 @@ async function stMineRun(list,F,sk){let BIR=[],R=null;const P=progOpen(TRE('Çel
     stStore(list,R,y);P(TRE('Birleşimler: kayma levhası, düğüm levhası, kolon ayağı, kolon eki','Connections: shear tabs, gussets, bases, splices'),.4);
     BIR=await runG(stConnG(list,R,y),P.part(.4,.98,null));
     rebuildAll();if(RESV)RESV.stale=false,RESV._st=null,RESV._stR=null,RESV.hid=true;resDraw();resVis(PLAN());resBar();uiProps();}
-  catch(er){closeModal(false);toast('⚠ '+er.message,8000);console.error(er);return;}
+  catch(er){UNDOX=false;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);return;}finally{UNDOX=false;}
   STMINE={BIR,R};const yv=yukDoc(),eq=!!(yv.ss&&yv.s1),T1=R&&R.modes&&R.modes[0]?R.modes[0].T:null;let nU=0,nBad=0,uMax=0;
-  for(const e of list){const o=stlUseParts(e);if(!o||!isFinite(o.u))continue;nU++;uMax=Math.max(uMax,o.u);if(o.u>1+1e-9)nBad++;}
+  const bk={},b9={};for(const e of list){const o=stlUseParts(e);if(!o||!isFinite(o.u))continue;nU++;if(o.u>1+1e-9){nBad++;bk[e.stl.k]=(bk[e.stl.k]||0)+1;if(o.r9&&!o.r9.err&&!o.r9.ok)b9[e.stl.k]=(b9[e.stl.k]||0)+1;}const uq=Math.max(...o.P.filter(q=>q[1]!==2||q[2]!==1||!/Bölüm 9|Ch\. 9/.test(q[0])).map(q=>q[2]>0?q[1]/q[2]:0));if(isFinite(uq))uMax=Math.max(uMax,uq);}
+  const kn={kolon:TRE('kolon','columns'),kiris:TRE('kiriş','beams'),capraz:TRE('çapraz','braces')},bTxt=Object.keys(bk).map(k=>bk[k]+' '+kn[k]+(b9[k]?TRE(` (${b9[k]} tanesi TBDY Bölüm 9 enkesit ya da narinlik koşulunu sağlamıyor)`,` (${b9[k]} fail the TBDY Ch. 9 section or slenderness rule)`):'')).join(', ');
   const f2=v=>fmt(+(+v).toFixed(2)),rows=Object.keys(BIRK).map(k=>{const a=BIR.filter(e=>e.bir&&e.bir.k===k);if(!a.length)return '';const mx=a.reduce((m,e)=>Math.max(m,+e.bir.u||0),0),bad=a.filter(e=>!e.bir.ok).length;
     return `<tr><td>${esc(TRE(BIRK[k][0],BIRK[k][1]))}</td><td style="text-align:right">${a.length}</td><td style="text-align:right;font-weight:bold;color:${bad?'#e03131':'#2b8a3e'}">${f2(mx)}${bad?' · '+bad+' ✗':''}</td></tr>`;}).join('');
   const nb=BIR.filter(e=>e.bir&&!e.bir.ok).length;
   openModal(TRE('Birleşimler kuruldu','Connections built'),`<p>${esc(TRE(`${BIR.length} birleşim kuruldu${nb?`, ${nb} tanesi yetersiz (kırmızı oran)`:', hepsi yeterli'}.`,`${BIR.length} connections built${nb?`, ${nb} inadequate`:', all adequate'}.`))}</p>
     <table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">${esc(TRE('Tür','Type'))}</th><th style="text-align:right">${esc(TRE('Adet','Count'))}</th><th style="text-align:right">${esc(TRE('En büyük oran','Max ratio'))}</th></tr>${rows}</table>
-    <p>${esc(TRE(`Elemanlar: ${nU} çelik eleman denetlendi${T1?', T1 = '+fmt(+T1.toFixed(3))+' s':''}; en büyük kullanım oranı ${f2(uMax)}${nBad?`, ${nBad} eleman 1’i aşıyor (profili büyütün, sonra yeniden kurun)`:' — hepsi yeterli'}.`,`Members: ${nU} checked${T1?', T1 = '+(+T1.toFixed(3))+' s':''}; max utilisation ${(+uMax.toFixed(2))}${nBad?`, ${nBad} exceed 1 (enlarge the profile and rebuild)`:' — all OK'}.`))}</p>
+    <p>${esc(TRE(`Elemanlar: ${nU} çelik eleman denetlendi${T1?', T1 = '+fmt(+T1.toFixed(3))+' s':''}; en büyük dayanım oranı ${f2(uMax)}${nBad?`. Yetersiz: ${bTxt}. Profili Çelik yapı tasarımında büyütüp yeniden kurun; elemana dokununca Özellikler’de hesap açılır`:' — hepsi yeterli'}.`,`Members: ${nU} checked${T1?', T1 = '+(+T1.toFixed(3))+' s':''}; max utilisation ${(+uMax.toFixed(2))}${nBad?`. Inadequate: ${bTxt}. Enlarge the profile and rebuild`:' — all OK'}.`))}</p>
     ${eq?'':`<p style="color:#e67e22">${esc(TRE('Deprem verisi girilmedi: birleşimler yalnız düşey yüklerle hesaplandı.','No seismic data: connections designed for gravity loads only.'))}</p>`}${sk?`<p class="muted">${esc(TRE(`${sk} çatı kirişi, aşık ve rüzgâr çaprazının birleşimleri kurulmadı.`,`${sk} rafters, purlins and wind braces were left without connections.`))}</p>`:''}
     <p class="muted">${esc(TRE('Bir levhaya dokunun: hesap kartı açılır, ölçüleri elle değiştirebilir ya da türünü değiştirebilirsiniz.','Tap a plate to open its calculation card, edit its sizes or change its type.'))}</p>`,
     [{label:TRE('Birleşimler','Connections'),fn:()=>{closeModal(false);showBirList();}},{label:TRE('Analiz raporu','Analysis report'),fn:()=>{closeModal(false);showSolve();}},{label:L('ok'),val:true,pri:true}]);}

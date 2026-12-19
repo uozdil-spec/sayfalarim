@@ -17,6 +17,7 @@ async function T(ev,log,W){
   if(!await run('1. kurma'))return;
   log('katlar ve eleman katları: '+ev(`(()=>{const B=bldDoc(),c={};for(const e of stMineList()){const k=e.stl.k+'@'+e.kat;c[k]=(c[k]||0)+1;}return JSON.stringify({k:B.k.map(k=>[k.id,k.ad,k.kot,k.h]),c,sys:yukDoc().sys});})()`));
   log('birleşimler: '+ev(`(()=>{const o={};for(const e of TT.bir()){const k=e.bir.k,r=o[k]||(o[k]={n:0,ok:0,mx:0});r.n++;if(e.bir.ok)r.ok++;r.mx=Math.max(r.mx,+e.bir.u||0);}return JSON.stringify(o);})()`));
+  log('çapraz K ve sistem: '+ev(`JSON.stringify({sys:yukDoc().sys,K:[...new Set(stMineList().filter(e=>e.stl.k==='capraz').map(e=>e.stl.ck.Kx))],r9:stMineList().filter(e=>e.stl.k==='capraz').slice(0,1).map(e=>{const o=stlUseParts(e);return o&&o.r9&&o.r9.rows?o.r9.rows.filter(r=>r.ok===false).map(r=>String(r.k).slice(0,90)):o&&o.r9;})})`));
   log('elemanlar: '+ev(`(()=>{let n=0,b=0,m=0;for(const e of stMineList()){const o=stlUseParts(e);if(!o)continue;n++;m=Math.max(m,o.u);if(o.u>1)b++;}const a=stMineList().map(e=>e.ad);return JSON.stringify({n,b,m:+m.toFixed(3),adlarTekil:new Set(a).size===a.length,ck:stMineList()[0].stl.ck.kl,P:stMineList().filter(e=>e.stl.k==='kolon').map(e=>e.stl.ck.P).slice(0,4)});})()`));
   log('çakışma (eleman + levha): '+ev(`JSON.stringify(TT.clash())`));
   ev(`window.V1={s:TT.sum(TT.st()),b:TT.sum(TT.bir()),n:TT.bir().length,u:TT.bir().map(e=>e.bir.u).join(',')}`);
@@ -33,9 +34,8 @@ async function T(ev,log,W){
   log('başka eleman varken: '+ev(`(()=>{bldDoc().k=[{id:1,ad:'Z',kot:0,h:3}];doc.entities.push({id:987654,t:'box',p:[0,0,0],sx:.1,sy:.1,sz:.1,st:{k:'kolon',b:30,h:30}});const F=stMineFl(stMineList());stConnMine();const t=document.querySelector('#modal').textContent;closeModal(false);doc.entities=doc.entities.filter(e=>e.id!==987654);return JSON.stringify({ok:F.ok,can:F.can})+' · '+t.slice(0,200);})()`));
   /* 5) inşaat çalışma alanı, sanayi yapısı (çatı kirişi + aşık atlanır) */
   log('ins + sanayi kur: '+ev(`(()=>{loadDoc(newDoc());wsSet('ins');const n=stlBuild(Object.assign({},STL0,{tur:'sanayi',L:12}));const y=yukDoc();Object.assign(y,{ss:'1.0',s1:'0.3',zs:'ZC'});return JSON.stringify({n,ws:S.ws,kat:[...new Set(TT.st().map(e=>e.kat))]});})()`));
-  if(!await run('5. sanayi'))return;
-  log('sanayi birleşimler: '+ev(`(()=>{const o={};for(const e of TT.bir()){const k=e.bir.k,r=o[k]||(o[k]={n:0,ok:0,mx:0});r.n++;if(e.bir.ok)r.ok++;r.mx=Math.max(r.mx,+e.bir.u||0);}return JSON.stringify({o,kat:bldDoc().k.map(k=>[k.kot,k.h])});})()`));
-  log('sanayi çakışma: '+ev(`JSON.stringify(TT.clash())`));
+  log('sanayi engeli: '+ev(`(()=>{stConnMine();const t=document.querySelector('#modal').textContent;closeModal(false);return t.slice(0,260)+' · birleşim '+TT.bir().length;})()`));
+  ev(`(()=>{loadDoc(newDoc());stlBuild(Object.assign({},STL0));Object.assign(yukDoc(),{ss:'1.2',s1:'0.35',zs:'ZC'});})()`);
   log('EN: '+ev(`(()=>{S.lang='en';stConnMine();const t=document.querySelector('#modal').textContent;closeModal(false);S.lang='tr';return t.slice(0,240)+' … '+(/[ğüşıçö]/.test(t)?'TR KALDI':'ok');})()`));
   log('hatalar: '+JSON.stringify(errs.slice(0,8)));
 }
