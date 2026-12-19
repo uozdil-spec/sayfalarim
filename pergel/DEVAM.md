@@ -351,3 +351,10 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - t274_ek: 24 ek, hacimler formülle 0,0000 %, üst kolon alt kotu = ek kotu, çakışma boş, hata yok.
 - Adım 2 (çapraz levhaları): ayrıca iş gerekmedi — alt düğüm levhaları büyük profilin yüzünde, ek onların üstünde; çakışma 0.
 - Sıradaki: adım 3 ek levhaları (başlık dış örtü + gövde çift levha, dolgu levhası, bulon) 3B + hesap.
+
+### 19.12.2026 — B-3b adım 3 ek levhaları YAPILDI (dev, canlı değil; 3da8a63)
+- YON_SPLC, stSplCases (ek kotundaki istasyonlar), stSplCalc (kart satırları), stSplDesign (M20 önce, en az sıra, en ince levha), stSplGeo (örtü + dolgu + gövde çift levha + ince dolgu, bulon baş/gövde/somun, kolonlar delinir), showSplCalc, Özellikler 'ek', özet paragrafı; c.bir.k 'ek', ad EK001…
+- Hesap: 9.6.7 en az M = 0,5·Fy·Wp (küçük profil), V = 2Fy·Wp/Hc → analiz kuvvetinin alt sınırı (YORUM); başlık kuvveti M/(d−tf) ± N·Af/A, hat başına F/2 + M2/(2g); bulon tek kesme φ0,75·Fnv(360)·Ab, ezilme Denk 13.11a; örtü çekme (An ≤ 0,85Ag), basınç KL/r ≤ 25, blok kayma (orta/kenar şerit); gövde elastik grup, levha kesme/net kesme/eksenel/eğilme. Temas sayılmaz (YORUM).
+- Dolgu > 6 mm: YABANCI AISC 360-22 J5.2(b) geliştirilmiş dolgu, ek sıra nx = ⌈nr·t/(tf+t)⌉; YERLİ satır: Esaslar dolgu maddesi doğrulanamadı (metin yok) → ek bulonsuz. EKSİK: Esaslar 2018 dolgu maddesi metni (kullanıcıdan ya da resmî kaynaktan).
+- t274: 24 ek, hepsi yeterli (en büyük 0,998), kolon hacmi (delikler düşülmüş) ve levha+bulon hacmi formülle 0,0000 %, çakışma boş, hata yok. Örnek bina süresi ~95 → ~175 s (ayak + ek tasarımı); hızlandırma adayı.
+- Sıradaki: B-4 birleşim metrajı + hesap kartı (canlıya almadan Uğur'a sor).
