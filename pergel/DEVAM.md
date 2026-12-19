@@ -383,7 +383,7 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - KALAN: beşik çatılı sanayi (çatı kirişi, aşık analize girmiyor) engelli; kolon eki yalnız profil değişen yerde (sihirbaz tek kolon profili kurar).
 
 
-## Örnek çelik bina donması (19.12.2026, dev)
+## Örnek çelik bina donması (19.12.2026, CANLIDA 852d645, sürüm 20261219-2039)
 - Uğur: %99'da uzun bekleme + 'Pergel durdu' + görüntü eksik. Ölçüm (t282_perf, t282b_prof): 174 sn'nin 131'i birleşimler, hepsi %97–99'da; en uzun donma kolon ayakları 30 sn (stTabDesign 3,4 sn/ayak, 4 ayakta bir mola) + zemin döşemesinin her ayakta ayrı kesilmesi 17 sn.
 - Düzeltme: stYT (30 ms) zaman molası, stPh/stPf ilerleme payı, stTabDesignG (stTabDesign eşzamanlı sarmalayıcı), zemin döşemesi ve kat döşemeleri tek bileşik kesimle (stTabG, stSplG SLX), örnekte UNDOX (her commit dev anlık görüntü alıyordu) + sonda geri alma belleği boş, yüzde: birleşimler %27–99.
 - HATA: wallShape pencere/kapı kesicisi duvar ofsetini (wa.off) yok sayıyordu → kolon aksı dışındaki cephede (off 0,25 > t) boşluk dışta 5 cm kapalı (Uğur'un fotoğrafı: düz turuncu cephe, yalnız denizlikler). Kesici off kadar kaydırıldı.
