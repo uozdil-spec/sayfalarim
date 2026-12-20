@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-2133">
+<meta name="surum" content="20261220-2136">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-2133" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-2133" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2133">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-2133">
+<link rel="icon" href="ikon.svg?v=20261220-2136" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-2136" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2136">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-2136">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-2133"></script>
+<script async src="../sayac.js?v=20261220-2136"></script>
 </head>
 <body>
 <div id="app">
@@ -14874,13 +14874,14 @@ function tesLabels(katId,kind){const K=katOf(katId);if(!K)return [];doc.entities
 function schEnts(k,den){const c=ucm(),u=um(),B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),segs=[],txt=[],H=.0025*(+den||100)/u,W=260*c,P=(x,y)=>[x,y,0],ln=(x0,y0,x1,y1)=>segs.push([P(x0,y0),P(x1,y1)]),tx=(x,y,s,al)=>txt.push({p:P(x,y),h:H,al:al||'l',text:s,rot:0});
   const l0=(doc.entities.find(e=>e.tes||e.el)||{}).l||doc.layers[0].id;let nCol=0,top=-Infinity,bot=Infinity;
   if(k==='el'){const pan=doc.entities.filter(e=>e.el&&e.el.k==='pano'),R=doc.tes&&doc.tes.el&&doc.tes.el.res;if(!pan.length)return [];const A=pan.find(e=>e.el.u==='A')||pan.find(e=>e.el.ana),un=pan.filter(e=>e!==A&&e.el.u!=='A').sort((a,b)=>(a.p[2]-b.p[2])||(a.el.u-b.el.u)),y0=A.p[2],nm=u0=>{const x=R&&R.units&&R.units.find(q=>q.id===u0);return x?x.ad:TRE('Bölüm ','Unit ')+u0;};
-    const box=(x,y,w,h)=>{ln(x,y,x+w,y);ln(x+w,y,x+w,y+h);ln(x+w,y+h,x,y+h);ln(x,y+h,x,y);};
-    box(-70*c,y0-30*c,140*c,60*c);tx(0,y0-8*c,(A.el.u==='A'?TRE('Ana pano + sayaçlar','Main board + meters'):TRE('Ana pano','Main board')),'c');
-    const S0=A.el;ln(-70*c,y0,-200*c,y0);tx(-200*c,y0+8*c,TRE('Şebeke','Grid')+' · NYY '+(S0.S?S0.S+' mm² · '+S0.In+' A':''),'l');
-    const kol=new Map();for(const e of doc.entities)if(e.el&&e.el.k==='kolon')kol.set(e.el.u,e.el);
-    const all=A.el.u==='A'?un:[A].concat(un);let i=0;for(const e of all){if(e===A&&A.el.u!=='A'){tx(0,y0+40*c,nm(e.el.u),'c');continue;}i++;const x=i*W,y=e.p[2],q=kol.get(e.el.u)||{},t=e.el;ln(70*c+(i>1?(i-1)*W-70*c:0),y0,x,y0);ln(x,y0,x,y-20*c);box(x-55*c,y-20*c,110*c,40*c);tx(x,y-6*c,TRE('TP','SB'),'c');
-      tx(x+62*c,y+12*c,nm(t.u),'l');tx(x+62*c,y-14*c,(q.S?'NYM '+(q.ph===3?'5×':'3×')+q.S+' · '+q.In+' A · %e '+fmt(+(+q.e||0).toFixed(2)):'')+' · '+TRE('kaçak akım ','RCD ')+(t.rcd2||t.rcd)+' mA','l');top=Math.max(top,y+40*c);nCol=i;}
-    bot=y0-30*c;top=Math.max(top,y0+60*c);}
+    const box=(x,y,w,h)=>{ln(x,y,x+w,y);ln(x+w,y,x+w,y+h);ln(x+w,y+h,x,y+h);ln(x,y+h,x,y);};const kol=new Map();for(const e of doc.entities)if(e.el&&e.el.k==='kolon')kol.set(e.el.u,e.el);
+    const lines=e=>{const t=e.el,q=kol.get(t.u)||{};return [nm(t.u),q.S?'NYM '+(q.ph===3?'5×':'3×')+q.S+' mm² · '+q.In+' A':'',(q.S?'%e '+fmt(+(+q.e||0).toFixed(2))+' · ':'')+TRE('kaçak akım ','RCD ')+(t.rcd2||t.rcd)+' mA'].filter(Boolean);};
+    const all=un,mx=Math.max(20,...all.map(e=>Math.max(...lines(e).map(s2=>s2.length)))),Wc=Math.max(W,.62*H*mx+60*c),bh=3*H,S0=A.el;
+    /* ana pano */box(-80*c,y0-bh/2,160*c,bh);tx(0,y0-H*.4,TRE('AP','MB'),'c');const aL=[A.el.u==='A'?TRE('Ana pano + sayaçlar','Main board + meters'):TRE('Ana pano','Main board')+' · '+nm(A.el.u),TRE('kaçak akım ','RCD ')+S0.rcd+' mA'+(S0.rcd2?' + '+S0.rcd2+' mA':'')];aL.forEach((s2,q)=>tx(-80*c,y0-bh/2-(q+1)*1.5*H,s2,'l'));
+    const xs=-Math.max(Wc*.9,(.62*H*28)+100*c);ln(-80*c,y0,xs,y0);tx(xs,y0+H*.6,TRE('Şebeke','Grid')+(S0.S?' · NYY '+(elPE(S0.S)===S0.S?'5×'+S0.S:'4×'+S0.S+'+'+elPE(S0.S))+' · '+S0.In+' A':''),'l');
+    let i=0,xPrev=80*c;for(const e of all){i++;const x=i*Wc,y=e.p[2];ln(xPrev,y0,x,y0);xPrev=x;ln(x,y0,x,y);box(x-40*c,y,80*c,bh);tx(x,y+bh/2-H*.4,TRE('TP','SB'),'c');
+      lines(e).forEach((s2,q,a)=>tx(x,y+bh+(a.length-q-.4)*1.5*H,s2,'c'));top=Math.max(top,y+bh+5*1.5*H);nCol=i;}
+    bot=Math.min(y0-bh/2-4*1.5*H,y0-60*c);top=Math.max(top,y0+bh);var WX=Wc,XL=xs-40*c;}
   else{const net=k==='su'?['k','s']:['p','v'],V=doc.entities.filter(e=>e.tes&&e.tes.a&&(k==='su'?e.tes.k==='su':e.tes.k==='pis')),G=new Map(),key=(p,n)=>(k==='su'?n:'p')+'|'+Math.round(p[0]/(10*c))+','+Math.round(p[1]/(10*c));
     for(const e of V){const t=e.tes,a=t.a,b=t.b,n=t.k==='su'?t.n:t.vent?'v':'p';if(Math.hypot(b[0]-a[0],b[1]-a[1])>1*c)continue;const kk=key(a,n);if(!G.has(kk))G.set(kk,{n,x:a[0],y:a[1],L:[]});G.get(kk).L.push(e);}
     const cols=[...G.values()].filter(g=>g.L.reduce((s,e)=>s+Math.abs(e.tes.b[2]-e.tes.a[2]),0)>80*c).sort((a,b)=>(a.n<b.n?-1:a.n>b.n?1:0)||a.x-b.x||a.y-b.y);if(!cols.length)return [];
@@ -14892,7 +14893,7 @@ function schEnts(k,den){const c=ucm(),u=um(),B=bldDoc(),ks=B.k.slice().sort((a,b
         ln(x,z,x+(low?-1:1)*70*c,z);if(lab.some(q=>q[0]===low&&Math.abs(q[1]-z)<30*c))continue;lab.push([low,z]);tx(x+(low?-1:1)*74*c,z+6*c,'Ø'+od+(root?(k==='su'?' '+TRE('ana hat','main'):' → '+TRE('parsel bacası','chamber')):''),low?'r':'l');}}
     nCol=i;}
   /* katlar */
-  const xL=-260*c,xR=(nCol+1)*W;for(const K of ks){const y=K.kot/u;if(y<bot-200*c||y>top+50*c)continue;segs.push([P(xL,y),P(xR,y)]);const kt=Math.abs(K.kot)<1e-9?'±0':(K.kot>0?'+':'−')+Math.abs(K.kot).toFixed(2);tx(xL,y+8*c,K.ad+'  '+(S.lang==='tr'?kt.replace('.',','):kt)+' m','l');}
+  const xL=typeof XL!=='undefined'?XL:-260*c,xR=(nCol+.7)*(typeof WX!=='undefined'?WX:W);for(const K of ks){const y=K.kot/u;if(y<bot-200*c||y>top+50*c)continue;segs.push([P(xL,y),P(xR,y)]);const kt=Math.abs(K.kot)<1e-9?'±0':(K.kot>0?'+':'−')+Math.abs(K.kot).toFixed(2);tx(xL,y+8*c,K.ad+'  '+(S.lang==='tr'?kt.replace('.',','):kt)+' m','l');}
   return [{t:'ann',n:[0,0,1],segs,txt,l:l0,lw:.25,id:-900000-(k==='su'?1:k==='pis'?2:3)}];}
 function pfTes(P,base){let n=0;const B=bldDoc(),K=katOf(P.kat)||B.k[0],lay=f=>[...new Set(doc.entities.filter(f).map(e=>(LM.get(e.l)||{}).name).filter(Boolean))],arch=[pfn('aks'),pfn('kolon'),pfn('perde'),pfn('duv'),pfn('kp'),pfn('mer')];
   const hasS=doc.entities.some(e=>e.tes&&e.tes.a),hasE=doc.entities.some(e=>e.el);
