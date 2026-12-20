@@ -9550,8 +9550,9 @@ function detEnts(det){const c=doc.entities.find(e=>e.id===det.id);if(!c||!c.bir|
     let h=null;try{h=OK.common(occShape(q),box);}catch(_){h=null;}if(h&&OK.getSubShapes(h,'solid').length)add(h,q,0);}
   DETC.set(ck,out);if(DETC.size>60)DETC.delete(DETC.keys().next().value);return out;}
 /* üç görünüş (ön + sağ yan, altta üst) A3 yatayda sığsın: 1:10, olmazsa 1:20 / 1:25 / 1:50 */
-function detScale(det){const E=detEnts(det);let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity;for(const e of E){const b=occBB(e);if(!b)continue;for(const p of b.P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}z0=Math.min(z0,b.z[0]);z1=Math.max(z1,b.z[1]);}
-  if(!isFinite(x0))return '10';const mm=um()*1000,X=(x1-x0)*mm,Y=(y1-y0)*mm,Z=(z1-z0)*mm,need=Math.max((X+Y)/360,(Z+Y)/200);return String([10,20,25,50,100].find(v=>v>=need)||100);}
+function detScale(det){const c=doc.entities.find(e=>e.id===det.id),F=c&&detFrame(c);if(!F)return '10';const B=F.B,pad=stCm(det.pad||30),PX=B.P.map(p=>p[0]),PY=B.P.map(p=>p[1]),sw=Math.abs(F.d[1])>Math.abs(F.d[0]);
+  /* kesme kutusu ölçüleri (yerel eksene göre): görünüşler bundan büyük olamaz */
+  const mm=um()*1000,dx=(Math.max(...PX)-Math.min(...PX)+2*pad)*mm,dy=(Math.max(...PY)-Math.min(...PY)+2*pad)*mm,X=sw?dy:dx,Y=sw?dx:dy,Z=(B.z[1]-B.z[0]+2*stCm(20))*mm,need=Math.max((X+Y)/360,(Z+Y)/200);return String([10,20,25,50,100].find(v=>v>=need)||100);}
 function pfDetail(show){const G=detGroups();if(!G.length){if(show)toast(TRE('Bu çizimde çelik birleşim yok','No steel connections in this drawing'),4000);return 0;}if(show)pushUndo();const L2=doc.sheets||(doc.sheets=[]);
   for(let i=L2.length-1;i>=0;i--)if(L2[i].o&&L2[i].o.det)L2.splice(i,1);
   for(const g of G){const c=g.L[0],nm=TRE(BIRK[g.k][0],BIRK[g.k][1]),sc=detScale({id:c.id});pfSheet(`${g.no} · ${nm} · ${g.L.length} ${TRE('adet','pcs')}`,{scale:sc,paper:'A3',view:'tri',det:{id:c.id,no:g.no,n:g.L.length,ads:g.L.map(e=>e.ad||'').filter(Boolean).slice(0,60)}},[]);}
