@@ -13,6 +13,7 @@ async function T(ev,log,W){
     for(let i=0;i<400;i++){await wait(500);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&!m.hidden&&m.textContent||''})()`);if(/kuruldu|built/.test(s)&&!/kuruluyor|Building/.test(s.slice(0,60)))break;if(i>6&&!s)break;}
     log(nm+' süre '+(Date.now()-t0)+' ms · onay metni: '+ev(`MT.slice(0,420)`));log(nm+' sonuç: '+ev(`(()=>{const m=document.querySelector('#modal');const t=m.textContent;closeModal(false);return t.slice(0,600);})()`));return true;};
   /* 1) genel çalışma alanı, Çelik yapı tasarımı varsayılanı (3×6 m, 2×5 m, 2 kat 3,5 m, X çapraz) */
+  log('kur: '+ev(`(()=>{loadDoc(newDoc());const n=stlBuild(Object.assign({},STL0));const y=yukDoc();Object.assign(y,{ss:'1.2',s1:'0.35',zs:'ZC',sys:'cerceve'});window.V0=TT.sum(TT.st());return JSON.stringify({n,ws:S.ws,kat:bldDoc().k,fl:stMineFl(stMineList()).ok,lv:stMineLv(stMineList())});})()`));
   if(!await run('kurma'))return;
   /* detay paftaları: Paftalar penceresi yolu (pfMake det) + tümünü çiz, taşma, süre, geri al */
   log('paftalar: '+ev(`(()=>{const B=bldDoc(),n0=(doc.sheets||[]).length;pfMake({kat:B.ak,kal:false,ap:false,tem:false,mer:false,det:true,sc:'50',pa:'A3'});const D=doc.sheets.filter(s=>s.o.det);let t=0,over=[],emp=[],dxf=0;
