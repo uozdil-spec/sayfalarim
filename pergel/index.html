@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1923">
+<meta name="surum" content="20261220-1931">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1923" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1923" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1923">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1923">
+<link rel="icon" href="ikon.svg?v=20261220-1931" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1931" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1931">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1931">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1923"></script>
+<script async src="../sayac.js?v=20261220-1931"></script>
 </head>
 <body>
 <div id="app">
@@ -14048,7 +14048,9 @@ function elBoxAt(p,rot,sx,sy,sz){const a=(rot||0)*RAD,C=Math.abs(Math.cos(a)),S=
 function elHitB(B,list,g){g=g||0;for(const q of list){let ok=true;for(let i=0;i<3;i++)if(B.b[i]+g<=q.a[i]+1e-6||B.a[i]-g>=q.b[i]-1e-6){ok=false;break;}if(ok)return q;}return null;}
 function elLay(){const c=ucm(),B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),kon=archKon(),tek=!!B.tek,warn=[];
   const obs=tesObs(),fb=tesFixBox().filter(q=>!q.e.el),tb=[];for(const e of doc.entities){if(!e.tes||e.el)continue;const b=tesBB(e);if(b&&!b.isEmpty())tb.push({e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]});}
-  const dev=[],used=[],bad=q=>elHitB(q,obs)||elHitB(q,fb,1*c)||elHitB(q,tb,1*c)||elHitB(q,used,2*c);
+  const wf=doc.entities.filter(e=>e.wa).map(e=>({P:planFoot(e),z0:e.wa.z,z1:e.wa.z+e.wa.h})).filter(w=>w.P&&w.P.length>2).map(w=>{let a=[Infinity,Infinity],b=[-Infinity,-Infinity];for(const q of w.P){a=[Math.min(a[0],q[0]),Math.min(a[1],q[1])];b=[Math.max(b[0],q[0]),Math.max(b[1],q[1])];}return Object.assign(w,{a,b});});
+  const wHit=B=>wf.some(w=>{if(B.b[2]<=w.z0||B.a[2]>=w.z1||B.b[0]<=w.a[0]||B.a[0]>=w.b[0]||B.b[1]<=w.a[1]||B.a[1]>=w.b[1])return false;const xs=[B.a[0]+.1,(B.a[0]+B.b[0])/2,B.b[0]-.1],ys=[B.a[1]+.1,(B.a[1]+B.b[1])/2,B.b[1]-.1];if(xs.some(x=>ys.some(y=>ptInPoly([x,y],w.P))))return true;return w.P.some(q=>q[0]>B.a[0]&&q[0]<B.b[0]&&q[1]>B.a[1]&&q[1]<B.b[1]);});
+  const dev=[],used=[],bad=q=>elHitB(q,obs)||elHitB(q,fb,1*c)||elHitB(q,tb,1*c)||elHitB(q,used,2*c)||wHit(q);
   const put=(o)=>{const B2=elBoxAt(o.p,o.rot,o.sx,o.sy,o.sz);used.push(B2);o.bb=B2;dev.push(o);if(o.U)o.U.dev.push(o);return o;};let anaD=null;const gK=ks.find(k=>k.kot>=-1e-6)||ks[0];
   const units=[],gen={id:'G',ad:TRE('Ortak alanlar','Common areas'),gen:1,dev:[],kat:null};
   for(const K of ks){let rs;try{rs=archRooms(K.id);}catch(_){rs=[];}if(!rs||!rs.R)continue;const R=rs.R,z0=K.kot/um(),rooms=rs.filter(r=>!r.same&&!r.open&&r.cells&&r.cells.length);if(!rooms.length)continue;
@@ -14104,7 +14106,10 @@ function elCalc(L){const c=ucm(),u=um(),Y=ELY,kon=L.kon,all=[],U=L.units;
   /* bir panodan bir cihaz kümesine linye yolu: pano üstü → tavan → cihaz üstleri (L) → iniş */
   const route=(P0,zc,list)=>{const top=[P0[0],P0[1],zc],run=[[P0[0],P0[1],P0[2]],top];const drops=[];let M=0,lrun=(zc-P0[2])*u,cur=top,Pd=0;
     for(const o of list){const tz=o.k==='lamba'?o.p[2]+o.sz:o.zc!=null?o.zc:elCeil(o.K,o.p[0],o.p[1],c),J=[o.p[0],o.p[1],tz],seg=Lr(cur,J,zc).concat([J]);let l=0;for(let i=1;i<seg.length;i++)l+=Math.hypot(seg[i][0]-seg[i-1][0],seg[i][1]-seg[i-1][1],seg[i][2]-seg[i-1][2]);lrun+=l*u;for(const q of seg.slice(1))run.push(q);cur=J;
-      let ld=0;if(o.k!=='lamba'){const d=[[o.p[0],o.p[1],J[2]],[o.p[0],o.p[1],o.p[2]+o.sz/2]];ld=Math.abs(J[2]-d[1][2])*u;drops.push(d);}o.ell=lrun+ld;M+=o.W*o.ell;Pd+=o.W;}
+      let ld=0;if(o.k!=='lamba'){const d=[[o.p[0],o.p[1],J[2]],[o.p[0],o.p[1],o.p[2]+o.sz/2]];ld=Math.abs(J[2]-d[1][2])*u;drops.push(d);}o.J=J;o.ld=ld;Pd+=o.W;}
+    /* her cihaz kablonun bağlantı noktasına İLK ulaştığı yerden beslenir: ℓ = o noktaya kadarki koşu + iniş */
+    const cum=[0];for(let i=1;i<run.length;i++)cum.push(cum[i-1]+Math.hypot(run[i][0]-run[i-1][0],run[i][1]-run[i-1][1],run[i][2]-run[i-1][2]));
+    for(const o of list){const J=o.J;let k=run.findIndex(q=>Math.abs(q[0]-J[0])<.01&&Math.abs(q[1]-J[1])<.01&&Math.abs(q[2]-J[2])<.01);o.ell=cum[k<0?run.length-1:k]*u+o.ld;M+=o.W*o.ell;}
     return {run,drops,M,P:Pd,L:lenP(run)+drops.reduce((s,d)=>s+lenP(d),0)};};
   const doUnit=(V,P0,zc,K)=>{const lam=V.dev.filter(o=>o.k==='lamba'),pr=V.dev.filter(o=>o.k==='priz'&&!o.oz),oz=V.dev.filter(o=>o.k==='priz'&&o.oz),lin=[];
     const ch=chain(P0,lam);for(let i=0;i<ch.length;i+=Y.lMax)lin.push({t:'a',dev:ch.slice(i,i+Y.lMax)});
@@ -14124,7 +14129,7 @@ function elCalc(L){const c=ucm(),u=um(),Y=ELY,kon=L.kon,all=[],U=L.units;
     for(let it=0;it<20&&eK+eL>Y.e1+1e-9;it++){const i=ELIZ.s.indexOf(S);if(eK>=eL*.5&&i<ELIZ.s.length-1&&LK>0){S=ELIZ.s[i+1];eK=elE(Pt*LK,S,ph);continue;}const w=lin.reduce((a,b)=>b.e>a.e?b:a,lin[0]);const j=ELIZ.s.indexOf(w.S);if(j>=ELIZ.s.length-1)break;w.S=ELIZ.s[j+1];w.e=elE(w.M,w.S,1);eL=Math.max(...lin.map(l=>l.e));}
     const eT=eK+eL;res.push({V,lin,P,Pt,ph,I,In,S,Iz:elIz(S,ph),LK,eK,eL,eT,kr,P0,zc,ok:eT<=Y.e1+1e-9,iec:eT<=Math.min(Y.iecL,Y.iecO)+1e-9});}
   /* ortak alan aydınlatması: ana panodan */
-  let gen=null;if(L.gen.dev.length){const byK=new Map();for(const o of L.gen.dev){if(!byK.has(o.K))byK.set(o.K,[]);byK.get(o.K).push(o);}const lin=[];
+  let gen=null;if(L.gen.dev.some(o=>o.k==='lamba')){const byK=new Map();for(const o of L.gen.dev){if(o.k!=='lamba')continue;if(!byK.has(o.K))byK.set(o.K,[]);byK.get(o.K).push(o);}const lin=[];
     for(const [K,ds] of byK){const zc=elCeil(K,ds[0].p[0],ds[0].p[1],c),P0=[ana.p[0],ana.p[1],ana.top],ch=chain(P0,ds);for(let i=0;i<ch.length;i+=Y.lMax){const l={t:'a',dev:ch.slice(i,i+Y.lMax),gen:1,K};const r=route([P0[0],P0[1],P0[2]],zc,l.dev);Object.assign(l,r);l.ph=1;l.I=elI(l.P,1);l.In=Y.lIn;l.S=elSOf(l.In,1,Y.sL);l.e=elE(l.M,l.S,1);while(l.e>Y.e1&&l.S<ELIZ.s[ELIZ.s.length-1]){l.S=ELIZ.s[ELIZ.s.indexOf(l.S)+1];l.e=elE(l.M,l.S,1);}lin.push(l);}}
     lin.forEach((l,i)=>l.n=i+1);gen={lin,P:lin.reduce((s,l)=>s+l.P,0)};}
   /* bina bağlantı hattı (ana kolon): ana panodan bina dış kutusuna + 1 m (YORUM) */
