@@ -14066,7 +14066,7 @@ function elLay(){const c=ucm(),B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot
     const perim=r=>{const out=[];for(const k of r.cells){const i=k%R.nx,j=(k-i)/R.nx;for(const [di,dj] of [[1,0],[-1,0],[0,1],[0,-1]]){const a=i+di,b=j+dj;if(a<0||b<0||a>=R.nx||b>=R.ny)continue;if(R.G[b*R.nx+a]===1){const x=R.x0+(i+.5)*R.c,y=R.y0+(j+.5)*R.c;if(!inOpen(x+di*R.c,y+dj*R.c))out.push([x,y,di,dj]);}}}
       const cx=out.reduce((s,q)=>s+q[0],0)/(out.length||1),cy=out.reduce((s,q)=>s+q[1],0)/(out.length||1);out.sort((p,q)=>Math.atan2(p[1]-cy,p[0]-cx)-Math.atan2(q[1]-cy,q[0]-cx));return out;};
     const onWall=(q,sx,sy,sz,z)=>{const dd=sy/2,p=[q[0]+q[2]*(R.c/2-dd),q[1]+q[3]*(R.c/2-dd),z],rot=Math.atan2(q[3],q[2])/RAD+90;return {p,rot};};
-    const tryWall=(cands,o,z)=>{for(const q of cands){const w=onWall(q,o.sx,o.sy,o.sz,z),B2=elBoxAt(w.p,w.rot,o.sx,o.sy,o.sz);if(!bad(B2))return Object.assign(o,w);}return null;};
+    const tryWall=(cands,o,z)=>{for(const q of cands){const w=onWall(q,o.sx,o.sy,o.sz,z);/* ızgara hücresi duvar yüzünü tam bulmaz: kutuyu duvardan çıkana dek geri çek (arka yüz duvara 0,25 cm içinde) */let B2=null;for(let s=0;s<=2*R.c+1e-9;s+=.25*c){const p=[w.p[0]-q[2]*s,w.p[1]-q[3]*s,w.p[2]],Bq=elBoxAt(p,w.rot,o.sx,o.sy,o.sz);if(!wHit(Bq)){w.p=p;B2=Bq;break;}}if(B2&&!bad(B2))return Object.assign(o,w);}return null;};
     const roomOf=(x,y)=>{const q=R.cell(x,y);if(q<0)return null;const v=R.G[q];return rooms.find(r=>r.v===v)||null;};
     const addRoom=(r,U)=>{const A=r.A,bb=r.bb,lw=bb[2]-bb[0],lh=bb[3]-bb[1],n=Math.max(1,Math.ceil(A/ELY.lA)),cc=r.cells.map(k=>{const i=k%R.nx,j=(k-i)/R.nx;return [R.x0+(i+.5)*R.c,R.y0+(j+.5)*R.c];});
       /* lambalar: uzun kenar boyunca n eşit parça, parça ortasına en yakın mahal hücresi */
@@ -14083,7 +14083,7 @@ function elLay(){const c=ucm(),B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot
         const cands=per.slice().sort((p,q)=>Math.hypot(p[0]-near[0],p[1]-near[1])-Math.hypot(q[0]-near[0],q[1]-near[1]));const o=tryWall(cands,{k:'priz',oz:k,sx:8*c,sy:5*c,sz:8*c,room:r,U,K,W:ELY.ozW[k]},zz);if(o)put(o);else warn.push(TRE('Bir özel hat prizine yer bulunamadı','No place for one dedicated socket'));}};
     /* anahtar: kapının yanında, odanın içinde (banyo ve tuvalette dışarıda) */
     const swAt=(d,sideRoom,dist,o)=>{const w=d.e.wa,an=Math.atan2(w.b[1]-w.a[1],w.b[0]-w.a[0]),C=Math.cos(an),S_=Math.sin(an),nx=-S_,ny=C,of=w.off||0,hw=stCm(d.ac.w||0)/2;
-      for(const sg of [1,-1])for(const sd of [1,-1]){const s=d.ac.s+sd*(hw+dist*c),off=of+sg*(w.t/2+o.sy/2+R.c*1.2),x=w.a[0]+C*s+nx*off,y=w.a[1]+S_*s+ny*off;if(roomOf(x,y)!==sideRoom||inOpen(x,y))continue;
+      for(const sg of [1,-1])for(const sd of [1,-1]){const s=d.ac.s+sd*(hw+dist*c),off=of+sg*(w.t/2+o.sy/2+.1*c),x=w.a[0]+C*s+nx*off,y=w.a[1]+S_*s+ny*off;if(roomOf(x,y)!==sideRoom||inOpen(x,y))continue;
         const p=[x,y,o.z],rot=an/RAD,B2=elBoxAt(p,rot,o.sx,o.sy,o.sz);if(!bad(B2))return Object.assign(o,{p,rot});}return null;};
     for(const [k,rl] of G){const U={id:units.length+1,kat:K.id,K,rooms:rl,dev:[]};U.ad=(K.ad||'')+' · '+(kon&&!tek?TRE('Daire ','Flat ')+(units.filter(u=>u.kat===K.id).length+1):TRE('Bölüm','Unit'));units.push(U);
       /* pano: dışa / ortak alana açılan kapının yanında */let pd=null;for(const d of rs.doors){const a=d.a,b=d.b,ia=rl.includes(a),ib=rl.includes(b);if(ia===ib)continue;const mine=ia?a:b;const o=swAt(d,mine,45,{k:'pano',sx:30*c,sy:10*c,sz:40*c,z:z0+(ELY.hT-20)*c,room:mine,U,K});if(o){pd=put(o);break;}}
