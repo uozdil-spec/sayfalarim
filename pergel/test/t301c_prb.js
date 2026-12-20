@@ -1,7 +1,8 @@
-/* yoklama: şema sınır kutusu */
+/* yoklama: paftaların katman listesinde başka paftanın yazı katmanı kapalı mı */
 async function T(ev,log,W){
   const wait=ms=>new Promise(r=>setTimeout(r,ms));
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}loadDoc(newDoc());insSampleHC();})()`);
   for(let i=0;i<300;i++){await wait(1000);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/i.test(s)&&!/hazırlanıyor/.test(s))break;}
-  log(ev(`(()=>{closeModal(false);const A=schEnts('su',100)[0];let x0=1e9,x1=-1e9;for(const [a,b] of A.segs){x0=Math.min(x0,a[0],b[0]);x1=Math.max(x1,a[0],b[0]);}const G=sheetCollect([A],'top',()=>'#000',{mono:true,hid:false},null);const tw=A.txt.map(t=>t.text+':'+t.al+':'+t.p[0].toFixed(0)+':w'+textW(t).toFixed(0)).slice(0,12);return 'seg x '+x0.toFixed(0)+'..'+x1.toFixed(0)+' bb '+G.bb.map(v=>v.toFixed(0))+' · '+tw.join(' | ');})()`));
+  log(ev(`(()=>{closeModal(false);const B=bldDoc(),K=B.k.slice().sort((a,b)=>a.kot-b.kot).find(k=>k.kot>=0);pfMake({kat:K.id,kal:true,ap:true,tem:true,mer:false,tsu:true,tel:true,tsc:true,sc:'50',pa:'A3'});const id=n=>(doc.layers.find(l=>l.name===n)||{}).id;
+    const L={kal:id('Kalıp yazıları'),ap:id('Aplikasyon yazıları'),tem:id('Temel yazıları'),su:id('Sıhhi tesisat yazıları'),el:id('Elektrik yazıları')};const out=[];for(const s of doc.sheets){if(s.o&&(s.o.det||s.o.sch))continue;out.push(s.t+': '+Object.entries(L).map(([k,v])=>k+(v==null?'?':s.ly[v]===true?'+':s.ly[v]===false?'-':'∅')).join(' '));}return out.join(' | ');})()`));
   log('BİTTİ');}
