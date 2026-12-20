@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-2155">
+<meta name="surum" content="20261220-2157">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-2155" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-2155" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2155">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-2155">
+<link rel="icon" href="ikon.svg?v=20261220-2157" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-2157" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2157">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-2157">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-2155"></script>
+<script async src="../sayac.js?v=20261220-2157"></script>
 </head>
 <body>
 <div id="app">
@@ -14859,7 +14859,7 @@ function showPafta(){const B=bldDoc(),tr=S.lang==='tr';const P=Object.assign({ka
   const rd=()=>{const q=S.pf={kat:+$('#pfKat').value,sc:$('#pfSc').value,pa:$('#pfPa').value};for(const k of ['kal','ap','tem','mer','det','tsu','tel','tsc'])if($('#pf_'+k))q[k]=$('#pf_'+k).checked;saveSet();};}
 /* TESİSAT PAFTALARI: kat planı (sıhhi tesisat, elektrik) + yazılar; kolon şemaları (temiz su, pis su, elektrik) — şema çizgisi modelden üretilir, çizime eklenmez (ann). Ölçek ve sembol düzeni YORUM. */
 function tesLabels(katId,kind){const K=katOf(katId);if(!K)return [];doc.entities=doc.entities.filter(e=>!(e.klb===katId&&e.klk===kind));const c=ucm(),u=um(),h=stCm(10),out=[],l=cubLayer(kind==='tel'?TRE('Elektrik yazıları','Electrical text'):TRE('Sıhhi tesisat yazıları','Plumbing text'),'#222222'),z0=K.kot/u,z1=z0+K.h/u,put=[];
-  const T=(p,text,rot)=>{if(put.some(q=>Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<(q.t===text?60:30)*c))return;put.push({p,t:text});out.push({t:'text',l,p:[p[0],p[1],z1+stCm(3)],h,text,al:'c',rot:rot||0,col:'#222222',kat:katId,klb:katId,klk:kind});};
+  const T=(p,text,rot)=>{/* yazı kutusu (döndürülmüş dikdörtgenin dış kutusu) başka yazıya biniyorsa ya da aynı yazı 60 cm içindeyse atlanır */const w=.56*h*text.length,a=(rot||0)*RAD,C=Math.abs(Math.cos(a)),Sn=Math.abs(Math.sin(a)),hx=(C*w+Sn*h)/2+2*c,hy=(Sn*w+C*h)/2+2*c,bx=[p[0]-hx,p[1]-hy,p[0]+hx,p[1]+hy];if(put.some(q=>(q.t===text&&Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<60*c)||(bx[0]<q.b[2]&&bx[2]>q.b[0]&&bx[1]<q.b[3]&&bx[3]>q.b[1])))return;put.push({p,t:text,b:bx});out.push({t:'text',l,p:[p[0],p[1],z1+stCm(3)],h,text,al:'c',rot:rot||0,col:'#222222',kat:katId,klb:katId,klk:kind});};
   const rotOf=(a,b)=>{let r=Math.atan2(b[1]-a[1],b[0]-a[0])/RAD;if(r>90||r<=-90)r+=180;return r;},on=(p)=>p[2]>=z0-1e-6&&p[2]<z1-1e-6;
   if(kind==='tsu'){for(const e of doc.entities){const t=e.tes;if(!t||!t.a||(t.k!=='su'&&t.k!=='pis'))continue;const a=t.a,b=t.b,hz=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];if(!on(m))continue;
       const pre=t.k==='su'?(t.n==='k'?'SS':'SC'):t.vent?'HV':'PS';
