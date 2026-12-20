@@ -12466,7 +12466,7 @@ function insSampleHC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
    yigmaBuild duvarları, yatay hatılları, düğüm ve 4 m'de bir düşey hatılları, döşemeleri, sürekli temeli kurar. Burada: kapı ve pencereler (Şekil 11.3: pencere köşeye/mesnede ≥ 1,5 m, kapı ≥ 0,5 m,
    boşluk ≤ 0,40·ln), alanı 1,5 m²'den büyük boşluğun iki yanında düşey hatıl (11.5.5-b; boşluğun yerine düşen 4 m ara hatılı yana alınır — aralık yine ≤ 4 m), lentolar (lentoSync, 11.5.3),
    gazbeton bölmeler (taşıyıcı değil), betonarme U merdiven, eşyalar, mahal adları, tuğla parapet (11.5.12: yükseklik 0,90 m ≤ 4t = 1,16 m, hatılsız), düz çatı katmanları, mantolama, tesisat. */
-const INSYG={dx:'4 5.6 4',dy:'4.2 4.8',t:29,fb:10,fm:5,ph:90,ss:'0.3',s1:'0.1'};
+const INSYG={dx:'4 5.6 4',dy:'4.2 4.8',t:29,fb:15,fm:10,ph:90,ss:'0.3',s1:'0.1'};
 function* ygSampPostG(c){const u1=um(),s=1/u1,B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),K1=ks[0],K2=ks[1],Y=YON.yigma,T=INSYG.t,t=T/100,P=(x,y)=>[x*s,y*s],tol=stCm(2);
   const cum=a=>a.reduce((o,v)=>(o.push(+(o[o.length-1]+v).toFixed(4)),o),[0]),xs=cum(axParse(INSYG.dx)),ys=cum(axParse(INSYG.dy)),X1=xs[3],Y1=ys[2],G=axGraph();
   const lyDH=()=>cubLayer(TRE('Düşey hatıllar','Tie columns'),insCol('kolon')),isNode=q=>G.N.some(n=>near2(n.p,q,stCm(40)));
