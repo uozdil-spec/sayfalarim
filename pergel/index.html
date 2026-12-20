@@ -9543,14 +9543,18 @@ function detEnts(det){const c=doc.entities.find(e=>e.id===det.id);if(!c||!c.bir|
   const box=OK.translate(OK.makeBox(X1-X0,Y1-Y0,Z1-Z0),X0,Y0,Z0),ang=-Math.atan2(F.d[1],F.d[0]),out=[];
   const xf=h=>{let t=OK.translate(h,-F.O[0],-F.O[1],-F.O[2]);if(Math.abs(ang)>1e-9)t=OK.rotate(t,{point:V3([0,0,0]),direction:V3([0,0,1])},ang);return t;};
   const add=(h,e0,main)=>{try{const t=occEntC(xf(h),e0.l,e0.col||null);if(t){if(e0.mat)t.mat=e0.mat;t.id=DETID--;t._det=main?2:1;t.ad=e0.ad;out.push(t);}}catch(er){console.warn('det',er);}};
-  add(occShape(c),c,1);
+  /* birleşim katısı parça parça (levha, bulon, somun…): görünüş hesabında her parça ayrı ağ → ışın denemesi küre sınırıyla hızlı */
+  {const h0=occShape(c),SS=h0?OK.getSubShapes(h0,'solid'):[];if(SS.length>1)for(const x of SS)add(x,c,1);else if(h0)add(h0,c,1);}
   for(const q of doc.entities){if(q===c||q.bir||q.cg||!isSolid(q))continue;if(!(q.stl||(q.st&&['temel','kolon','kiris','perde'].includes(q.st.k))))continue;const b=occBB(q);if(!b)continue;
     const qx=b.P.map(p=>p[0]),qy=b.P.map(p=>p[1]);if(Math.max(...qx)<X0||Math.min(...qx)>X1||Math.max(...qy)<Y0||Math.min(...qy)>Y1||b.z[1]<Z0||b.z[0]>Z1)continue;
     let h=null;try{h=OK.common(occShape(q),box);}catch(_){h=null;}if(h&&OK.getSubShapes(h,'solid').length)add(h,q,0);}
   DETC.set(ck,out);if(DETC.size>60)DETC.delete(DETC.keys().next().value);return out;}
+/* üç görünüş (ön + sağ yan, altta üst) A3 yatayda sığsın: 1:10, olmazsa 1:20 / 1:25 / 1:50 */
+function detScale(det){const E=detEnts(det);let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity,z0=Infinity,z1=-Infinity;for(const e of E){const b=occBB(e);if(!b)continue;for(const p of b.P){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}z0=Math.min(z0,b.z[0]);z1=Math.max(z1,b.z[1]);}
+  if(!isFinite(x0))return '10';const mm=um()*1000,X=(x1-x0)*mm,Y=(y1-y0)*mm,Z=(z1-z0)*mm,need=Math.max((X+Y)/360,(Z+Y)/200);return String([10,20,25,50,100].find(v=>v>=need)||100);}
 function pfDetail(show){const G=detGroups();if(!G.length){if(show)toast(TRE('Bu çizimde çelik birleşim yok','No steel connections in this drawing'),4000);return 0;}if(show)pushUndo();const L2=doc.sheets||(doc.sheets=[]);
   for(let i=L2.length-1;i>=0;i--)if(L2[i].o&&L2[i].o.det)L2.splice(i,1);
-  for(const g of G){const c=g.L[0],nm=TRE(BIRK[g.k][0],BIRK[g.k][1]);pfSheet(`${g.no} · ${nm} · ${g.L.length} ${TRE('adet','pcs')}`,{scale:'10',paper:'A3',view:'tri',det:{id:c.id,no:g.no,n:g.L.length,ads:g.L.map(e=>e.ad||'').filter(Boolean).slice(0,60)}},[]);}
+  for(const g of G){const c=g.L[0],nm=TRE(BIRK[g.k][0],BIRK[g.k][1]),sc=detScale({id:c.id});pfSheet(`${g.no} · ${nm} · ${g.L.length} ${TRE('adet','pcs')}`,{scale:sc,paper:'A3',view:'tri',det:{id:c.id,no:g.no,n:g.L.length,ads:g.L.map(e=>e.ad||'').filter(Boolean).slice(0,60)}},[]);}
   if(show){dirty();toast(TRE(`${G.length} birleşim detay paftası hazır`,`${G.length} connection detail sheets ready`),5000);showSet();}return G.length;}
 function stlList(){const g={};for(const e of doc.entities){if(!e.stl)continue;const s=e.stl,k=s.k+'|'+s.n,r=g[k]||(g[k]={k:s.k,n:s.n,c:0,L:0,kg:0});r.c++;r.L+=s.len;r.kg+=stlKg(e);}return Object.values(g);}
 function stlPropHtml(n){const p=stlGet(n);if(!p)return '';const q=stlProps(p),f=(v,d)=>fmt(+(+v).toFixed(d));
