@@ -9524,7 +9524,7 @@ function showBirList(){const E=doc.entities.filter(e=>e.bir&&BIRK[e.bir.k]);if(!
   const tb=document.querySelector('#modal .birL');if(tb)tb.addEventListener('click',ev=>{const tr=ev.target.closest('tr[data-bi]');if(!tr)return;const e=M.get(tr.dataset.bi);if(!e)return;closeModal(false);showBirCalc(e);});}
 /* birleşim detay paftası: aynı tür + ölçü + bağlanan profil → tek detay (D1…); görünüşler gerçek katılardan, bağlı elemanlar birleşimin çevresinde kesilir; yerel eksen: ana eleman +x yönünde, düğüm başlangıçta */
 const DETC=new Map();let DETID=-1e6;
-function detKey(c){const b=c.bir,pf=ad=>{const q=ad&&doc.entities.find(e=>e.stl&&e.ad===ad);return q?q.stl.n:'';},o=JSON.stringify(b.o||{});
+function detKey(c){const b=c.bir,pf=ad=>{const q=ad&&doc.entities.find(e=>e.stl&&e.ad===ad);return q?q.stl.n:'';},DX={V:1,P:1,Hc:1,Dk:1,kl:1,fe:1,u:1},o=Object.keys(b.o||{}).sort().filter(k=>!DX[k]&&(typeof b.o[k]==='number'||typeof b.o[k]==='string'||typeof b.o[k]==='boolean')).map(k=>k+'='+(typeof b.o[k]==='number'?+b.o[k].toFixed(2):b.o[k])).join(',');
   if(b.k==='fin'||b.k==='ep')return [b.k,b.sup,pf(b.bm),pf(b.supAd),o].join('|');
   if(b.k==='gus')return [b.k,b.sup,b.n,pf(b.supAd),o].join('|');
   if(b.k==='xk')return [b.k,b.n,b.nc,o].join('|');
