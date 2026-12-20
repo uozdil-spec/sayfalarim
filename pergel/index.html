@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1358">
+<meta name="surum" content="20261220-1401">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1358" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1358" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1358">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1358">
+<link rel="icon" href="ikon.svg?v=20261220-1401" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1401" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1401">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1401">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1358"></script>
+<script async src="../sayac.js?v=20261220-1401"></script>
 </head>
 <body>
 <div id="app">
@@ -13929,7 +13929,7 @@ function pisLayout(){const P=Object.assign({},tesPar(),PIS0,(doc.tes&&doc.tes.pi
     const vt=T.nd([R.x,R.y,zt+50*c]);T.link(cur,vt,'p',null).vent=1;R.vt=vt;}
   /* gruplar: iniş ağzından armatür kuyruklarına */
   for(const g of grp){const tap=g.R.at.get(g.kat);const tg=g.fx.map(f=>({f,q:{p:f.o}}));tg.sort((a,b)=>Math.abs(a.q.p[0]-tap.p[0])+Math.abs(a.q.p[1]-tap.p[1])-(Math.abs(b.q.p[0]-tap.p[0])+Math.abs(b.q.p[1]-tap.p[1])));
-    for(const t of tg){const p=t.q.p,at=tesAttach(T,p,'p',g.id,g.zl);let from=tap;if(at&&at.d<Math.abs(p[0]-from.p[0])+Math.abs(p[1]-from.p[1]))from=tesNode(T,at,12);for(const k of [0,1])if(Math.abs(p[k]-from.p[k])>1e-6&&Math.abs(p[k]-from.p[k])<12*c)p[k]=from.p[k];
+    for(const t of tg){const p=t.q.p,at=tesAttach(T,p,'p',g.id,g.zl);let from=tap;if(at&&at.d<Math.abs(p[0]-from.p[0])+Math.abs(p[1]-from.p[1]))from=tesNode(T,at,12);for(const k of [0,1])if(Math.abs(p[k]-from.p[k])>1e-6&&Math.abs(p[k]-from.p[k])<12*c){/* hizalama kuyruğu temiz suya ya da yapıya sokmasın */const q=p.slice();q[k]=from.p[k];const rr=(t.f.D.mn/20+1)*c;if(!tesHit([q[0],q[1],g.zl],[q[0],q[1],p[2]],rr,su)&&!tesHit([q[0],q[1],g.zl+rr],[q[0],q[1],p[2]],rr,obs))p[k]=from.p[k];}
       const L=tesL(from.p,p,g.zl,6*c,obs.concat(su),T);hits+=L.hit;const end=tesChain(T,from,L.p.concat([[p[0],p[1],g.zl],[p[0],p[1],p[2]]]),'p',g.id);end.t={f:t.f};}}
   return {T,root,st,grp,FX,warn,hits,P,zc,F0};}
 /* çap + eğim + kotlar */
