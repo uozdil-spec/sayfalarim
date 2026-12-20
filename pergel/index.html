@@ -1202,13 +1202,16 @@ function uiCons(force){const box=$('#ptBox'),on=!!(tool&&tool.name==='cons');if(
 function cnStat(){const s=$('#cnSt');if(!s)return;const n=(doc.cons||[]).length;if(!n){s.textContent=L('cnNone');return;}const D=cnDet();s.textContent=CNBAD?L('cnStBad',n):D.dof?L('cnStUnder',n,D.dof):L('cnStFull',n);}
 function cnPrompt(){const k=S.cnK||'par',R=(tool&&tool.picks)||[];return L('cn_'+k)+' · '+L('cnP_'+cnWant(k,R.length,R),R.length+1,CNSEQ[k].length);}
 let dirtyN=0;function dirty(){dirtyN++;if(RESV&&(RESV.hc||RESV.yg)){setTimeout(()=>{if(RESV){resDraw();resBar();requestRender();}},0);}else if(RESV&&!RESV.stale){RESV.stale=true;setTimeout(()=>{if(RESV){resDraw();resBar();requestRender();}},0);}ANNH=null;irrNetC=null;irrCalcC=null;slopeSync();try{bankSync();}catch(_){}try{gradeSync();for(const id of GRMV){const q=byId(id);if(q&&q.gr)gradeSpotsUpd(q);}GRMV.clear();}catch(_){}try{consSync();}catch(err){console.warn(err);}dimSync();boxL=null;sphStale=true;lblList=null;wiresDirty=true;snapDirty=true;selDirty=true;doc.sample=false;clearTimeout(saveTimer);saveTimer=setTimeout(autoSave,1200);cntDirty=true;requestRender();}
+/* son çizimler için hafif kayıt: kesin katısı (br) olan elemanlarda ekran ağı (v/f/nm/fi/ex/ft) atılır, açılınca OCC ile yeniden üretilir (occDress) — büyük binalar 6e7 sınırına sığar */
+const LEANK=['v','f','nm','fi','ex','ft'];
+const leanDoc=()=>{const d=cleanDoc();d.entities=d.entities.map(e=>{if(!(e.br&&e.bo===1&&e.v))return e;const c=Object.assign({},e);for(const k of LEANK)delete c[k];return c;});return d;};
 const cleanDoc=()=>{const d=Object.assign({},doc,{entities:doc.entities.map(e=>{if(e._w==null)return e;const c=Object.assign({},e);delete c._w;delete c._wt;return c;})});delete d.sample;return d;};
 let idb=null,lastKey=null,booted=false;
 function dbOpen(){return idb||(idb=new Promise((res,rej)=>{try{const r=indexedDB.open('pergel',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'key'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));}
 function dbTx(mode,fn){return dbOpen().then(d=>new Promise((res,rej)=>{const t=d.transaction('files',mode),q=fn(t.objectStore('files'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);})).catch(()=>null);}
 const docKey=()=>doc.name||('·'+(doc.sid||'0'));
 async function putRecent(){
-  if(!doc.entities.length&&doc.layers.length<2)return;let json;try{json=JSON.stringify(cleanDoc());}catch(_){return;}if(json.length>6e7)return;
+  if(!doc.entities.length&&doc.layers.length<2)return;let json;try{json=JSON.stringify(doc.entities.length>=500?leanDoc():cleanDoc());}catch(_){return;}if(json.length>6e7){const k=docKey();await dbTx('readwrite',st=>st.delete(k));if(lastKey===k)lastKey=null;return;}
   const key=docKey(),old=lastKey;lastKey=key;
   await dbTx('readwrite',st=>{if(old&&old!==key)st.delete(old);return st.put({key,name:doc.name||'',time:Date.now(),n:doc.entities.length,units:doc.units,json});});
   const all=await listRecent();if(all.length>12)await dbTx('readwrite',st=>{for(const r of all.slice(12))st.delete(r.key);});
@@ -17571,6 +17574,7 @@ function loadDoc(d,keepUndo){
   if(!doc.ro){document.body.classList.remove('ro');const rb=$('#roBar');if(rb)rb.hidden=true;}
   if(!doc.sid)doc.sid=Date.now().toString(36);lastKey=null;WF.h=null;wfBar(false);if(booted)$('#startBox').classList.remove('on');
   indexLayers();syncUnits();sel.clear();if(!keepUndo){undoStack=[];redoStack=[];}measure=null;
+  for(const e of doc.entities)if(e.br&&!e.v){e.v=[];e.f=[];e.nm=[];e.fi=[];if(OK)try{occDress(e);}catch(_){}}
   setTool(null);O[0]=O[1]=O[2]=0;rebuildAll();setOrigin();if(O[0]||O[1]||O[2])rebuildAll();
   uiLayers();uiProps();uiStatus();uiHist();uiName();zoomFit(false);dirty();
   if(doc.bld)insFix(0);
