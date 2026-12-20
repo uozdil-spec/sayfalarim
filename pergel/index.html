@@ -6475,7 +6475,7 @@ function archSwingDepth(e,ac,sg,GC){const W=e.wa;if(!W)return null;const C=archG
   return {d:Math.min(best,405),at};}
 function archSwingItems(K,R,GC){const out=[],m=v=>fmt(+(v/100).toFixed(2));if(bldDoc().tek)return out;const LR=archLandRooms(K,R);if(!LR.length)return out;
   for(const D of R.doors||[]){const {e,ac}=D,sw=ac.sw===-1?-1:1,sR=sw>0?D.a:D.b,oR=sw>0?D.b:D.a;if(!sR||sR==='out'||!LR.includes(sR))continue;
-    const lf=Math.max(0,(+ac.w||0)-10),r=archSwingDepth(e,ac,sw,GC);if(!r)continue;const lim=r.d/3,ok=lf<=lim+.5,nm=ac.ad?ac.ad+' ':'',dd=r.d>=400?'≥ 4':m(r.d);
+    /* kanat boyu: kasa içi (−2 × 5 cm); çift kanatlı giriş kapısında yarısı (dwGroup) */const lf=Math.max(0,(+ac.w||0)-10)/((ac.dk||ac.bd)&&!ac.bd?2:1),r=archSwingDepth(e,ac,sw,GC);if(!r)continue;const lim=r.d/3,ok=lf<=lim+.5,nm=ac.ad?ac.ad+' ':'',dd=r.d>=400?'≥ 4':m(r.d);
     const it={e,ok,kat:K.id,kn:K.ad,at:r.at,msg:TRE(`${nm}kapı kanadı “${sR.name}” sahanlığına açılıyor: açık kanat ${m(lf)} m, önündeki serbest derinlik ${dd} m — kanat kaçış yolunun en çok üçte birini (${m(lim)} m) kapatabilir (Yangın Yön. md. 41/5)${ok?'':' · ✗ kanat sahanlığı daraltıyor'}`,
       `${nm}door leaf opens onto the “${sR.name}” landing: open leaf ${m(lf)} m, clear depth in front ${dd} m — the leaf may block at most one third of the escape route (${m(lim)} m) (Fire Reg. art. 41/5)${ok?'':' · ✗ the leaf narrows the landing'}`)};
     if(!ok){const r2=oR&&oR!=='out'&&!LR.includes(oR)?archSwingDepth(e,ac,-sw,GC):null;if(r2&&r2.d>=lf-.5){it.fix={label:TRE('Kanadı içeri aç','Swing the leaf inward'),fn:()=>{ac.sw=-sw;wallRebuild(e);}};}
