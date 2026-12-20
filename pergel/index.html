@@ -13745,7 +13745,7 @@ function tesNode(T,at,tl){const e=at.e,A=e.a.p,B=e.b.p,t=(tl||3)*ucm();if(Math.h
 /* yeni yatay parça var olan borularla üst üste biniyor ya da kesişiyor mu (aynı kot) */
 function tesOv(T,a,b,z,res){if(!T)return false;const hx=Math.abs(a[1]-b[1])<1e-6,len=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);if(len<.5)return false;
   const near=(x,y,d)=>{const t=hx?Math.max(Math.min(a[0],b[0]),Math.min(Math.max(a[0],b[0]),x)):a[0],t2=hx?a[1]:Math.max(Math.min(a[1],b[1]),Math.min(Math.max(a[1],b[1]),y));return Math.hypot(x-t,y-t2)<d&&Math.hypot(x-b[0],y-b[1])>.5&&Math.hypot(x-a[0],y-a[1])>.5;};
-  if(res)for(const q of res)if(near(q[0],q[1],3.5*ucm()))return true;
+  if(res)for(const q of res)if(near(q[0],q[1],(q[2]||3.5)*ucm()))return true;
   for(const e of T.E){const A=e.a.p,B=e.b.p;if(Math.abs(A[2]-B[2])>1e-6){if(Math.min(A[2],B[2])<=z+.5&&Math.max(A[2],B[2])>=z-.5&&near(A[0],A[1],3.5*ucm()))return true;continue;}if(Math.abs(A[2]-z)>1.5)continue;const ex=Math.abs(A[1]-B[1])<1e-6;
     if(ex===hx){const k=hx?1:0,o=hx?0:1;if(Math.abs(A[k]-a[k])>2.5)continue;const lo=Math.max(Math.min(A[o],B[o]),Math.min(a[o],b[o])),hi=Math.min(Math.max(A[o],B[o]),Math.max(a[o],b[o]));if(hi-lo>1)return true;}
     else{const H=hx?[a,b]:[A,B],V=hx?[A,B]:[a,b],y=H[0][1],x=V[0][0];const inH=x>Math.min(H[0][0],H[1][0])+1&&x<Math.max(H[0][0],H[1][0])-1,inV=y>Math.min(V[0][1],V[1][1])+1&&y<Math.max(V[0][1],V[1][1])-1;if(inH&&inV)return true;}}return false;}
@@ -13796,6 +13796,7 @@ function tesLayout(){const P=tesPar(),c=ucm(),FX=tesFixtures();if(!FX.length)ret
     const run=(list,o,n,z0,cl,res)=>{for(const t of orderT(list,o)){const p=t.q.p,at=tesAttach(T,p,n,cl,z0);let from=o.node;if(at&&at.d<Math.abs(p[0]-from.p[0])+Math.abs(p[1]-from.p[1]))from=tesNode(T,at);for(const k of [0,1])if(Math.abs(p[k]-from.p[k])>1e-6&&Math.abs(p[k]-from.p[k])<3*c)p[k]=from.p[k];const L=tesL(from.p,p,z0,1.6*c,rObs,T,res);hits+=L.hit;
       const end=tesChain(T,from,L.p.concat([[p[0],p[1],z0],[p[0],p[1],p[2]]]),n,cl);end.t={f:t.f,H:t.H,n};if(t.H)t.H.inN=end;else (t.f.nodes=t.f.nodes||{})[n]=end;}};
     const pS=[],pK=[];for(const f of g.fx)for(const q of f.cn)(q.n==='s'?pS:pK).push(q.p);if(H){pS.push(H.ho);pK.push(H.ci);}
+    /* pis su kuyrukları da boş kalsın */for(const f of g.fx){const D=typeof TESD!=='undefined'&&TESD[f.k];if(D){const q=f.W(D.c[0],D.c[1]);pS.push([q[0],q[1],D.mn/20+2.5]);pK.push([q[0],q[1],D.mn/20+2.5]);}}
     run(tg,Object.assign([st.p[0],st.p[1]],{node:st}),'k',zc,g.id,pS);
     if(H){const ho=T.nd(H.ho);ho.hs=H;H.outN=ho;const dn=T.nd([H.ho[0],H.ho[1],zh]);T.link(ho,dn,'s',g.id);const ht=[];for(const f of hot)for(const q of f.cn)if(q.n==='s')ht.push({f,q});run(ht,Object.assign([dn.p[0],dn.p[1]],{node:dn}),'s',zh,g.id,pK);}}
   return {T,root,ris,grp,heaters,FX,warn,hits,P};}
