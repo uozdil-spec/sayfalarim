@@ -15,6 +15,7 @@ async function T(ev,log,W){
   /* 1) genel çalışma alanı, Çelik yapı tasarımı varsayılanı (3×6 m, 2×5 m, 2 kat 3,5 m, X çapraz) */
   log('kur: '+ev(`(()=>{loadDoc(newDoc());const n=stlBuild(Object.assign({},STL0));const y=yukDoc();Object.assign(y,{ss:'1.2',s1:'0.35',zs:'ZC',sys:'cerceve'});window.V0=TT.sum(TT.st());return JSON.stringify({n,ws:S.ws,kat:bldDoc().k,fl:stMineFl(stMineList()).ok,lv:stMineLv(stMineList())});})()`));
   if(!await run('kurma'))return;
+  W.frameElement.style.width='390px';W.frameElement.style.height='800px';await wait(1500);
   ev(`(()=>{pfDetail(false);showBirList();})()`);await wait(1500);
   log('liste düğmeleri: '+ev(`[...document.querySelectorAll('#modal button')].map(b=>b.textContent.trim()+':'+Math.round(b.getBoundingClientRect().right)).join(' | ')+' · genişlik '+innerWidth`));
   W.parent.document.title='LISTE';await wait(25000);
