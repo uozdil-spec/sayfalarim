@@ -14450,7 +14450,8 @@ function sheetCollect(ents,view,col,o,cut){
         for(let t=0;t<n;t++){const o=t*9,a0=Math.min(T[o],T[o+3],T[o+6]),a1=Math.max(T[o],T[o+3],T[o+6]),b0=Math.min(T[o+1],T[o+4],T[o+7]),b1=Math.max(T[o+1],T[o+4],T[o+7]);
           for(let i=Math.floor((a0-u0)/cs);i<=Math.floor((a1-u0)/cs);i++)for(let j=Math.floor((b0-v0)/cs);j<=Math.floor((b1-v0)/cs);j++){const k=i*100003+j;let L=B.get(k);if(!L)B.set(k,L=[]);L.push(o);}}
         H={u0,v0,u1,v1,cs,B,T};FH.set(m,H);return H;},
-      hitD=(p,ms)=>{const pu=dt3(p,U),pv=dt3(p,W),pd=dt3(p,vd),f=dg*20,e=1e-12;let best=null;
+      rc2=window.__hlRay?new THREE.Raycaster():null,hitD=(p,ms)=>{if(rc2){const f=dg*20;rc2.ray.origin.set(p[0]+vd[0]*f-O[0],p[1]+vd[1]*f-O[1],p[2]+vd[2]*f-O[2]);rc2.ray.direction.set(VD[0],VD[1],VD[2]);rc2.near=0;rc2.far=Infinity;const r=rc2.intersectObjects(ms,false)[0];return r?f-r.distance:null;}
+        const pu=dt3(p,U),pv=dt3(p,W),pd=dt3(p,vd),f=dg*20,e=1e-12;let best=null;
         for(const m of ms){const H=fhOf(m);if(pu<H.u0||pu>H.u1||pv<H.v0||pv>H.v1)continue;const L=H.B.get(Math.floor((pu-H.u0)/H.cs)*100003+Math.floor((pv-H.v0)/H.cs));if(!L)continue;const T=H.T;
           for(const o of L){const x0=T[o],y0=T[o+1],x1=T[o+3],y1=T[o+4],x2=T[o+6],y2=T[o+7],den=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2);if(Math.abs(den)<e)continue;const l0=((y1-y2)*(pu-x2)+(x2-x1)*(pv-y2))/den,l1=((y2-y0)*(pu-x2)+(x0-x2)*(pv-y2))/den,l2=1-l0-l1;
             if(l0<-1e-9||l1<-1e-9||l2<-1e-9)continue;const d=l0*T[o+2]+l1*T[o+5]+l2*T[o+8];if(d-pd<=f&&(best==null||d>best))best=d;}}
