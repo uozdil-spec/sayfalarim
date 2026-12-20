@@ -8763,7 +8763,7 @@ function yigmaCheck(kat){const Y=YON.yigma,y=yukDoc(),sys=isYigma(y.sys)?y.sys:'
         for(const P of [qa,qb]){const d=Math.abs(-g.u[1]*P[0]+g.u[0]*P[1]-g.c);if(d<=q.wa.t/2+(Math.abs(q.wa.off||0))+c.W[0].wa.t+tol){const sp2=s(P);if(sp2>c.s0-tol&&sp2<c.s1+tol){sup.push(sp2);oth.push(sp2);}}}
         /* duvarı kesip geçen dik duvar (uçları çizgide değil) */
         const t2=((-g.u[1]*qa[0]+g.u[0]*qa[1]-g.c)),t3=((-g.u[1]*qb[0]+g.u[0]*qb[1]-g.c));if(t2*t3<0){const f=t2/(t2-t3),X=[qa[0]+qu[0]*f,qa[1]+qu[1]*f],sx=s(X);if(sx>c.s0+tol&&sx<c.s1-tol){sup.push(sx);oth.push(sx);}}}
-      const S2=[...new Set(sup.map(v=>Math.round(v/tol)*tol))].sort((p,q)=>p-q),w0=c.W[0],gaps=[];for(let i=0;i+1<S2.length;i++)gaps.push([S2[i],S2[i+1]]);
+      const S2=sup.slice().sort((p,q)=>p-q).filter((v,i,a)=>i===0||v-a[i-1]>tol),w0=c.W[0],gaps=[];for(let i=0;i+1<S2.length;i++)gaps.push([S2[i],S2[i+1]]);
       const dh=doc.entities.filter(q=>q.kat===g.kat&&q.st&&q.st.k==='kolon'&&q.st.tip==='hatil').map(q=>{const n=colNode(q),d=Math.abs(-g.u[1]*q.p[0]+g.u[0]*q.p[1]-g.c);return d<=w0.wa.t+stCm(20)?s(q.p):null;}).filter(v=>v!=null&&v>c.s0-stCm(40)&&v<c.s1+stCm(40)).sort((p,q)=>p-q);
       /* Şekil 11.2: mesnetlenmemiş boy; kuşatılmışta düşey hatıllar ≤ 4 m ise ≤ 16 m */
       for(const [p0,p1] of gaps){const L=(p1-p0)*um1;let lim=Y.lMax[d34]*art,lbl='';if(kus){const inb=[p0,...dh.filter(v=>v>p0+tol&&v<p1-tol),p1];const mx=Math.max(...inb.slice(1).map((v,i)=>v-inb[i]))*um1;if(mx<=Y.dhAra+1e-6){lim=Y.lKus;lbl=TRE(' (düşey hatıllar ≤ 4 m)',' (tie columns ≤ 4 m)');}
@@ -8820,6 +8820,21 @@ function ygPiers(W){const u1=um(),P=[];for(const w of W){const a=w.wa.a,b=w.wa.b
     const trib=seg.map(([p0,p1],i)=>{const l0=i===0?0:(p0-seg[i-1][1])/2,l1=i===seg.length-1?0:(seg[i+1][0]-p1)/2;return (p1-p0+l0+l1)*u1;});
     seg.forEach(([p0,p1],i)=>{const l=(p1-p0)*u1;P.push({w,l,t,H,trib:trib[i],ok:l>=2*t,dir:Math.abs(u[0])>=Math.abs(u[1])?0:1,c:[a[0]+u[0]*(p0+p1)/2,a[1]+u[1]*(p0+p1)/2].map(v=>v*u1),s:[p0,p1]});});}
   return P;}
+/* parça boyunca düşey hatıllar: parça başından uzaklık (m) — kesme katkısı ile aynı arama (±0,30 m) */
+function ygPierDh(p,K){const u1=um(),a=p.w.wa.a.map(v=>v*u1),b=p.w.wa.b.map(v=>v*u1),L=Math.hypot(b[0]-a[0],b[1]-a[1]),uu=[(b[0]-a[0])/L,(b[1]-a[1])/L],s0=p.s[0]*u1,s1=p.s[1]*u1,out=[];
+  for(const q of doc.entities){if(q.kat!==K.id||!q.st||q.st.k!=='kolon'||q.st.tip!=='hatil')continue;const c=[q.p[0]*u1,q.p[1]*u1],s=(c[0]-a[0])*uu[0]+(c[1]-a[1])*uu[1],dn=Math.abs(-uu[1]*(c[0]-a[0])+uu[0]*(c[1]-a[1]));if(dn<p.t+.2&&s>=s0-.3&&s<=s1+.3)out.push(Math.min(p.l,Math.max(0,s-s0)));}
+  return out.sort((x,y)=>x-y);}
+/* TBDY 11.4.4 / 11.4.8 düzlem içi eğilme dayanımı (Şekil 11.1): εmu uçta (Grup I 0,0035, diğer 0,002), yığma 0,85x boyunca fd, çekme donatısı elastik–plastik (Es 200 GPa, fyd 420/1,15), basınçtaki donatı ve beton ihmal;
+   N = 0,9G − NE ve G + Q + NE (deprem eksenel kuvveti), iki yön (basınç parçanın iki ucunda) — en elverişsiz MEd/MRd. Ayrıca çekme donatısı εmu'da akmış olmalı (donatı akmadan basınç kırılması yok). */
+function ygFlex(p,c){const Y=c.Y,emu=c.o.grp==='II'?.002:.0035,Es=2e5,fyd=420/1.15,eyd=fyd/Es,fd=c.fd,A12=Math.PI*36e-6,As=[];
+  if(c.kus)for(const y of c.dh)As.push([y,6*A12]);/* 11.5.6: düşey hatıl 6Ø12 */
+  if(c.don){const rv=Math.max(+c.o.rv||Y.rhoV||.0008,.0008),n=Math.max(2,Math.ceil(p.l/.6)+1);for(let k=0;k<n;k++)As.push([Math.min(p.l-.1,Math.max(.1,p.l*k/(n-1))),rv*p.t*p.l/n]);As.push([.1,4*A12]);As.push([p.l-.1,4*A12]);}
+  const one=(N,fl)=>{const L=As.map(([y,a])=>[fl?p.l-y:y,a]),F=x=>{let T=0;for(const [d,a] of L)if(d>x){const es=emu*(d-x)/x;T+=a*Math.min(fyd,Es*es)*1e3;}return fd*1e3*p.t*.85*x-T-N;};
+    let lo=1e-6,hi=p.l,x;if(F(hi)<0)x=hi;else{for(let k=0;k<80;k++){const m=(lo+hi)/2;if(F(m)>0)hi=m;else lo=m;}x=(lo+hi)/2;}
+    let T=0,MT=0,es=null;for(const [d,a] of L)if(d>x){const e2=emu*(d-x)/x,f=a*Math.min(fyd,Es*e2)*1e3;T+=f;MT+=f*(d-p.l/2);es=Math.max(es==null?0:es,e2);}
+    const Fm=fd*1e3*p.t*.85*x,MRd=Fm*(p.l/2-.425*x)+MT;return {N,x,Fm,T,MRd,es,duct:es==null||es>=eyd-1e-12};};
+  let w=null;for(const N of [Math.max(0,.9*p.G-p.NE),p.G+p.Q+p.NE])for(const fl of [false,true]){const r=one(N,fl),u=r.MRd>0?c.M/r.MRd:Infinity;if(!w||u>w.u||(!r.duct&&w.duct))w=Object.assign(r,{u,fl});}
+  return Object.assign(w,{MEd:c.M,emu,nAs:As.length,As:As.reduce((a,q)=>a+q[1],0),ok:w.u<=1+1e-9&&w.duct});}
 /* tüm hesap: { ok, err[], warn[], kat:[{K,W,dir:[{Vt…}],piers}], sum } */
 function ygCalc(){const Y=YON.yigma,y=yukDoc(),o=ygDoc(),u1=um(),B=bldDoc(),sys=isYigma(y.sys)?y.sys:'E22',sp=depSp(y),err=[],warn=[],kus=sys==='E21',don=sys==='E11';
   const Wall=doc.entities.filter(isTasW);if(!Wall.length)return {err:[TRE('Taşıyıcı yığma duvar yok','No load-bearing masonry walls')]};
@@ -8857,13 +8872,21 @@ function ygCalc(){const Y=YON.yigma,y=yukDoc(),o=ygDoc(),u1=um(),B=bldDoc(),sys=
     for(const [d,Pd,Kd] of [[0,Px,Kx],[1,Py,Ky]]){const V=Vk[i],ecc=(d===0?Math.abs(ym-yr):Math.abs(xm-xr))+.05*(d===0?Lx:Ly),Mt=V*ecc,dl=Kd?V/Kd:Infinity,dr=dl*(sp.R/sp.I)/hK;
       if(!Kd){res.dir.push({d,V,err:TRE('bu doğrultuda taşıyıcı duvar yok','no walls in this direction')});out.ok=false;continue;}
       /* kesme dayanımı (VEd'ye bağlı: M = VEd·H/2 basınç boyunu değiştirir): 0,9G + E (en az eksenel) ve G + Q + E — küçük dayanım esas */
-      const cap=(p,VEd)=>{let best=null;for(const N of [.9*p.G,p.G+p.Q]){const M=VEd*p.H/2,e=N>0?M/N:Infinity,lc=Math.max(0,Math.min(p.l,3*(p.l/2-e))),sd=lc>0?N/(p.t*lc)/1e3:0,fvk=Math.min(fvko+.4*sd,Y.fvMax*fb),fvd=fvk/gm,b=Math.min(1.5,Math.max(1,p.H/p.l));
+      const cap=(p,VEd)=>{let best=null;for(const N0 of [.9*p.G-p.NE,p.G+p.Q-p.NE]){const N=Math.max(0,N0),M=VEd*p.H/2+S4[3]*p.Mx,e=N>0?M/N:Infinity,lc=Math.max(0,Math.min(p.l,3*(p.l/2-e))),sd=lc>0?N/(p.t*lc)/1e3:0,fvk=Math.min(fvko+.4*sd,Y.fvMax*fb),fvd=fvk/gm,b=Math.min(1.5,Math.max(1,p.H/p.l));
           const Va=fvd*1e3*p.t*lc,Vb=p.l*p.t*(1.5*fvdo*1e3/b)*Math.sqrt(1+N/(1.5*p.l*p.t*fvdo*1e3));let Vr=Math.min(Va,Vb),add=0;
           if(kus){const nh=doc.entities.filter(q2=>q2.kat===D2.K.id&&q2.st&&q2.st.k==='kolon'&&q2.st.tip==='hatil'&&(()=>{const c=[q2.p[0]*u1,q2.p[1]*u1],a=p.w.wa.a.map(v=>v*u1),b2=p.w.wa.b.map(v=>v*u1),L=Math.hypot(b2[0]-a[0],b2[1]-a[1]),uu=[(b2[0]-a[0])/L,(b2[1]-a[1])/L],s=(c[0]-a[0])*uu[0]+(c[1]-a[1])*uu[1],dn=Math.abs(-uu[1]*(c[0]-a[0])+uu[0]*(c[1]-a[1]));return dn<p.t+.2&&s>=p.s[0]*u1-.3&&s<=p.s[1]*u1+.3;})()).length;
             add=nh*Y.hdK*Y.cv*fctd*1e3*p.t*(Y.hatH/100-.03);}
           if(don){const rh=Math.max(+o.rh||Y.rhoH||.0005,.0005);add+=.9*rh*p.t*p.H*fyd*1e3;}
-          Vr+=add;if(!best||Vr<best.Vr)best={N,M,e,lc,sd,fvk,Va,Vb,add,Vr};}return best;};
-      for(const p of Pd){const dd=d===0?p.c[1]-yr:p.c[0]-xr,VE=V*p.k/Kd+(J?Mt*p.k*Math.abs(dd)/J:0);p.VE=VE;p.VEd0=S4[3]*VE;p.VEd=p.VEd0;p.sh=cap(p,p.VEd);}
+          Vr+=add;if(!best||Vr<best.Vr)best={N,N0,M,e,lc,sd,fvk,Va,Vb,add,Vr,nh:add?Math.round(add/(Y.hdK*Y.cv*fctd*1e3*p.t*(Y.hatH/100-.03))):0};}return best;};
+      for(const p of Pd){const dd=d===0?p.c[1]-yr:p.c[0]-xr,VE=V*p.k/Kd+(J?Mt*p.k*Math.abs(dd)/J:0);p.VE=VE;p.VEd0=S4[3]*VE;p.VEd=p.VEd0;p.NE=0;p.Mx=0;}
+      /* deprem devrilme momenti (YORUM — TBDY 11.3.2 eşdeğer çubuk yöntemi, dağıtım kuralı vermez): kat tabanında M = Σ Fj·(Hj − zb); duvar hattının payı = hattaki parçaların VE toplamı / bu doğrultudaki VE toplamı;
+         parçaların ankastre uç momentleri (VE·H/2) düşülür, kalan Mc hatıllarla bağlı parçalarda eksenel kuvvet çifti olur: NE = Mc·A·(s − s̄) / ΣA·(s − s̄)²; tek parçalı hatta Mc parçanın kendisine eklenir (Mx) */
+      {const zb=Hk[i]-hK,Mi=Fk.reduce((a,f,j)=>j>=i?a+f*(Hk[j]-zb):a,0),sVE=Pd.reduce((a,p)=>a+p.VE,0)||1,ln=[];
+        for(const p of Pd){const c=d===0?p.c[1]:p.c[0];let g=ln.find(q=>Math.abs(q.c-c)<.1);if(!g){g={c,P:[]};ln.push(g);}g.P.push(p);}
+        for(const g of ln){const Ml=g.P.reduce((a,p)=>a+p.VE,0)/sVE*Mi,Mp=g.P.reduce((a,p)=>a+p.VE*p.H/2,0),Mc=Math.max(0,Ml-Mp);for(const p of g.P)p.ot={Mi,Ml,Mp,Mc,n:g.P.length};
+          if(g.P.length===1)g.P[0].Mx=Mc;else{const sc=p=>d===0?p.c[0]:p.c[1],A=p=>p.t*p.l,sA=g.P.reduce((a,p)=>a+A(p),0),sb=g.P.reduce((a,p)=>a+A(p)*sc(p),0)/sA,I=g.P.reduce((a,p)=>a+A(p)*(sc(p)-sb)**2,0);
+            for(const p of g.P)p.NE=I>1e-9?Math.abs(Mc*A(p)*(sc(p)-sb)/I):0;}}}
+      for(const p of Pd)p.sh=cap(p,p.VEd);
       /* 11.3.6 yeniden dağılım: dayanımı aşılan parçanın kesmesi en çok %25 azaltılır, yeterli parçalara (her biri en çok %33 artar, dayanımını aşmadan) aktarılır; kat kesmesi korunur.
          Aktarım oranı (aşılan kadar, artırılabilir paylar oranında) ve yineleme (dayanım VEd ile değişir) Pergel YORUMU */
       for(let it=0;it<40;it++){let need=0,give=0;const over=p=>p.VEd>p.sh.Vr+1e-9,hi=p=>Math.min(Y.rdUp*p.VEd0,p.sh.Vr);
@@ -8873,8 +8896,10 @@ function ygCalc(){const Y=YON.yigma,y=yukDoc(),o=ygDoc(),u1=um(),B=bldDoc(),sys=
         for(const p of Pd)p.sh=cap(p,p.VEd);}
       for(const p of Pd){const best=p.sh;p.rd=p.VEd0>0?p.VEd/p.VEd0-1:0;
         p.okV=p.VEd<=best.Vr+1e-9;if(don&&p.VEd/(p.l*p.t)/1e3>2)p.okV=false,p.v2=true;
-        /* düşey yük: 1,4G+1,6Q ve G+Q */
-        p.NEd=Math.max(1.4*p.G+1.6*p.Q,p.G+p.Q);p.NRd=p.lam*p.t*p.l*fd*1e3;p.okN=p.lam>0&&p.NEd<=p.NRd+1e-9;if(!p.okV||!p.okN)out.ok=false;}
+        /* düzlem içi eğilme (kuşatılmış 11.4.8 → donatılı 11.4.4, Şekil 11.1): yalnız yığma basınçta (0,85x boyunca fd), çekmedeki düşey hatıl / düşey donatı; MEd = VE·H/2 + Mx (D'siz) */
+        p.fl=(kus||don)?ygFlex(p,{fd,kus,don,o,Y,M:(p.VEd/S4[3])*p.H/2+p.Mx,dh:ygPierDh(p,D2.K)}):null;p.okM=!p.fl||p.fl.ok;
+        /* düşey yük: 1,4G+1,6Q ve G+Q+E (deprem eksenel kuvveti dahil) */
+        p.NEd=Math.max(1.4*p.G+1.6*p.Q,p.G+p.Q+p.NE);p.NRd=p.lam*p.t*p.l*fd*1e3;p.okN=p.lam>0&&p.NEd<=p.NRd+1e-9;if(!p.okV||!p.okN||!p.okM)out.ok=false;}
       res.dir.push({d,V,K:Kd,ecc,dl,dr,okD:dr<=Y.drMax});if(dr>Y.drMax)out.ok=false;}
     out.kat.push(res);});
   return out;}
@@ -12549,11 +12574,11 @@ function insSampleYG(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
       P(TRE('Duvar hesabı (TBDY 2018 11.3–11.4)','Wall design (TBDY 2018 11.3–11.4)'),.86);await pause(30);
       try{archSwingFixAll();}catch(er){console.error(er);}try{tesAuto();}catch(er){console.error(er);}
       const R=ygCalc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot);let nP=0,nBad=0,uMax=0;
-      if(!R.err)for(const k of R.kat)for(const p of k.piers){nP++;const uu=Math.max(p.VEd/(p.sh?p.sh.Vr:Infinity)||0,p.NEd/p.NRd||0);uMax=Math.max(uMax,uu);if(!(p.okV&&p.okN))nBad++;}
+      if(!R.err)for(const k of R.kat)for(const p of k.piers){nP++;const uu=Math.max(p.VEd/(p.sh?p.sh.Vr:Infinity)||0,p.NEd/p.NRd||0,p.fl?p.fl.u:0);uMax=Math.max(uMax,uu);if(!(p.okV&&p.okN&&p.okM!==false))nBad++;}
       const n=f=>doc.entities.filter(f).length,nW=n(isTasW),nH=n(e=>e.st&&e.st.k==='kiris'&&e.st.tip==='hatil'),nDh=n(e=>e.st&&e.st.k==='kolon'&&e.st.tip==='hatil'),nL=n(e=>e.ar&&e.ar.k==='lento');
       katSet(ks[0].id);dirty();rebuildAll();zoomFit(true);closeModal(false);
       openModal(TRE('Örnek yığma ev hazır','Sample masonry house ready'),`<p>${esc(TRE(`2 katlı müstakil ev, 13,6 × 9,0 m; kuşatılmış yığma (TBDY 2018 Tablo 4.1 E21, R = 3, D = 2): ${INSYG.t} cm taşıyıcı tuğla duvar ${nW}, yatay hatıl ${nH}, düşey hatıl ${nDh} (birleşimlerde, en çok 4 m arayla ve 1,5 m²'den büyük boşlukların iki yanında), lento ${nL}, 15 cm döşeme, sürekli temel, betonarme U merdiven, 0,90 m tuğla parapet, düz çatı, mantolama, tesisat ve eşyalar. Zeminde salon, mutfak, giriş holü ve WC, çalışma ve misafir odası; katta üç yatak odası ve banyo.`,`2-storey house, 13.6 × 9.0 m; confined masonry (TBDY 2018 E21): ${nW} brick walls, ${nH} ring beams, ${nDh} tie columns, ${nL} lintels, 15 cm slabs, strip footing, RC U stair, brick parapet, flat roof, insulation, services, furniture.`))}</p>
-        <p>${R.err?`<span class="warn">⚠ ${esc(R.err.join(' · '))}</span>`:esc(TRE(`Hesap: ${nP} duvar parçası denetlendi (düşey yük 11.4.1–11.4.2, kesme 11.4.3, kuşatılmışta hatıl katkısı 11.4.8, göreli öteleme); en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} parça yetersiz`:' — hepsi yeterli'}. T = ${fmt(+R.T.toFixed(3))} s, Vt = ${fmt(Math.round(R.Vt))} kN.`,`Design: ${nP} wall piers checked, max utilisation ${+uMax.toFixed(2)}${nBad?`, ${nBad} fail`:' — all OK'}. T = ${+R.T.toFixed(3)} s, Vt = ${Math.round(R.Vt)} kN.`))}</p>
+        <p>${R.err?`<span class="warn">⚠ ${esc(R.err.join(' · '))}</span>`:esc(TRE(`Hesap: ${nP} duvar parçası denetlendi (düşey yük 11.4.1–11.4.2, kesme 11.4.3 ve 11.4.9, kesmenin yeniden dağılımı 11.3.6, düzlem içi eğilme 11.4.8, deprem eksenel kuvveti, göreli öteleme 11.3.5); en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} parça yetersiz`:' — hepsi yeterli'}. T = ${fmt(+R.T.toFixed(3))} s, Vt = ${fmt(Math.round(R.Vt))} kN.`,`Design: ${nP} wall piers checked, max utilisation ${+uMax.toFixed(2)}${nBad?`, ${nBad} fail`:' — all OK'}. T = ${+R.T.toFixed(3)} s, Vt = ${Math.round(R.Vt)} kN.`))}</p>
         <p style="color:#e67e22">${esc(TRE(`Deprem değerleri (SS ${INSYG.ss.replace('.',',')}, S1 ${INSYG.s1.replace('.',',')}, ZC: deprem tehlikesi düşük bir yer), malzeme (tuğla fb ${INSYG.fb} MPa, harç fm ${INSYG.fm} MPa) ve yükler yalnız örnektir: kendi değerlerinizi Analiz modeli ve Yığma hesabı pencerelerine girin.`,`Seismic (SS ${INSYG.ss}, S1 ${INSYG.s1}, ZC: a low-hazard site), material and load values are examples only: enter your own in the Analysis model and Masonry design windows.`))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);wkGo();}},{label:TRE('Yığma hesabı','Masonry design'),fn:()=>{closeModal(false);showYigma();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:L('ok'),val:true,pri:true}]);
     }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
