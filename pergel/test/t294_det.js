@@ -8,7 +8,7 @@ async function T(ev,log,W){
   await wait(800);
   log(ev(`(()=>{try{closeModal(false);}catch(e){}const ox=k=>{const c=doc.entities.find(e=>e.bir&&e.bir.k===k);return c?k+':'+JSON.stringify(c.bir.o).slice(0,400):'';};console.log('x');const OX=['fin','gus','xk','taban','ek'].map(ox).join(' ## ');const t0=performance.now(),G=detGroups(),n=pfDetail(false),t1=performance.now();
     return 'birleşim '+doc.entities.filter(e=>e.bir).length+' · grup '+G.length+' ['+G.map(g=>g.no+':'+g.k+'×'+g.L.length).join(' ')+'] · pafta '+n+' · '+(t1-t0).toFixed(0)+' ms ## '+OX;})()`));
-  const L=JSON.parse(ev(`JSON.stringify((doc.sheets||[]).map((s,i)=>[i,s.t,!!(s.o&&s.o.det)]).filter(x=>x[2]))`));
+  const L=JSON.parse(ev(`JSON.stringify((doc.sheets||[]).map((s,i)=>[i,s.t,!!(s.o&&s.o.det)]).filter(x=>x[2]))`)).filter((x,i,A)=>{const k=x[1].split(' · ')[1];return A.filter((y,j)=>j<i&&y[1].split(' · ')[1]===k).length<2;});
   for(const [i,t] of L){const r=ev(`(()=>{const sh=doc.sheets[${i}],t0=performance.now();let svg=null,er='',R=null;try{R=sheetSVG(sh.o);svg=R&&R.svg;}catch(e){er=e.message;}const dt=performance.now()-t0,E=detEnts(sh.o.det);
       window.__svg=window.__svg||{};window.__svg[${i}]=svg;return JSON.stringify({dt:Math.round(dt),len:svg?svg.length:0,er,ne:E.length,over:!!(R&&R.over),wh:R?[R.W,R.H]:0,ads:E.map(e=>e.ad||'?').join(','),path:svg?(svg.match(/<path/g)||[]).length:0});})()`);
     log(t+' → '+r);}
