@@ -9111,12 +9111,12 @@ function ahBear(o){const m=ahMat(o.mal,o.sn);if(!m)return {err:TRE('Malzeme tabl
   if(!(f90>0)||!ax)return {err:TRE('fc,90,k tablosu yok','fc,90,k not tabulated')};
   const P=+o.P||0,l=+o.l,a=+o.a||0,l1=+o.l1,hh=(+o.h)*10,b=(+o.b)*10;if(!(l>0&&b>0&&l1>0&&hh>0))return {err:TRE('Ölçü eksik','Size missing')};
   const cn=YON_AH.cN[o.nem||'az'],cy=YON_AH.cY[o.sure||'kalici'],gm=YON_AH.gam[o.mal],lam=o.mal==='lamine';
-  const lp=Math.min(YON_AH.bearL,a,l,l1/2),Ae=b*(l+2*lp);                 /* her iki yönde l' artırılır */
+  const lpf=x=>Math.min(YON_AH.bearL,x,l,l1/2),lp=lpf(a),lp2=o.a2!=null?lpf(+o.a2):lp,Ae=b*(l+lp+lp2);                 /* her iki yönde l' artırılır */
   let cp=1,nt=TRE('Cp90 = 1,0 (Şekil 4.8 koşulları sağlanmıyor)','Cp90 = 1.0 (Fig. 4.8 conditions not met)');
   if(l1/hh>=YON_AH.cp90.oran){if(o.tip==='surekli'){cp=lam?YON_AH.cp90.suLam:YON_AH.cp90.suMas;nt='Cp90 = '+cp+' (Şekil 4.8.a)';}
     else if(!lam){cp=YON_AH.cp90.ayMas;nt='Cp90 = '+cp+' (Şekil 4.8.b)';}else if(l<=YON_AH.cp90.ayLamL){cp=YON_AH.cp90.ayLam;nt='Cp90 = '+cp+' (Şekil 4.8.b, l ≤ 400 mm)';}}
   const fd=cn*cy/gm*f90,sg=P*1e3/Ae,rows=[];                              /* CB = 1 (basınçta tanımlı değil) */
-  rows.push({k:TRE('Liflere dik basınç (Denk 4.24)','Perpendicular compression (Eq 4.24)'),v:sg/(cp*fd),d:'σc,90,d = '+(+sg.toFixed(3))+' MPa ; Cp90·fc,90,d = '+(+(cp*fd).toFixed(3))+' MPa ; Ae = '+(+Ae.toFixed(0))+' mm² (l\' = '+(+lp.toFixed(1))+' mm) ; '+nt});
+  rows.push({k:TRE('Liflere dik basınç (Denk 4.24)','Perpendicular compression (Eq 4.24)'),v:sg/(cp*fd),d:'σc,90,d = '+(+sg.toFixed(3))+' MPa ; Cp90·fc,90,d = '+(+(cp*fd).toFixed(3))+' MPa ; Ae = '+(+Ae.toFixed(0))+' mm² (l\' = '+(+lp.toFixed(1))+(lp2!==lp?' / '+(+lp2.toFixed(1)):'')+' mm) ; '+nt});
   const th=+o.th;if(th>0&&th<90){const t=th*Math.PI/180,fc0=cn*cy/gm*ax[1],f9=cp*fd,fth=fc0*f9/(fc0*Math.pow(Math.sin(t),2)+f9*Math.pow(Math.cos(t),2)),sgt=P*1e3/Ae;
     rows.push({k:TRE('Açılı basınç (Denk 4.25, θ = '+th+'°)','Inclined compression (Eq 4.25, θ = '+th+'°)'),v:sgt/fth,d:'fc,θ,d = '+(+fth.toFixed(3))+' MPa ; fc,0,d = '+(+fc0.toFixed(3))+' MPa'});}
   return {rows,cp,Ae,fd,sg,ok:rows.every(x=>x.v<=1+1e-9)};}
@@ -9167,7 +9167,7 @@ function ahBolt(o){const B=YON_AH.bolt,d=+o.d,fu=(o.tur==='civi'||o.tur==='vida'
   const chk=(k,v,l)=>sp.push({k,v,l,ok:v>=l-1e-9});
   const ca=Math.abs(Math.cos(al1)),sa_=Math.abs(Math.sin(al1));
   if(civi){const rk=m1.rk,g=o.pre?'pre':rk<=420?'lo':'mid',S=CV.sp;
-    if(!o.pre&&rk>500)return {err:TRE('ρk > 500 kg/m³ ve d > 6 mm: önceden delik açılmalı (4.11.1.1); delikli seçin','ρk > 500: pre-drilling required')};
+    if(!o.pre&&rk>500&&!o.pn1)return {err:TRE('ρk > 500 kg/m³ ve d > 6 mm: önceden delik açılmalı (4.11.1.1); delikli seçin','ρk > 500: pre-drilling required')};
     const l1=g==='pre'?(4+ca)*d:g==='lo'?(d<5?5+5*ca:5+7*ca)*d:(7+8*ca)*d,l2=g==='pre'?(3+sa_)*d:(g==='lo'?5:7)*d;
     const k7=(o.celik?.7:1)*((o.pn1||o.pn2)?.85:1);if(a1>0)chk('a1',a1,l1*k7);if(+o.sb>0)chk('a2',+o.sb,l2*k7);
     if(+o.u3>0)chk('a3,t',+o.u3,(g==='pre'?7+5*ca:g==='lo'?10+5*ca:15+5*ca)*d);
@@ -12509,13 +12509,19 @@ function awRes(c,R){if(!R||!R.M||!R.xs)return;const ld=Object.assign({},HCLD0,c.
   const endC=new Map();/* panel uç dikmesi → deprem basıncı */
   if(seis.on)for(const q of AW.cand){if(!AW.ch.has(q.key)||!(q.F>=0))continue;const A=ST[(q.g.x?true:false)+'|'+q.g.ln+'|'+q.g.k];if(!A)continue;const Cs=Dd.Ds*hold[q.key].slice(q.g.k).reduce((a,b)=>a+b,0);
     for(const end of [q.a,q.b]){const st=A.reduce((p,z)=>!p||Math.abs(z.s-end)<Math.abs(p.s-end)?z:p,null);if(st&&Math.abs(st.s-end)<sb+.01){const o=endC.get(st.m);if(!o||Cs>o.C)endC.set(st.m,{C:Cs,q});}}}
-  for(const key in ST){const A=ST[key].sort((p,q)=>p.s-q.s);A.forEach((q,i)=>{const gL=i?q.s-A[i-1].s:0,gR=i<A.length-1?A[i+1].s-q.s:0,lo=i?gL/2:sb/2,hi=i<A.length-1?gR/2:sb/2,tr=lo+hi,Ld=lineLd(q.X,q.ln,q.k),m=q.m,Lm=m.len;
-    const base=Object.assign({},B0,{b:+c.sb/10,h:+c.sh/10,L:Lm,k1:1,k2:.5}),Gt=Ld.G*tr,all=[];
-    const bear=(P,dur)=>ahBear({mal:'kereste',sn,b:+c.sh/10,h:+c.tb/10,P,l:+c.sb,a:(i&&i<A.length-1)?Math.min(30,(Math.min(gL,gR)-sb)*1000):0,l1:Math.max(1,(Math.min(gL||gR,gR||gL)-sb)*1000),tip:'surekli',th:0,nem:'az',sure:dur});
-    for(const [ad,kg,kq,ks,dur] of CMB(Ld.Q,Ld.S)){const ex=(kq*Ld.Q+ks*Ld.S)*tr,r=ahCol(Object.assign({},base,{Ng:Gt,cm:{kg,ex},sure:dur}));if(r.err){all.length=0;all.push({err:r.err});break;}
-      const b=bear(r.Nd,dur);if(!b.err)r.rows.push(b.rows[0]);all.push({ad,r,mx:awMx(r)});}
-    const ec=endC.get(m);
-    if(ec&&all.length&&!all[0].err){const ad='(10) 1,0G + 1,0Q + 0,4S + 1,0E',ex=(Ld.Q+.4*Ld.S)*tr+ec.C,r=ahCol(Object.assign({},base,{Ng:Gt,cm:{kg:1,ex},sure:'anlik'}));if(!r.err){const b=bear(r.Nd,'anlik');if(!b.err)r.rows.push(b.rows[0]);all.push({ad,r,mx:awMx(r)});}}
+  for(const key in ST){const A=ST[key].sort((p,q)=>p.s-q.s);
+    /* 1. geçiş: dikme başına birleşimler (ahCol); 2. geçiş: birbirine değen dikmeler (topuk + boy dikmesi, uç dikmeleri) başlık latasında tek mesnet: l = grup genişliği, P = Σ Nd (aynı birleşim) */
+    A.forEach((q,i)=>{const gL=i?q.s-A[i-1].s:0,gR=i<A.length-1?A[i+1].s-q.s:0,lo=i?gL/2:sb/2,hi=i<A.length-1?gR/2:sb/2,tr=lo+hi,Ld=lineLd(q.X,q.ln,q.k),m=q.m;
+      const base=Object.assign({},B0,{b:+c.sb/10,h:+c.sh/10,L:m.len,k1:1,k2:.5}),Gt=Ld.G*tr,all=[];
+      for(const [ad,kg,kq,ks,dur] of CMB(Ld.Q,Ld.S)){const ex=(kq*Ld.Q+ks*Ld.S)*tr,r=ahCol(Object.assign({},base,{Ng:Gt,cm:{kg,ex},sure:dur}));if(r.err){all.length=0;all.push({err:r.err});break;}all.push({ad,dur,r});}
+      const ec=endC.get(m);
+      if(ec&&all.length&&!all[0].err){const ad='(10) 1,0G + 1,0Q + 0,4S + 1,0E',ex=(Ld.Q+.4*Ld.S)*tr+ec.C,r=ahCol(Object.assign({},base,{Ng:Gt,cm:{kg:1,ex},sure:'anlik'}));if(!r.err)all.push({ad,dur:'anlik',r});}
+      Object.assign(q,{tr,Ld,Gt,all,ec});});
+    const grp=[];A.forEach((q,i)=>{if(i&&q.s-A[i-1].s<sb+.002)grp[grp.length-1].push(q);else grp.push([q]);});
+    for(const g of grp){const f0=g[0],f1=g[g.length-1],i0=A.indexOf(f0),i1=A.indexOf(f1),l=(f1.s-f0.s)*1000+(+c.sb),aL=i0?(f0.s-A[i0-1].s-sb)*1000:0,aR=i1<A.length-1?(A[i1+1].s-f1.s-sb)*1000:0,l1=Math.max(1,Math.min(aL||aR,aR||aL));
+      for(const q of g){if(!q.all.length||q.all[0].err)continue;for(const a of q.all){const P=g.reduce((s2,z)=>{const y=z.all.find(w=>w.ad===a.ad)||(z.all.length&&!z.all[0].err?z.all.reduce((p,w)=>!p||w.r.Nd>p.r.Nd?w:p,null):null);return s2+(y?Math.max(0,y.r.Nd):0);},0);
+          const b=ahBear({mal:'kereste',sn,b:+c.sh/10,h:+c.tb/10,P,l,a:aL,a2:aR,l1,tip:'surekli',th:0,nem:'az',sure:a.dur});if(!b.err){const br=Object.assign({},b.rows[0]);if(g.length>1)br.d+=TRE(' ; birbirine değen '+g.length+' dikme tek mesnet: l = '+fmt(+l.toFixed(0))+' mm, P = ΣNd = '+fmt(+P.toFixed(2))+' kN',' ; '+g.length+' touching studs as one bearing: l = '+fmt(+l.toFixed(0))+' mm, P = ΣNd = '+fmt(+P.toFixed(2))+' kN');a.r.rows.push(br);}a.mx=awMx(a.r);}}}
+    A.forEach(q=>{const m=q.m,Ld=q.Ld,tr=q.tr,Gt=q.Gt,all=q.all,ec=q.ec;
     if(!all.length||all[0].err){m.r={f:'N',L:[(all[0]&&all[0].err)||'—']};return;}
     const E=awEnv(all),L=Ld.L.concat([TRE(`${q.jack?'Topuk dikmesi (lentoyu taşır)':'Dikme'} ${+c.sb}×${+c.sh} ${sn}: yük genişliği ${f(tr,3)} m (komşu dikmelere yarı aralık) → G ${f(Gt,2)}, Q ${f(Ld.Q*tr,2)}, S ${f(Ld.S*tr,2)} kN (+ öz ağırlık)`,`${q.jack?'Jack stud (carries the header)':'Stud'} ${+c.sb}×${+c.sh} ${sn}: tributary ${f(tr,3)} m (half the gap to each neighbour) → G ${f(Gt,2)}, Q ${f(Ld.Q*tr,2)}, S ${f(Ld.S*tr,2)} kN (+ self weight)`),
       TRE('Burkulma boyu: duvara dik (güçlü) eksen ℓ1 = dikme boyu; duvar düzleminde (zayıf) eksen ℓ2 = ℓ/2 (kaplama levhası ve alçı levha ile tutulu; YORUM, güvenli yan). Dikme altı ve üstünde başlık latasına liflere dik basınç (Denk 4.24, sürekli mesnet Cp90; uçtaki dikmede l’ = 0).','Buckling: out-of-plane (strong) axis ℓ1 = stud length; in-plane (weak) axis ℓ2 = ℓ/2 (held by the sheathing and gypsum board; INTERPRETATION, safe side). Bearing on the plates perpendicular to grain (Eq. 4.24, continuous support Cp90; l’ = 0 at an end stud).')]);
