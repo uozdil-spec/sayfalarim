@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1300">
+<meta name="surum" content="20261220-1302">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1300" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1300" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1300">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1300">
+<link rel="icon" href="ikon.svg?v=20261220-1302" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1302" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1302">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1302">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1300"></script>
+<script async src="../sayac.js?v=20261220-1302"></script>
 </head>
 <body>
 <div id="app">
@@ -13872,7 +13872,7 @@ function tesResHtml(R){if(!R)return '';const f=v=>fmt(+(+v).toFixed(2)),f3=v=>fm
    Yerleşim (YORUM): armatür çıkışından döşemeden aşağı (kuyruk), dallar döşeme/kiriş altında (alt katın tavanında; en alt katta zeminde) iniş borusuna eğimle, inişler en alttaki armatürlü katın altında yatay ana boruya, oradan bina dışında 1 m'deki parsel bacasına (rögar); iniş boruları çatıdan 50 cm yukarı havalandırma olarak uzar.
    YERLİ: ÇŞB sıhhi tesisat uygulama kılavuzu taslağı (eğim ≥ %1, klozet bağlantısı ≥ Ø100, Ø70'ten küçük yatay boru yok, parsel bacasından şebekeye ≥ Ø200, havalandırma çatıdan atmosfere şapkalı).
    YABANCI STANDART: TS EN 12056-2 Sistem I (değerler Geberit/CIBSE yayınından, standart metniyle doğrulanmadı): DU, Qww = K·√ΣDU, doluluk h/d 0,5, iniş kapasitesi (birincil havalandırmalı, dik bağlantı). */
-const TESD={lavabo:{du:.5,c:[0,14,42],mn:50},klozet:{du:2.0,c:[0,6,8],mn:100},kuvet:{du:.8,c:[70,28,15],mn:50},mutfak:{du:.8,c:[-75,20,45],mn:50},camasir:{du:.8,c:[-18,22,55],mn:50}};
+const TESD={lavabo:{du:.5,c:[0,8,42],mn:50},klozet:{du:2.0,c:[0,6,8],mn:100},kuvet:{du:.8,c:[70,0,15],mn:50},mutfak:{du:.8,c:[-75,8,45],mn:50},camasir:{du:.8,c:[-18,22,55],mn:50}};
 const TESK={konut:.5,ofis:.5,otel:.7,hast:.7};
 /* PVC pis su boruları (dış çap × et, mm) — piyasa ölçüleri (YORUM et kalınlığı) */
 const TESPVC=[[50,3],[70,3],[100,3.2],[125,3.2],[150,3.6],[200,4.9]];
@@ -13890,6 +13890,8 @@ function pisLayout(){const P=Object.assign({},tesPar(),PIS0,(doc.tes&&doc.tes.pi
   const obs=tesObs().concat(doc.entities.filter(e=>e.st&&e.st.k==='temel').map(e=>{const b=tesBB(e);return b&&!b.isEmpty()?{e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]}:null;}).filter(Boolean));
   const su=doc.entities.filter(e=>e.tes&&e.tes.k==='su'&&!e.tes.isit&&e.tes.a).map(e=>{const r=e.tes.od/20*c;return {e,a:[0,1,2].map(i=>Math.min(e.tes.a[i],e.tes.b[i])-r),b:[0,1,2].map(i=>Math.max(e.tes.a[i],e.tes.b[i])+r)};});
   const fb=tesFixBox().concat(su);
+  /* kuyruk kiriş/kolon içinden geçiyorsa armatürün önüne doğru kaydır */
+  for(const f of FX){const o0=f.W(0,0),o1=f.W(0,-1),d=[o1[0]-o0[0],o1[1]-o0[1]],r=(f.D.mn/20+1)*c;for(let k=0;k<=30;k+=2){const q=[f.o[0]+d[0]*k*c,f.o[1]+d[1]*k*c];if(!tesHit([q[0],q[1],f.zf-120*c],[q[0],q[1],f.o[2]],r,obs)&&!tesHit([q[0],q[1],f.zf-120*c],[q[0],q[1],f.o[2]],r,su)){f.o[0]=q[0];f.o[1]=q[1];break;}}}
   /* gruplar (temiz su ile aynı kural) */
   const par=FX.map((_,i)=>i),fd=i=>par[i]===i?i:(par[i]=fd(par[i]));
   for(let i=0;i<FX.length;i++)for(let j=i+1;j<FX.length;j++){const a=FX[i],b=FX[j];if(a.kat!==b.kat||Math.hypot(a.b[0]-b.b[0],a.b[1]-b.b[1])>450*c)continue;if(walls.some(w=>w.kat===a.kat&&tesX(a.b,b.b,w.wa.a,w.wa.b)))continue;par[fd(i)]=fd(j);}
