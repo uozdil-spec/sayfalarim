@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1237">
+<meta name="surum" content="20261220-1240">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1237" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1237" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1237">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1237">
+<link rel="icon" href="ikon.svg?v=20261220-1240" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1240" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1240">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1240">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1237"></script>
+<script async src="../sayac.js?v=20261220-1240"></script>
 </head>
 <body>
 <div id="app">
@@ -13895,7 +13895,9 @@ function pisLayout(){const P=Object.assign({},tesPar(),PIS0,(doc.tes&&doc.tes.pi
   const st=[],rs=5.5*c,free=(x,y,z1,z2)=>!tesHit([x,y,z1],[x,y,z2],rs,obs)&&!tesHit([x,y,z1],[x,y,z2],rs,fb);
   for(const g of grp){let R=null,bd=Infinity;for(const q of st){const d=Math.hypot(q.x-g.c[0],q.y-g.c[1]);if(d<=400*c&&d<bd){bd=d;R=q;}}
     if(!R){const m=g.fx.find(f=>f.k==='klozet')||g.fx[0],zb=pisLevel(F0,[m.o[0]-1,m.o[1]-1,m.o[0]+1,m.o[1]+1],c)-60*c;let pt=null;
-      srch:for(const dy of [12,4,20,-10,30,-20])for(const dx of [-30,30,-45,45,-60,60,-80,80,-110,110]){const q=m.W(dx,dy);if(free(q[0],q[1],zb,zTop+60*c)){pt=q;break srch;}}
+      const DY=[12,4,20,-10,30,-20,-35,-50],DX=[-30,30,-45,45,-60,60,-80,80,-110,110,-140,140,-170,170];
+      srch:for(const dy of DY)for(const dx of DX){const q=m.W(dx,dy);if(free(q[0],q[1],zb,zTop+60*c)){pt=q;break srch;}}
+      if(!pt){const fs=(x,y)=>!tesHit([x,y,zb],[x,y,zTop+60*c],rs,obs)&&!tesHit([x,y,zb],[x,y,zTop+60*c],rs,su);srch2:for(const dy of DY)for(const dx of DX){const q=m.W(dx,dy);if(fs(q[0],q[1])){pt=q;break srch2;}}if(pt)warn.push(TRE('Bir iniş borusu başka kattaki bir eşyanın içinden geçiyor (eşya yeri değiştirilebilir)','One stack passes through furniture on another floor (the furniture can be moved)'));}
       if(!pt){pt=m.W(-30,12);warn.push(TRE('Bir iniş borusuna engelsiz yer bulunamadı','No clear place for one stack'));hits++;}R={x:pt[0],y:pt[1],gr:[],id:st.length};st.push(R);}
     R.gr.push(g);g.R=R;}
   /* ağaç: kök = parsel bacası (rögar) */
