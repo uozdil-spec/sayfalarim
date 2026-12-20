@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1116">
+<meta name="surum" content="20261220-1119">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1116" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1116" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1116">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1116">
+<link rel="icon" href="ikon.svg?v=20261220-1119" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1119" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1119">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1119">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1116"></script>
+<script async src="../sayac.js?v=20261220-1119"></script>
 </head>
 <body>
 <div id="app">
@@ -14355,19 +14355,20 @@ function pfSheet(title,o,lys){const L2=doc.sheets||(doc.sheets=[]),ly={};for(con
 const PFN={kolon:['Kolonlar','Columns'],kiris:['Kirişler','Beams'],perde:['Perdeler','Shear walls'],doseme:['Döşemeler','Slabs'],tabla:['Tabla ve başlıklar','Drop panels and capitals'],temel:['Temeller','Foundations'],kazik:['Kazıklar','Piles'],bag:['Bağ kirişleri','Tie beams'],zd:['Zemin döşemesi','Ground slab'],tl:['Temel yazıları','Foundation text'],aks:['Akslar','Grid'],duv:['Duvarlar','Walls'],kp:['Kapı-pencere','Doors-windows'],mer:['Merdivenler','Stairs'],kal:['Kalıp yazıları','Formwork text'],ap:['Aplikasyon yazıları','Setting-out text']},pfn=k=>PFN[k][S.lang==='tr'?0:1];
 /* a vertical section through two plan points, stored with the sheet (does not depend on the on-screen section) */
 function pfSecd(A,B){const d=[B[0]-A[0],B[1]-A[1]],l=Math.hypot(...d);if(l<1e-9)return null;const n=[d[1]/l,-d[0]/l,0];return {n,k:-(n[0]*A[0]+n[1]*A[1])};}
-function showPafta(){const B=bldDoc(),tr=S.lang==='tr';const P=Object.assign({kat:B.ak,kal:true,ap:true,tem:true,mer:true,sc:'50',pa:'A3'},S.pf||{},{kat:B.ak});
+function showPafta(){const B=bldDoc(),tr=S.lang==='tr';const P=Object.assign({kat:B.ak,kal:true,ap:true,tem:true,mer:true,det:true,sc:'50',pa:'A3'},S.pf||{},{kat:B.ak});
   const body=`<div class="row"><label for="pfKat">${esc(L('katK'))}</label><select id="pfKat">${B.k.slice().sort((a,c)=>c.kot-a.kot).map(k=>`<option value="${k.id}"${k.id===P.kat?' selected':''}>${esc(k.ad)}</option>`).join('')}</select></div>
-    ${[['kal',L('pfKal')],['ap',L('pfAp')],['tem',L('pfTem')],['mer',L('pfMer')]].map(([k,t])=>`<label class="chk"><input type="checkbox" id="pf_${k}"${P[k]?' checked':''}> ${esc(t)}</label>`).join('<br>')}
+    ${[['kal',L('pfKal')],['ap',L('pfAp')],['tem',L('pfTem')],['mer',L('pfMer')]].concat(doc.entities.some(e=>e.bir)?[['det',TRE('Çelik birleşim detayları (aynı ölçüdekiler tek pafta)','Steel connection details (identical ones on one sheet)')]]:[]).map(([k,t])=>`<label class="chk"><input type="checkbox" id="pf_${k}"${P[k]?' checked':''}> ${esc(t)}</label>`).join('<br>')}
     <div class="row" style="margin-top:8px"><label for="pfSc">${esc(L('pfSc'))}</label><select id="pfSc">${['20','50','100','200'].map(v=>`<option value="${v}"${v===P.sc?' selected':''}>1:${v}</option>`).join('')}</select> <select id="pfPa">${['A3','A2','A1','A0'].map(v=>`<option${v===P.pa?' selected':''}>${v}</option>`).join('')}</select></div>
     <p class="muted">${esc(L('pfTip'))}</p>`;
   openModal(L('t_pafta'),body,[{label:L('pfSec'),fn:()=>{rd();closeModal(false);setTool('pfkesit');}},{label:L('pfGo'),pri:true,fn:()=>{rd();closeModal(false);pfMake(Object.assign({},S.pf,{show:true}));}}]);
-  const rd=()=>{const q=S.pf={kat:+$('#pfKat').value,sc:$('#pfSc').value,pa:$('#pfPa').value};for(const k of ['kal','ap','tem','mer'])q[k]=$('#pf_'+k).checked;saveSet();};}
+  const rd=()=>{const q=S.pf={kat:+$('#pfKat').value,sc:$('#pfSc').value,pa:$('#pfPa').value};for(const k of ['kal','ap','tem','mer','det'])if($('#pf_'+k))q[k]=$('#pf_'+k).checked;saveSet();};}
 function pfMake(P){const B=bldDoc(),K=katOf(P.kat)||B.k[0],low=B.k.reduce((a,q)=>q.kot<a.kot?q:a,B.k[0]);pushUndo();const base={scale:P.sc,paper:P.pa,kat:K.id};let n=0;
   if(P.kal){pfLabels(K.id,'kalip');pfSheet(K.ad+' · '+L('pfKal'),base,[pfn('aks'),pfn('kolon'),pfn('kiris'),pfn('perde'),pfn('doseme'),pfn('tabla'),pfn('mer'),pfn('kal')]);n++;}
   if(P.ap){pfLabels(K.id,'ap');pfSheet(K.ad+' · '+L('pfAp'),base,[pfn('aks'),pfn('kolon'),pfn('perde'),pfn('ap')]);n++;}
   if(P.tem&&doc.entities.some(e=>e.st&&e.st.k==='temel')){pfLabels(low.id,'temel');pfSheet(L('pfTem'),Object.assign({},base,{kat:low.id}),[pfn('aks'),pfn('temel'),pfn('bag'),pfn('zd'),pfn('kolon'),pfn('tl')]);n++;}
   if(P.mer)for(const e of doc.entities)if(e.ar&&e.ar.k==='merdiven'&&e.ar.a){const sa=e.ar.sa||e.ar.a,sb=e.ar.sb||e.ar.b,sd=pfSecd(sa,sb),m=[(sa[0]+sb[0])/2,(sa[1]+sb[1])/2];
     pfSheet(e.ad+' · '+L('pfMer'),{scale:'20',paper:'A3',kat:e.kat,view:'sec',secd:{n:sd.n,k:-(sd.n[0]*m[0]+sd.n[1]*m[1])}},[pfn('mer'),pfn('kal')]);n++;}
+  if(P.det&&doc.entities.some(e=>e.bir))n+=pfDetail(false);
   dirty();rebuildAll();if(P.show){toast(L('pfDone',n),5000);showSet();}}
 function uiSlope(){const box=$('#ptBox'),on=!!(tool&&tool.name==='slope');if(!on)return false;if(box.classList.contains('on')&&box.dataset.k==='slope')return true;
   const f=(S.slope&&S.slope.f)||'p',opt2=(a,v)=>a.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
