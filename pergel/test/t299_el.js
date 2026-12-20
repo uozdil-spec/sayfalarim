@@ -13,7 +13,7 @@ async function T(ev,log,W){
       let mErr=0,eErr=0,nLin=0,lim=0,izBad=0;const key=e=>e.el.u+'.'+e.el.n;const runs=new Map(),drops=new Map();for(const e of lin){const k=key(e);if(e.el.drop){(drops.get(k)||drops.set(k,[]).get(k)).push(e);}else runs.set(k,e);}
       for(const [k,r] of runs){nLin++;const P=r.pts,l=r.el,ds=dv.filter(d=>d.el.n===l.n&&String(d.el.u)===String(l.u)&&d.el.k!=='pano');let M=0;
         for(const d of ds){let best=-1,acc=0,cum=[0];for(let i=1;i<P.length;i++){acc+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1],P[i][2]-P[i-1][2]);cum.push(acc);}
-          for(let i=0;i<P.length;i++)if(Math.hypot(P[i][0]-d.p[0],P[i][1]-d.p[1])<.05&&i>1){best=i;break;}
+          const dr0=d.el.k!=='lamba'?(drops.get(k)||[]).find(q=>Math.hypot(q.pts[0][0]-d.p[0],q.pts[0][1]-d.p[1])<.05):null,zj=d.el.k==='lamba'?d.p[2]+d.sz:dr0?dr0.pts[0][2]:NaN;for(let i=1;i<P.length;i++)if(Math.hypot(P[i][0]-d.p[0],P[i][1]-d.p[1])<.05&&Math.abs(P[i][2]-zj)<.05){best=i;break;}
           if(best<0){M=NaN;break;}let ell=cum[best]*u;if(d.el.k!=='lamba'){const dr=(drops.get(k)||[]).find(q=>Math.hypot(q.pts[0][0]-d.p[0],q.pts[0][1]-d.p[1])<.05);ell+=dr?len(dr.pts):NaN;}M+=d.el.W*ell;}
         const rel=Math.abs(M-l.M)/Math.max(1,l.M);mErr=Math.max(mErr,isNaN(rel)?9:rel);const e=200*l.M/(56*l.S*230*230);eErr=Math.max(eErr,Math.abs(e-l.e));
         if((l.t==='a'&&l.nd>Y.lMax)||(l.t==='p'&&(l.nd>Y.pMax||l.P>Y.pVA)))lim++;const Iz=elIz(l.S,1);if(!(l.I<=l.In+1e-9&&l.In<=Iz+1e-9))izBad++;}
