@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1030">
+<meta name="surum" content="20261220-1038">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1030" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1030" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1030">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1030">
+<link rel="icon" href="ikon.svg?v=20261220-1038" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1038" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1038">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1038">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1030"></script>
+<script async src="../sayac.js?v=20261220-1038"></script>
 </head>
 <body>
 <div id="app">
@@ -9520,8 +9520,38 @@ function showBirList(){const E=doc.entities.filter(e=>e.bir&&BIRK[e.bir.k]);if(!
   const h=`<p>${esc(TRE(`${E.length} çelik birleşim. Ağırlıklar kesin katılardan (levha, bulon, somun ve kaynak dikişi; çelik 7,85 t/m³). Bir satıra dokun: hesap kartı açılır.`,`${E.length} steel connections. Weights from the exact solids (plates, bolts, nuts and welds; 7.85 t/m³). Tap a row to open its calculation.`))}</p>
     <table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left">${esc(TRE('Tür','Type'))}</th><th style="text-align:right">${esc(TRE('Adet','Count'))}</th><th style="text-align:right">t</th><th style="text-align:right">${esc(TRE('En büyük oran','Max ratio'))}</th></tr>${sum}</table>
     <div style="max-height:50vh;overflow:auto;margin-top:8px"><table class="birL" style="width:100%;border-collapse:collapse;font-size:13px">${rows}</table></div>`;
-  openModal(TRE('Çelik birleşimler','Steel connections'),h,[{label:TRE('Metraj','Quantities'),fn:()=>{closeModal(false);showInsQ();}},{label:L('ok'),val:true,pri:true}]);
+  openModal(TRE('Çelik birleşimler','Steel connections'),h,[{label:TRE('Detay paftaları','Detail sheets'),fn:()=>{closeModal(false);pfDetail(true);}},{label:TRE('Metraj','Quantities'),fn:()=>{closeModal(false);showInsQ();}},{label:L('ok'),val:true,pri:true}]);
   const tb=document.querySelector('#modal .birL');if(tb)tb.addEventListener('click',ev=>{const tr=ev.target.closest('tr[data-bi]');if(!tr)return;const e=M.get(tr.dataset.bi);if(!e)return;closeModal(false);showBirCalc(e);});}
+/* birleşim detay paftası: aynı tür + ölçü + bağlanan profil → tek detay (D1…); görünüşler gerçek katılardan, bağlı elemanlar birleşimin çevresinde kesilir; yerel eksen: ana eleman +x yönünde, düğüm başlangıçta */
+const DETC=new Map();let DETID=-1e6;
+function detKey(c){const b=c.bir,pf=ad=>{const q=ad&&doc.entities.find(e=>e.stl&&e.ad===ad);return q?q.stl.n:'';},o=JSON.stringify(b.o||{});
+  if(b.k==='fin'||b.k==='ep')return [b.k,b.sup,pf(b.bm),pf(b.supAd),o].join('|');
+  if(b.k==='gus')return [b.k,b.sup,b.n,pf(b.supAd),o].join('|');
+  if(b.k==='xk')return [b.k,b.n,b.nc,o].join('|');
+  if(b.k==='taban')return [b.k,b.n,o].join('|');
+  return [b.k,b.ty||'',b.nL,b.nU,o].join('|');}
+function detGroups(){const E=doc.entities.filter(e=>e.bir&&BIRK[e.bir.k]),M=new Map(),ord=Object.keys(BIRK);for(const c of E){const k=detKey(c);if(!M.has(k))M.set(k,[]);M.get(k).push(c);}
+  return [...M.values()].sort((a,b)=>ord.indexOf(a[0].bir.k)-ord.indexOf(b[0].bir.k)||String(a[0].ad||'').localeCompare(String(b[0].ad||''))).map((L,i)=>({no:'D'+(i+1),k:L[0].bir.k,L}));}
+function detFrame(c){const b=c.bir,u=1/um(),mem=ad=>ad&&doc.entities.find(e=>e.stl&&e.ad===ad),B=occBB(c);if(!B)return null;
+  const cx=(B.P[0][0]+B.P[2][0])/2,cy=(B.P[0][1]+B.P[2][1])/2,cz=(B.z[0]+B.z[1])/2;let O=[cx,cy,cz],d=[1,0];
+  const near=q=>{const [A,Q]=q.stl.cl,a=[A[0]*u,A[1]*u,A[2]*u],q2=[Q[0]*u,Q[1]*u,Q[2]*u];return Math.hypot(a[0]-cx,a[1]-cy,a[2]-cz)<=Math.hypot(q2[0]-cx,q2[1]-cy,q2[2]-cz)?[a,q2]:[q2,a];};
+  if(b.k==='fin'||b.k==='ep'||b.k==='gus'||b.k==='xk'){const q=mem(b.k==='fin'||b.k==='ep'?b.bm:b.br);if(q){const [P,Q]=near(q),dx=Q[0]-P[0],dy=Q[1]-P[1],l=Math.hypot(dx,dy);if(l>1e-9)d=[dx/l,dy/l];if(b.k!=='xk')O=P;}}
+  else{const q=mem(b.k==='taban'?b.col:b.U);if(q){const A=q.stl.cl[0],Q=q.stl.cl[1];O=[A[0]*u,A[1]*u,b.k==='taban'?Math.min(A[2],Q[2])*u:(+b.zs||0)*u];}}
+  return {O,d,B};}
+function detEnts(det){const c=doc.entities.find(e=>e.id===det.id);if(!c||!c.bir||!OK)return [];const ck=det.id+'|'+(c.br||'').length+'|'+(c.br||'').slice(-24),hit=DETC.get(ck);if(hit)return hit;
+  const F=detFrame(c);if(!F)return [];const B=F.B,pad=stCm(det.pad||30),PX=B.P.map(p=>p[0]),PY=B.P.map(p=>p[1]),X0=Math.min(...PX)-pad,X1=Math.max(...PX)+pad,Y0=Math.min(...PY)-pad,Y1=Math.max(...PY)+pad,Z0=B.z[0]-stCm(20),Z1=B.z[1]+stCm(20);
+  const box=OK.translate(OK.makeBox(X1-X0,Y1-Y0,Z1-Z0),X0,Y0,Z0),ang=-Math.atan2(F.d[1],F.d[0]),out=[];
+  const xf=h=>{let t=OK.translate(h,-F.O[0],-F.O[1],-F.O[2]);if(Math.abs(ang)>1e-9)t=OK.rotate(t,{point:V3([0,0,0]),direction:V3([0,0,1])},ang);return t;};
+  const add=(h,e0,main)=>{try{const t=occEntC(xf(h),e0.l,e0.col||null);if(t){if(e0.mat)t.mat=e0.mat;t.id=DETID--;t._det=main?2:1;t.ad=e0.ad;out.push(t);}}catch(er){console.warn('det',er);}};
+  add(occShape(c),c,1);
+  for(const q of doc.entities){if(q===c||q.bir||q.cg||!isSolid(q))continue;if(!(q.stl||(q.st&&['temel','kolon','kiris','perde'].includes(q.st.k))))continue;const b=occBB(q);if(!b)continue;
+    const qx=b.P.map(p=>p[0]),qy=b.P.map(p=>p[1]);if(Math.max(...qx)<X0||Math.min(...qx)>X1||Math.max(...qy)<Y0||Math.min(...qy)>Y1||b.z[1]<Z0||b.z[0]>Z1)continue;
+    let h=null;try{h=OK.common(occShape(q),box);}catch(_){h=null;}if(h&&OK.getSubShapes(h,'solid').length)add(h,q,0);}
+  DETC.set(ck,out);if(DETC.size>60)DETC.delete(DETC.keys().next().value);return out;}
+function pfDetail(show){const G=detGroups();if(!G.length){if(show)toast(TRE('Bu çizimde çelik birleşim yok','No steel connections in this drawing'),4000);return 0;}if(show)pushUndo();const L2=doc.sheets||(doc.sheets=[]);
+  for(let i=L2.length-1;i>=0;i--)if(L2[i].o&&L2[i].o.det)L2.splice(i,1);
+  for(const g of G){const c=g.L[0],nm=TRE(BIRK[g.k][0],BIRK[g.k][1]);pfSheet(`${g.no} · ${nm} · ${g.L.length} ${TRE('adet','pcs')}`,{scale:'10',paper:'A3',view:'tri',det:{id:c.id,no:g.no,n:g.L.length,ads:g.L.map(e=>e.ad||'').filter(Boolean).slice(0,60)}},[]);}
+  if(show){dirty();toast(TRE(`${G.length} birleşim detay paftası hazır`,`${G.length} connection detail sheets ready`),5000);showSet();}return G.length;}
 function stlList(){const g={};for(const e of doc.entities){if(!e.stl)continue;const s=e.stl,k=s.k+'|'+s.n,r=g[k]||(g[k]={k:s.k,n:s.n,c:0,L:0,kg:0});r.c++;r.L+=s.len;r.kg+=stlKg(e);}return Object.values(g);}
 function stlPropHtml(n){const p=stlGet(n);if(!p)return '';const q=stlProps(p),f=(v,d)=>fmt(+(+v).toFixed(d));
   return `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:2px 10px;font-size:12px;max-width:100%">${[['A',f(q.A,2)+' cm²'],['G',f(q.G,2)+' kg/m'],['Iy',f(q.Iy,1)+' cm⁴'],['Iz',f(q.Iz,1)+' cm⁴'],['Wy',f(q.Wy,1)+' cm³'],['Wz',f(q.Wz,1)+' cm³'],['iy',f(q.iy,2)+' cm'],['iz',f(q.iz,2)+' cm']].concat(q.Iu?[['Iu',f(q.Iu,1)+' cm⁴'],['Iv',f(q.Iv,1)+' cm⁴']]:[]).map(([k,v])=>`<div><b>${k}</b> ${v}</div>`).join('')}</div>
@@ -14529,12 +14559,12 @@ function sheetSVG(o){
   if(o.lay&&o.lay!=='1'&&LAYS[o.lay])return sheetMulti(o);
   const xe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),f2=v=>(+v.toFixed(3)).toString();
   const pp=PAPER[o.paper]||PAPER.A3,W=o.wh?o.wh[0]:o.land?pp[1]:pp[0],H=o.wh?o.wh[1]:o.land?pp[0]:pp[1],M=o.mg!=null?o.mg:10,TL=tbLay(o,W,H,M),TB=TL.TB,PR=!o.wh&&o.pl?plantRows(o):[],SC=PR.length||(!o.wh&&o.il!==false&&irrLegendRows().length),TW=TL.right?TL.bw:SC?Math.min(82,(W-2*M)*.32):0,ax=M+2,ay=M+2,aw=W-2*M-4-(TW?TW+4:0),ah=H-2*M-4-TB;
-  const ents=flatIns(doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&(o.kat==null||e.kat==null||e.kat===o.kat)&&(o.kat!=null&&e._kh?true:!HID.has(e.id))&&(!o.sel||sel.has(e.id));}));if(!ents.length)return null;
+  const ents=o.det?detEnts(o.det):flatIns(doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&(o.kat==null||e.kat==null||e.kat===o.kat)&&(o.kat!=null&&e._kh?true:!HID.has(e.id))&&(!o.sel||sel.has(e.id));}));if(!ents.length)return null;
   const col=(e,ly,c)=>{if(o.mono)return '#000';const h=c||irrCol(e)||e.col||ly.color||'#000000';return lum(h)>.82?'#000':h;};
   let vw0=o.view||'top',cut=null;if(vw0==='sec'){if(o.secd){const n=o.secd.n,U=[n[1],-n[0],0],Vv=[0,0,1];VIEWDIR.sec=n.slice();VIEWUV.sec=[U,Vv];VIEWPJ.sec=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];cut={n:n.slice(),k:o.secd.k};}else if(SEC&&SEC.on){secCalc();const n=SEC.n,hz=SEC.k==='h',U=hz?[1,0,0]:[n[1],-n[0],0],Vv=hz?[0,1,0]:[0,0,1];
       VIEWDIR.sec=n.slice();VIEWUV.sec=[U,Vv];VIEWPJ.sec=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];cut={n:n.slice(),k:secPlane.constant-(n[0]*O[0]+n[1]*O[1]+n[2]*O[2])};}else vw0='top';}
   const tri=vw0==='tri',names={top:L('shVTop'),front:L('shVFront'),right:L('shVRight'),left:L('shVLeft'),back:L('shVBack'),sec:L(SEC&&SEC.k==='h'?'shVSecH':'shVSec')};
-  const V=tri?['front','right','top']:[vw0],G={};for(const k of V){const ck=[k,o.sel,o.mono,o.hid!==false,o.kat,o.secd?o.secd.k:''].join('|');G[k]=SHC&&SHC.get(ck)||sheetCollect(ents,k,col,o,k==='sec'?cut:null);if(SHC)SHC.set(ck,G[k]);if(!isFinite(G[k].bb[0]))delete G[k];}
+  const V=tri?['front','right','top']:[vw0],G={};for(const k of V){const ck=[k,o.sel,o.mono,o.hid!==false,o.kat,o.secd?o.secd.k:'',o.det?'det'+o.det.id:''].join('|');G[k]=SHC&&SHC.get(ck)||sheetCollect(ents,k,col,o,k==='sec'?cut:null);if(SHC)SHC.set(ck,G[k]);if(!isFinite(G[k].bb[0]))delete G[k];}
   if(!Object.keys(G).length)return null;
   const mm=um()*1000,DASH={d:'3 1.5',x:'6 1.5 0.8 1.5',o:'0.3 1.2'},gap=12,lab=tri?6:0,w_=k=>G[k]?Math.max(G[k].bb[2]-G[k].bb[0],1e-9):0,h_=k=>G[k]?Math.max(G[k].bb[3]-G[k].bb[1],1e-9):0;
   let need;if(tri){const Wd=Math.max(w_('front'),w_('top'))+w_('right'),Hd=Math.max(h_('front'),h_('right'))+h_('top');need=Math.max(Wd*mm/Math.max(aw-gap,1),Hd*mm/Math.max(ah-gap-2*lab,1));}
@@ -14569,7 +14599,7 @@ function sheetSVG(o){
       df+=`<pattern id="pgM_${mt}" patternUnits="userSpaceOnUse" width="${f2(sz)}" height="${f2(sz)}"><image href="${url}" width="${f2(sz)}" height="${f2(sz)}" preserveAspectRatio="none"/></pattern>`;}out=out.replace('<defs>','<defs>'+df);}
   return {svg:out+'</svg>',W,H,den,dw,dh,over};}
 /* ---------- project set: a list of sheets kept with the drawing (doc.sheets), each with its own view, paper, scale and layers ---------- */
-const ssPick=o=>{const r={};for(const k of ['lay','cells','view','paper','land','scale','mono','frame','hid','pl','il','na','sb','kat','secd'])if(o[k]!==undefined)r[k]=JSON.parse(JSON.stringify(o[k]));return r;};
+const ssPick=o=>{const r={};for(const k of ['lay','cells','view','paper','land','scale','mono','frame','hid','pl','il','na','sb','kat','secd','det'])if(o[k]!==undefined)r[k]=JSON.parse(JSON.stringify(o[k]));return r;};
 const ssNo=i=>(doc.sheetPre!=null?doc.sheetPre:'P-')+String(i+1).padStart(2,'0');
 /* the whole set as pages: each sheet drawn with its own layers; an optional cover with the sheet list */
 function setPages(cov){const L2=doc.sheets||[],T=tbOf(),date=new Date().toLocaleDateString(S.lang==='tr'?'tr-TR':'en-GB'),out=[],save=doc.layers.map(l=>[l,l.on]);
