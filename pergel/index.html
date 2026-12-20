@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1215">
+<meta name="surum" content="20261220-1217">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1215" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1215" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1215">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1215">
+<link rel="icon" href="ikon.svg?v=20261220-1217" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1217" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1217">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1217">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1215"></script>
+<script async src="../sayac.js?v=20261220-1217"></script>
 </head>
 <body>
 <div id="app">
@@ -13838,22 +13838,22 @@ function tesBuild(o){o=o||{};const Lo=tesLayout();if(Lo.err){if(!o.auto)toast(Lo
   {const obs=tesObs();let gc=0,ck=0;for(const r of C.all){const q=tesHit(r.e.a.p,r.e.b.p,r.od/20*c-.3*c,obs);if(!q)continue;if((q.e.st&&q.e.st.k==='perde')||q.e.hcs)gc++;else ck++;}res.gec=gc;res.hits=ck;}
   doc.tes.su=Object.assign({},doc.tes.su||{},{res});dirty();if(!o.auto)rebuildAll();return res;}
 function tesResHtml(R){if(!R)return '';const f=v=>fmt(+(+v).toFixed(2)),f3=v=>fmt(+(+v).toFixed(3)),lab=(n,od)=>(n==='k'?TRE('Soğuk','Cold'):TRE('Sıcak','Hot'))+' Ø'+od;
-  const rows=Object.keys(R.len).sort().map(k=>`<tr><td>${esc(lab(k[0],k.slice(1)))}</td><td style="text-align:right">${f(R.len[k])} m</td></tr>`).join('');const W=R.worst||{};
+  const rows=Object.keys(R.len).sort().map(k=>`<tr><td style="white-space:normal">${esc(lab(k[0],k.slice(1)))}</td><td style="text-align:right">${f(R.len[k])} m</td></tr>`).join('');const W=R.worst||{};
   return `<div style="border:1px solid #e8590c;border-radius:6px;padding:6px 8px;margin:6px 0"><b style="color:#e8590c">${esc(TRE('YABANCI STANDART','FOREIGN STANDARD'))}</b> DIN 1988-300 · ${esc(TRE('standart metniyle doğrulanmadı (değerler KSB ve Geberit yayınlarından)','not checked against the standard text (values from KSB and Geberit publications)'))}<br><span class="muted">${esc(TRE('Neden: yerli yönetmelikte (ÇŞB sıhhi tesisat uygulama kılavuzu) boru çapı hesabı yöntemi yok.','Why: the Turkish rules (ÇŞB plumbing guide) give no pipe-sizing method.'))}</span></div>
   <table style="width:100%;border-collapse:collapse">
-  <tr><td>${esc(TRE('Armatür / ıslak hacim grubu / kolon hattı / ısıtıcı','Fixtures / wet groups / risers / heaters'))}</td><td style="text-align:right">${R.n} / ${R.ng} / ${R.nr} / ${R.nh}</td></tr>
-  <tr><td>${esc(TRE('Bina türü (eşzamanlılık)','Building type (simultaneity)'))}</td><td style="text-align:right">${esc(TRE(...(TESABC[R.bt]||TESABC.konut)[3]))}</td></tr>
-  <tr><td>${esc(TRE('Ana hat: tepe debisi V̇S · toplam V̇R','Main: peak flow V̇S · sum V̇R'))}</td><td style="text-align:right">${R.main?f3(R.main.vs)+' · '+f3(R.main.sv)+' l/s':''}</td></tr>
-  <tr><td><b>${esc(TRE('Ana hat çapı (YABANCI, DIN 1988-300)','Main pipe size (FOREIGN, DIN 1988-300)'))}</b></td><td style="text-align:right"><b>PP-R Ø${R.main?R.main.od:''}</b> · ${R.main?f(R.main.v):''} m/s</td></tr>
-  <tr><td>${esc(TRE('YERLİ: yönetmelikte yok; kuralsız sonuç (eşzamanlılık yok, V̇S = ΣV̇R)','DOMESTIC: no rule; result without rule (no simultaneity, V̇S = ΣV̇R)'))}</td><td style="text-align:right">PP-R Ø${R.main0?R.main0.od:''} · ${R.main0?f3(R.main0.vs):''} l/s</td></tr>
-  <tr><td>${esc(TRE('Fark (ana hat çapı)','Difference (main size)'))}</td><td style="text-align:right">${R.main&&R.main0?(R.main0.od-R.main.od)+' mm':''}</td></tr>
-  <tr><td>${esc(TRE('Şebeke basıncı − sayaç kaybı (ÇŞB kılavuzu 0,5 bar)','Mains pressure − meter loss (ÇŞB guide 0.5 bar)'))}</td><td style="text-align:right">${f(R.p0)} − 0,5 bar</td></tr>
-  <tr><td><b>${esc(TRE('En elverişsiz armatür','Worst fixture'))}</b></td><td style="text-align:right">${esc(W.ad||'')} · ${esc(W.kat||'')} · ${esc(W.net==='s'?TRE('sıcak','hot'):TRE('soğuk','cold'))}</td></tr>
-  <tr><td>${esc(TRE('Akış basıncı / gereken en az','Flow pressure / minimum'))}</td><td style="text-align:right;font-weight:bold;color:${W.ok?'#2b8a3e':'#e03131'}">${f3(W.p)} / ${f(W.need)} bar ${W.ok?'✓':'✗'}</td></tr>
-  ${R.boost>0?`<tr><td colspan="2" style="color:#e03131">${esc(TRE(`Şebeke basıncı yetmiyor: hidrofor en az ${f(R.boost)} bar basınç artırmalı (ya da şebeke basıncı yükselmeli).`,`Mains pressure is too low: a booster must add at least ${f(R.boost)} bar.`))}</td></tr>`:''}
-  <tr><td>${esc(TRE('Kuralsız (V̇S = ΣV̇R) en elverişsiz basınç','Without rule (V̇S = ΣV̇R) worst pressure'))}</td><td style="text-align:right">${R.worst0?f3(R.worst0.p)+' bar '+(R.worst0.ok?'✓':'✗'):''}</td></tr>
-  ${R.gec?`<tr><td colspan="2">${esc(TRE(`${R.gec} boru parçası perdeden ya da hafif çelik duvardan geçer: geçişte kılıf (boru kovanı) gerekir.`,`${R.gec} pipe pieces pass through a shear wall or light-steel wall: a sleeve is needed there.`))}</td></tr>`:''}${R.hits?`<tr><td colspan="2" style="color:#e03131">${esc(TRE(`${R.hits} boru parçası kolon, kiriş ya da merdivenle kesişiyor; yerini elle düzeltin.`,`${R.hits} pipe pieces cross a column, beam or stair; fix them by hand.`))}</td></tr>`:''}
-  ${R.warn.map(w=>`<tr><td colspan="2" style="color:#e8590c">${esc(w)}</td></tr>`).join('')}
+  <tr><td style="white-space:normal">${esc(TRE('Armatür / ıslak hacim grubu / kolon hattı / ısıtıcı','Fixtures / wet groups / risers / heaters'))}</td><td style="text-align:right">${R.n} / ${R.ng} / ${R.nr} / ${R.nh}</td></tr>
+  <tr><td style="white-space:normal">${esc(TRE('Bina türü (eşzamanlılık)','Building type (simultaneity)'))}</td><td style="text-align:right">${esc(TRE(...(TESABC[R.bt]||TESABC.konut)[3]))}</td></tr>
+  <tr><td style="white-space:normal">${esc(TRE('Ana hat: tepe debisi V̇S · toplam V̇R','Main: peak flow V̇S · sum V̇R'))}</td><td style="text-align:right">${R.main?f3(R.main.vs)+' · '+f3(R.main.sv)+' l/s':''}</td></tr>
+  <tr><td style="white-space:normal"><b>${esc(TRE('Ana hat çapı (YABANCI, DIN 1988-300)','Main pipe size (FOREIGN, DIN 1988-300)'))}</b></td><td style="text-align:right"><b>PP-R Ø${R.main?R.main.od:''}</b> · ${R.main?f(R.main.v):''} m/s</td></tr>
+  <tr><td style="white-space:normal">${esc(TRE('YERLİ: yönetmelikte yok; kuralsız sonuç (eşzamanlılık yok, V̇S = ΣV̇R)','DOMESTIC: no rule; result without rule (no simultaneity, V̇S = ΣV̇R)'))}</td><td style="text-align:right">PP-R Ø${R.main0?R.main0.od:''} · ${R.main0?f3(R.main0.vs):''} l/s</td></tr>
+  <tr><td style="white-space:normal">${esc(TRE('Fark (ana hat çapı)','Difference (main size)'))}</td><td style="text-align:right">${R.main&&R.main0?(R.main0.od-R.main.od)+' mm':''}</td></tr>
+  <tr><td style="white-space:normal">${esc(TRE('Şebeke basıncı − sayaç kaybı (ÇŞB kılavuzu 0,5 bar)','Mains pressure − meter loss (ÇŞB guide 0.5 bar)'))}</td><td style="text-align:right">${f(R.p0)} − 0,5 bar</td></tr>
+  <tr><td style="white-space:normal"><b>${esc(TRE('En elverişsiz armatür','Worst fixture'))}</b></td><td style="text-align:right">${esc(W.ad||'')} · ${esc(W.kat||'')} · ${esc(W.net==='s'?TRE('sıcak','hot'):TRE('soğuk','cold'))}</td></tr>
+  <tr><td style="white-space:normal">${esc(TRE('Akış basıncı / gereken en az','Flow pressure / minimum'))}</td><td style="text-align:right;font-weight:bold;color:${W.ok?'#2b8a3e':'#e03131'}">${f3(W.p)} / ${f(W.need)} bar ${W.ok?'✓':'✗'}</td></tr>
+  ${R.boost>0?`<tr><td style="white-space:normal" colspan="2" style="color:#e03131">${esc(TRE(`Şebeke basıncı yetmiyor: hidrofor en az ${f(R.boost)} bar basınç artırmalı (ya da şebeke basıncı yükselmeli).`,`Mains pressure is too low: a booster must add at least ${f(R.boost)} bar.`))}</td></tr>`:''}
+  <tr><td style="white-space:normal">${esc(TRE('Kuralsız (V̇S = ΣV̇R) en elverişsiz basınç','Without rule (V̇S = ΣV̇R) worst pressure'))}</td><td style="text-align:right">${R.worst0?f3(R.worst0.p)+' bar '+(R.worst0.ok?'✓':'✗'):''}</td></tr>
+  ${R.gec?`<tr><td style="white-space:normal" colspan="2">${esc(TRE(`${R.gec} boru parçası perdeden ya da hafif çelik duvardan geçer: geçişte kılıf (boru kovanı) gerekir.`,`${R.gec} pipe pieces pass through a shear wall or light-steel wall: a sleeve is needed there.`))}</td></tr>`:''}${R.hits?`<tr><td style="white-space:normal" colspan="2" style="color:#e03131">${esc(TRE(`${R.hits} boru parçası kolon, kiriş ya da merdivenle kesişiyor; yerini elle düzeltin.`,`${R.hits} pipe pieces cross a column, beam or stair; fix them by hand.`))}</td></tr>`:''}
+  ${R.warn.map(w=>`<tr><td style="white-space:normal" colspan="2" style="color:#e8590c">${esc(w)}</td></tr>`).join('')}
   </table><p style="margin:8px 0 2px"><b>${esc(TRE('Boru boyları (PP-R PN20)','Pipe lengths (PP-R PN20)'))}</b></p><table style="width:100%;border-collapse:collapse">${rows}</table>
   <p class="muted" style="font-size:12px">${esc(TRE('Varsayımlar (YORUM): aynı odadaki armatürler bir grup, her gruba bir ısıtıcı; dağıtım şapta (soğuk 3 cm, sıcak 7 cm); dirsek ζ 1,0, T ayrılma 1,3, T geçiş 0,5; ısıtıcı kaybı 0,3 bar; hız en çok 2 m/s; boru pürüzlülüğü 0,007 mm (Geberit); armatür debileri ve en az akış basınçları DIN 1988-300 Tablo 1 (Geberit). Ek parçalar çizilmez.','Assumptions (INTERPRETATION): fixtures in one room form a group with one heater; distribution in screed (cold 3 cm, hot 7 cm); elbow ζ 1.0, tee branch 1.3, tee run 0.5; heater loss 0.3 bar; velocity ≤ 2 m/s; roughness 0.007 mm (Geberit); fixture flows and minimum pressures DIN 1988-300 Table 1 (Geberit). Fittings are not drawn.'))}</p>`;}
 function showTes(){const P=tesPar(),R=doc.tes&&doc.tes.su&&doc.tes.su.res,o=Object.keys(TESABC).map(k=>`<option value="${k}"${P.bt===k?' selected':''}>${esc(TRE(...TESABC[k][3]))}</option>`).join('');
