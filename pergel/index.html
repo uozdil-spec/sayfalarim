@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1038">
+<meta name="surum" content="20261220-1108">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1038" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1038" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1038">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1038">
+<link rel="icon" href="ikon.svg?v=20261220-1108" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1108" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1108">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1108">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1038"></script>
+<script async src="../sayac.js?v=20261220-1108"></script>
 </head>
 <body>
 <div id="app">
@@ -1391,7 +1391,7 @@ function irrLegend(x,y,w,maxH,xe,f2,mono){const rows=irrLegendRows();if(!rows.le
     const th=hh+zs.length*rh;out+=`<g fill="none" stroke="#000" stroke-width=".1"><rect x="${f2(x)}" y="${f2(yy)}" width="${f2(w)}" height="${f2(th)}" stroke-width=".2"/><path d="M${f2(x)} ${f2(yy+hh)}H${f2(x+w)}`;cx=x;for(let i=0;i<3;i++){cx+=cw[i];out+=`M${f2(cx)} ${f2(yy)}V${f2(yy+th)}`;}for(let j=1;j<zs.length;j++)out+=`M${f2(x)} ${f2(yy+hh+j*rh)}H${f2(x+w)}`;out+=`"/></g>`;yy+=th;}
   return {svg:out+'</g>',h:yy-y};}
 /* the side column of a sheet: plant list on top, irrigation legend under it */
-function sideCol(o,PR,x,y,w,h,xe,f2){let out='',used=0;const il=o.il!==false&&irrLegendRows().length;
+function sideCol(o,PR,x,y,w,h,xe,f2){if(o.det)return detTable(o,x,y,w,h,xe,f2);let out='',used=0;const il=o.il!==false&&irrLegendRows().length;
   if(PR.length){const need=plantTableNeed(PR,w)+6,hp=il?Math.min(need,h*.55):h;out+=plantTable(PR,x,y,w,hp,xe,f2);used=Math.min(need,hp)+6;}
   if(il)out+=irrLegend(x,y+used,w,h-used,xe,f2,o.mono).svg;return out;}
 /* the calculation window */
@@ -9549,10 +9549,71 @@ function detEnts(det){const c=doc.entities.find(e=>e.id===det.id);if(!c||!c.bir|
     const qx=b.P.map(p=>p[0]),qy=b.P.map(p=>p[1]);if(Math.max(...qx)<X0||Math.min(...qx)>X1||Math.max(...qy)<Y0||Math.min(...qy)>Y1||b.z[1]<Z0||b.z[0]>Z1)continue;
     let h=null;try{h=OK.common(occShape(q),box);}catch(_){h=null;}if(h&&OK.getSubShapes(h,'solid').length)add(h,q,0);}
   DETC.set(ck,out);if(DETC.size>60)DETC.delete(DETC.keys().next().value);return out;}
+/* detay parçaları gerçek katılardan: bulon parçası (silindir yüzlü, kesiti ≤ 2,6d), köşe kaynağı (silindirsiz, kesit alanı küçük), gerisi levha; bulonlar eş eksenli parça kümelerinden */
+function detParts(det){const E=detEnts(det),c=doc.entities.find(e=>e.id===det.id);if(!c||!E.length)return null;if(E._parts)return E._parts;
+  const mm=um()*1000,b=c.bir,d=+b.d||20,aw=+b.aw||5,out={pl:[],bo:[],we:[],bp:[]};
+  for(const t of E){if(t._det!==2)continue;const h=occShape(t),B=occBB(t);if(!h||!B)continue;const X=B.P.map(p=>p[0]),Y=B.P.map(p=>p[1]),bb=[Math.min(...X),Math.min(...Y),B.z[0],Math.max(...X),Math.max(...Y),B.z[1]],D=[0,1,2].map(i=>(bb[i+3]-bb[i])*mm);let V=0;try{V=OK.getVolume(h)*mm**3;}catch(_){}
+    let cyl=false;try{for(const f of OK.getSubShapes(h,'face'))if(OK.surfaceType(f)==='cylinder'){cyl=true;break;}}catch(_){}
+    const S=D.slice().sort((p,q)=>p-q),P={bb,D,V,c:[0,1,2].map(i=>(bb[i]+bb[i+3])/2),th:D.indexOf(S[0]),lg:D.indexOf(S[2])};
+    if(cyl&&S[1]<=2.6*d)out.bp.push(P);else if(!cyl&&V/Math.max(S[2],1e-9)<Math.max(300,3*aw*aw)&&S[1]<60)out.we.push(P);else out.pl.push(P);}
+  /* bulon: aynı eksen üzerinde (iki koordinatı aynı) en az iki parça → o eksen bulon ekseni */
+  const q=v=>Math.round(v*mm*2)/2,used=new Set();
+  for(const k of [0,1,2]){const i=(k+1)%3,j=(k+2)%3,M=new Map();out.bp.forEach((P,n)=>{if(used.has(n))return;const key=q(P.c[i])+','+q(P.c[j]);if(!M.has(key))M.set(key,[]);M.get(key).push(n);});
+    for(const L2 of M.values())if(L2.length>=2){L2.forEach(n=>used.add(n));const P0=out.bp[L2[0]];out.bo.push({ax:k,c:P0.c.slice(),n:L2.length});}}
+  E._parts=out;return out;}
+/* görünüşler: ön (bakış +y; yatay x, düşey z), sağ yan (yatay y, düşey z), üst (yatay x, düşey y) */
+const DETV={front:{n:1,h:0,v:2},right:{n:0,h:1,v:2},top:{n:2,h:0,v:1}};
+function detAnno(det,den){const c=doc.entities.find(e=>e.id===det.id),PT=detParts(det);if(!c||!PT)return [];const E=detEnts(det),ck='an'+den;if(E[ck])return E[ck];
+  const mm=um()*1000,k=den/mm,TH=2.5*k,O1=8*k,O2=15*k,out=[],r=v=>Math.round(v*mm),l=c.l;
+  const dimE=(a,b,dd,txt)=>{if(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])*mm<1)return;out.push({t:'dim',k:'l3',a,b,d:dd,h:TH,txt,l,lw:.13,id:DETID--});};
+  const ann=(n,segs,txt)=>out.push({t:'ann',n,segs,txt,l,lw:.18,id:DETID--});
+  for(const [vw,A] of Object.entries(DETV)){const nv=[0,0,0];nv[A.n]=1;const P3=(h,v,w)=>{const p=[0,0,0];p[A.h]=h;p[A.v]=v;p[A.n]=w;return p;};
+    /* levhalar: bu görünüşte yüzü görünen (ince ekseni bakış yönünde), en büyük üçü, aynı izdüşüm bir kez */
+    const seen=new Set(),PL=PT.pl.filter(P=>P.th===A.n&&P.D[A.h]>15&&P.D[A.v]>15).sort((p,q2)=>q2.D[A.h]*q2.D[A.v]-p.D[A.h]*p.D[A.v]).filter(P=>{const kk=[A.h,A.v].map(i=>r(P.bb[i])+','+r(P.bb[i+3])).join('|');if(seen.has(kk))return false;seen.add(kk);return true;}).slice(0,3);
+    PL.forEach((P,pi)=>{const h0=P.bb[A.h],h1=P.bb[A.h+3],v0=P.bb[A.v],v1=P.bb[A.v+3],w=P.bb[A.n+3],sh=pi*O2*.6;
+      const BO=PT.bo.filter(B=>B.ax===A.n&&B.c[A.h]>h0-1e-6&&B.c[A.h]<h1+1e-6&&B.c[A.v]>v0-1e-6&&B.c[A.v]<v1+1e-6);
+      const uq=(L2)=>{const o2=[];for(const x of L2.sort((p,q2)=>p-q2))if(!o2.length||Math.abs(x-o2[o2.length-1])*mm>.5)o2.push(x);return o2;};
+      const vs=uq(BO.map(B=>B.c[A.v])),hs=uq(BO.map(B=>B.c[A.h]));
+      /* düşey: zincir (kenar – bulonlar – kenar) yakında, toplam dışta */
+      const vx=h0-O1-sh;if(vs.length){const ch=[v0,...vs,v1];for(let i=0;i+1<ch.length;i++)dimE(P3(h0,ch[i],w),P3(h0,ch[i+1],w),P3(vx,ch[i],w),String(r(ch[i+1]-ch[i])));}
+      dimE(P3(h0,v0,w),P3(h0,v1,w),P3(vs.length?vx-O1:vx,v0,w),String(r(v1-v0)));
+      const hy=v0-O1-sh;if(hs.length){const ch=[h0,...hs,h1];for(let i=0;i+1<ch.length;i++)dimE(P3(ch[i],v0,w),P3(ch[i+1],v0,w),P3(ch[i],hy,w),String(r(ch[i+1]-ch[i])));}
+      dimE(P3(h0,v0,w),P3(h1,v0,w),P3(h0,hs.length?hy-O1:hy,w),String(r(h1-h0)));});
+    /* bulon yazısı: bu görünüşte ekseni bakış yönünde olan bulonlardan biri */
+    const B0=PT.bo.find(B=>B.ax===A.n);if(B0&&c.bir.d){const p=P3(B0.c[A.h],B0.c[A.v],B0.c[A.n]),q2=P3(B0.c[A.h]+9*k,B0.c[A.v]+9*k,B0.c[A.n]),q3=P3(B0.c[A.h]+30*k,B0.c[A.v]+9*k,B0.c[A.n]),u=P3(1,0,0);
+      const nB=PT.bo.length,lb=c.bir.k==='taban'?`${nB} × ${TRE('ankraj','anchor')} M${c.bir.d}`:`${nB} × M${c.bir.d} ${c.bir.bs||'8.8'}`;ann(nv,[[p,q2],[q2,q3]],[{p:P3(B0.c[A.h]+10*k,B0.c[A.v]+10*k,B0.c[A.n]),u,h:TH,text:lb,al:'l'}]);}
+    /* kaynak işareti (TS EN ISO 2553): ok, referans çizgisi, köşe kaynağı üçgeni (iki yüz: iki üçgen), a ve boy */
+    const W2=new Map();for(const P of PT.we){if(P.lg===A.n)continue;const kk=[A.h,A.v].map(i=>r(P.bb[i])+','+r(P.bb[i+3])).join('|');if(!W2.has(kk))W2.set(kk,{P,n:0});W2.get(kk).n++;}
+    let nw=0;for(const {P,n} of W2.values()){if(nw>=2)break;nw++;const S2=P.D.slice().sort((x,y)=>x-y),aa=Math.round(S2[0]/Math.SQRT2*2)/2,ab=+c.bir.aw&&Math.abs(aa-c.bir.aw)<=1.5?+c.bir.aw:aa,L2=Math.round(P.D[P.lg]);
+      const ch=P.c[A.h],cv=P.c[A.v],w=P.c[A.n],x1=ch-10*k,y1=cv+10*k+nw*6*k,x2=x1-24*k,tx=x2+14*k,t3=3*k,sg=[[P3(ch,cv,w),P3(x1,y1,w)],[P3(x1,y1,w),P3(x2,y1,w)],[P3(tx,y1,w),P3(tx,y1+t3,w)],[P3(tx,y1+t3,w),P3(tx+t3,y1,w)]];
+      if(n>=2)sg.push([P3(tx,y1,w),P3(tx,y1-t3,w)],[P3(tx,y1-t3,w),P3(tx+t3,y1,w)]);
+      ann(nv,sg,[{p:P3(tx-1*k,y1+.8*k,w),u:P3(1,0,0),h:TH,text:'a'+fmt(ab),al:'r'},{p:P3(tx+t3+1*k,y1+.8*k,w),u:P3(1,0,0),h:TH,text:(n>=2?'2×':'')+L2,al:'l'}]);}}
+  E[ck]=out;return out;}
+/* parça listesi (sayfanın sağ sütunu): levhalar katılardan, bulon/ankraj/kaynak birleşim verisinden */
+function detRows(det){const c=doc.entities.find(e=>e.id===det.id),PT=detParts(det);if(!c||!PT)return [];const rows=[],M=new Map(),kl=(c.bir.o&&c.bir.o.kl)||'S275';
+  for(const P of PT.pl){const S=P.D.slice().sort((x,y)=>x-y).map(v=>Math.round(v)),key=S.join('×')+'|'+Math.round(P.V/1000);if(!M.has(key))M.set(key,{S,n:0,kg:P.V*7.85e-6});M.get(key).n++;}
+  let i=0;for(const R of [...M.values()].sort((a,b)=>b.kg-a.kg))rows.push({no:'P'+(++i),nm:TRE('Levha ','Plate ')+kl,dm:`${R.S[0]} · ${R.S[1]}×${R.S[2]}`,n:R.n,kg:R.kg*R.n});
+  for(const r of birRows([c])){if(/Bulon|Bolt|Ankraj çubuğu M\d+ S235 \(|Anchor rod M\d+ S235 \(/.test(r.type))rows.push({no:'',nm:r.type,dm:'',n:r.n,kg:null});
+    else if(/toplam boy|total length/.test(r.type))rows.push({no:'',nm:r.type,dm:fmt(+r.len.toFixed(2))+' m',n:null,kg:null});
+    else if(/Köşe kaynak|Fillet weld/.test(r.type))rows.push({no:'',nm:r.type,dm:'Σ '+Math.round(r.len*1000)+' mm',n:null,kg:null});}
+  return rows;}
+function detTable(o,x,y,w,h,xe,f2){const det=o.det,c=doc.entities.find(e=>e.id===det.id);if(!c)return '';const rows=detRows(det),u3=um()**3,kg1=(okVol(c)||0)*u3*7850,n=det.n||1,fs=2.3,rh=5,cw=[9,w-9-26-10-14,26,10,14];
+  let out=`<g font-family="Arial,Helvetica,sans-serif" stroke="none"><text x="${f2(x)}" y="${f2(y+4)}" font-size="3.4" font-weight="bold" fill="#000">${xe(TRE('Parça listesi','Parts list')+' · '+(det.no||''))}</text>`;
+  const hd=[TRE('Poz','Mark'),TRE('Parça','Part'),TRE('Ölçü (mm)','Size (mm)'),TRE('Adet','Qty'),'kg'];let yy=y+6,cx=x;out+=`<rect x="${f2(x)}" y="${f2(yy)}" width="${f2(w)}" height="${rh}" fill="#eee"/>`;
+  hd.forEach((t,i)=>{out+=`<text x="${f2(i>2?cx+cw[i]-1:cx+1)}" y="${f2(yy+rh*.68)}" font-size="${fs}" font-weight="bold" fill="#000"${i>2?' text-anchor="end"':''}>${xe(t)}</text>`;cx+=cw[i];});yy+=rh;
+  const wrap=(t,mx)=>{const L0=[];let cur='';for(const wd of String(t).split(/\s+/)){if(!cur)cur=wd;else if((cur+' '+wd).length<=mx)cur+=' '+wd;else{L0.push(cur);cur=wd;}}if(cur)L0.push(cur);return L0;};
+  const y0=yy;for(const R of rows){const L1=wrap(R.nm,Math.max(8,Math.floor(cw[1]/1.25))),hh=rh+(L1.length-1)*3.2;if(yy+hh>y+h-16)break;cx=x;
+    const v=[R.no,null,R.dm,R.n!=null?String(R.n):'',R.kg!=null?fmt(+R.kg.toFixed(1)):''];v.forEach((t,i)=>{if(i===1)L1.forEach((ln,j)=>{out+=`<text x="${f2(cx+1)}" y="${f2(yy+rh*.68+j*3.2)}" font-size="${fs}" fill="#000">${xe(ln)}</text>`;});else out+=`<text x="${f2(i>2?cx+cw[i]-1:cx+1)}" y="${f2(yy+rh*.68)}" font-size="${fs}" fill="#000"${i>2?' text-anchor="end"':''}>${xe(t)}</text>`;cx+=cw[i];});
+    out+=`<path d="M${f2(x)} ${f2(yy+hh)}H${f2(x+w)}" stroke="#000" stroke-width=".1" fill="none"/>`;yy+=hh;}
+  out+=`<rect x="${f2(x)}" y="${f2(y+6)}" width="${f2(w)}" height="${f2(yy-y-6)}" fill="none" stroke="#000" stroke-width=".2"/>`;cx=x;let pv='';for(let i=0;i<4;i++){cx+=cw[i];pv+=`M${f2(cx)} ${f2(y+6)}V${f2(yy)}`;}out+=`<path d="${pv}" stroke="#000" stroke-width=".1" fill="none"/>`;
+  const b=c.bir,ln=[TRE(`1 birleşim: ${fmt(+kg1.toFixed(1))} kg · ${n} birleşim: ${fmt(+(kg1*n).toFixed(1))} kg (kesin katılardan, 7,85 t/m³)`,`1 connection: ${fmt(+kg1.toFixed(1))} kg · ${n} connections: ${fmt(+(kg1*n).toFixed(1))} kg (exact solids, 7.85 t/m³)`),
+    TRE('Malzeme: ','Material: ')+((b.o&&b.o.kl)||'S275')+(b.bs?TRE(' · bulon ',' · bolts ')+b.bs:'')+(b.o&&b.o.fe?TRE(' · elektrot ',' · electrode ')+b.o.fe:''),TRE('Yerleri: ','Locations: ')+(det.ads||[]).slice(0,14).join(', ')+((det.ads||[]).length>14?' …':'')];
+  yy+=4;for(const t of ln)for(const q of wrap(t,Math.floor(w/1.2))){if(yy>y+h-2)break;out+=`<text x="${f2(x)}" y="${f2(yy+2)}" font-size="2.2" fill="#000">${xe(q)}</text>`;yy+=3.2;}
+  return out+'</g>';}
 /* üç görünüş (ön + sağ yan, altta üst) A3 yatayda sığsın: 1:10, olmazsa 1:20 / 1:25 / 1:50 */
 function detScale(det){const c=doc.entities.find(e=>e.id===det.id),F=c&&detFrame(c);if(!F)return '10';const B=F.B,pad=stCm(det.pad||30),PX=B.P.map(p=>p[0]),PY=B.P.map(p=>p[1]),sw=Math.abs(F.d[1])>Math.abs(F.d[0]);
   /* kesme kutusu ölçüleri (yerel eksene göre): görünüşler bundan büyük olamaz */
-  const mm=um()*1000,dx=(Math.max(...PX)-Math.min(...PX)+2*pad)*mm,dy=(Math.max(...PY)-Math.min(...PY)+2*pad)*mm,X=sw?dy:dx,Y=sw?dx:dy,Z=(B.z[1]-B.z[0]+2*stCm(20))*mm,need=Math.max((X+Y)/360,(Z+Y)/200);return String([10,20,25,50,100].find(v=>v>=need)||100);}
+  const mm=um()*1000,dx=(Math.max(...PX)-Math.min(...PX)+2*pad)*mm,dy=(Math.max(...PY)-Math.min(...PY)+2*pad)*mm,X=sw?dy:dx,Y=sw?dx:dy,Z=(B.z[1]-B.z[0]+2*stCm(20))*mm,need=Math.max((X+Y)/290,(Z+Y)/150);return String([10,20,25,50,100].find(v=>v>=need)||100);}
 function pfDetail(show){const G=detGroups();if(!G.length){if(show)toast(TRE('Bu çizimde çelik birleşim yok','No steel connections in this drawing'),4000);return 0;}if(show)pushUndo();const L2=doc.sheets||(doc.sheets=[]);
   for(let i=L2.length-1;i>=0;i--)if(L2[i].o&&L2[i].o.det)L2.splice(i,1);
   for(const g of G){const c=g.L[0],nm=TRE(BIRK[g.k][0],BIRK[g.k][1]),sc=detScale({id:c.id});pfSheet(`${g.no} · ${nm} · ${g.L.length} ${TRE('adet','pcs')}`,{scale:sc,paper:'A3',view:'tri',det:{id:c.id,no:g.no,n:g.L.length,ads:g.L.map(e=>e.ad||'').filter(Boolean).slice(0,60)}},[]);}
@@ -14402,6 +14463,8 @@ function sheetCollect(ents,view,col,o,cut){
     if(e.t==='dim'&&e.k==='l3'){const g=dimGeom(e),VD=VIEWDIR[view]||VIEWDIR.top;if(!VD||Math.abs(dt3(g.n,VD))<.99)continue;hid=false;const w=wirePts(e),A=w.a;for(let k=0;k+5<A.length;k+=6)seg(key,[A[k],A[k+1],A[k+2]],[A[k+3],A[k+4],A[k+5]]);
       const tr=w.tri||[];for(let k=0;k+8<tr.length;k+=9){const q=[0,3,6].map(o=>PJ(tr[k+o],tr[k+o+1],tr[k+o+2]));fills.push({s:st,c,op:1,d:[q]});}
       for(const t of [].concat(w.txt||[])){const P0=PJ(t.p[0],t.p[1],t.p[2]),U=t.u||[1,0,0],P1=PJ(t.p[0]+U[0],t.p[1]+U[1],t.p[2]+U[2]);let r=Math.atan2(P1[1]-P0[1],P1[0]-P0[0])/RAD;if(r>90.5)r-=180;else if(r<=-89.5)r+=180;texts.push({t:Object.assign({},t,{p:[P0[0],P0[1],0],rot:r}),c:o.mono?'#000':c});}continue;}
+    if(e.t==='ann'){const VD=VIEWDIR[view]||VIEWDIR.top;if(!VD||Math.abs(dt3(e.n,VD))<.99)continue;hid=false;for(const [a,b] of e.segs)seg(key,a,b);
+      for(const t of e.txt||[]){const P0=PJ(t.p[0],t.p[1],t.p[2]),U=t.u||[1,0,0],P1=PJ(t.p[0]+U[0],t.p[1]+U[1],t.p[2]+U[2]);let r=Math.atan2(P1[1]-P0[1],P1[0]-P0[0])/RAD;if(r>90.5)r-=180;else if(r<=-89.5)r+=180;texts.push({t:Object.assign({},t,{p:[P0[0],P0[1],0],rot:r}),c:o.mono?'#000':c});}continue;}
     if(!top&&(e.t==='dim'||e.t==='area'||e.t==='text'||e.t==='point'||e.t==='hatch'||e.t==='fill'))continue;
     hid=!top;
     if(isWire(e)){const w=wirePts(e),a=w.a,n=a.length/3,P=k=>[a[k],a[k+1],a[k+2]];
@@ -14576,8 +14639,8 @@ function sheetMarks(o,q){const {ax,ay,aw,ah,k,den,f2,xe}=q;let out='';const sm=M
 function sheetSVG(o){
   if(o.lay&&o.lay!=='1'&&LAYS[o.lay])return sheetMulti(o);
   const xe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),f2=v=>(+v.toFixed(3)).toString();
-  const pp=PAPER[o.paper]||PAPER.A3,W=o.wh?o.wh[0]:o.land?pp[1]:pp[0],H=o.wh?o.wh[1]:o.land?pp[0]:pp[1],M=o.mg!=null?o.mg:10,TL=tbLay(o,W,H,M),TB=TL.TB,PR=!o.wh&&o.pl?plantRows(o):[],SC=PR.length||(!o.wh&&o.il!==false&&irrLegendRows().length),TW=TL.right?TL.bw:SC?Math.min(82,(W-2*M)*.32):0,ax=M+2,ay=M+2,aw=W-2*M-4-(TW?TW+4:0),ah=H-2*M-4-TB;
-  const ents=o.det?detEnts(o.det):flatIns(doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&(o.kat==null||e.kat==null||e.kat===o.kat)&&(o.kat!=null&&e._kh?true:!HID.has(e.id))&&(!o.sel||sel.has(e.id));}));if(!ents.length)return null;
+  const pp=PAPER[o.paper]||PAPER.A3,W=o.wh?o.wh[0]:o.land?pp[1]:pp[0],H=o.wh?o.wh[1]:o.land?pp[0]:pp[1],M=o.mg!=null?o.mg:10,TL=tbLay(o,W,H,M),TB=TL.TB,PR=!o.wh&&o.pl?plantRows(o):[],SC=(!o.wh&&o.det)||PR.length||(!o.wh&&o.il!==false&&irrLegendRows().length),TW=TL.right?TL.bw:SC?Math.min(o.det?96:82,(W-2*M)*.32):0,ax=M+2,ay=M+2,aw=W-2*M-4-(TW?TW+4:0),ah=H-2*M-4-TB;
+  const ents=o.det?detEnts(o.det).concat(detAnno(o.det,+o.scale||10)):flatIns(doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&(o.kat==null||e.kat==null||e.kat===o.kat)&&(o.kat!=null&&e._kh?true:!HID.has(e.id))&&(!o.sel||sel.has(e.id));}));if(!ents.length)return null;
   const col=(e,ly,c)=>{if(o.mono)return '#000';const h=c||irrCol(e)||e.col||ly.color||'#000000';return lum(h)>.82?'#000':h;};
   let vw0=o.view||'top',cut=null;if(vw0==='sec'){if(o.secd){const n=o.secd.n,U=[n[1],-n[0],0],Vv=[0,0,1];VIEWDIR.sec=n.slice();VIEWUV.sec=[U,Vv];VIEWPJ.sec=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];cut={n:n.slice(),k:o.secd.k};}else if(SEC&&SEC.on){secCalc();const n=SEC.n,hz=SEC.k==='h',U=hz?[1,0,0]:[n[1],-n[0],0],Vv=hz?[0,1,0]:[0,0,1];
       VIEWDIR.sec=n.slice();VIEWUV.sec=[U,Vv];VIEWPJ.sec=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];cut={n:n.slice(),k:secPlane.constant-(n[0]*O[0]+n[1]*O[1]+n[2]*O[2])};}else vw0='top';}
