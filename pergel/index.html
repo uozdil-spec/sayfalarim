@@ -8735,6 +8735,7 @@ function yigmaBuild(c){const Y=YON.yigma,tr=S.lang==='tr';loadDoc(newDoc());S.ws
   msg.push(TRE('Merdiven yığma binada henüz kendiliğinden konmuyor; merdiven aracıyla yerleştirin.','Stairs are not yet placed automatically in masonry buildings; use the Stair tool.'));
   Object.assign(yukDoc(),{g:1.5,q:c.kul==='okul'?3.5:c.kul==='depo'?5:2,kul:c.kul,duv:{},ss:c.ss,s1:c.s1,ss3:c.ss3||'',s13:c.s13||'',zs:c.zs,bks:c.bks,sys:c.sys,R:null,D:null});
   if(c.pf)for(const K of ks)pfMake({kat:K.id,kal:true,ap:K===ks.find(q=>q.kot>=0)||K===low,tem:K===low,mer:false,sc:'100',pa:'A3'});
+  if(c.quiet){katSet(ks.find(q=>q.kot>=0).id);dirty();return {msg};}
   katSet(ks.find(q=>q.kot>=0).id);closeModal(false);dirty();rebuildAll();zoomFit(true);uiTree&&uiTree();
   const I=binaInfo(c),S4=SYS41[c.sys],n=f=>doc.entities.filter(f).length,nW=n(e=>e.ar&&e.ar.k==='duvar'),nH=n(e=>e.st&&e.st.k==='kiris'&&e.st.tip==='hatil'),nD=n(e=>e.st&&e.st.k==='kolon'&&e.st.tip==='hatil'),nL=n(e=>e.ar&&e.ar.k==='lento');
   openModal(TRE('Yığma bina kuruldu','Masonry building ready'),`<p>${esc(TRE(`${B.k.length} kat, ${c.sys} ${S4[0]} (R = ${fmt(S4[2])}, D = ${fmt(S4[3])}), HN = ${fmt(+I.HN.toFixed(2))} m, BYS = ${I.bys}. ${t} cm ${m[0].toLowerCase()} taşıyıcı duvar ${nW}, yatay hatıl ${nH} (döşeme altında ${Y.hatH} cm, ${Y.hatDon}), ${kus?`düşey hatıl ${nD}, `:''}lento ${nL}, döşeme ${ds} cm, sürekli temel.`,`${B.k.length} storeys, ${c.sys}, HN = ${fmt(+I.HN.toFixed(2))} m, BYS = ${I.bys}: ${nW} walls, ${nH} ring beams, ${kus?nD+' tie columns, ':''}${nL} lintels.`))}</p>${I.w.concat(msg).map(x=>`<p class="warn">⚠ ${esc(x)}</p>`).join('')}<p class="muted">${esc(TRE('Duvar basınç, kesme ve öteleme hesabı: Analiz et (malzeme verisini girin).','Wall checks: Analyse (enter material data).'))}</p>`,
@@ -12225,7 +12226,7 @@ function* rcSampPostG(c){const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot
   for(const K of ks)if(K.kot>=0)wallsRefresh(K.id);dirty();rebuildAll();return info;}
 /* örnek binalar kaydedilip sonra açılınca eski sürümün geometrisi kalır (program düzeltmeleri kayıtlı çizime işlemez).
    SMPV örnek kurulumu her değiştiğinde artırılır; eski sürümle kurulmuş örnek açılınca yeniden kurmak önerilir */
-let SMPNA=false;const smpSkip=()=>{const r=SMPNA;SMPNA=false;return r;},SMPV=4,SMPF={rc:()=>insSampleRC(),hc:()=>insSampleHC(),st:()=>insSampleST()};
+let SMPNA=false;const smpSkip=()=>{const r=SMPNA;SMPNA=false;return r;},SMPV=4,SMPF={rc:()=>insSampleRC(),hc:()=>insSampleHC(),st:()=>insSampleST(),yg:()=>insSampleYG()};
 function smpCheck(){if(!doc)return;let k=doc.smp&&doc.smp.k;const nm=doc.name||'';
   if(!k){if(/^(Örnek betonarme apartman|Sample RC apartment)$/.test(nm))k='rc';else if(/^(Örnek hafif çelik ev|Sample light-steel house)$/.test(nm))k='hc';else if(/^(Örnek çelik ofis binası|Sample steel office)$/.test(nm))k='st';}
   if(!k||!SMPF[k]||(doc.smp&&doc.smp.v>=SMPV))return;
@@ -12451,6 +12452,96 @@ function insSampleHC(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
         <p>${esc(TRE(`Hesap: ${nU} eleman denetlendi (döşeme kirişi, dikme, lento, mertek, deprem paneli), en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} eleman 1’i aşıyor (kırmızı)`:' — hepsi yeterli'}. Deprem paneli denetimi: ${ok?'tamam':'yetersiz satır var (rapora bakın)'}.`,`Design: ${nU} members checked, max utilisation ${(+uMax.toFixed(2))}${nBad?`, ${nBad} exceed 1 (red)`:' — all OK'}. Shear panels: ${ok?'OK':'see report'}.`))}</p>
         <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC) ve yükler (döşeme kaplaması 1, hareketli 2, çatı örtüsü 0,5 + taş yünü ve membranlar 0,08, kar 0,75, duvar 0,5, dış duvarda mantolama 0,18 kN/m²) yalnız örnektir. Eleman hesabı basit yük yolu ile yapıldı (YORUM). Bir elemana dokunun, Özellikler’de Hesap adımları açılır; İskeleti göster ile kaplamalar gizlenir.','Seismic and load values are examples only. Members use a simple load path (INTERPRETATION). Tap a member and open Calculation steps; Show the frame hides the finishes.'))}</p>`,
         [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);if(hcSkelOn())hcSkel(false);wkGo();}},{label:TRE('İskeleti göster','Show the frame'),fn:()=>{closeModal(false);hcSkel(true);}},{label:TRE('Hesap raporu','Report'),fn:()=>{closeModal(false);showHcRep();}},{label:L('ok'),val:true,pri:true}]);
+    }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
+  if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
+
+/* ---------- 6. aşama: YIĞMA ÖRNEK EV (TBDY 2018 Bölüm 11, kuşatılmış yığma E21) ----------
+   2 katlı müstakil ev, 13,6 × 9,0 m; aks 4,0 5,6 4,0 × 4,2 4,8 (orta göz U merdiven için 5,6 m); taşıyıcı tuğla 29 cm, C25 hatıllar, döşeme 15 cm.
+   yigmaBuild duvarları, yatay hatılları, düğüm ve 4 m'de bir düşey hatılları, döşemeleri, sürekli temeli kurar. Burada: kapı ve pencereler (Şekil 11.3: pencere köşeye/mesnede ≥ 1,5 m, kapı ≥ 0,5 m,
+   boşluk ≤ 0,40·ln), alanı 1,5 m²'den büyük boşluğun iki yanında düşey hatıl (11.5.5-b; boşluğun yerine düşen 4 m ara hatılı yana alınır — aralık yine ≤ 4 m), lentolar (lentoSync, 11.5.3),
+   gazbeton bölmeler (taşıyıcı değil), betonarme U merdiven, eşyalar, mahal adları, tuğla parapet (11.5.12: yükseklik 0,90 m ≤ 4t = 1,16 m, hatılsız), düz çatı katmanları, mantolama, tesisat. */
+const INSYG={dx:'4 5.6 4',dy:'4.2 4.8',t:29,fb:10,fm:5,ph:90};
+function* ygSampPostG(c){const u1=um(),s=1/u1,B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),K1=ks[0],K2=ks[1],Y=YON.yigma,T=INSYG.t,t=T/100,P=(x,y)=>[x*s,y*s],tol=stCm(2);
+  const cum=a=>a.reduce((o,v)=>(o.push(+(o[o.length-1]+v).toFixed(4)),o),[0]),xs=cum(axParse(INSYG.dx)),ys=cum(axParse(INSYG.dy)),X1=xs[3],Y1=ys[2],G=axGraph();
+  const lyDH=()=>cubLayer(TRE('Düşey hatıllar','Tie columns'),insCol('kolon')),isNode=q=>G.N.some(n=>near2(n.p,q,stCm(40)));
+  /* aks parçasındaki taşıyıcı duvar ve duvar üstünde (x, y) noktasının duvar başından uzaklığı (çizim birimi) */
+  const wOf=(K,A,Bq)=>{const a=P(...A),b=P(...Bq);return doc.entities.find(e=>e.kat===K.id&&isTasW(e)&&((near2(e.wa.a,a,tol)&&near2(e.wa.b,b,tol))||(near2(e.wa.a,b,tol)&&near2(e.wa.b,a,tol))));};
+  const sOf=(W,x,y)=>{const a=W.wa.a,b=W.wa.b,L=Math.hypot(b[0]-a[0],b[1]-a[1]);return ((x*s-a[0])*(b[0]-a[0])+(y*s-a[1])*(b[1]-a[1]))/L;};
+  const touched=new Set(),nDH={rm:0,add:0};
+  /* düşey hatıl çifti (11.5.5-b): boşluğun iki yanında; boşluk yerine ± 0,6 m içine düşen ara hatıl (aks düğümündeki değil) kaldırılır */
+  const dhPair=(K,W,ac)=>{const a=W.wa.a,b=W.wa.b,L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],dn=[-u[1],u[0]],al=W.wa.off||0,ow=stCm(ac.w),hh=stCm(Y.hatH),ux=Math.abs(u[0])>Math.abs(u[1]);
+    const rm=doc.entities.filter(q=>q.kat===K.id&&q.st&&q.st.k==='kolon'&&q.st.tip==='hatil'&&!isNode(q.p)&&(()=>{const d=[q.p[0]-a[0],q.p[1]-a[1]],sq=d[0]*u[0]+d[1]*u[1],dd=Math.abs(-u[1]*d[0]+u[0]*d[1]);return dd<W.wa.t+stCm(5)&&sq>ac.s-ow/2-stCm(60)&&sq<ac.s+ow/2+stCm(60);})());
+    if(rm.length){const ids=new Set(rm.map(q=>q.id));doc.entities=doc.entities.filter(q=>!ids.has(q.id));for(const id of ids)dropObj(id);nDH.rm+=rm.length;}
+    katSet(K.id);const cs=[];for(const sg of [-1,1]){const s2=ac.s+sg*(ow/2+hh/2),Pp=[a[0]+u[0]*s2+dn[0]*al,a[1]+u[1]*s2+dn[1]*al,0],e=strKolon(Pp,Object.assign({},strSet('kolon'),{ks:ux?Y.hatH+'/'+T:T+'/'+Y.hatH,an:[0,0]}));if(e){e.st.tip='hatil';cs.push(e);}}
+    if(cs.length){strCommit(cs);cs.forEach(e=>e.l=lyDH());nDH.add+=cs.length;}};
+  /* boşluk: k kapi|pencere, (cx, cy) boşluk ortası (m), w/h/p cm */
+  const op=(K,A,Bq,k,cx,cy,w,h,p,x)=>{const W=wOf(K,A,Bq);if(!W)throw new Error(TRE('örnek: duvar bulunamadı','sample: wall not found')+' '+A+' '+Bq);const ac=Object.assign({k,s:sOf(W,cx,cy),w,h,p:p||0},x||{});W.ar.ac=(W.ar.ac||[]).concat([ac]);touched.add(W);if(w*h/1e4>Y.dhA+1e-9)dhPair(K,W,ac);};
+  /* zemin kat */
+  const [x0,xa,xb,x3]=xs,[y0,ya,y2]=ys;
+  op(K1,[x0,y0],[xa,y0],'pencere',2.0,y0,100,140,90);op(K1,[xa,y0],[xb,y0],'kapi',5.4,y0,100,210,0,{dk:1});op(K1,[xb,y0],[x3,y0],'pencere',11.6,y0,100,140,90);
+  op(K1,[x0,y0],[x0,ya],'pencere',x0,2.1,120,140,90);op(K1,[x0,ya],[x0,y2],'pencere',x0,6.6,120,140,90);op(K1,[x3,y0],[x3,ya],'pencere',x3,2.1,120,140,90);op(K1,[x3,ya],[x3,y2],'pencere',x3,6.6,120,140,90);
+  op(K1,[x0,y2],[xa,y2],'pencere',2.0,y2,100,140,90);op(K1,[xb,y2],[x3,y2],'pencere',11.6,y2,100,140,90);
+  op(K1,[xa,y0],[xa,ya],'kapi',xa,3.0,90,210,0);op(K1,[xb,y0],[xb,ya],'kapi',xb,3.0,90,210,0);op(K1,[xa,ya],[xb,ya],'kapi',5.4,ya,100,210,0);
+  op(K1,[xa,ya],[xa,y2],'kapi',xa,5.25,90,210,0);op(K1,[xb,ya],[xb,y2],'kapi',xb,5.25,90,210,0);
+  /* 1. kat */
+  op(K2,[x0,y0],[xa,y0],'pencere',2.0,y0,100,140,90);op(K2,[xa,y0],[xb,y0],'pencere',6.0,y0,100,120,100);op(K2,[xb,y0],[x3,y0],'pencere',11.6,y0,100,140,90);
+  op(K2,[x0,y0],[x0,ya],'pencere',x0,2.1,120,140,90);op(K2,[x0,ya],[x0,y2],'pencere',x0,6.6,120,140,90);op(K2,[x3,y0],[x3,ya],'pencere',x3,2.1,120,140,90);op(K2,[x3,ya],[x3,y2],'pencere',x3,6.6,120,140,90);
+  op(K2,[x0,y2],[xa,y2],'pencere',2.0,y2,100,140,90);op(K2,[xb,y2],[x3,y2],'pencere',11.6,y2,100,140,90);
+  op(K2,[xa,y0],[xa,ya],'kapi',xa,3.2,90,210,0);op(K2,[xb,y0],[xb,ya],'kapi',xb,3.2,90,210,0);op(K2,[xa,ya],[xb,ya],'kapi',5.4,ya,100,210,0);
+  op(K2,[xa,ya],[xa,y2],'kapi',xa,5.25,90,210,0);op(K2,[xb,ya],[xb,y2],'kapi',xb,5.25,90,210,0);
+  yield {s:TRE('Kapı ve pencereler, düşey hatıllar','Doors, windows, tie columns')};
+  /* gazbeton bölmeler (10 cm, taşıyıcı değil): zeminde giriş holünde WC, katta banyo / kat holü */
+  const ws=[],ti=.145,wl=(K,A,Bq,acs)=>{katSet(K.id);const e=wallMake(P(...A),P(...Bq),{tip:'gazbeton',t:10,al:'c'});if(e){e.ar.ac=(acs||[]).map(o=>Object.assign({},o,{s:o.s*s}));e.ar.ic=1;ws.push(e);}return e;};
+  wl(K1,[8.2,y0+t],[8.2,1.9]);wl(K1,[8.2,1.9],[xb-ti,1.9],[{k:'kapi',s:.45,w:80,h:210,p:0}]);
+  wl(K2,[xa+ti,2.3],[xb-ti,2.3],[{k:'kapi',s:6.6-xa-ti,w:90,h:210,p:0}]);
+  commit(ws);
+  /* düşey hatıl adları kat sırasıyla */
+  for(const [i,K] of ks.entries()){let n=0;for(const e of doc.entities)if(e.kat===K.id&&e.st&&e.st.k==='kolon'&&e.st.tip==='hatil')e.ad='DH'+(i+1)+String(++n).padStart(2,'0');}
+  for(const W of touched)wallRebuild(W);for(const K of ks)wallsRefresh(K.id);
+  yield {s:TRE('Bölme duvarları','Partitions')};
+  /* betonarme U merdiven: orta arka göz, kollar arka cepheye paralel; kat holü önde (≥ 1,20 m), başlangıç sahanlığı batı ucunda */
+  const d=stairDesign(K1.h,{slab:+strNums(c.dos)[0]||15}),netX=(xb-ti)-(xa+ti)-.02,S0=P(xa+ti+.01+Math.max(0,(netX-d.L/100)/2),y2-t),du=[1,0],dv=[0,-1];
+  katSet(K1.id);const em=stairUMake(K1,S0,du,dv,d);if(em){commit([em]);strRefresh(K1.id);const r1=stairRail(K1,S0,du,dv,d,{fl:true});if(r1.length)commit(r1);katSet(K2.id);const r2=stairRail(K2,S0,du,dv,d,{hole:true,full:true});if(r2.length)commit(r2);}
+  yield {s:TRE('Merdiven','Stair')};
+  /* eşyalar ve mahal adları (m) */
+  const fur=[],F=(k,x,y,r,K)=>fur.push({t:'prefab',k,p:[x*s,y*s,K.kot/u1*1],rot:r,s:1,l:furnLayer(),kat:K.id}),LB=(tx,x,y,K,h)=>fur.push({t:'text',l:roomLayer(),p:[x*s,y*s,K.kot/u1+stCm(1)],h:stCm(h||16),rot:0,al:'c',text:tx,kat:K.id});
+  F('kanepe',2.0,3.45,0,K1);F('sehpa',2.0,2.4,0,K1);F('tvunite',2.0,.55,180,K1);F('koltuk',.85,2.2,90,K1);
+  F('mutfak',.74,6.6,90,K1);F('yemek',2.4,6.6,0,K1);F('lavabo',8.8,.6,180,K1);F('klozet',9.15,1.25,-90,K1);
+  F('calisma',11.6,.64,180,K1);F('koltuk',12.6,3.2,-90,K1);F('yatak1',12.4,7.66,0,K1);F('gardirop',10.07,7.3,90,K1);
+  F('yatak2',1.37,2.0,90,K2);F('gardirop',3.535,1.35,-90,K2);F('yatak1',1.5,7.66,0,K2);F('gardirop',1.8,4.67,180,K2);
+  F('kuvet',5.1,.69,0,K2);F('lavabo',7.2,.6,180,K2);F('klozet',8.1,.62,180,K2);F('camasir',8.9,.62,180,K2);
+  F('yatak1',12.3,3.0,0,K2);F('gardirop',10.07,1.3,90,K2);F('calisma',10.9,.64,180,K2);F('yatak2',12.24,6.6,-90,K2);F('gardirop',11.9,4.67,180,K2);
+  LB(TRE('SALON','LIVING'),2.0,1.5,K1);LB(TRE('MUTFAK / YEMEK','KITCHEN / DINING'),2.4,5.3,K1);LB(TRE('GİRİŞ HOLÜ','ENTRANCE HALL'),6.4,2.6,K1);LB(TRE('WC','WC'),8.8,1.05,K1,12);LB(TRE('aspiratör (mekanik havalandırma)','extract fan (mechanical ventilation)'),8.8,1.45,K1,7);
+  LB(TRE('MERDİVEN HOLÜ','STAIR HALL'),7.6,5.2,K1);LB(TRE('ÇALIŞMA ODASI','STUDY'),11.6,2.4,K1);LB(TRE('MİSAFİR ODASI','GUEST ROOM'),11.2,5.6,K1);
+  LB(TRE('EBEVEYN YATAK ODASI','MASTER BEDROOM'),2.2,3.6,K2,13);LB(TRE('YATAK ODASI 2','BEDROOM 2'),2.0,6.0,K2);LB(TRE('BANYO','BATH'),6.2,1.6,K2);LB(TRE('KAT HOLÜ','LANDING'),6.6,3.3,K2);LB(TRE('SAHANLIK','STAIR LANDING'),7.6,5.2,K2);
+  LB(TRE('YATAK ODASI 3','BEDROOM 3'),11.4,2.4,K2);LB(TRE('YATAK ODASI 1','BEDROOM 1'),10.6,6.4,K2);
+  commit(fur);yield {s:TRE('Eşyalar ve mahal adları','Furniture and room names')};
+  /* tuğla parapet: dış yüzü aksta, 29 cm, 0,90 m (11.5.12: h ≤ 4t, hatılsız); çatı katmanları, süzgeç, iniş boruları; dış cephe mantolaması */
+  {const zr=(K2.kot+K2.h)/u1,hp=stCm(INSYG.ph),T2=T,pp=[],R4=(a,b,c2,d2)=>[P(a,b),P(c2,b),P(c2,d2),P(a,d2)];
+    const sd=[[R4(x0,y0,x3,y0+t),[x0,y0],[x3,y0]],[R4(x0,y2-t,x3,y2),[x3,y2],[x0,y2]],[R4(x0,y0+t,x0+t,y2-t),[x0,y2],[x0,y0]],[R4(x3-t,y0+t,x3,y2-t),[x3,y0],[x3,y2]]];
+    katSet(K2.id);sd.forEach((q,i)=>{const e=occEnt(stPrism(q[0],zr,zr+hp),arLayer('parapet'),null);if(e){e.kat=K2.id;e.mat='brick';e.ar={k:'parapet',a:P(...q[1]),b:P(...q[2]),t:T2,h:INSYG.ph,yig:1,tip:'ytugla'};e.ad='PR'+String(i+1).padStart(2,'0');pp.push(e);}});if(pp.length)commit(pp);
+    const RR={x0:x0*s,y0:y0*s,x1:x3*s,y1:y2*s};roofKit(K2,RR,{pt:T2});mntKit(RR,zr+hp,{ax:pp.map(q=>[q.ar.a,q.ar.b])});}
+  yield {s:TRE('Parapet, çatı ve mantolama','Parapet, roof and insulation')};
+  /* yükler (örnek): TS 498:2021 konut q = 2, çatı 2 kN/m²; bölme duvarı gazbeton 1,5 kN/m²; yığma malzeme verisi (örnek): tuğla fb 10 MPa, genel amaçlı harç fm 5 MPa, Grup I */
+  Object.assign(yukDoc(),{qc:'2',duv:{gazbeton:1.5}});Object.assign(ygDoc(),{fb:INSYG.fb,fm:INSYG.fm,harc:'genel',grp:'I',gam:Y.gamTab.ytugla[1]});
+  let nk=0,np=0;for(const e of doc.entities)for(const o of (e.ar&&e.ar.ac)||[])o.ad=o.k==='kapi'?'KP'+String(++nk).padStart(2,'0'):'PN'+String(++np).padStart(2,'0');
+  return nDH;}
+function insSampleYG(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek hazırlanıyor','Preparing sample'),`<p>${esc(TRE('2 katlı yığma ev kuruluyor, duvarlar hesaplanıyor…','Building the 2-storey masonry house and checking the walls…'))}</p>`,[]);
+    (async()=>{try{const P=progOpen(TRE('Örnek yığma ev hazırlanıyor','Preparing the sample masonry house'));P(TRE('Akslar, taşıyıcı duvarlar, hatıllar, döşemeler, temel','Grids, bearing walls, ring beams, slabs, foundation'),.02);await pause(40);
+      const c=Object.assign({},BINA0,{ad:TRE('Örnek yığma ev','Sample masonry house'),nk:2,nb:0,hz:3,hn:3,dx:INSYG.dx,dy:INSYG.dy,nx:'1',ny:'A',sys:'E21',ymal:'ytugla',yt:INSYG.t,dos:'15',tem:'surekli',temk:'',bc:'C25',sc:'B420C',duv:false,mer:false,pf:false,ss:'1.2',s1:'0.35',zs:'ZC',bks:3,kul:'konut',quiet:true});
+      yigmaBuild(c);const B=bldDoc();B.tek=1;doc.name=c.ad;doc.smp={k:'yg',v:SMPV};
+      P(TRE('Kapı ve pencereler, düşey hatıllar, bölmeler, merdiven, eşyalar, çatı','Doors, windows, tie columns, partitions, stair, furniture, roof'),.3);await pause(0);
+      let nD=null;await runG((function*(){nD=yield* ygSampPostG(c);})(),P.part(.3,.85,null));
+      P(TRE('Duvar hesabı (TBDY 2018 11.3–11.4)','Wall design (TBDY 2018 11.3–11.4)'),.86);await pause(30);
+      try{archSwingFixAll();}catch(er){console.error(er);}try{tesAuto();}catch(er){console.error(er);}
+      const R=ygCalc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot);let nP=0,nBad=0,uMax=0;
+      if(!R.err)for(const k of R.kat)for(const p of k.piers){nP++;const uu=Math.max(p.VEd/(p.sh?p.sh.Vr:Infinity)||0,p.NEd/p.NRd||0);uMax=Math.max(uMax,uu);if(!(p.okV&&p.okN))nBad++;}
+      const n=f=>doc.entities.filter(f).length,nW=n(isTasW),nH=n(e=>e.st&&e.st.k==='kiris'&&e.st.tip==='hatil'),nDh=n(e=>e.st&&e.st.k==='kolon'&&e.st.tip==='hatil'),nL=n(e=>e.ar&&e.ar.k==='lento');
+      katSet(ks[0].id);dirty();rebuildAll();zoomFit(true);closeModal(false);
+      openModal(TRE('Örnek yığma ev hazır','Sample masonry house ready'),`<p>${esc(TRE(`2 katlı müstakil ev, 13,6 × 9,0 m; kuşatılmış yığma (TBDY 2018 Tablo 4.1 E21, R = 3, D = 2): ${INSYG.t} cm taşıyıcı tuğla duvar ${nW}, yatay hatıl ${nH}, düşey hatıl ${nDh} (birleşimlerde, en çok 4 m arayla ve 1,5 m²'den büyük boşlukların iki yanında), lento ${nL}, 15 cm döşeme, sürekli temel, betonarme U merdiven, 0,90 m tuğla parapet, düz çatı, mantolama, tesisat ve eşyalar. Zeminde salon, mutfak, giriş holü ve WC, çalışma ve misafir odası; katta üç yatak odası ve banyo.`,`2-storey house, 13.6 × 9.0 m; confined masonry (TBDY 2018 E21): ${nW} brick walls, ${nH} ring beams, ${nDh} tie columns, ${nL} lintels, 15 cm slabs, strip footing, RC U stair, brick parapet, flat roof, insulation, services, furniture.`))}</p>
+        <p>${R.err?`<span class="warn">⚠ ${esc(R.err.join(' · '))}</span>`:esc(TRE(`Hesap: ${nP} duvar parçası denetlendi (düşey yük 11.4.1–11.4.2, kesme 11.4.3, kuşatılmışta hatıl katkısı 11.4.8, göreli öteleme); en büyük kullanım oranı ${fmt(+uMax.toFixed(2))}${nBad?`, ${nBad} parça yetersiz`:' — hepsi yeterli'}. T = ${fmt(+R.T.toFixed(3))} s, Vt = ${fmt(Math.round(R.Vt))} kN.`,`Design: ${nP} wall piers checked, max utilisation ${+uMax.toFixed(2)}${nBad?`, ${nBad} fail`:' — all OK'}. T = ${+R.T.toFixed(3)} s, Vt = ${Math.round(R.Vt)} kN.`))}</p>
+        <p style="color:#e67e22">${esc(TRE('Deprem değerleri (SS 1,2, S1 0,35, ZC), malzeme (tuğla fb 10 MPa, harç fm 5 MPa) ve yükler yalnız örnektir: kendi değerlerinizi Yığma hesabı penceresine girin.','Seismic, material and load values are examples only: enter your own in the Masonry design window.'))}</p>`,
+        [{label:TRE('Binaya gir','Walk in'),fn:()=>{closeModal(false);wkGo();}},{label:TRE('Yığma hesabı','Masonry design'),fn:()=>{closeModal(false);showYigma();}},{label:TRE('Denetim','Check'),fn:()=>{closeModal(false);showCheck();}},{label:L('ok'),val:true,pri:true}]);
     }catch(er){DEF=null;closeModal(false);toast('⚠ '+er.message,8000);console.error(er);}})();};
   if(doc.entities.length&&!smpSkip())openModal(TRE('Örnek bina','Sample building'),`<p>${esc(TRE('Örnek yeni bir çizimde açılır; şimdiki çizim kapanır (kaydetmediyseniz önce kaydedin).','The sample opens as a new drawing; the current one closes (save it first).'))}</p>`,[{label:L('cancel'),val:false},{label:TRE('Aç','Open'),pri:true,fn:()=>{closeModal(false);go();}}]);else go();}
 
@@ -14193,8 +14284,9 @@ function elChk(kat){const out=[],E=doc.entities.filter(e=>e.el&&e.el.k==='linye'
 function showSamples(){const row=(t,d,fn)=>({t,d,fn});const L2=[row(TRE('Betonarme apartman','RC apartment'),TRE('1 bodrum + 5 kat, perde-çerçeve, iki 3+1 daire/kat, balkon, asansör, eşyalı; analiz ve tasarım hazır.','Basement + 5 storeys, two flats per floor, analysed and designed.'),insSampleRC),
     row(TRE('Hafif çelik ev','Light-steel house'),TRE('2 katlı müstakil ev, beşik çatı, OSB levha deprem panelleri; her dikme, kiriş, lento, mertek ve panel hesaplı, eşyalı.','2-storey house, gable roof, OSB shear panels; every member checked, furnished.'),insSampleHC),
     row(TRE('Çelik ofis binası','Steel office building'),TRE('3 katlı ofis, merkezi çaprazlı çelik çerçeve (çaprazlar yalnız dolu duvar gözlerinde); deprem analizi yapılmış, her kolon, kiriş ve çapraz hesaplı, eşyalı; kiriş, çapraz ve kolon ayağı birleşimleri 3B ve hesaplı.','3-storey office, steel braced frame (braces only in solid bays); analysed, every member checked, furnished; beam, brace and column-base connections in 3D with calculations.'),insSampleST),
+    row(TRE('Yığma ev','Masonry house'),TRE('2 katlı müstakil ev, kuşatılmış tuğla yığma (TBDY 2018 Bölüm 11): taşıyıcı duvarlar, yatay ve düşey hatıllar, lentolar, U merdiven, tuğla parapet, düz çatı, yalıtım, tesisat, eşyalı; duvar hesabı yapılmış.','2-storey house, confined brick masonry (TBDY 2018 Ch. 11): bearing walls, ring beams, tie columns, lintels, U stair, brick parapet, flat roof, insulation, services, furniture; walls checked.'),insSampleYG),
     row(TRE('Küçük betonarme bina','Small RC building'),TRE('2 katlı çerçeve, hızlı açılır (eski örnek).','2-storey frame, opens quickly.'),insSample)];
-  openModal(TRE('Örnek binalar','Sample buildings'),`<div class="smpL">${L2.map((r,i)=>`<button class="smpB" data-i="${i}"><b>${esc(r.t)}</b><span>${esc(r.d)}</span></button>`).join('')}</div><p class="muted">${esc(TRE('Yığma ve ahşap örnekleri sırayla ekleniyor.','Masonry and timber samples are coming next.'))}</p>`,[{label:L('cancel'),val:false}]);
+  openModal(TRE('Örnek binalar','Sample buildings'),`<div class="smpL">${L2.map((r,i)=>`<button class="smpB" data-i="${i}"><b>${esc(r.t)}</b><span>${esc(r.d)}</span></button>`).join('')}</div><p class="muted">${esc(TRE('Ahşap örneği sırada.','The timber sample is coming next.'))}</p>`,[{label:L('cancel'),val:false}]);
   document.querySelectorAll('.smpB').forEach(b=>b.onclick=()=>{const r=L2[+b.dataset.i];closeModal(false);r.fn();});}
 /* eski örnek (testlerin sabit sayıları buna göre: t125…t174) */
 function insSample1(){if(!okNeed())return;const go=()=>{loadDoc(newDoc());wsSet('ins');const k=1/um(),B=bldDoc();B.k=[{id:1,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:3},{id:2,ad:TRE('1. Kat','1st floor'),kot:3,h:3}];B.nk=3;B.ak=1;doc.name=TRE('Örnek 2 katlı bina','Sample 2-storey building');
@@ -14562,8 +14654,9 @@ function stairRail(K,S0,du,dv,d,o){if(d.Lf){const f=stCm(d.Lf);S0=[S0[0]+du[0]*f
     {const H=[],vk=U.kupA+dk/2,L=d.run2,at=(u,v)=>P3(u,v,f2(u)+c*hk),u0=d.Lr-d.run2,u1=d.Lr;H.push(cyl(at(u0,vk),at(u1,vk),4.2));const nb=Math.max(1,Math.ceil(L/100));for(let i=0;i<=nb;i++){const u=u0+5+(L-10)*i/nb;H.push(cyl(at(u,0),at(u,vk-2.1),1.6));}
       mk(Kk.makeCompound(H),d.run2,'kupeste');}}
   if(o.hole){/* döşeme boşluğu kenarları: göz ucu (2. kolun vardığı yer) + kat holü yanı (1. kolun bittiği yerden sahanlık ucuna) */
-    const dH=d.Lr-d.run2;/* uçlar komşu göz korkuluklarının borularına girmesin: 2. kol korkuluğu v = w − t/2 (üst boru r 2,5), 1. kol korkuluğu v = w + g + t/2 (r ≤ 2,5) → 0,5 cm pay */const gv0=w-t/2+3,gv1=w+g+t/2-3;if(gv1-gv0>=1)mkT([[dH-t/2,gv0,dH-t/2,gv1,fz]],gv1-gv0,'bosluk');
-    if(!o.roof&&!o.kor){mkT([[d.Lr,W+t/2,d.L,W+t/2,fz]],d.L-d.Lr,'bosluk');out[out.length-1].ar.side='hol';}}
+    const dH=d.Lr-d.run2;/* uçlar komşu göz korkuluklarının borularına girmesin: 2. kol korkuluğu v = w − t/2 (üst boru r 2,5), 1. kol korkuluğu v = w + g + t/2 (r ≤ 2,5) → 0,5 cm pay */const gv0=w-t/2+3,gv1=w+g+t/2-3;if(!o.full&&gv1-gv0>=1)mkT([[dH-t/2,gv0,dH-t/2,gv1,fz]],gv1-gv0,'bosluk');
+    if(o.full){/* üstünde merdiveni olmayan kat (örnek yığma ev): boşluğun tümü — 2. kol varış ucunun göz tarafı + kat holü yanı boydan boya */mkT([[dH-t/2,gv0,dH-t/2,W+t/2,fz],[dH-t/2,W+t/2,d.L,W+t/2,fz]],(W+t/2-gv0)+(d.L-dH+t/2),'bosluk');if(out.length)out[out.length-1].ar.side='hol';}
+    else if(!o.roof&&!o.kor){mkT([[d.Lr,W+t/2,d.L,W+t/2,fz]],d.L-d.Lr,'bosluk');out[out.length-1].ar.side='hol';}}
   return out;}
 /* ---- DÜZ (TERAS) ÇATI KATMANLARI: alttan üste [anahtar, ad TR, ad EN, kalınlık cm, öz ağırlık kN/m², ısı iletkenliği λ W/mK, renk].
    UYGULAMA / ÜRETİCİ DEĞERLERİ (YORUM): kalınlıklar yaygın uygulama, λ ve birim ağırlıklar üretici beyanı mertebesinde; TS 825 en çok U sınırı DENETLENMEDİ (standart Pergel'de yok).

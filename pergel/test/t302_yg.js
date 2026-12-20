@@ -1,0 +1,28 @@
+/* 6. aşama: yığma örnek ev — kurulum, yığma denetimi, imar denetimi, duvar hesabı, çakışma, eşya yerleşimi */
+async function T(ev,log,W){
+  const errs=[];W.addEventListener('error',e=>errs.push(e.message));W.addEventListener('unhandledrejection',e=>errs.push(String(e.reason&&e.reason.message||e.reason)));
+  const ce=W.console.error.bind(W.console);W.console.error=(...a)=>{errs.push('CE '+a.map(x=>x&&x.message||String(x)).join(' ').slice(0,200));ce(...a);};
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
+  const t0=Date.now();ev(`insSampleYG()`);
+  for(let i=0;i<300;i++){await wait(500);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&m.textContent||''})()`);if(/hazır|ready|⚠/.test(s)&&!/hazırlanıyor/.test(s))break;}
+  log('süre '+(Date.now()-t0)+' ms');
+  log('modal: '+ev(`(document.querySelector('#modal')||{}).textContent.slice(0,1400)`));
+  log('toast: '+ev(`(document.querySelector('#toast')||{}).textContent`));
+  const r=ev(`(()=>{const n=f=>doc.entities.filter(f).length;return {ents:doc.entities.length,kat:bldDoc().k.map(k=>k.ad+' '+k.kot+'/'+k.h).join(','),tek:bldDoc().tek,W:n(isTasW),part:n(e=>e.ar&&e.ar.k==='duvar'&&!isTasW(e)),YH:n(e=>e.st&&e.st.k==='kiris'&&e.st.tip==='hatil'),DH:n(e=>e.st&&e.st.k==='kolon'&&e.st.tip==='hatil'),LN:n(e=>e.ar&&e.ar.k==='lento'),
+    dos:n(e=>e.st&&e.st.k==='doseme'),tem:n(e=>e.st&&e.st.k==='temel'),mer:n(e=>e.ar&&e.ar.k==='merdiven'),kor:n(e=>e.ar&&e.ar.k==='korkuluk'),pr:n(e=>e.ar&&e.ar.k==='parapet'),fur:n(e=>e.t==='prefab'),ac:doc.entities.flatMap(e=>(e.ar&&e.ar.ac)||[]).length,
+    tes:n(e=>e.tes),el:n(e=>e.el),cat:n(e=>e.ar&&/cat/.test(e.ar.k||'')),smp:JSON.stringify(doc.smp)};})()`);
+  log(JSON.stringify(r));
+  const yc=ev(`(()=>{const L=yigmaCheck(null);return {n:L.length,s:L.slice(0,25).map(q=>(q[0]&&q[0].ad||'?')+': '+q[1])};})()`);log('yığma denetimi: '+JSON.stringify(yc,null,1));
+  const ac=ev(`(()=>{const A=archCheck(null);const bad=A.filter(a=>a.ok===false),nul=A.filter(a=>a.ok==null);return {n:A.length,bad:bad.length,nul:nul.length,s:bad.slice(0,25).map(a=>(a.e&&a.e.ad||'')+' '+a.msg),u:nul.slice(0,12).map(a=>a.msg.slice(0,140))};})()`);log('imar denetimi: '+JSON.stringify(ac,null,1));
+  const cl=ev(`(()=>{const L=clashFind();return {n:L.length,s:L.slice(0,12).map(q=>JSON.stringify(q).slice(0,200))};})()`);log('çakışma: '+JSON.stringify(cl));
+  const yr=ev(`(()=>{const R=ygCalc();if(R.err)return {err:R.err};const o={ok:R.ok,T:+R.T.toFixed(3),Vt:+R.Vt.toFixed(1),Wt:+R.Wt.toFixed(1),fk:R.fk,warn:R.warn.slice(0,8),kat:[]};
+    for(const k of R.kat){const P=k.piers;o.kat.push({K:k.K.ad,dir:k.dir.map(d=>({d:d.d,V:+(d.V||0).toFixed(1),dr:d.dr&&+d.dr.toExponential(2),okD:d.okD,err:d.err})),n:P.length,
+      bad:P.filter(p=>!(p.okV&&p.okN)).map(p=>(p.w.ad||'')+' l'+p.l.toFixed(2)+' VEd'+(p.VEd||0).toFixed(1)+' Vr'+(p.sh?p.sh.Vr.toFixed(1):'-')+' N'+(p.NEd||0).toFixed(0)+'/'+(p.NRd||0).toFixed(0)).slice(0,10),
+      uV:+Math.max(...P.map(p=>p.sh?p.VEd/p.sh.Vr:0)).toFixed(3),uN:+Math.max(...P.map(p=>p.NEd/p.NRd)).toFixed(3)});}return o;})()`);log('yığma hesabı: '+JSON.stringify(yr,null,1));
+  /* eşyalar: kutusu taşıyıcı/bölme duvara, hatıla, merdivene girmesin */
+  const fu=ev(`(()=>{const out=[];const obs=doc.entities.filter(e=>(e.wa||(e.st&&e.st.k==='kolon')||(e.ar&&(e.ar.k==='merdiven'||e.ar.k==='korkuluk'))));for(const f of doc.entities.filter(e=>e.t==='prefab')){const o=objMap.get(f.id);if(!o)continue;const b=new THREE.Box3().setFromObject(o);b.expandByScalar(-stCm(1));
+      for(const q of obs){if(q.kat!==f.kat)continue;const b2=occBB(q);if(!b2)continue;const X=b2.P.map(p=>p[0]),Y=b2.P.map(p=>p[1]);if(b.max.x>Math.min(...X)&&b.min.x<Math.max(...X)&&b.max.y>Math.min(...Y)&&b.min.y<Math.max(...Y)&&b.max.z>b2.z[0]&&b.min.z<b2.z[1]){
+        /* duvar kutusu eğik değil: kutu çakışması yeterli */out.push(f.k+'@'+(f.p[0]*um()).toFixed(2)+','+(f.p[1]*um()).toFixed(2)+' ↔ '+(q.ad||q.ar&&q.ar.k||q.st&&q.st.k));}}}return out;})()`);log('eşya çakışması: '+JSON.stringify(fu));
+  log('hatalar: '+JSON.stringify(errs.slice(0,10)));
+}
