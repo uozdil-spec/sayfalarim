@@ -14442,7 +14442,19 @@ function sheetCollect(ents,view,col,o,cut){
      what other models hide is found by looking from each line point towards the viewer, the point's depth taken from the solid's true 3D edges */
   if(XS.length){const VD=VIEWDIR[view]||VIEWDIR.top,UV=VIEWUV[view]||VIEWUV.top,vd=[-VD[0],-VD[1],-VD[2]],U=UV[0],W=[vd[1]*U[2]-vd[2]*U[1],vd[2]*U[0]-vd[0]*U[2],vd[0]*U[1]-vd[1]*U[0]];
     const P3=(q,z)=>[q.x*U[0]+q.y*W[0]+z*vd[0],q.x*U[1]+q.y*W[1]+z*vd[1],q.x*U[2]+q.y*W[2]+z*vd[2]],uv=p=>[dt3(p,U),dt3(p,W),dt3(p,vd)],showH=o.hid===false;
-    let dg=0;for(const x of XS)dg=Math.max(dg,occEdgeSize(x.h));const cell=dg/200||1,stp=dg/160||1,rc2=new THREE.Raycaster(),hitD=(p,ms)=>{const f=dg*20;rc2.ray.origin.set(p[0]+vd[0]*f-O[0],p[1]+vd[1]*f-O[1],p[2]+vd[2]*f-O[2]);rc2.ray.direction.set(VD[0],VD[1],VD[2]);rc2.near=0;rc2.far=Infinity;const r=rc2.intersectObjects(ms,false)[0];return r?f-r.distance:null;};
+    let dg=0;for(const x of XS)dg=Math.max(dg,occEdgeSize(x.h));const cell=dg/200||1,stp=dg/160||1,FH=new Map(),
+      /* bakış doğrultusundaki ışın yerine: her ağın üçgenleri görünüş düzleminde ızgaraya dağıtılır, nokta yalnız kendi gözündeki üçgenlerle denenir (aynı sonuç, büyük kolon ağlarında çok daha hızlı) */
+      fhOf=m=>{let H=FH.get(m);if(H)return H;const g=m.geometry,ps=g.attributes.position,ix=g.index,n=((ix?ix.count:ps.count)/3)|0,T=new Float64Array(n*9),mw=m.matrixWorld;let u0=Infinity,v0=Infinity,u1=-Infinity,v1=-Infinity;
+        for(let t=0;t<n;t++)for(let k=0;k<3;k++){const i=ix?ix.getX(t*3+k):t*3+k;v.fromBufferAttribute(ps,i).applyMatrix4(mw);const w=[v.x+O[0],v.y+O[1],v.z+O[2]],a=dt3(w,U),b=dt3(w,W);T[t*9+k*3]=a;T[t*9+k*3+1]=b;T[t*9+k*3+2]=dt3(w,vd);if(a<u0)u0=a;if(a>u1)u1=a;if(b<v0)v0=b;if(b>v1)v1=b;}
+        const cs=Math.max(u1-u0,v1-v0,1e-9)/Math.max(4,Math.min(96,Math.ceil(Math.sqrt(n)))),B=new Map();
+        for(let t=0;t<n;t++){const o=t*9,a0=Math.min(T[o],T[o+3],T[o+6]),a1=Math.max(T[o],T[o+3],T[o+6]),b0=Math.min(T[o+1],T[o+4],T[o+7]),b1=Math.max(T[o+1],T[o+4],T[o+7]);
+          for(let i=Math.floor((a0-u0)/cs);i<=Math.floor((a1-u0)/cs);i++)for(let j=Math.floor((b0-v0)/cs);j<=Math.floor((b1-v0)/cs);j++){const k=i*100003+j;let L=B.get(k);if(!L)B.set(k,L=[]);L.push(o);}}
+        H={u0,v0,u1,v1,cs,B,T};FH.set(m,H);return H;},
+      hitD=(p,ms)=>{const pu=dt3(p,U),pv=dt3(p,W),pd=dt3(p,vd),f=dg*20,e=1e-12;let best=null;
+        for(const m of ms){const H=fhOf(m);if(pu<H.u0||pu>H.u1||pv<H.v0||pv>H.v1)continue;const L=H.B.get(Math.floor((pu-H.u0)/H.cs)*100003+Math.floor((pv-H.v0)/H.cs));if(!L)continue;const T=H.T;
+          for(const o of L){const x0=T[o],y0=T[o+1],x1=T[o+3],y1=T[o+4],x2=T[o+6],y2=T[o+7],den=(y1-y2)*(x0-x2)+(x2-x1)*(y0-y2);if(Math.abs(den)<e)continue;const l0=((y1-y2)*(pu-x2)+(x2-x1)*(pv-y2))/den,l1=((y2-y0)*(pu-x2)+(x0-x2)*(pv-y2))/den,l2=1-l0-l1;
+            if(l0<-1e-9||l1<-1e-9||l2<-1e-9)continue;const d=l0*T[o+2]+l1*T[o+5]+l2*T[o+8];if(d-pd<=f&&(best==null||d>best))best=d;}}
+        return best==null?null:best-pd;};
     for(const X of XS){let pr;try{pr=OK.projectEdges(X.h,V3([0,0,0]),V3(vd),V3(U));}catch(_){continue;}const mine=occ.filter(m=>occE[occ.indexOf(m)]===X.e),others=occ.filter(m=>occE[occ.indexOf(m)]!==X.e);
       /* depth grid from the true 3D edges */
       const G=new Map(),key2=(a,b)=>a+','+b;for(const ed of OK.getSubShapes(X.h,'edge')){const pp=OK.curveParameters(ed);let L2=0;try{L2=OK.curveLength(ed);}catch(_){}const m=Math.max(2,Math.min(800,Math.ceil(L2/cell)));for(let i=0;i<=m;i++){const q=uv(A3(OK.curvePointAtParam(ed,pp.first+(pp.last-pp.first)*i/m))),k=key2(Math.round(q[0]/cell),Math.round(q[1]/cell));const z0=G.get(k);if(z0==null||q[2]>z0)G.set(k,q[2]);}}
