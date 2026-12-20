@@ -423,3 +423,16 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - archStairFrame: dv artık du'ya dik izdüşüm (a kayarsa çerçeve bozulmasın).
 - Korkuluk Düzelt YAPILMADI: Pergel korkulukları hep I.korH 1,10 m kurar, kullanıcı aracıyla alçak korkuluk çizilemez.
 - t293_den: dört örnekte yetmeyen 0; ks/rc boşluk 60 cm kısaltılınca 0,01/0,03 m → Düzelt 2,38/2,14 m, döşemeden çıkan 0,1377/0,1305 m³ = 0,765/0,725 × 1,2 × 0,15 (formülle aynı); rc 1,4 m tek kanat sahanlığa → ✗ → Düzelt içeri, madde kalkar. HC ve ST'de boşluk planFoot'tan değil, kısaltma deneyi uygulanmaz. t288_fix dar kapı Düzelt aynı. archCheck süresi ks 2,5 s, rc 6,7 s, hc 0,6 s, st 1,3 s.
+
+## ÇELİK BİRLEŞİM DETAY PAFTASI (20.12.2026, Uğur 'Detay paftası' + 'Başla'; dev'de)
+- detKey/detGroups: tür + sup + bağlanan profiller + b.o içindeki sayı/yazı ölçüleri (V,P,Hc,Dk,kl,fe,u hariç, 2 basamak) → D1… (çelik ofis 234 birleşim → 60 detay; kendi bina 160 → 12).
+- detFrame/detEnts: yerel eksen (kiriş/çapraz ana ekseni +x, düğüm başlangıçta; kolon ayağı/eki genel eksen), kesme kutusu birleşim kutusu +30 cm plan, +20 cm düşey; bağlı st/stl katıları OCC common ile kesilir; birleşim katısı parça parça (solid başına ayrı geçici varlık, id DETID < 0, _det 2). DETC önbellek (60).
+- detScale: kutudan 1:10/20/25/50/100 (tri: (X+Y)/290, (Z+Y)/150).
+- detParts: kaynak = silindirsiz, ≤6 yüz, kesit alanı küçük; bulon parçası = kesit ≤ 2,6d ve (silindir ya da ≥7 yüz, somun); bulon = eş eksenli ve eksen boyunca bitişik parça kümesi; gerisi levha.
+- detAnno (önbellek 'an'+ölçek): her görünüşte ince ekseni bakış yönünde en büyük üç levha için toplam + bulon zinciri ölçüleri (dim l3, txt mm), bulon yazısı, köşe kaynağı işareti (TS EN ISO 2553 sistem A: ok, referans, üçgen; iki yüz → iki üçgen ve 2×; a = bacak/√2, b.aw'ye ±1,5 yakınsa b.aw) — yeni geçici tür 'ann' (sheetCollect'te görünüş düzlemine dik olanlar çizilir).
+- detRows/detTable: sağ sütun (96 mm): levhalar (katı boyutları, kg = hacim × 7,85e-6), birRows'tan bulon/ankraj/kaynak; 1 ve n birleşim kg (okVol), malzeme, yerler.
+- pfDetail(show): eski detay paftaları silinip yeniden; birleşim listesinde 'Detay paftaları', Paftalar penceresinde 'Çelik birleşim detayları' (P.det varsayılan açık).
+- HIZ: sheetCollect gizli çizgi ışını yerine görünüş düzleminde ızgaralı üçgen araması (fhOf/hitD) → kolon eki 22 sn → 2–4 sn, sonuç eskisiyle birebir (t294c_ab: 6 paftada parça sayısı aynı, fark 0; window.__hlRay=1 eski yol).
+- svgDxf: pafta SVG → DXF R12 (LINE/CIRCLE/TEXT, dönüşümler, y çevrilir, Türkçe harf \U+XXXX); pafta penceresinde 'DXF kaydet'.
+- t294_det (çelik ofis: fin 10×100×220 = tp×Lp×hp, bulon 3 aralık 70, kaynak 2×220 = Σ440; taban 850×1300×70, 12 ankraj, zincir 60+5×146+60 = 850; ek bulonlu 68 bulon; alın levhası 8×150×160 4 M16; köşe kaynaklı ek; DXF A3 içinde), t294b_prof, t294c_ab, t295_detmine (kendi bina 12 pafta 4,1 sn, taşma yok, ölçü = hesap ✓, EN), t295b_tel (390 px düğmeler).
+- BİLİNEN: X kesişim ve çapraz–düğüm levhası kaynakları katıda ayrı parça değil → işaret çıkmaz (listede kaynak boyu var); pafta penceresindeki katman kutuları detayda etkisiz; doc.sheets geri alma kaydında yok (önceden de böyle).
