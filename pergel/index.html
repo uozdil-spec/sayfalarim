@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1230">
+<meta name="surum" content="20261220-1237">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1230" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1230" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1230">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1230">
+<link rel="icon" href="ikon.svg?v=20261220-1237" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1237" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1237">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1237">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1230"></script>
+<script async src="../sayac.js?v=20261220-1237"></script>
 </head>
 <body>
 <div id="app">
@@ -13709,6 +13709,8 @@ function insSampleST(){if(!okNeed())return;const go=()=>{openModal(TRE('Örnek h
    Her gruba kolon (kolon hattı: alt katlardan aynı yerdeki gruplara çıkan düşey boru), gruplar şapta (soğuk 3 cm, sıcak 7 cm) dağıtılır, armatür bağlantısına duvardan çıkılır.
    Sıcak su: sıcak kullanan her gruba bir ısıtıcı (YORUM; banyoda klozet üstünde, mutfakta tezgâh altında).
    Çap hesabı: YABANCI STANDART DIN 1988-300 (değerler KSB ve Geberit yayınlarından alındı, standart metniyle doğrulanmadı) — yerli yönetmelikte çap hesabı yöntemi yok. */
+/* nesnenin dünya kutusu (nesne konumu dahil; userData.bb yerel olabilir) — kurulum boyunca önbellekli */
+let TESBB=null;function tesBB(e){if(TESBB&&TESBB.has(e.id))return TESBB.get(e.id);const o=objMap.get(e.id);let b=null;if(o){o.updateMatrixWorld(true);const q=new THREE.Box3().setFromObject(o);if(!q.isEmpty())b=q;}if(TESBB)TESBB.set(e.id,b);return b;}
 const TESF={lavabo:{ad:['Lavabo','Washbasin'],VR:{k:.07,s:.07},pm:.10,c:[[7.5,21,55,'k'],[-7.5,21,55,'s']]},
   klozet:{ad:['Klozet (rezervuarlı)','WC (cistern)'],VR:{k:.13},pm:.05,c:[[-15,25,20,'k']]},
   kuvet:{ad:['Küvet','Bathtub'],VR:{k:.15,s:.15},pm:.10,c:[[77.5,36,60,'k'],[62.5,36,60,'s']]},
@@ -13727,8 +13729,8 @@ function tesFixtures(){const c=ucm(),out=[];for(const e of doc.entities){const k
     const cn=F.c.map(([x,y,z,n])=>({n,p:[...W(x,y),(e.p[2]||kz.z)+z*c]}));out.push({e,k,F,kat:kz.kat,zf:kz.z,cn,b:[e.p[0],e.p[1]],W,rot:a});}return out;}
 const tesX=(p,q,r,t)=>{const d=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);const d1=d(p,q,r),d2=d(p,q,t),d3=d(r,t,p),d4=d(r,t,q);return d1*d2<0&&d3*d4<0;};
 /* engeller: kolon, perde, kiriş, merdiven, rampa (dünya kutuları) */
-function tesObs(){const out=[];for(const e of doc.entities){const k=e.st&&e.st.k,ar=e.ar&&e.ar.k;if(!(k==='kolon'||k==='perde'||k==='kiris'||ar==='merdiven'||ar==='rampa'||(e.stl&&!e.bir)||e.hcs))continue;const o=objMap.get(e.id),b=o&&o.userData.bb;if(!b||b.isEmpty())continue;out.push({e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]});}return out;}
-function tesFixBox(){const out=[];for(const e of doc.entities){if(!tesKind(e)&&!(e.t==='prefab'||e.t==='ins'))continue;const o=objMap.get(e.id),b=o&&o.userData.bb;if(!b||b.isEmpty())continue;out.push({e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]});}return out;}
+function tesObs(){const out=[];for(const e of doc.entities){const k=e.st&&e.st.k,ar=e.ar&&e.ar.k;if(!(k==='kolon'||k==='perde'||k==='kiris'||ar==='merdiven'||ar==='rampa'||(e.stl&&!e.bir)||e.hcs))continue;const b=tesBB(e);if(!b||b.isEmpty())continue;out.push({e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]});}return out;}
+function tesFixBox(){const out=[];for(const e of doc.entities){if(!tesKind(e)&&!(e.t==='prefab'||e.t==='ins'))continue;const b=tesBB(e);if(!b||b.isEmpty())continue;out.push({e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]});}return out;}
 /* eksene paralel boru parçası kutuyla kesişiyor mu (r payıyla) */
 function tesHit(A,B,r,bx){for(const q of bx){let ok=true;for(let i=0;i<3;i++){const lo=Math.min(A[i],B[i])-r,hi=Math.max(A[i],B[i])+r;if(hi<=q.a[i]+1e-6||lo>=q.b[i]-1e-6){ok=false;break;}}if(ok)return q;}return null;}
 /* boru ağacı: düğüm {p, par, pe, ch[]} , kenar {a,b,n,cl} */
@@ -13827,7 +13829,8 @@ function tesCalc(Lo,noSim){const {T,root,P}=Lo,u=um(),ed=new Map();
 /* çizim: OCC silindirler + ısıtıcı kutuları */
 function tesClear(){const ids=doc.entities.filter(e=>e.tes&&e.tes.k==='su').map(e=>e.id);if(ids.length)removeIds(ids);}
 function tesAuto(){if(tesFixtures().length){tesBuild({auto:1});pisBuild({auto:1});}}
-function tesBuild(o){o=o||{};const Lo=tesLayout();if(Lo.err){if(!o.auto)toast(Lo.err,5000);return null;}const C=tesCalc(Lo),D=tesCalc(Lo,true),u=um(),c=ucm(),lk=cubLayer(TRE('Temiz su — soğuk','Water — cold'),'#2f6fd6'),ls=cubLayer(TRE('Temiz su — sıcak','Water — hot'),'#d6452f'),lh=cubLayer(TRE('Su ısıtıcıları','Water heaters'),'#c9c9c9');
+function tesBuild(o){o=o||{};TESBB=new Map();try{return tesBuild0(o);}finally{TESBB=null;}}
+function tesBuild0(o){const Lo=tesLayout();if(Lo.err){if(!o.auto)toast(Lo.err,5000);return null;}const C=tesCalc(Lo),D=tesCalc(Lo,true),u=um(),c=ucm(),lk=cubLayer(TRE('Temiz su — soğuk','Water — cold'),'#2f6fd6'),ls=cubLayer(TRE('Temiz su — sıcak','Water — hot'),'#d6452f'),lh=cubLayer(TRE('Su ısıtıcıları','Water heaters'),'#c9c9c9');
   if(!o.auto)pushUndo();tesClear();const add=[];const fl=p=>{const B=bldDoc();let k=B.k[0];for(const q of B.k)if(q.kot/um()<=p+1e-6&&q.kot>=k.kot)k=q;return k.id;};
   for(const r of C.all){const e=r.e,A=e.a.p,B=e.b.p;if(r.L<1e-4)continue;let m=null;try{m=occEnt(tfAlong(OK,L=>OK.makeCylinder(r.od/20*c,L),A,B),e.n==='k'?lk:ls,e.n==='k'?'#2f6fd6':'#d6452f');}catch(err){log(String(err&&err.message||err),'e');}
     if(!m)continue;const d0=D.ed.get(e);m.kat=fl(Math.min(A[2],B[2]));m.tes={k:'su',a:A.map(v=>+v.toFixed(2)),b:B.map(v=>+v.toFixed(2)),n:e.n,od:r.od,s:r.s,di:+r.di.toFixed(1),L:+r.L.toFixed(3),sv:+r.sv.toFixed(3),vs:+r.vs.toFixed(3),v:+r.v.toFixed(2),R:+r.R.toFixed(0),dp:+r.dp.toFixed(0),ris:e.ris!=null?e.ris:(e.cl==null?'ana':null),cl:e.cl,od0:d0?d0.od:null};m.ad=(e.n==='k'?'SS':'SC')+' Ø'+r.od;add.push(m);}
@@ -13864,7 +13867,7 @@ function tesResHtml(R){if(!R)return '';const f=v=>fmt(+(+v).toFixed(2)),f3=v=>fm
    Yerleşim (YORUM): armatür çıkışından döşemeden aşağı (kuyruk), dallar döşeme/kiriş altında (alt katın tavanında; en alt katta zeminde) iniş borusuna eğimle, inişler en alttaki armatürlü katın altında yatay ana boruya, oradan bina dışında 1 m'deki parsel bacasına (rögar); iniş boruları çatıdan 50 cm yukarı havalandırma olarak uzar.
    YERLİ: ÇŞB sıhhi tesisat uygulama kılavuzu taslağı (eğim ≥ %1, klozet bağlantısı ≥ Ø100, Ø70'ten küçük yatay boru yok, parsel bacasından şebekeye ≥ Ø200, havalandırma çatıdan atmosfere şapkalı).
    YABANCI STANDART: TS EN 12056-2 Sistem I (değerler Geberit/CIBSE yayınından, standart metniyle doğrulanmadı): DU, Qww = K·√ΣDU, doluluk h/d 0,5, iniş kapasitesi (birincil havalandırmalı, dik bağlantı). */
-const TESD={lavabo:{du:.5,c:[0,8,42],mn:50},klozet:{du:2.0,c:[0,6,8],mn:100},kuvet:{du:.8,c:[70,0,15],mn:50},mutfak:{du:.8,c:[-75,8,45],mn:50},camasir:{du:.8,c:[20,22,55],mn:50}};
+const TESD={lavabo:{du:.5,c:[0,8,42],mn:50},klozet:{du:2.0,c:[0,6,8],mn:100},kuvet:{du:.8,c:[70,0,15],mn:50},mutfak:{du:.8,c:[-75,8,45],mn:50},camasir:{du:.8,c:[-18,22,55],mn:50}};
 const TESK={konut:.5,ofis:.5,otel:.7,hast:.7};
 /* PVC pis su boruları (dış çap × et, mm) — piyasa ölçüleri (YORUM et kalınlığı) */
 const TESPVC=[[50,3],[70,3],[100,3.2],[125,3.2],[150,3.6],[200,4.9]];
@@ -13875,11 +13878,11 @@ const PIS0={s:2,kb:1,hd:.5};
 function pisCap(di,J,kb,hd){const d=di/1000,g=9.81,nu=1.31e-6,k=kb/1000;if(Math.abs((hd||.5)-.5)>1e-9)return null;const s=Math.sqrt(2*g*d*J),v=-2*s*Math.log10(2.51*nu/(d*s)+k/(3.71*d));return v*Math.PI*d*d/8*1000;}
 function pisFix(){const c=ucm(),out=[];for(const f of tesFixtures()){const D=TESD[f.k];if(!D)continue;const p=f.W(D.c[0],D.c[1]);out.push(Object.assign({},f,{D,o:[p[0],p[1],f.zf+D.c[2]*c]}));}return out;}
 /* bir katın altındaki asma seviyesi: üstü bu katta olan kiriş/döşeme/temel/bağ kirişi kutularının en alt kotu − 3 cm */
-function pisLevel(K,box,c){const z0=K.kot/um();let lo=Infinity;for(const e of doc.entities){const k=e.st&&e.st.k;if(!(k==='kiris'||k==='doseme'||k==='temel'||(e.stl&&!e.bir)||e.hcs))continue;const o=objMap.get(e.id),b=o&&o.userData.bb;if(!b||b.isEmpty())continue;const t=b.max.z+O[2],bt=b.min.z+O[2];if(t<z0-25*c||t>z0+6*c||t-bt>150*c)continue;
+function pisLevel(K,box,c){const z0=K.kot/um();let lo=Infinity;for(const e of doc.entities){const k=e.st&&e.st.k;if(!(k==='kiris'||k==='doseme'||k==='temel'||(e.stl&&!e.bir)||e.hcs))continue;const b=tesBB(e);if(!b||b.isEmpty())continue;const t=b.max.z+O[2],bt=b.min.z+O[2];if(t<z0-25*c||t>z0+6*c||t-bt>150*c)continue;
     if(b.max.x+O[0]<box[0]||b.min.x+O[0]>box[2]||b.max.y+O[1]<box[1]||b.min.y+O[1]>box[3])continue;lo=Math.min(lo,bt);}return isFinite(lo)?lo-3*c:z0-20*c;}
 function pisLayout(){const P=Object.assign({},tesPar(),PIS0,(doc.tes&&doc.tes.pis)||{}),c=ucm(),FX=pisFix();if(!FX.length)return {err:TRE('Çizimde armatür yok.','No fixtures in the drawing.')};
   const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),walls=doc.entities.filter(e=>e.wa&&layerOn(e)),warn=[];let hits=0;
-  const obs=tesObs().concat(doc.entities.filter(e=>e.st&&e.st.k==='temel').map(e=>{const o=objMap.get(e.id),b=o&&o.userData.bb;return b&&!b.isEmpty()?{e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]}:null;}).filter(Boolean));
+  const obs=tesObs().concat(doc.entities.filter(e=>e.st&&e.st.k==='temel').map(e=>{const b=tesBB(e);return b&&!b.isEmpty()?{e,a:[b.min.x+O[0],b.min.y+O[1],b.min.z+O[2]],b:[b.max.x+O[0],b.max.y+O[1],b.max.z+O[2]]}:null;}).filter(Boolean));
   const su=doc.entities.filter(e=>e.tes&&e.tes.k==='su'&&!e.tes.isit&&e.tes.a).map(e=>{const r=e.tes.od/20*c;return {e,a:[0,1,2].map(i=>Math.min(e.tes.a[i],e.tes.b[i])-r),b:[0,1,2].map(i=>Math.max(e.tes.a[i],e.tes.b[i])+r)};});
   const fb=tesFixBox().concat(su);
   /* gruplar (temiz su ile aynı kural) */
@@ -13905,7 +13908,7 @@ function pisLayout(){const P=Object.assign({},tesPar(),PIS0,(doc.tes&&doc.tes.pi
     const L=tesL(from.p,[R.x,R.y],zc,6*c,obs,T);hits+=L.hit;R.bot=tesChain(T,from,L.p.concat([[R.x,R.y,zc]]),'p',null);R.bot.lvl='c';
     let cur=R.bot;R.at=new Map();for(const g of R.gr.slice().sort((a,b)=>a.zf-b.zf)){if(R.at.has(g.kat))continue;const m=T.nd([R.x,R.y,g.zl]);T.link(cur,m,'p',null).stk=R.id;cur=m;R.at.set(g.kat,m);}
     /* havalandırma: en üst bağlantıdan çatının 50 cm üstüne */
-    let zt=zTop;for(const e of doc.entities){const o=objMap.get(e.id),b=o&&o.userData.bb;if(!b||b.isEmpty()||tesKind(e))continue;if(R.x>=b.min.x+O[0]&&R.x<=b.max.x+O[0]&&R.y>=b.min.y+O[1]&&R.y<=b.max.y+O[1])zt=Math.max(zt,b.max.z+O[2]);}
+    let zt=zTop;for(const e of doc.entities){const b=tesBB(e);if(!b||b.isEmpty()||tesKind(e))continue;if(R.x>=b.min.x+O[0]&&R.x<=b.max.x+O[0]&&R.y>=b.min.y+O[1]&&R.y<=b.max.y+O[1])zt=Math.max(zt,b.max.z+O[2]);}
     const vt=T.nd([R.x,R.y,zt+50*c]);T.link(cur,vt,'p',null).vent=1;R.vt=vt;}
   /* gruplar: iniş ağzından armatür kuyruklarına */
   for(const g of grp){const tap=g.R.at.get(g.kat);const tg=g.fx.map(f=>({f,q:{p:f.o}}));tg.sort((a,b)=>Math.abs(a.q.p[0]-tap.p[0])+Math.abs(a.q.p[1]-tap.p[1])-(Math.abs(b.q.p[0]-tap.p[0])+Math.abs(b.q.p[1]-tap.p[1])));
@@ -13935,7 +13938,8 @@ function pisSlope(Lo,C){const {T,root,P}=Lo,J=P.s/100,isH=e=>Math.hypot(e.b.p[0]
   /* YERLİ (ÇŞB kılavuzu): bina bağlantısında boru üstü toprak örtüsü en az 1,0 m (±0 zemin varsayımı) */
   const r0=root.ch[0]&&C.ed.get(root.ch[0].pe),rr=r0?r0.od/20*c:5*c;const z0=setNet(root,lim,e=>isH(e)&&e.cl==null,-100*c-rr);return {zr:z0};}
 function pisClear(){const ids=doc.entities.filter(e=>e.tes&&(e.tes.k==='pis'||e.tes.k==='rg')).map(e=>e.id);if(ids.length)removeIds(ids);}
-function pisBuild(o){o=o||{};const Lo=pisLayout();if(Lo.err){if(!o.auto)toast(Lo.err,5000);return null;}const C=pisCalc(Lo),D=pisCalc(Lo,true),SL=pisSlope(Lo,C),u=um(),c=ucm(),P=Lo.P;
+function pisBuild(o){o=o||{};TESBB=new Map();try{return pisBuild0(o);}finally{TESBB=null;}}
+function pisBuild0(o){const Lo=pisLayout();if(Lo.err){if(!o.auto)toast(Lo.err,5000);return null;}const C=pisCalc(Lo),D=pisCalc(Lo,true),SL=pisSlope(Lo,C),u=um(),c=ucm(),P=Lo.P;
   const lp=cubLayer(TRE('Pis su','Drainage'),'#a0522d'),lv=cubLayer(TRE('Pis su havalandırma','Drainage vents'),'#8d8d8d'),lr=cubLayer(TRE('Parsel bacası (rögar)','Inspection chamber'),'#6b6b6b');
   if(!o.auto)pushUndo();pisClear();const add=[],fl=p=>{const B=bldDoc();let k=B.k[0];for(const q of B.k)if(q.kot/um()<=p+1e-6&&q.kot>=k.kot)k=q;return k.id;};
   for(const r of C.ed.values()){const e=r.e,A=e.a.p,B=e.b.p,L=Math.hypot(B[0]-A[0],B[1]-A[1],B[2]-A[2])*u;if(L<1e-4)continue;let m=null;try{m=occEnt(tfAlong(OK,LL=>OK.makeCylinder(r.od/20*c,LL),A,B),e.vent?lv:lp,e.vent?'#8d8d8d':'#a0522d');}catch(err){log(String(err&&err.message||err),'e');}if(!m)continue;
