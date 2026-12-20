@@ -9553,13 +9553,16 @@ function detEnts(det){const c=doc.entities.find(e=>e.id===det.id);if(!c||!c.bir|
 function detParts(det){const E=detEnts(det),c=doc.entities.find(e=>e.id===det.id);if(!c||!E.length)return null;if(E._parts)return E._parts;
   const mm=um()*1000,b=c.bir,d=+b.d||20,aw=+b.aw||5,out={pl:[],bo:[],we:[],bp:[]};
   for(const t of E){if(t._det!==2)continue;const h=occShape(t),B=occBB(t);if(!h||!B)continue;const X=B.P.map(p=>p[0]),Y=B.P.map(p=>p[1]),bb=[Math.min(...X),Math.min(...Y),B.z[0],Math.max(...X),Math.max(...Y),B.z[1]],D=[0,1,2].map(i=>(bb[i+3]-bb[i])*mm);let V=0;try{V=OK.getVolume(h)*mm**3;}catch(_){}
-    let cyl=false;try{for(const f of OK.getSubShapes(h,'face'))if(OK.surfaceType(f)==='cylinder'){cyl=true;break;}}catch(_){}
+    let cyl=false,nf=0;try{const FF=OK.getSubShapes(h,'face');nf=FF.length;for(const f of FF)if(OK.surfaceType(f)==='cylinder'){cyl=true;break;}}catch(_){}
     const S=D.slice().sort((p,q)=>p-q),P={bb,D,V,c:[0,1,2].map(i=>(bb[i]+bb[i+3])/2),th:D.indexOf(S[0]),lg:D.indexOf(S[2])};
-    if(cyl&&S[1]<=2.6*d)out.bp.push(P);else if(!cyl&&V/Math.max(S[2],1e-9)<Math.max(300,3*aw*aw)&&S[1]<60)out.we.push(P);else out.pl.push(P);}
+    /* köşe kaynağı üçgen prizma (5 yüz); somun altıgen prizma (8 yüz); pul, gövde silindir */
+    if(!cyl&&nf<=6&&S[1]<60&&V/Math.max(S[2],1e-9)<Math.max(300,3*aw*aw))out.we.push(P);else if(S[1]<=2.6*d&&(cyl||nf>=7))out.bp.push(P);else out.pl.push(P);}
   /* bulon: aynı eksen üzerinde (iki koordinatı aynı) en az iki parça → o eksen bulon ekseni */
   const q=v=>Math.round(v*mm*2)/2,used=new Set();
-  for(const k of [0,1,2]){const i=(k+1)%3,j=(k+2)%3,M=new Map();out.bp.forEach((P,n)=>{if(used.has(n))return;const key=q(P.c[i])+','+q(P.c[j]);if(!M.has(key))M.set(key,[]);M.get(key).push(n);});
-    for(const L2 of M.values())if(L2.length>=2){L2.forEach(n=>used.add(n));const P0=out.bp[L2[0]];out.bo.push({ax:k,c:P0.c.slice(),n:L2.length});}}
+  /* eş eksenli ve eksen boyunca birbirine değen parçalar (gövde, pul, somun) bir bulondur; aynı sıradaki ayrı bulonlar eksen boyunca değmez */
+  for(const k of [0,1,2]){const i=(k+1)%3,j=(k+2)%3,M=new Map(),g=.001/um();out.bp.forEach((P,n)=>{if(used.has(n))return;const key=q(P.c[i])+','+q(P.c[j]);if(!M.has(key))M.set(key,[]);M.get(key).push(n);});
+    for(const L2 of M.values()){L2.sort((x,y)=>out.bp[x].bb[k]-out.bp[y].bb[k]);let ch=[],end=-Infinity;const flush=()=>{if(ch.length>=2){ch.forEach(n=>used.add(n));const P0=out.bp[ch[0]],lo=Math.min(...ch.map(n=>out.bp[n].bb[k])),hi=Math.max(...ch.map(n=>out.bp[n].bb[k+3])),cc=P0.c.slice();cc[k]=(lo+hi)/2;out.bo.push({ax:k,c:cc,n:ch.length,L:(hi-lo)*mm});}ch=[];};
+      for(const n of L2){const P=out.bp[n];if(ch.length&&P.bb[k]>end+g)flush();ch.push(n);end=Math.max(ch.length>1?end:-Infinity,P.bb[k+3]);}flush();}}
   E._parts=out;return out;}
 /* görünüşler: ön (bakış +y; yatay x, düşey z), sağ yan (yatay y, düşey z), üst (yatay x, düşey y) */
 const DETV={front:{n:1,h:0,v:2},right:{n:0,h:1,v:2},top:{n:2,h:0,v:1}};
