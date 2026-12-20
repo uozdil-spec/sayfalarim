@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-2123">
+<meta name="surum" content="20261220-2125">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-2123" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-2123" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2123">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-2123">
+<link rel="icon" href="ikon.svg?v=20261220-2125" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-2125" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2125">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-2125">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-2123"></script>
+<script async src="../sayac.js?v=20261220-2125"></script>
 </head>
 <body>
 <div id="app">
@@ -14850,13 +14850,56 @@ function pfSheet(title,o,lys){const L2=doc.sheets||(doc.sheets=[]),ly={};for(con
 const PFN={kolon:['Kolonlar','Columns'],kiris:['Kirişler','Beams'],perde:['Perdeler','Shear walls'],doseme:['Döşemeler','Slabs'],tabla:['Tabla ve başlıklar','Drop panels and capitals'],temel:['Temeller','Foundations'],kazik:['Kazıklar','Piles'],bag:['Bağ kirişleri','Tie beams'],zd:['Zemin döşemesi','Ground slab'],tl:['Temel yazıları','Foundation text'],aks:['Akslar','Grid'],duv:['Duvarlar','Walls'],kp:['Kapı-pencere','Doors-windows'],mer:['Merdivenler','Stairs'],kal:['Kalıp yazıları','Formwork text'],ap:['Aplikasyon yazıları','Setting-out text']},pfn=k=>PFN[k][S.lang==='tr'?0:1];
 /* a vertical section through two plan points, stored with the sheet (does not depend on the on-screen section) */
 function pfSecd(A,B){const d=[B[0]-A[0],B[1]-A[1]],l=Math.hypot(...d);if(l<1e-9)return null;const n=[d[1]/l,-d[0]/l,0];return {n,k:-(n[0]*A[0]+n[1]*A[1])};}
-function showPafta(){const B=bldDoc(),tr=S.lang==='tr';const P=Object.assign({kat:B.ak,kal:true,ap:true,tem:true,mer:true,det:true,sc:'50',pa:'A3'},S.pf||{},{kat:B.ak});
+function showPafta(){const B=bldDoc(),tr=S.lang==='tr';const P=Object.assign({kat:B.ak,kal:true,ap:true,tem:true,mer:true,det:true,tsu:true,tel:true,tsc:true,sc:'50',pa:'A3'},S.pf||{},{kat:B.ak});
   const body=`<div class="row"><label for="pfKat">${esc(L('katK'))}</label><select id="pfKat">${B.k.slice().sort((a,c)=>c.kot-a.kot).map(k=>`<option value="${k.id}"${k.id===P.kat?' selected':''}>${esc(k.ad)}</option>`).join('')}</select></div>
-    ${[['kal',L('pfKal')],['ap',L('pfAp')],['tem',L('pfTem')],['mer',L('pfMer')]].concat(doc.entities.some(e=>e.bir)?[['det',TRE('Çelik birleşim detayları (aynı ölçüdekiler tek pafta)','Steel connection details (identical ones on one sheet)')]]:[]).map(([k,t])=>`<label class="chk"><input type="checkbox" id="pf_${k}"${P[k]?' checked':''}> ${esc(t)}</label>`).join('<br>')}
+    ${[['kal',L('pfKal')],['ap',L('pfAp')],['tem',L('pfTem')],['mer',L('pfMer')]].concat(doc.entities.some(e=>e.bir)?[['det',TRE('Çelik birleşim detayları (aynı ölçüdekiler tek pafta)','Steel connection details (identical ones on one sheet)')]]:[]).concat(doc.entities.some(e=>e.tes&&e.tes.a)?[['tsu',TRE('Sıhhi tesisat planı (temiz su + pis su)','Plumbing plan (water + drainage)')]]:[]).concat(doc.entities.some(e=>e.el)?[['tel',TRE('Elektrik tesisatı planı','Electrical plan')]]:[]).concat(doc.entities.some(e=>e.tes&&e.tes.a||e.el)?[['tsc',TRE('Tesisat kolon şemaları','Services riser diagrams')]]:[]).map(([k,t])=>`<label class="chk"><input type="checkbox" id="pf_${k}"${P[k]?' checked':''}> ${esc(t)}</label>`).join('<br>')}
     <div class="row" style="margin-top:8px"><label for="pfSc">${esc(L('pfSc'))}</label><select id="pfSc">${['20','50','100','200'].map(v=>`<option value="${v}"${v===P.sc?' selected':''}>1:${v}</option>`).join('')}</select> <select id="pfPa">${['A3','A2','A1','A0'].map(v=>`<option${v===P.pa?' selected':''}>${v}</option>`).join('')}</select></div>
     <p class="muted">${esc(L('pfTip'))}</p>`;
   openModal(L('t_pafta'),body,[{label:L('pfSec'),fn:()=>{rd();closeModal(false);setTool('pfkesit');}},{label:L('pfGo'),pri:true,fn:()=>{rd();closeModal(false);pfMake(Object.assign({},S.pf,{show:true}));}}]);
-  const rd=()=>{const q=S.pf={kat:+$('#pfKat').value,sc:$('#pfSc').value,pa:$('#pfPa').value};for(const k of ['kal','ap','tem','mer','det'])if($('#pf_'+k))q[k]=$('#pf_'+k).checked;saveSet();};}
+  const rd=()=>{const q=S.pf={kat:+$('#pfKat').value,sc:$('#pfSc').value,pa:$('#pfPa').value};for(const k of ['kal','ap','tem','mer','det','tsu','tel','tsc'])if($('#pf_'+k))q[k]=$('#pf_'+k).checked;saveSet();};}
+/* TESİSAT PAFTALARI: kat planı (sıhhi tesisat, elektrik) + yazılar; kolon şemaları (temiz su, pis su, elektrik) — şema çizgisi modelden üretilir, çizime eklenmez (ann). Ölçek ve sembol düzeni YORUM. */
+function tesLabels(katId,kind){const K=katOf(katId);if(!K)return [];doc.entities=doc.entities.filter(e=>!(e.klb===katId&&e.klk===kind));const c=ucm(),u=um(),h=stCm(10),out=[],l=cubLayer(kind==='tel'?TRE('Elektrik yazıları','Electrical text'):TRE('Sıhhi tesisat yazıları','Plumbing text'),'#222222'),z0=K.kot/u,z1=z0+K.h/u,put=[];
+  const T=(p,text,rot)=>{if(put.some(q=>q.t===text&&Math.hypot(q.p[0]-p[0],q.p[1]-p[1])<40*c))return;put.push({p,t:text});out.push({t:'text',l,p:[p[0],p[1],z1+stCm(3)],h,text,al:'c',rot:rot||0,col:'#222222',kat:katId,klb:katId,klk:kind});};
+  const rotOf=(a,b)=>{let r=Math.atan2(b[1]-a[1],b[0]-a[0])/RAD;if(r>90||r<=-90)r+=180;return r;},on=(p)=>p[2]>=z0-1e-6&&p[2]<z1-1e-6;
+  if(kind==='tsu'){for(const e of doc.entities){const t=e.tes;if(!t||!t.a||(t.k!=='su'&&t.k!=='pis'))continue;const a=t.a,b=t.b,hz=Math.hypot(b[0]-a[0],b[1]-a[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2];if(!on(m))continue;
+      const pre=t.k==='su'?(t.n==='k'?'SS':'SC'):t.vent?'HV':'PS';
+      if(hz>=60*c){const n=[-(b[1]-a[1])/hz,(b[0]-a[0])/hz];T([m[0]+n[0]*9*c,m[1]+n[1]*9*c],pre+' Ø'+t.od+(t.k==='pis'&&t.sl!=null&&!t.vent?' %'+fmt(+t.sl.toFixed(1)):''),rotOf(a,b));}
+      else if(hz<1*c&&Math.abs(b[2]-a[2])>50*c)T([a[0]+14*c,a[1]+14*c],pre+' Ø'+t.od+TRE(' (düşey)',' (riser)'),0);}}
+  else{const seen=new Set();for(const e of doc.entities){const t=e.el;if(!t)continue;
+      if(t.k==='linye'&&e.t==='poly'&&!t.drop&&!seen.has(t.u+'.'+t.n)){let best=null,bl=0;for(let i=1;i<e.pts.length;i++){const a=e.pts[i-1],b=e.pts[i],L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(Math.abs(b[2]-a[2])<1*c&&L>bl&&on(a)){bl=L;best=[a,b];}}
+        if(best&&bl>=50*c){seen.add(t.u+'.'+t.n);const [a,b]=best,n=[-(b[1]-a[1])/bl,(b[0]-a[0])/bl];T([(a[0]+b[0])/2+n[0]*8*c,(a[1]+b[1])/2+n[1]*8*c],'L'+t.u+'.'+t.n+' '+(t.S)+' mm² '+t.In+' A',rotOf(a,b));}}
+      else if(t.k==='pano'&&e.kat===katId)T([e.p[0],e.p[1]-30*c],(t.u==='A'?TRE('AP','MB'):t.ana?TRE('AP/TP','MB/SB'):TRE('TP','SB'))+(t.S?' '+(t.ph===3?'3~ ':'1~ ')+t.In+' A':''),0);}}
+  for(const e of out)addEnt(e);return out;}
+/* kolon şeması: düşey borular (aynı plan noktası, aynı ağ) bir kolon; katlar yatay çizgi; dallar kısa çıkıntı + çap; elektrik: ana panodan her bölüm panosuna hat */
+function schEnts(k){const c=ucm(),u=um(),B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),segs=[],txt=[],H=25*c,W=260*c,P=(x,y)=>[x,y,0],ln=(x0,y0,x1,y1)=>segs.push([P(x0,y0),P(x1,y1)]),tx=(x,y,s,al)=>txt.push({p:P(x,y),h:H,al:al||'l',text:s,rot:0});
+  const l0=(doc.entities.find(e=>e.tes||e.el)||{}).l||doc.layers[0].id;let nCol=0,top=-Infinity,bot=Infinity;
+  if(k==='el'){const pan=doc.entities.filter(e=>e.el&&e.el.k==='pano'),R=doc.tes&&doc.tes.el&&doc.tes.el.res;if(!pan.length)return [];const A=pan.find(e=>e.el.u==='A')||pan.find(e=>e.el.ana),un=pan.filter(e=>e!==A&&e.el.u!=='A').sort((a,b)=>(a.p[2]-b.p[2])||(a.el.u-b.el.u)),y0=A.p[2],nm=u0=>{const x=R&&R.units&&R.units.find(q=>q.id===u0);return x?x.ad:TRE('Bölüm ','Unit ')+u0;};
+    const box=(x,y,w,h)=>{ln(x,y,x+w,y);ln(x+w,y,x+w,y+h);ln(x+w,y+h,x,y+h);ln(x,y+h,x,y);};
+    box(-70*c,y0-30*c,140*c,60*c);tx(0,y0-8*c,(A.el.u==='A'?TRE('Ana pano + sayaçlar','Main board + meters'):TRE('Ana pano','Main board')),'c');
+    const S0=A.el;ln(-70*c,y0,-200*c,y0);tx(-200*c,y0+8*c,TRE('Şebeke','Grid')+' · NYY '+(S0.S?S0.S+' mm² · '+S0.In+' A':''),'l');
+    const kol=new Map();for(const e of doc.entities)if(e.el&&e.el.k==='kolon')kol.set(e.el.u,e.el);
+    const all=A.el.u==='A'?un:[A].concat(un);let i=0;for(const e of all){if(e===A&&A.el.u!=='A'){tx(0,y0+40*c,nm(e.el.u),'c');continue;}i++;const x=i*W,y=e.p[2],q=kol.get(e.el.u)||{},t=e.el;ln(70*c+(i>1?(i-1)*W-70*c:0),y0,x,y0);ln(x,y0,x,y-20*c);box(x-55*c,y-20*c,110*c,40*c);tx(x,y-6*c,TRE('TP','SB'),'c');
+      tx(x+62*c,y+12*c,nm(t.u),'l');tx(x+62*c,y-14*c,(q.S?'NYM '+(q.ph===3?'5×':'3×')+q.S+' · '+q.In+' A · %e '+fmt(+(+q.e||0).toFixed(2)):'')+' · '+TRE('kaçak akım ','RCD ')+(t.rcd2||t.rcd)+' mA','l');top=Math.max(top,y+40*c);nCol=i;}
+    bot=y0-30*c;top=Math.max(top,y0+60*c);}
+  else{const net=k==='su'?['k','s']:['p','v'],V=doc.entities.filter(e=>e.tes&&e.tes.a&&(k==='su'?e.tes.k==='su':e.tes.k==='pis')),G=new Map(),key=(p,n)=>(k==='su'?n:'p')+'|'+Math.round(p[0]/(10*c))+','+Math.round(p[1]/(10*c));
+    for(const e of V){const t=e.tes,a=t.a,b=t.b,n=t.k==='su'?t.n:t.vent?'v':'p';if(Math.hypot(b[0]-a[0],b[1]-a[1])>1*c)continue;const kk=key(a,n);if(!G.has(kk))G.set(kk,{n,x:a[0],y:a[1],L:[]});G.get(kk).L.push(e);}
+    const cols=[...G.values()].filter(g=>g.L.reduce((s,e)=>s+Math.abs(e.tes.b[2]-e.tes.a[2]),0)>80*c).sort((a,b)=>(a.n<b.n?-1:a.n>b.n?1:0)||a.x-b.x||a.y-b.y);if(!cols.length)return [];
+    const nodes=tesNodes();let i=0;const cnt={};for(const g of cols){i++;const x=i*W,pre=k==='su'?(g.n==='k'?'SS':'SC'):'PS';cnt[pre]=(cnt[pre]||0)+1;let lo=Infinity,hi=-Infinity;
+      for(const e of g.L){const t=e.tes,za=t.a[2],zb=t.b[2];ln(x,za,x,zb);lo=Math.min(lo,za,zb);hi=Math.max(hi,za,zb);tx(x+8*c,(za+zb)/2,(t.vent?'HV ':'')+'Ø'+t.od,'l');}
+      tx(x,hi+20*c,pre+'-'+cnt[pre]+(k==='su'?' '+(g.n==='k'?TRE('soğuk','cold'):TRE('sıcak','hot')):''),'c');top=Math.max(top,hi+45*c);bot=Math.min(bot,lo-45*c);
+      /* dallar: kolon üstündeki düğümlere bağlı yatay borular */
+      for(const nd of nodes){if(Math.abs(nd.p[0]-g.x)>10*c||Math.abs(nd.p[1]-g.y)>10*c||!(k==='su'?nd.net===g.n:(nd.net==='p'||nd.net==='v')))continue;const hz=nd.ed.filter(x2=>Math.hypot(x2.d[0],x2.d[1])>.7);if(!hz.length)continue;const od=Math.max(...hz.map(x2=>x2.od)),z=nd.p[2],low=z<=lo+1e-6;
+        ln(x,z,x+(low?-1:1)*70*c,z);tx(x+(low?-1:1)*74*c,z+6*c,'Ø'+od+(low?(k==='su'?' '+TRE('ana hat','main'):' → '+TRE('rögar','chamber')):''),low?'r':'l');}}
+    nCol=i;}
+  /* katlar */
+  const xL=-260*c,xR=(nCol+1)*W;for(const K of ks){const y=K.kot/u;if(y<bot-200*c||y>top+50*c)continue;segs.push([P(xL,y),P(xR,y)]);tx(xL,y+8*c,K.ad+' ±'+fmt(+K.kot.toFixed(2))+' m','l');}
+  return [{t:'ann',n:[0,0,1],segs,txt,l:l0,lw:.25,id:-900000-(k==='su'?1:k==='pis'?2:3)}];}
+function pfTes(P,base){let n=0;const B=bldDoc(),K=katOf(P.kat)||B.k[0],lay=f=>[...new Set(doc.entities.filter(f).map(e=>(LM.get(e.l)||{}).name).filter(Boolean))],arch=[pfn('aks'),pfn('kolon'),pfn('perde'),pfn('duv'),pfn('kp'),pfn('mer')];
+  const hasS=doc.entities.some(e=>e.tes&&e.tes.a),hasE=doc.entities.some(e=>e.el);
+  if(P.tsu&&hasS){tesLabels(K.id,'tsu');pfSheet(K.ad+' · '+TRE('Sıhhi tesisat planı','Plumbing plan'),base,arch.concat(lay(e=>e.tes||tesKind(e)),[TRE('Sıhhi tesisat yazıları','Plumbing text')]));n++;}
+  if(P.tel&&hasE){tesLabels(K.id,'tel');pfSheet(K.ad+' · '+TRE('Elektrik tesisatı planı','Electrical plan'),base,arch.concat(lay(e=>e.el),[TRE('Elektrik yazıları','Electrical text')]));n++;}
+  if(P.tsc){const o={scale:'100',paper:'A3',view:'top'};if(hasS&&doc.entities.some(e=>e.tes&&e.tes.k==='su')){pfSheet(TRE('Temiz su kolon şeması','Water riser diagram'),Object.assign({},o,{sch:'su'}),[]);n++;}if(hasS&&doc.entities.some(e=>e.tes&&e.tes.k==='pis')){pfSheet(TRE('Pis su kolon şeması','Drainage stack diagram'),Object.assign({},o,{sch:'pis'}),[]);n++;}if(hasE){pfSheet(TRE('Elektrik kolon şeması','Electrical riser diagram'),Object.assign({},o,{sch:'el'}),[]);n++;}}
+  return n;}
 function pfMake(P){const B=bldDoc(),K=katOf(P.kat)||B.k[0],low=B.k.reduce((a,q)=>q.kot<a.kot?q:a,B.k[0]);pushUndo();const base={scale:P.sc,paper:P.pa,kat:K.id};let n=0;
   if(P.kal){pfLabels(K.id,'kalip');pfSheet(K.ad+' · '+L('pfKal'),base,[pfn('aks'),pfn('kolon'),pfn('kiris'),pfn('perde'),pfn('doseme'),pfn('tabla'),pfn('mer'),pfn('kal')]);n++;}
   if(P.ap){pfLabels(K.id,'ap');pfSheet(K.ad+' · '+L('pfAp'),base,[pfn('aks'),pfn('kolon'),pfn('perde'),pfn('ap')]);n++;}
@@ -14864,6 +14907,7 @@ function pfMake(P){const B=bldDoc(),K=katOf(P.kat)||B.k[0],low=B.k.reduce((a,q)=
   if(P.mer)for(const e of doc.entities)if(e.ar&&e.ar.k==='merdiven'&&e.ar.a){const sa=e.ar.sa||e.ar.a,sb=e.ar.sb||e.ar.b,sd=pfSecd(sa,sb),m=[(sa[0]+sb[0])/2,(sa[1]+sb[1])/2];
     pfSheet(e.ad+' · '+L('pfMer'),{scale:'20',paper:'A3',kat:e.kat,view:'sec',secd:{n:sd.n,k:-(sd.n[0]*m[0]+sd.n[1]*m[1])}},[pfn('mer'),pfn('kal')]);n++;}
   if(P.det&&doc.entities.some(e=>e.bir))n+=pfDetail(false);
+  n+=pfTes(P,base);
   dirty();rebuildAll();if(P.show){toast(L('pfDone',n),5000);showSet();}}
 function uiSlope(){const box=$('#ptBox'),on=!!(tool&&tool.name==='slope');if(!on)return false;if(box.classList.contains('on')&&box.dataset.k==='slope')return true;
   const f=(S.slope&&S.slope.f)||'p',opt2=(a,v)=>a.map(([k,t])=>`<option value="${k}"${k===v?' selected':''}>${esc(t)}</option>`).join('');
@@ -15167,12 +15211,12 @@ function sheetSVG(o){
   if(o.lay&&o.lay!=='1'&&LAYS[o.lay])return sheetMulti(o);
   const xe=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'),f2=v=>(+v.toFixed(3)).toString();
   const pp=PAPER[o.paper]||PAPER.A3,W=o.wh?o.wh[0]:o.land?pp[1]:pp[0],H=o.wh?o.wh[1]:o.land?pp[0]:pp[1],M=o.mg!=null?o.mg:10,TL=tbLay(o,W,H,M),TB=TL.TB,PR=!o.wh&&o.pl?plantRows(o):[],SC=(!o.wh&&o.det)||PR.length||(!o.wh&&o.il!==false&&irrLegendRows().length),TW=TL.right?TL.bw:SC?Math.min(o.det?96:82,(W-2*M)*.32):0,ax=M+2,ay=M+2,aw=W-2*M-4-(TW?TW+4:0),ah=H-2*M-4-TB;
-  const ents=o.det?detEnts(o.det).concat(detAnno(o.det,+o.scale||10)):flatIns(doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&(o.kat==null||e.kat==null||e.kat===o.kat)&&(o.kat!=null&&e._kh?true:!HID.has(e.id))&&(!o.sel||sel.has(e.id));}));if(!ents.length)return null;
+  const ents=o.sch?schEnts(o.sch):o.det?detEnts(o.det).concat(detAnno(o.det,+o.scale||10)):flatIns(doc.entities.filter(e=>{const ly=LM.get(e.l);return ly&&ly.on&&!e.cg&&e.t!=='rpl'&&(o.kat==null||e.kat==null||e.kat===o.kat)&&(o.kat!=null&&e._kh?true:!HID.has(e.id))&&(!o.sel||sel.has(e.id));}));if(!ents.length)return null;
   const col=(e,ly,c)=>{if(o.mono)return '#000';const h=c||irrCol(e)||e.col||ly.color||'#000000';return lum(h)>.82?'#000':h;};
   let vw0=o.view||'top',cut=null;if(vw0==='sec'){if(o.secd){const n=o.secd.n,U=[n[1],-n[0],0],Vv=[0,0,1];VIEWDIR.sec=n.slice();VIEWUV.sec=[U,Vv];VIEWPJ.sec=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];cut={n:n.slice(),k:o.secd.k};}else if(SEC&&SEC.on){secCalc();const n=SEC.n,hz=SEC.k==='h',U=hz?[1,0,0]:[n[1],-n[0],0],Vv=hz?[0,1,0]:[0,0,1];
       VIEWDIR.sec=n.slice();VIEWUV.sec=[U,Vv];VIEWPJ.sec=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];cut={n:n.slice(),k:secPlane.constant-(n[0]*O[0]+n[1]*O[1]+n[2]*O[2])};}else vw0='top';}
   const tri=vw0==='tri',names={top:L('shVTop'),front:L('shVFront'),right:L('shVRight'),left:L('shVLeft'),back:L('shVBack'),sec:L(SEC&&SEC.k==='h'?'shVSecH':'shVSec')};
-  const V=tri?['front','right','top']:[vw0],G={};for(const k of V){const ck=[k,o.sel,o.mono,o.hid!==false,o.kat,o.secd?o.secd.k:'',o.det?'det'+o.det.id:''].join('|');G[k]=SHC&&SHC.get(ck)||sheetCollect(ents,k,col,o,k==='sec'?cut:null);if(SHC)SHC.set(ck,G[k]);if(!isFinite(G[k].bb[0]))delete G[k];}
+  const V=tri?['front','right','top']:[vw0],G={};for(const k of V){const ck=[k,o.sel,o.mono,o.hid!==false,o.kat,o.secd?o.secd.k:'',o.det?'det'+o.det.id:'',o.sch||''].join('|');G[k]=SHC&&SHC.get(ck)||sheetCollect(ents,k,col,o,k==='sec'?cut:null);if(SHC)SHC.set(ck,G[k]);if(!isFinite(G[k].bb[0]))delete G[k];}
   if(!Object.keys(G).length)return null;
   const mm=um()*1000,DASH={d:'3 1.5',x:'6 1.5 0.8 1.5',o:'0.3 1.2'},gap=12,lab=tri?6:0,w_=k=>G[k]?Math.max(G[k].bb[2]-G[k].bb[0],1e-9):0,h_=k=>G[k]?Math.max(G[k].bb[3]-G[k].bb[1],1e-9):0;
   let need;if(tri){const Wd=Math.max(w_('front'),w_('top'))+w_('right'),Hd=Math.max(h_('front'),h_('right'))+h_('top');need=Math.max(Wd*mm/Math.max(aw-gap,1),Hd*mm/Math.max(ah-gap-2*lab,1));}
@@ -15207,7 +15251,7 @@ function sheetSVG(o){
       df+=`<pattern id="pgM_${mt}" patternUnits="userSpaceOnUse" width="${f2(sz)}" height="${f2(sz)}"><image href="${url}" width="${f2(sz)}" height="${f2(sz)}" preserveAspectRatio="none"/></pattern>`;}out=out.replace('<defs>','<defs>'+df);}
   return {svg:out+'</svg>',W,H,den,dw,dh,over};}
 /* ---------- project set: a list of sheets kept with the drawing (doc.sheets), each with its own view, paper, scale and layers ---------- */
-const ssPick=o=>{const r={};for(const k of ['lay','cells','view','paper','land','scale','mono','frame','hid','pl','il','na','sb','kat','secd','det'])if(o[k]!==undefined)r[k]=JSON.parse(JSON.stringify(o[k]));return r;};
+const ssPick=o=>{const r={};for(const k of ['lay','cells','view','paper','land','scale','mono','frame','hid','pl','il','na','sb','kat','secd','det','sch'])if(o[k]!==undefined)r[k]=JSON.parse(JSON.stringify(o[k]));return r;};
 const ssNo=i=>(doc.sheetPre!=null?doc.sheetPre:'P-')+String(i+1).padStart(2,'0');
 /* the whole set as pages: each sheet drawn with its own layers; an optional cover with the sheet list */
 function setPages(cov){const L2=doc.sheets||[],T=tbOf(),date=new Date().toLocaleDateString(S.lang==='tr'?'tr-TR':'en-GB'),out=[],save=doc.layers.map(l=>[l,l.on]);
