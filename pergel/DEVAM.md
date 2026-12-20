@@ -424,7 +424,7 @@ SIRADAKİ: 3. aşama — betonarme örnek bina (mimari ayrıntılarla).
 - Korkuluk Düzelt YAPILMADI: Pergel korkulukları hep I.korH 1,10 m kurar, kullanıcı aracıyla alçak korkuluk çizilemez.
 - t293_den: dört örnekte yetmeyen 0; ks/rc boşluk 60 cm kısaltılınca 0,01/0,03 m → Düzelt 2,38/2,14 m, döşemeden çıkan 0,1377/0,1305 m³ = 0,765/0,725 × 1,2 × 0,15 (formülle aynı); rc 1,4 m tek kanat sahanlığa → ✗ → Düzelt içeri, madde kalkar. HC ve ST'de boşluk planFoot'tan değil, kısaltma deneyi uygulanmaz. t288_fix dar kapı Düzelt aynı. archCheck süresi ks 2,5 s, rc 6,7 s, hc 0,6 s, st 1,3 s.
 
-## ÇELİK BİRLEŞİM DETAY PAFTASI (20.12.2026, Uğur 'Detay paftası' + 'Başla'; dev'de)
+## ÇELİK BİRLEŞİM DETAY PAFTASI (20.12.2026, Uğur 'Detay paftası' + 'Başla'; CANLIDA f4c3e0c, sürüm 20261220-1132)
 - detKey/detGroups: tür + sup + bağlanan profiller + b.o içindeki sayı/yazı ölçüleri (V,P,Hc,Dk,kl,fe,u hariç, 2 basamak) → D1… (çelik ofis 234 birleşim → 60 detay; kendi bina 160 → 12).
 - detFrame/detEnts: yerel eksen (kiriş/çapraz ana ekseni +x, düğüm başlangıçta; kolon ayağı/eki genel eksen), kesme kutusu birleşim kutusu +30 cm plan, +20 cm düşey; bağlı st/stl katıları OCC common ile kesilir; birleşim katısı parça parça (solid başına ayrı geçici varlık, id DETID < 0, _det 2). DETC önbellek (60).
 - detScale: kutudan 1:10/20/25/50/100 (tri: (X+Y)/290, (Z+Y)/150).
