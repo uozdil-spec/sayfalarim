@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-2141">
+<meta name="surum" content="20261220-2145">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-2141" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-2141" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2141">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-2141">
+<link rel="icon" href="ikon.svg?v=20261220-2145" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-2145" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-2145">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-2145">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-2141"></script>
+<script async src="../sayac.js?v=20261220-2145"></script>
 </head>
 <body>
 <div id="app">
@@ -14900,7 +14900,7 @@ function pfTes(P,base){let n=0;const B=bldDoc(),K=katOf(P.kat)||B.k[0],lay=f=>[.
   if(P.tsu&&hasS){tesLabels(K.id,'tsu');pfSheet(K.ad+' · '+TRE('Sıhhi tesisat planı','Plumbing plan'),base,arch.concat(lay(e=>e.tes||tesKind(e)),[TRE('Sıhhi tesisat yazıları','Plumbing text')]));n++;}
   if(P.tel&&hasE){tesLabels(K.id,'tel');pfSheet(K.ad+' · '+TRE('Elektrik tesisatı planı','Electrical plan'),base,arch.concat(lay(e=>e.el),[TRE('Elektrik yazıları','Electrical text')]));n++;}
   /* şema ölçeği: A3 çizim alanına (≈ 360 × 220 mm) sığan en büyük ölçek */
-  const PU={A3:[360,230],A2:[540,360],A1:[790,520]},scOf=k=>{const mm=um()*1000;for(const [d,pa] of [[20,'A3'],[50,'A3'],[100,'A3'],[100,'A2'],[100,'A1'],[200,'A3'],[200,'A2'],[200,'A1'],[500,'A3'],[500,'A2'],[500,'A1'],[1000,'A1']]){const A=schEnts(k,d)[0];if(!A)return ['100','A3'];let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;const X=p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);};for(const [a,b] of A.segs){X(a);X(b);}for(const t of A.txt){X(t.p);X([t.p[0]+(t.al==='r'?-1:t.al==='c'?-.5:1)*.62*t.h*String(t.text).length*(t.al==='c'?1:1),t.p[1]+t.h]);}if((x1-x0)*mm/d<=PU[pa][0]&&(y1-y0)*mm/d<=PU[pa][1])return [String(d),pa];}return ['1000','A1'];};
+  const PU={},puOf=pa=>{if(PU[pa])return PU[pa];const pp=PAPER[pa]||PAPER.A3,W=pp[1],H=pp[0],o={paper:pa,land:true,frame:'b',view:'top'},TL=tbLay(o,W,H,10);return PU[pa]=[W-24-(TL.right?TL.bw+4:0)-4,H-24-TL.TB-4];},scOf=k=>{const mm=um()*1000;for(const [d,pa] of [[20,'A3'],[50,'A3'],[100,'A3'],[100,'A2'],[100,'A1'],[200,'A3'],[200,'A2'],[200,'A1'],[500,'A3'],[500,'A2'],[500,'A1'],[1000,'A1']]){const A=schEnts(k,d)[0];if(!A)return ['100','A3'];let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;const X=p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);};for(const [a,b] of A.segs){X(a);X(b);}for(const t of A.txt){X(t.p);X([t.p[0]+(t.al==='r'?-1:t.al==='c'?-.5:1)*.62*t.h*String(t.text).length*(t.al==='c'?1:1),t.p[1]+t.h]);}const U=puOf(pa);if((x1-x0)*mm/d<=U[0]&&(y1-y0)*mm/d<=U[1])return [String(d),pa];}return ['1000','A1'];};
   if(P.tsc){const o={paper:'A3',view:'top'};if(hasS&&doc.entities.some(e=>e.tes&&e.tes.k==='su')){pfSheet(TRE('Temiz su kolon şeması','Water riser diagram'),Object.assign({},o,{sch:'su'},(q=>({scale:q[0],paper:q[1]}))(scOf('su'))),[]);n++;}if(hasS&&doc.entities.some(e=>e.tes&&e.tes.k==='pis')){pfSheet(TRE('Pis su kolon şeması','Drainage stack diagram'),Object.assign({},o,{sch:'pis'},(q=>({scale:q[0],paper:q[1]}))(scOf('pis'))),[]);n++;}if(hasE){pfSheet(TRE('Elektrik kolon şeması','Electrical riser diagram'),Object.assign({},o,{sch:'el'},(q=>({scale:q[0],paper:q[1]}))(scOf('el'))),[]);n++;}}
   return n;}
 function pfMake(P){const B=bldDoc(),K=katOf(P.kat)||B.k[0],low=B.k.reduce((a,q)=>q.kot<a.kot?q:a,B.k[0]);pushUndo();const base={scale:P.sc,paper:P.pa,kat:K.id};let n=0;
