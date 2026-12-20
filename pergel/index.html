@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1008">
+<meta name="surum" content="20261220-1011">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1008" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1008" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1008">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1008">
+<link rel="icon" href="ikon.svg?v=20261220-1011" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1011" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1011">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1011">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1008"></script>
+<script async src="../sayac.js?v=20261220-1011"></script>
 </head>
 <body>
 <div id="app">
@@ -6501,7 +6501,7 @@ function archHead(e,lim){const hS=occShape(e),bS=occBB(e);if(!hS||!bS)return nul
     if(cl<min){min=cl;at=p;by=hb;}if(cl<lim-.5)fails.push(Object.assign({cl,by:hb},pt));}
   return {min,at,by,fails};}
 /* baş yüksekliği düzeltmesi: yalnız aynı katın döşemesi kesiyorsa, döşeme boşluğu o kol bandında yeterince geriye uzatılır (ar.hx ek boşluk; memShape keser) */
-function archHeadFix(e,R0,lim){const A=e.ar,F=archStairFrame(e);if(!F||!R0||!R0.fails.length)return null;if(!R0.fails.every(f=>f.by&&f.by.st&&f.by.st.k==='doseme'&&f.by.kat===e.kat))return null;
+function archHeadFix(e,R0,lim){const A=e.ar,F=archStairFrame(e);if(!F||!R0||!R0.fails.length)return null;const FS=R0.fails.filter(f=>f.by&&f.by.st&&f.by.st.k==='doseme'&&f.by.kat===e.kat);if(!FS.length)return null;R0={fails:FS};
   const k=stCm(1),P=(u,v)=>[F.S0[0]+F.du[0]*u*k+F.dv[0]*v*k,F.S0[1]+F.du[1]*u*k+F.dv[1]*v*k],u0=Math.floor((Math.min(...R0.fails.map(f=>f.u))-12.5-10)/5)*5;let u1,v0,v1;
   if(A.tip==='U'){const kw=+A.kw,g=+A.goz||0,bands=[...new Set(R0.fails.map(f=>f.b))];if(bands.length!==1)return null;u1=+A.dH||0;[v0,v1]=bands[0]===1?[kw+g,2*kw+g]:[0,kw];}
   else{const w=+A.w||100;u1=Math.max(...R0.fails.map(f=>f.u))+12.5;v0=-w/2;v1=w/2;}
@@ -6566,7 +6566,7 @@ function archCheck(kat){const I=YON.imar,B=bldDoc(),y=yukDoc(),kon=archKon(),out
         /* baş yüksekliği (Yangın Yön. md. 41/6) */
         {const lim=I.basH||210,H=archHead(e,lim);if(H){const ok=!H.fails.length,mn=H.min,bn=H.by?(H.by.ad||(H.by.st&&H.by.st.k)||(H.by.ar&&H.by.ar.k)||''):'',dt=mn>=300?'≥ 3':m(mn);
           const it={e,ok,kat:K.id,kn:K.ad,at:H.at,msg:TRE(`${e.ad||'merdiven'}: baş yüksekliği en az ${dt} m (basamak üstünden${bn?', '+bn+' altı':''}) — en az ${m(lim)} m (Yangın Yön. md. 41/6)${ok?'':` · ✗ ${H.fails.length} noktada az`}`,`${e.ad||'stair'}: headroom min ${dt} m (above the treads${bn?', under '+bn:''}) — min ${m(lim)} m (Fire Reg. art. 41/6)${ok?'':` · ✗ low at ${H.fails.length} points`}`)};
-          if(!ok){const f=archHeadFix(e,H,lim);if(f)it.fix={label:TRE('Döşeme boşluğunu uzat','Extend the slab opening'),fn:f};else it.msg+=TRE(' · kiriş ya da üstteki merdiven kesiyor: kiriş yerini ya da merdiveni değiştirin',' · a beam or the stair above is in the way: move the beam or change the stair');}
+          if(!ok){const f=archHeadFix(e,H,lim);if(f){it.fix={label:TRE('Döşeme boşluğunu uzat','Extend the slab opening'),fn:f};if(H.fails.some(x=>!(x.by&&x.by.st&&x.by.st.k==='doseme'&&x.by.kat===e.kat)))it.msg+=TRE(' · ayrıca kiriş ya da üstteki merdiven kesiyor: döşemeden sonra onları da düzenleyin',' · a beam or the stair above is also in the way: edit it after the slab');}else it.msg+=TRE(' · kiriş ya da üstteki merdiven kesiyor: kiriş yerini ya da merdiveni değiştirin',' · a beam or the stair above is in the way: move the beam or change the stair');}
           out.push(it);}}}}
     /* asansör kapısı önü (md. 34: sürme kapı ≥ 1,20 m, dışa açılan ≥ 1,50 m) */
     for(const e of doc.entities){if(e.kat!==K.id||!e.ar||e.ar.k!=='asansor'||!e.ar.kp)continue;const r=archLiftClear(e,K,GCS);if(!r)continue;const dis=e.ar.kp.ty==='dis',req=dis?I.asnOnD:I.asnOnS,ok=r.d>=req-2.5;
