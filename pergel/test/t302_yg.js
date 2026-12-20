@@ -15,7 +15,7 @@ async function T(ev,log,W){
   log(JSON.stringify(r));
   const yc=ev(`(()=>{const L=yigmaCheck(null);return {n:L.length,s:L.slice(0,25).map(q=>(q[0]&&q[0].ad||'?')+': '+q[1])};})()`);log('yığma denetimi: '+JSON.stringify(yc,null,1));
   const ac=ev(`(()=>{const A=archCheck(null);const bad=A.filter(a=>a.ok===false),nul=A.filter(a=>a.ok==null);return {n:A.length,bad:bad.length,nul:nul.length,s:bad.slice(0,25).map(a=>(a.e&&a.e.ad||'')+' '+a.msg),u:nul.slice(0,12).map(a=>a.msg.slice(0,140))};})()`);log('imar denetimi: '+JSON.stringify(ac,null,1));
-  const cl=ev(`(()=>{const L=clashFind();return {n:L.length,s:L.slice(0,12).map(q=>JSON.stringify(q).slice(0,200))};})()`);log('çakışma: '+JSON.stringify(cl));
+  const cl=ev(`(()=>{const L=clashFind();const nm=e=>e?(e.ad||(e.ar&&e.ar.k)||(e.st&&e.st.k+'/'+e.st.tip)||e.t):'?';return {n:L.length,s:L.slice(0,25).map(q=>nm(q.a)+' × '+nm(q.b)+' '+(q.v!=null?(+q.v).toFixed(4):'')+' '+(q.m||q.msg||''))};})()`);log('çakışma: '+JSON.stringify(cl));
   const yr=ev(`(()=>{const R=ygCalc();if(R.err)return {err:R.err};const o={ok:R.ok,T:+R.T.toFixed(3),Vt:+R.Vt.toFixed(1),Wt:+R.Wt.toFixed(1),fk:R.fk,warn:R.warn.slice(0,8),kat:[]};
     for(const k of R.kat){const P=k.piers;o.kat.push({K:k.K.ad,dir:k.dir.map(d=>({d:d.d,V:+(d.V||0).toFixed(1),dr:d.dr&&+d.dr.toExponential(2),okD:d.okD,err:d.err})),n:P.length,
       bad:P.filter(p=>!(p.okV&&p.okN)).map(p=>(p.w.ad||'')+' l'+p.l.toFixed(2)+' VEd'+(p.VEd||0).toFixed(1)+' Vr'+(p.sh?p.sh.Vr.toFixed(1):'-')+' N'+(p.NEd||0).toFixed(0)+'/'+(p.NRd||0).toFixed(0)).slice(0,10),
@@ -24,5 +24,6 @@ async function T(ev,log,W){
   const fu=ev(`(()=>{const out=[];const obs=doc.entities.filter(e=>(e.wa||(e.st&&e.st.k==='kolon')||(e.ar&&(e.ar.k==='merdiven'||e.ar.k==='korkuluk'))));for(const f of doc.entities.filter(e=>e.t==='prefab')){const o=objMap.get(f.id);if(!o)continue;const b=new THREE.Box3().setFromObject(o);b.expandByScalar(-stCm(1));
       for(const q of obs){if(q.kat!==f.kat)continue;const b2=occBB(q);if(!b2)continue;const X=b2.P.map(p=>p[0]),Y=b2.P.map(p=>p[1]);if(b.max.x>Math.min(...X)&&b.min.x<Math.max(...X)&&b.max.y>Math.min(...Y)&&b.min.y<Math.max(...Y)&&b.max.z>b2.z[0]&&b.min.z<b2.z[1]){
         /* duvar kutusu eğik değil: kutu çakışması yeterli */out.push(f.k+'@'+(f.p[0]*um()).toFixed(2)+','+(f.p[1]*um()).toFixed(2)+' ↔ '+(q.ad||q.ar&&q.ar.k||q.st&&q.st.k));}}}return out;})()`);log('eşya çakışması: '+JSON.stringify(fu));
+  const pr=ev(`(()=>{const w=doc.entities.find(e=>e.ad==='YD109');if(!w)return 'yok';return {a:w.wa.a,b:w.wa.b,off:w.wa.off,t:w.wa.t,ac:(w.ar.ac||[]).map(o=>[o.k,+o.s.toFixed(2),o.w]),near:doc.entities.filter(q=>isTasW(q)&&q.kat===w.kat&&q!==w).map(q=>q.ad+' '+q.wa.a.map(v=>+v.toFixed(1))+'→'+q.wa.b.map(v=>+v.toFixed(1))+' off'+(+(q.wa.off||0).toFixed(1))).slice(0,40)};})()`);log('YD109: '+JSON.stringify(pr));
   log('hatalar: '+JSON.stringify(errs.slice(0,10)));
 }
