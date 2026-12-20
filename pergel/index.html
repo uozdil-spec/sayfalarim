@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261220-1207">
+<meta name="surum" content="20261220-1211">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261220-1207" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261220-1207" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1207">
-<link rel="manifest" href="manifest.webmanifest?v=20261220-1207">
+<link rel="icon" href="ikon.svg?v=20261220-1211" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261220-1211" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261220-1211">
+<link rel="manifest" href="manifest.webmanifest?v=20261220-1211">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261220-1207"></script>
+<script async src="../sayac.js?v=20261220-1211"></script>
 </head>
 <body>
 <div id="app">
@@ -13735,7 +13735,7 @@ function tesNet(){const N=[],E=[];const nd=p=>{const n={i:N.length,p:p.slice(),p
 /* bir noktayı ağaca bağlamak için en yakın yatay kenar noktası (aynı ağ, aynı grup, aynı kot) */
 function tesAttach(T,p,n,cl,z){let best=null,bd=Infinity;for(const e of T.E){if(e.n!==n||e.cl!==cl)continue;const A=e.a.p,B=e.b.p;if(Math.abs(A[2]-z)>.01||Math.abs(B[2]-z)>.01)continue;let q;if(Math.abs(A[0]-B[0])<1e-6){const y=Math.max(Math.min(A[1],B[1]),Math.min(Math.max(A[1],B[1]),p[1]));q=[A[0],y,z];}else{const x=Math.max(Math.min(A[0],B[0]),Math.min(Math.max(A[0],B[0]),p[0]));q=[x,A[1],z];}
     const d=Math.abs(q[0]-p[0])+Math.abs(q[1]-p[1]);if(d<bd-1e-6){bd=d;best={e,q};}}return best?Object.assign(best,{d:bd}):null;}
-function tesNode(T,at){const e=at.e,A=e.a.p,B=e.b.p;if(Math.hypot(at.q[0]-A[0],at.q[1]-A[1])<.5)return e.a;if(Math.hypot(at.q[0]-B[0],at.q[1]-B[1])<.5)return e.b;return T.split(e,at.q);}
+function tesNode(T,at){const e=at.e,A=e.a.p,B=e.b.p,t=3*ucm();if(Math.hypot(at.q[0]-A[0],at.q[1]-A[1])<t)return e.a;if(Math.hypot(at.q[0]-B[0],at.q[1]-B[1])<t)return e.b;return T.split(e,at.q);}
 /* A'dan B'ye L biçiminde yol (iki seçenek; engelsiz olan) */
 /* yeni yatay parça var olan borularla üst üste biniyor ya da kesişiyor mu (aynı kot) */
 function tesOv(T,a,b,z,res){if(!T)return false;const hx=Math.abs(a[1]-b[1])<1e-6,len=Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1]);if(len<.5)return false;
@@ -13815,7 +13815,9 @@ function tesCalc(Lo,noSim){const {T,root,P}=Lo,u=um(),ed=new Map();
     if(n.t&&n.t.H){const h=n.t.H.outN;pAt.set(h,pAt.get(n)-P.hz*1e5);q2.push(h);}}
   const term=[];for(const n of pAt.keys())if(n.t&&!n.t.H){const f=n.t.f,need=f.F.pm*1e6;term.push({n,f,net:n.t.n,p:pAt.get(n),need,ok:pAt.get(n)>=need-1e-6,kat:f.kat});}
   term.sort((a,b)=>(a.p-a.need)-(b.p-b.need));const w=term[0];
-  return {ed,all,term,worst:w,boost:w&&!w.ok?(w.need-w.p)/1e5:0,root:ed.get(root.ch[0]&&root.ch[0].pe)||all[0]};}
+  /* en elverişsiz armatürün yolu (denetim için): [boy m, iç çap mm, V̇S l/s, ζ, Δz m, soğuk 1/0] */
+  const path=[];if(w){let n=w.n;while(n&&n!==root){if(n.pe){const r=ed.get(n.pe);path.push([+r.L.toFixed(4),+r.di.toFixed(2),+r.vs.toFixed(5),r.z,+((n.p[2]-n.pe.a.p[2])*u).toFixed(4),r.e.n==='k'?1:0]);n=n.par;}else if(n.hs){path.push(['ısıtıcı']);n=n.hs.inN;}else break;}path.reverse();}
+  return {ed,all,term,worst:w,path,boost:w&&!w.ok?(w.need-w.p)/1e5:0,root:ed.get(root.ch[0]&&root.ch[0].pe)||all[0]};}
 /* çizim: OCC silindirler + ısıtıcı kutuları */
 function tesClear(){const ids=doc.entities.filter(e=>e.tes&&e.tes.k==='su').map(e=>e.id);if(ids.length)removeIds(ids);}
 function tesBuild(){const Lo=tesLayout();if(Lo.err){toast(Lo.err,5000);return null;}const C=tesCalc(Lo),D=tesCalc(Lo,true),u=um(),c=ucm(),lk=cubLayer(TRE('Temiz su — soğuk','Water — cold'),'#2f6fd6'),ls=cubLayer(TRE('Temiz su — sıcak','Water — hot'),'#d6452f'),lh=cubLayer(TRE('Su ısıtıcıları','Water heaters'),'#c9c9c9');
@@ -13827,7 +13829,7 @@ function tesBuild(){const Lo=tesLayout();if(Lo.err){toast(Lo.err,5000);return nu
   const w=C.worst,res={n:Lo.FX.length,ng:Lo.grp.length,nr:Lo.ris.length,nh:Lo.heaters.length,hits:Lo.hits,warn:Lo.warn,bt:Lo.P.bt,p0:Lo.P.p0,
     worst:w&&{ad:TRE(w.f.F.ad[0],w.f.F.ad[1]),kat:(katOf(w.kat)||{}).ad||'',net:w.net,p:+(w.p/1e5).toFixed(3),need:+(w.need/1e5).toFixed(2),ok:w.ok},boost:+C.boost.toFixed(3),
     main:C.root&&{od:C.root.od,vs:+C.root.vs.toFixed(3),sv:+C.root.sv.toFixed(3),v:+C.root.v.toFixed(2)},main0:D.root&&{od:D.root.od,vs:+D.root.vs.toFixed(3)},
-    worst0:D.worst&&{p:+(D.worst.p/1e5).toFixed(3),ok:D.worst.ok},len:{}};
+    worst0:D.worst&&{p:+(D.worst.p/1e5).toFixed(3),ok:D.worst.ok},wpath:C.path,len:{}};
   for(const r of C.all){const k=r.e.n+r.od;res.len[k]=+((res.len[k]||0)+r.L).toFixed(3);}
   doc.tes.su=Object.assign({},doc.tes.su||{},{res});dirty();rebuildAll();return res;}
 function tesResHtml(R){if(!R)return '';const f=v=>fmt(+(+v).toFixed(2)),f3=v=>fmt(+(+v).toFixed(3)),lab=(n,od)=>(n==='k'?TRE('Soğuk','Cold'):TRE('Sıcak','Hot'))+' Ø'+od;
