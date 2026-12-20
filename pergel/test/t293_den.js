@@ -1,0 +1,27 @@
+/* denetim: merdiven sahanlığına açılan kapı kanadı (Yangın 41/5) ve baş yüksekliği (41/6) — dört örnek + bilerek bozulmuş durum + Düzelt */
+async function T(ev,log,W){
+  const errs=[];W.addEventListener('error',e=>errs.push(e.message));W.addEventListener('unhandledrejection',e=>errs.push(String(e.reason&&e.reason.message||e.reason)));
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  const Q=(W.parent&&W.parent.location.search.match(/only=([a-z,]+)/)||[])[1],on=k=>!Q||Q.split(',').includes(k);
+  const run=async(fn,nm)=>{ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}loadDoc(newDoc());})()`);await wait(300);ev(fn+'()');
+    for(let i=0;i<600;i++){await wait(1000);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/i.test(s)&&!/hazırlanıyor/.test(s))break;}
+    await wait(800);
+    log(nm+': '+ev(`(()=>{try{closeModal(false);}catch(e){}const t0=performance.now(),A=archCheck(),dt=performance.now()-t0;const sw=A.filter(x=>/kanadı/.test(x.msg)),hd=A.filter(x=>/baş yüksekliği/.test(x.msg));
+      const sm=a=>a.map(x=>(x.ok===true?'✓':x.ok===false?'✗':'?')+' '+x.msg.slice(0,150)).join(' | ');
+      let o='süre '+dt.toFixed(0)+' ms · yetmeyen '+A.filter(x=>x.ok===false).length+' · kanat '+sw.length+' ['+sm(sw.slice(0,3))+'] · baş '+hd.length+' ['+sm(hd.slice(0,4))+']';
+      /* bozulmuş: merdiven boşluğunu 60 cm kısalt (başlangıcı ileri al) */
+      const B=bldDoc(),st=doc.entities.find(e=>e.ar&&e.ar.k==='merdiven'&&e.ar.a&&e.ar.b&&B.k.some(k=>Math.abs(k.kot-((katOf(e.kat)||{}).kot+(katOf(e.kat)||{}).h))<.02));
+      if(st){const a0=st.ar.a.slice(),L0=st.ar.L,du=[st.ar.b[0]-st.ar.a[0],st.ar.b[1]-st.ar.a[1]],n=Math.hypot(...du);st.ar.a=[a0[0]+du[0]/n*stCm(60),a0[1]+du[1]/n*stCm(60)];st.ar.L=+(L0-.6).toFixed(3);
+        const sl=doc.entities.filter(q=>q.kat===st.kat&&q.st&&q.st.k==='doseme');for(const q of sl)memRebuild(q);
+        let h=archCheck(st.kat).filter(x=>x.e===st&&/baş yüksekliği/.test(x.msg));o+=' ·· boşluk kısaltıldı: '+sm(h)+' fix '+!!(h[0]&&h[0].fix);
+        if(h[0]&&h[0].fix){const v0=sl.reduce((a,q)=>a+okVol(q),0);h[0].fix.fn();const v1=sl.reduce((a,q)=>a+okVol(q),0);h=archCheck(st.kat).filter(x=>x.e===st&&/baş yüksekliği/.test(x.msg));o+=' → düzeltildi: '+sm(h)+' döşemeden çıkan '+((v0-v1)*Math.pow(um(),3)).toFixed(4)+' m³ hx '+JSON.stringify((st.ar.hx||[]).map(P=>P.map(p=>p.map(v=>+(v*um()).toFixed(3)))));}}
+      /* bozulmuş: sahanlığa bakan bir kapıyı sahanlığa doğru aç */
+      let done=false;for(const K of B.k){if(done)break;const R=archRooms(K.id);if(!R.length)continue;const LR=archLandRooms(K,R);for(const D of R.doors||[]){const sw=D.ac.sw===-1?-1:1,oR=sw>0?D.b:D.a;if(oR&&oR!=='out'&&LR.includes(oR)){D.ac.sw=-sw;
+          let it=archCheck(K.id).filter(x=>/kanadı/.test(x.msg)&&x.e===D.e&&x.msg.indexOf(D.ac.ad||'§')>=0);o+=' ·· kapı ters: '+sm(it)+' fix '+!!(it[0]&&it[0].fix);if(it[0]&&it[0].fix){it[0].fix.fn();it=archCheck(K.id).filter(x=>/kanadı/.test(x.msg)&&x.e===D.e&&x.msg.indexOf(D.ac.ad||'§')>=0);o+=' → '+sm(it)+' sw '+D.ac.sw;}done=true;break;}}}
+      return o;})()`));};
+  if(on('ks'))await run('insSample','küçük betonarme');
+  if(on('rc'))await run('insSampleRC','betonarme apartman');
+  if(on('hc'))await run('insSampleHC','hafif çelik ev');
+  if(on('st'))await run('insSampleST','çelik ofis');
+  log('hatalar: '+JSON.stringify(errs));
+}
