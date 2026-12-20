@@ -16,7 +16,7 @@ async function T(ev,log,W){
     const sumD=R.kat.map(k=>[0,1].map(d=>{const q=k.piers.filter(p=>p.dir===d&&p.VEd!=null);return [q.reduce((a,p)=>a+p.VEd,0),q.reduce((a,p)=>a+S4D()*p.VE,0)];}));
     function S4D(){return depSp(yukDoc()).D||2;}
     const pp=P.find(p=>p.VEd!=null&&p.sh&&p.sh.N>0);return {Gtot,low,sumV,sumD,Vk:R.Vk,Vt:R.Vt,Wt:R.Wt,T:R.T,E:R.E,fk:R.fk,fd:R.fd,fvko:R.fvko,gm:R.gm,
-      p:{l:pp.l,t:pp.t,H:pp.H,k:pp.k,G:pp.G,Q:pp.Q,lam:pp.lam,NEd:pp.NEd,NRd:pp.NRd,NEa:pp.NEa||0,VEd:pp.VEd,sh:pp.sh,Mx:pp.Mx||0},dr:R.kat.map(k=>k.dir.map(d=>d.dr)),ok:R.ok,n:P.length,lam:[...new Set(P.map(p=>p.lam))],fnd:(R.fnd||[]).length};})()`);
+      p:{l:pp.l,t:pp.t,H:pp.H,k:pp.k,G:pp.G,Q:pp.Q,lam:pp.lam,NEd:pp.NEd,NRd:pp.NRd,NEa:pp.NEa||0,VEd:pp.VEd,sh:pp.sh,Mx:pp.Mx||0},D:S4D(),dr:R.kat.map(k=>k.dir.map(d=>d.dr)),ok:R.ok,n:P.length,lam:[...new Set(P.map(p=>p.lam))],fnd:(R.fnd||[]).length};})()`);
   if(R.err)chk('hesap çalıştı',false,R.err);else{
     chk('yük korunumu: en alt kat parçalarına inen G = tüm G',Math.abs(R.low-R.Gtot)<1e-6*R.Gtot,[R.low,R.Gtot]);
     chk('her kat ve doğrultuda Σ VE ≥ kat kesmesi',R.sumV.every((k,i)=>k.every(s=>s>=R.Vk[i]-1e-6)),[R.sumV,R.Vk]);
@@ -29,7 +29,7 @@ async function T(ev,log,W){
     const sh=p0.sh,N=sh.N,M=sh.M,e=M/N,lc=Math.max(0,Math.min(p0.l,3*(p0.l/2-e))),sd=lc>0?N/(p0.t*lc)/1e3:0,fvk=Math.min(R.fvko+.4*sd,.10*10),fvd=fvk/R.gm,bb=Math.min(1.5,Math.max(1,p0.H/p0.l)),fvdo=R.fvko/R.gm,
       Va=fvd*1e3*p0.t*lc,Vb=p0.l*p0.t*(1.5*fvdo*1e3/bb)*Math.sqrt(1+N/(1.5*p0.l*p0.t*fvdo*1e3));
     chk('VRd = min(11.5a, 11.5b) elle',Math.abs(Math.min(Va,Vb)-sh.Vr)<1e-6*Math.max(1,sh.Vr),[Math.min(Va,Vb),sh.Vr,Va,Vb]);
-    chk('M = VEd·H/2 + D·Mx',Math.abs(M-(p0.VEd*p0.H/2+2*p0.Mx))<1e-6*Math.max(1,M),[M,p0.VEd,p0.Mx]);
+    chk('M = VEd·H/2 + D·Mx',Math.abs(M-(p0.VEd*p0.H/2+R.D*p0.Mx))<1e-6*Math.max(1,M),[M,p0.VEd,p0.Mx,R.D]);
     const T1=.07*6**.75;chk('T = 0,07·HN^0,75',Math.abs(R.T-T1)<1e-9,[R.T,T1]);
     chk('öteleme oranları hesaplandı',R.dr.every(k=>k.every(x=>x>0)),R.dr);
     chk('duvar altı temel hesaplandı',R.fnd>0,R.fnd);
