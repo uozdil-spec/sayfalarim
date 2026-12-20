@@ -8802,7 +8802,7 @@ Object.assign(YON.yigma,{fbK:[5,10,15,20,25,30],
   fkI:{tI:[2.9,5.3,7.5,9.6,11.6,13.5],tII:[2.2,3.5,4.7,5.7,6.7,7.6],bI:[3.1,5.7,8.0,10.2,12.3,14.4],bII:[2.6,4.6,6.5,8.3,10.0,11.7]},
   /* Tablo 11.3 fvko (MPa): genel amaçlı harç [M10–20, M2,5–9, M1–2]; ince tabaka */
   fvG:{tugla:[.30,.20,.10],beton:[.20,.15,.10],tas:[.20,.15,.10]},fvI:{tugla:.30,beton:.30,tas:null},
-  fbMaxV:25,fvMax:.10,kE:750,kEp:450,kG:.40,kRed:.5,drMax:.007,lamT:[[6,1],[10,.8],[15,.7]],hdK:.8,cv:.65,
+  fbMaxV:25,fvMax:.10,rdDn:.75,rdUp:1.33,kE:750,kEp:450,kG:.40,kRed:.5,drMax:.007,lamT:[[6,1],[10,.8],[15,.7]],hdK:.8,cv:.65,
   birim:{ytugla:'tugla',ygaz:'beton',ybeton:'beton',ytas:'tas'},
   /* kullanıcının birim hacim ağırlık tablosu (Yapı Malzemeleri ve Yapı Kısımlarının Birim Hacim Ağırlıkları) aralıkları, kN/m³ — yalnız öneri düğmesi için */
   gamTab:{ytugla:[12,20],ygaz:[5,8],ybeton:[22,22],ytas:[24,26]}});
@@ -8856,15 +8856,23 @@ function ygCalc(){const Y=YON.yigma,y=yukDoc(),o=ygDoc(),u1=um(),B=bldDoc(),sys=
     const J=Px.reduce((a,p)=>a+p.k*(p.c[1]-yr)**2,0)+Py.reduce((a,p)=>a+p.k*(p.c[0]-xr)**2,0),Lx=bx[1]-bx[0],Ly=bx[3]-bx[2],res={K:D2.K,dir:[],piers:P};
     for(const [d,Pd,Kd] of [[0,Px,Kx],[1,Py,Ky]]){const V=Vk[i],ecc=(d===0?Math.abs(ym-yr):Math.abs(xm-xr))+.05*(d===0?Lx:Ly),Mt=V*ecc,dl=Kd?V/Kd:Infinity,dr=dl*(sp.R/sp.I)/hK;
       if(!Kd){res.dir.push({d,V,err:TRE('bu doğrultuda taşıyıcı duvar yok','no walls in this direction')});out.ok=false;continue;}
-      for(const p of Pd){const dd=d===0?p.c[1]-yr:p.c[0]-xr,VE=V*p.k/Kd+(J?Mt*p.k*Math.abs(dd)/J:0);p.VE=VE;p.VEd=S4[3]*VE;
-        /* kesme: 0,9G + E (en az eksenel) ve G + Q + E — küçük dayanım esas */
-        let best=null;for(const N of [.9*p.G,p.G+p.Q]){const M=p.VEd*p.H/2,e=N>0?M/N:Infinity,lc=Math.max(0,Math.min(p.l,3*(p.l/2-e))),sd=lc>0?N/(p.t*lc)/1e3:0,fvk=Math.min(fvko+.4*sd,Y.fvMax*fb),fvd=fvk/gm,b=Math.min(1.5,Math.max(1,p.H/p.l));
+      /* kesme dayanımı (VEd'ye bağlı: M = VEd·H/2 basınç boyunu değiştirir): 0,9G + E (en az eksenel) ve G + Q + E — küçük dayanım esas */
+      const cap=(p,VEd)=>{let best=null;for(const N of [.9*p.G,p.G+p.Q]){const M=VEd*p.H/2,e=N>0?M/N:Infinity,lc=Math.max(0,Math.min(p.l,3*(p.l/2-e))),sd=lc>0?N/(p.t*lc)/1e3:0,fvk=Math.min(fvko+.4*sd,Y.fvMax*fb),fvd=fvk/gm,b=Math.min(1.5,Math.max(1,p.H/p.l));
           const Va=fvd*1e3*p.t*lc,Vb=p.l*p.t*(1.5*fvdo*1e3/b)*Math.sqrt(1+N/(1.5*p.l*p.t*fvdo*1e3));let Vr=Math.min(Va,Vb),add=0;
           if(kus){const nh=doc.entities.filter(q2=>q2.kat===D2.K.id&&q2.st&&q2.st.k==='kolon'&&q2.st.tip==='hatil'&&(()=>{const c=[q2.p[0]*u1,q2.p[1]*u1],a=p.w.wa.a.map(v=>v*u1),b2=p.w.wa.b.map(v=>v*u1),L=Math.hypot(b2[0]-a[0],b2[1]-a[1]),uu=[(b2[0]-a[0])/L,(b2[1]-a[1])/L],s=(c[0]-a[0])*uu[0]+(c[1]-a[1])*uu[1],dn=Math.abs(-uu[1]*(c[0]-a[0])+uu[0]*(c[1]-a[1]));return dn<p.t+.2&&s>=p.s[0]*u1-.3&&s<=p.s[1]*u1+.3;})()).length;
             add=nh*Y.hdK*Y.cv*fctd*1e3*p.t*(Y.hatH/100-.03);}
           if(don){const rh=Math.max(+o.rh||Y.rhoH||.0005,.0005);add+=.9*rh*p.t*p.H*fyd*1e3;}
-          Vr+=add;if(!best||Vr<best.Vr)best={N,M,e,lc,sd,fvk,Va,Vb,add,Vr};}
-        p.sh=best;p.okV=p.VEd<=best.Vr+1e-9;if(don&&p.VEd/(p.l*p.t)/1e3>2)p.okV=false,p.v2=true;
+          Vr+=add;if(!best||Vr<best.Vr)best={N,M,e,lc,sd,fvk,Va,Vb,add,Vr};}return best;};
+      for(const p of Pd){const dd=d===0?p.c[1]-yr:p.c[0]-xr,VE=V*p.k/Kd+(J?Mt*p.k*Math.abs(dd)/J:0);p.VE=VE;p.VEd0=S4[3]*VE;p.VEd=p.VEd0;p.sh=cap(p,p.VEd);}
+      /* 11.3.6 yeniden dağılım: dayanımı aşılan parçanın kesmesi en çok %25 azaltılır, yeterli parçalara (her biri en çok %33 artar, dayanımını aşmadan) aktarılır; kat kesmesi korunur.
+         Aktarım oranı (aşılan kadar, artırılabilir paylar oranında) ve yineleme (dayanım VEd ile değişir) Pergel YORUMU */
+      for(let it=0;it<40;it++){let need=0,give=0;const over=p=>p.VEd>p.sh.Vr+1e-9,hi=p=>Math.min(Y.rdUp*p.VEd0,p.sh.Vr);
+        for(const p of Pd){if(over(p))need+=Math.max(0,Math.min(p.VEd-p.sh.Vr,p.VEd-Y.rdDn*p.VEd0));else give+=Math.max(0,hi(p)-p.VEd);}
+        const tr=Math.min(need,give);if(tr<1e-6)break;const fN=tr/need,fG=tr/give,ov=Pd.map(over);
+        Pd.forEach((p,j)=>{if(ov[j])p.VEd-=fN*Math.max(0,Math.min(p.VEd-p.sh.Vr,p.VEd-Y.rdDn*p.VEd0));else p.VEd+=fG*Math.max(0,hi(p)-p.VEd);});
+        for(const p of Pd)p.sh=cap(p,p.VEd);}
+      for(const p of Pd){const best=p.sh;p.rd=p.VEd0>0?p.VEd/p.VEd0-1:0;
+        p.okV=p.VEd<=best.Vr+1e-9;if(don&&p.VEd/(p.l*p.t)/1e3>2)p.okV=false,p.v2=true;
         /* düşey yük: 1,4G+1,6Q ve G+Q */
         p.NEd=Math.max(1.4*p.G+1.6*p.Q,p.G+p.Q);p.NRd=p.lam*p.t*p.l*fd*1e3;p.okN=p.lam>0&&p.NEd<=p.NRd+1e-9;if(!p.okV||!p.okN)out.ok=false;}
       res.dir.push({d,V,K:Kd,ecc,dl,dr,okD:dr<=Y.drMax});if(dr>Y.drMax)out.ok=false;}
@@ -12487,7 +12495,7 @@ function* ygSampPostG(c){const u1=um(),s=1/u1,B=bldDoc(),ks=B.k.slice().sort((a,
   op(K1,[x0,y0],[xa,y0],'pencere',2.0,y0,100,140,90);op(K1,[xa,y0],[xb,y0],'kapi',5.4,y0,150,210,0,{dk:1});op(K1,[xb,y0],[x3,y0],'pencere',11.6,y0,100,140,90);
   op(K1,[x0,y0],[x0,ya],'pencere',x0,2.1,120,140,90);op(K1,[x0,ya],[x0,y2],'pencere',x0,6.6,120,140,90);op(K1,[x3,y0],[x3,ya],'pencere',x3,2.1,120,140,90);op(K1,[x3,ya],[x3,y2],'pencere',x3,6.6,120,140,90);
   op(K1,[x0,y2],[xa,y2],'pencere',2.0,y2,100,140,90);op(K1,[xb,y2],[x3,y2],'pencere',11.6,y2,100,140,90);
-  op(K1,[xa,y0],[xa,ya],'kapi',xa,3.0,90,210,0);op(K1,[xb,y0],[xb,ya],'kapi',xb,3.0,90,210,0);op(K1,[xa,ya],[xb,ya],'kapi',5.4,ya,100,210,0);
+  op(K1,[xa,y0],[xa,ya],'kapi',xa,3.25,90,210,0);op(K1,[xb,y0],[xb,ya],'kapi',xb,3.25,90,210,0);op(K1,[xa,ya],[xb,ya],'kapi',5.4,ya,100,210,0);
   op(K1,[xa,ya],[xa,y2],'kapi',xa,5.25,90,210,0);op(K1,[xb,ya],[xb,y2],'kapi',xb,5.25,90,210,0);
   /* 1. kat */
   op(K2,[x0,y0],[xa,y0],'pencere',2.0,y0,100,140,90);op(K2,[xa,y0],[xb,y0],'pencere',6.0,y0,100,120,100);op(K2,[xb,y0],[x3,y0],'pencere',11.6,y0,100,140,90);
