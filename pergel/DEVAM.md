@@ -502,3 +502,12 @@ Bulunan, düzeltilmedi: örnek çelik binada temel yok (ankraj çubukları boşt
 
 ## ÇELİK BİNA RADYESİ (21.12.2026) — CANLIDA a5026ab, sürüm 20261221-1829, artifact 1797867038-f4a5
 Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst üste biniyor) → Uğur 'Radye'. Kod: YON_STF, stfForces, stfAnc, stfCols, stfRaftCheck, stfWP, stfRaftRes, stTabRegrout, stRaftG, showStfCalc; rcAllRaft e.st.stf → stfRaftRes. Ankraj çubuğu artık beton üstünden hef (stTabGeo). Örnek radye 23,05×16,6×1,5 m. Test t328_stf.js + t325 görsel. KALAN: betonarme rijit radye şerit dengesi (rcAllRaft), kayma denetimi.
+
+
+## GERÇEK HATALAR (21.12.2026, Uğur 'Gerçek hataları düzelt') — dev'de, canlıdan önce sor
+- stripEq(Ld,Ls,wsw): rijit radye şeritleri kendi yükü + öz ağırlığıyla dengede, doğrusal tepki; net yük yukarıysa null (hesaplanmadı → rcAllRaft ok=false, sNeg), |e| > Ls/6 ise sep (uyarı). Betonarme rcAllRaft + çelik stfRaftCheck.
+- wkPt: nokta yük hücrenin dört düğümüne iki doğrusal (bileşke yeri birebir); wkPut 8×8 örnekle, wkLine da wkPt ile. Önce düğüme yuvarlama FE moment dengesini %39,6 kaydırıyordu. Bütün elastik zemin hesapları (radye, sürekli temel, çelik radye) etkilenir.
+- wkFound genel: o.items (çelik levha izleri + cs), o.xload (sürtünme kuvvet çifti kenar yükü).
+- Örnek apartman: zemin örnek qt 250 kN/m², ks 14000 (YABANCI Bowles 40·qk, yönetmelikte yok); rcRaftFit radyeyi hesap yetene dek 5 cm kalınlaştırır (üst kot sabit, ≤ 2,5 m): T01 0,60 → 0,70 m, elastik zemin yeterli (V 462/523, zımbalama 0,75, qo 221). Rijit yöntemle aynı radye 'yetersiz' (4 şerit yukarı) — doğru.
+- Kılavuz TR+EN 'Radye temel hesabı'. Test t329_raftfix.js (b1 dağıtım ~1e-13, b2 rijit/FE, b3 kalınlık + hacim, b4 çakışma 0), t328_stf.js (FE denge %0), t325 görsel.
+- KALAN: radyede kayma/sürtünme denetimi; t131/t139 .py beklentileri bu oturumda koşturulamadı.
