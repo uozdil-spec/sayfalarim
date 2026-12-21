@@ -483,3 +483,4 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 
 ## AISC 358 WUF-W (Bölüm 8) — 21.12.2026, dev'de (28d5c29)
 t9BWuf + YON_W358: Cpr 1,4, Sh = 0, Mf = Mpr; 8.3 sınırlar (W920, 220 kg/m, tbf 25 mm, ℓ/d 7|5), örtü 6–13 mm (TBDY 6–12 mm), kayma levhası tp ≥ tw, kaynak ≥ 0,6·Ry·Fyp·hp·tp, köşe kaynağı tp − 2. YERLİ TBDY 9B.3 satırları + fark. PDF metni 8.6 Adım 4'te bitiyor (Drive okuması ~80. sayfa); sonraki adımlar EKSİK. t318_wuf 41/41, t319_wuf.js (uzak) TR/EN satır, NaN yok, hata yok, kart 7 girdi. Canlıya almadan önce Uğur'a sor.
+CANLIDA: 08cbf56, sürüm 20261221-1446, artifact 1797853672-2b89 (Uğur 'Canlıya al'). AISC 358 diğer bağlantılar planı (RBS, BFP, WUF-W) BİTTİ.
