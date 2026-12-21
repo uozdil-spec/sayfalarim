@@ -21,8 +21,10 @@ async function T(ev,log,W){
     return 'hata '+bad+' | '+out.join(' · ');})()`));
   /* Şekil 11.3 önerisi uygulanınca */
   log('a4 köşe: '+ev(`(()=>{const C=yigmaCheck(null).filter(x=>/Şekil 11\\.3/.test(x[1])),msg=C.map(x=>x[1]),mv=[];
-    for(const [w,m] of C){const r=m.match(/^(\\S+): köşeye.*?öneri: (?:köşe tarafından )?(\\d+) cm (duvarın ortasına|daraltın)/);if(!r)continue;const o=w.ar.ac.find(o=>o.ad===r[1]),L=Math.hypot(w.wa.b[0]-w.wa.a[0],w.wa.b[1]-w.wa.a[1])/stCm(1),sg=o.s<L/2?1:-1,c=+r[2];if(r[3]==='daraltın'){o.w-=c;o.s+=sg*c/2;}else o.s+=sg*c;mv.push(r[1]);}
-    const C2=yigmaCheck(null).filter(x=>/Şekil 11\\.3/.test(x[1]));return 'önce '+C.length+' (öneri '+msg.filter(m=>/öneri/.test(m)).length+'), taşınan '+mv.length+', sonra '+C2.length+' | '+msg[0]+(C2.length?' | kalan: '+C2.map(x=>x[1]).join(' ; '):'');})()`));
+    for(const [w,m] of C){const r=m.match(/^(\\S+): köşeye.*?öneri: (?:köşe tarafından )?(\\d+) cm (duvarın ortasına|daraltın)(?: \\(köşe tarafından (\\d+) cm, öbür taraftan (\\d+) cm)?/);if(!r)continue;const o=w.ar.ac.find(o=>o.ad===r[1]),o0={s:o.s,w:o.w},c=+r[2],a=r[4]?+r[4]:c,bb=r[5]?+r[5]:0;let okk=false;
+      for(const sg of [1,-1]){o.s=o0.s;o.w=o0.w;if(r[3]==='daraltın'){o.w-=a+bb;o.s+=sg*stCm(a-bb)/2/stCm(1)*1;}else o.s+=sg*c;if(!yigmaCheck(null).some(x=>x[1].startsWith(r[1]+': köşeye'))){okk=true;break;}}
+      if(okk)mv.push(r[1]+(r[3]==='daraltın'?' −'+(a+bb):' →'+c));}
+    const C2=yigmaCheck(null).filter(x=>/Şekil 11\\.3/.test(x[1]));return 'önce '+C.length+' (öneri '+msg.filter(m=>/öneri/.test(m)).length+'), uygulanan '+mv.length+' '+mv.join(',')+', sonra '+C2.length+' | '+msg[0]+(C2.length?' | kalan: '+C2.map(x=>x[1]).join(' ; '):'');})()`));
   /* rapor: TR, EN, telefon */
   ev(`(()=>{YGC=null;dirtyN++;showYigma();})()`);await wait(400);
   log('a5 TR: '+ev(`(()=>{const m=document.querySelector('#modal'),f=[...m.querySelectorAll('fieldset')].find(x=>/Ne yapılmalı/.test(x.textContent));return f?('taşma '+(f.scrollWidth>f.clientWidth+1)+' gen '+f.clientWidth+'/'+innerWidth+' | '+f.textContent.slice(0,700)):'YOK'})()`));
