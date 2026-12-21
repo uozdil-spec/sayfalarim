@@ -479,3 +479,7 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 - Plan 3 adım: 1 RBS (Bölüm 5), 2 BFP (Bölüm 7), 3 WUF-W (Bölüm 8, metnin kalanı Drive PDF'ten okunacak). Her adım canlıdan önce sorulur.
 - 1 RBS dev'de (1042698): t9BRbs + YON_R358, kart girdileri ra/rb/rc (D9/ST9D). Yabancı satırlar + yerli TBDY 9B.4 + fark. t314_rbs 66/66, t315_rbs.js uzak tarayıcı TR/EN, kart 9 girdi, hata yok. CANLIDA: a19c76d, sürüm 20261221-1358, artifact 1797850833-79f0 (Uğur 'Canlıya al').
 - 2 BFP dev'de (c69ead3): t9BBfp + YON_B358 (ayrıntı CLAUDE.md). t316_bfp 79/79, t317_bfp.js uzak tarayıcı TR/EN, kart 15 girdi, hata yok. CANLIDA: 5526729, sürüm 20261221-1405, artifact 1797851233-3bad (Uğur 'Canlıya al').
+
+
+## AISC 358 WUF-W (Bölüm 8) — 21.12.2026, dev'de (28d5c29)
+t9BWuf + YON_W358: Cpr 1,4, Sh = 0, Mf = Mpr; 8.3 sınırlar (W920, 220 kg/m, tbf 25 mm, ℓ/d 7|5), örtü 6–13 mm (TBDY 6–12 mm), kayma levhası tp ≥ tw, kaynak ≥ 0,6·Ry·Fyp·hp·tp, köşe kaynağı tp − 2. YERLİ TBDY 9B.3 satırları + fark. PDF metni 8.6 Adım 4'te bitiyor (Drive okuması ~80. sayfa); sonraki adımlar EKSİK. t318_wuf 41/41, t319_wuf.js (uzak) TR/EN satır, NaN yok, hata yok, kart 7 girdi. Canlıya almadan önce Uğur'a sor.
