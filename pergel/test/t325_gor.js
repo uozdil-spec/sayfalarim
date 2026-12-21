@@ -8,7 +8,7 @@ async function T(ev,log,W){
   ev(`closeModal(false)`);log(fn+' '+(Date.now()-t0)+' ms, nesne '+ev('doc.entities.length'));
   if(cfg.q){try{log('q: '+ev(cfg.q));}catch(e){log('q HATA '+e.message);}}
   if(cfg.probe)log('katman özeti: '+ev(`(()=>{const u=um(),S={};for(const e of doc.entities){const L=(doc.layers.find(l=>l.id===e.l)||{}).name||String(e.l);const b=occBB(e);const o=S[L]||(S[L]={n:0,z0:1e9,z1:-1e9,x0:1e9,x1:-1e9,y0:1e9,y1:-1e9,t:{}});o.n++;o.t[e.t]=(o.t[e.t]||0)+1;if(b){o.z0=Math.min(o.z0,b.z[0]*u);o.z1=Math.max(o.z1,b.z[1]*u);o.x0=Math.min(o.x0,b.P[0][0]*u);o.x1=Math.max(o.x1,b.P[2][0]*u);o.y0=Math.min(o.y0,b.P[0][1]*u);o.y1=Math.max(o.y1,b.P[2][1]*u);}}
-    return Object.entries(S).map(([k,o])=>k+':'+o.n+' z '+o.z0.toFixed(2)+'..'+o.z1.toFixed(2)+' x '+o.x0.toFixed(2)+'..'+o.x1.toFixed(2)+' y '+o.y0.toFixed(2)+'..'+o.y1.toFixed(2)+' '+JSON.stringify(o.t)).join('\n');})()`));
+    return Object.entries(S).map(([k,o])=>k+':'+o.n+' z '+o.z0.toFixed(2)+'..'+o.z1.toFixed(2)+' x '+o.x0.toFixed(2)+'..'+o.x1.toFixed(2)+' y '+o.y0.toFixed(2)+'..'+o.y1.toFixed(2)+' '+JSON.stringify(o.t)).join(String.fromCharCode(10));})()`));
   /* sahne üçgenleri: dünya koordinatı (m) */
   const u=ev('um()'),O=ev('O.slice()'),L=ev('doc.layers.map(l=>[l.id,l.name,l.color])'),LC={},LN={};for(const [i,n,c] of L){LC[n]=c;LN[i]=n;}
   const T3=[];ev(`scene.updateMatrixWorld(true)`);
