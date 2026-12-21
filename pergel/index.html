@@ -14245,7 +14245,7 @@ function tesL(A,B,z,r,bx,T,res,g){const a=[A[0],A[1],z],b=[B[0],B[1],z],c1=[B[0]
   for(const f of [.5,.25,.75]){cand.push([[A[0]+(B[0]-A[0])*f,A[1],z],[A[0]+(B[0]-A[0])*f,B[1],z]]);cand.push([[A[0],A[1]+(B[1]-A[1])*f,z],[B[0],A[1]+(B[1]-A[1])*f,z]]);}
   const cu=ucm();for(const d of [12,-12,20,-20,30,-30,60,-60,100,-100,150,-150]){const dd=d*cu;cand.push([[A[0],A[1]+dd,z],[B[0],A[1]+dd,z],[B[0],B[1],z]].slice(0,2).concat(Math.abs(B[1]-A[1]-dd)>1e-6?[]:[]));cand.push([[A[0]+dd,A[1],z],[A[0]+dd,B[1],z]]);cand.push([[A[0],B[1]+dd,z],[B[0],B[1]+dd,z]]);cand.push([[B[0]+dd,A[1],z],[B[0]+dd,B[1],z]]);}
   const legs=p=>{const q=[a,...p,b],o=[];for(let i=0;i+1<q.length;i++)o.push([q[i],q[i+1]]);return o;},clr=p=>legs(p).every(([x,y])=>!tesHit(x,y,r,bx)),fr=p=>legs(p).every(([x,y])=>!tesOv(T,x,y,z,res,g));
-  for(const p of cand)if(clr(p)&&fr(p))return {p,hit:0};{let bp=null,bn=Infinity;for(const p of cand)if(clr(p)){const n=legs(p).filter(([x,y])=>tesOv(T,x,y,z,res,g)).length;if(n<bn){bn=n;bp=p;}}if(bp)return {p:bp,hit:0,ov:1};}for(const p of cand)if(fr(p))return {p,hit:1};return {p:[c1],hit:1};}
+  for(const p of cand)if(clr(p)&&fr(p))return {p,hit:0};{let bp=null,bn=Infinity;for(const p of cand)if(clr(p)){const n=legs(p).filter(([x,y])=>tesOv(T,x,y,z,res,g)).length;if(n<bn){bn=n;bp=p;}}if(bp)return {p:bp,hit:0,ov:1};}{const hb=bx.filter(q=>q.e&&q.e.hcs&&(q.e.hcs.k==='hd'||q.e.hcs.k==='ank'));if(hb.length)for(const p of cand)if(fr(p)&&legs(p).every(([x,y])=>!tesHit(x,y,r,hb)))return {p,hit:1};}for(const p of cand)if(fr(p))return {p,hit:1};return {p:[c1],hit:1};}
 function tesChain(T,from,pts,n,cl){let cur=from;for(const q of pts){if(Math.hypot(q[0]-cur.p[0],q[1]-cur.p[1],q[2]-cur.p[2])<.5)continue;const m=T.nd(q);T.link(cur,m,n,cl);cur=m;}return cur;}
 /* yerleşim */
 function tesLayout(){const P=tesPar(),c=ucm(),FX=tesFixtures();if(!FX.length)return {err:TRE('Çizimde armatür yok (lavabo, klozet, küvet, eviye, çamaşır makinesi eşyası).','No fixtures in the drawing (washbasin, WC, bathtub, sink, washing machine).')};
@@ -14338,7 +14338,7 @@ function tesBuild0(o){const Lo=tesLayout();if(Lo.err){if(!o.auto)toast(Lo.err,50
     worst0:D.worst&&{p:+(D.worst.p/1e5).toFixed(3),ok:D.worst.ok},wpath:C.path,len:{}};
   for(const r of C.all){const k=r.e.n+r.od;res.len[k]=+((res.len[k]||0)+r.L).toFixed(3);}
   /* yapıdan geçişler: perde ve hafif çelik duvar → kılıflı geçiş; kolon, kiriş, merdiven → çakışma */
-  {const obs=tesObs();let gc=0,ck=0;for(const r of C.all){const q=tesHit(r.e.a.p,r.e.b.p,r.od/20*c-.3*c,obs);if(!q)continue;if((q.e.st&&q.e.st.k==='perde')||q.e.hcs)gc++;else ck++;}res.gec=gc;res.hits=ck;}
+  {const obs=tesObs();let gc=0,ck=0;for(const r of C.all){const q=tesHit(r.e.a.p,r.e.b.p,r.od/20*c-.3*c,obs);if(!q)continue;if((q.e.st&&q.e.st.k==='perde')||(q.e.hcs&&q.e.hcs.k!=='hd'&&q.e.hcs.k!=='ank'))gc++;else ck++;}res.gec=gc;res.hits=ck;}
   res.tch=tesTouch();doc.tes.su=Object.assign({},doc.tes.su||{},{res});dirty();if(!o.auto)rebuildAll();return res;}
 function tesResHtml(R){if(!R)return '';const f=v=>fmt(+(+v).toFixed(2)),f3=v=>fmt(+(+v).toFixed(3)),lab=(n,od)=>(n==='k'?TRE('Soğuk','Cold'):TRE('Sıcak','Hot'))+' Ø'+od;
   const rows=Object.keys(R.len).sort().map(k=>`<tr><td style="white-space:normal">${esc(lab(k[0],k.slice(1)))}</td><td style="text-align:right">${f(R.len[k])} m</td></tr>`).join('');const W=R.worst||{};
@@ -14455,7 +14455,7 @@ function pisBuild0(o){const Lo=pisLayout();if(Lo.err){if(!o.auto)toast(Lo.err,50
   const res={n:Lo.FX.length,ng:Lo.grp.length,ns:Lo.st.length,hits:Lo.hits,warn:Lo.warn,bt:P.bt,K:C.K,s:P.s,du:main?+main.du.toFixed(2):0,main:main&&{od:main.od,q:+main.q.toFixed(3),cap:+(main.cap||0).toFixed(3)},main0:m0&&{od:m0.od,q:+m0.q.toFixed(3)},stk,slMin:+slMin.toFixed(2),wcBad,hBad,fillBad,
     rg:{z:+(R0[2]*u).toFixed(2),cover:+(-(R0[2]*u)-((main&&main.od)||100)/2000).toFixed(2)},len:{}};
   for(const e of add){const t=e.tes;if(!t||t.k!=='pis')continue;const k=(t.vent?'v':'p')+t.od;res.len[k]=+((res.len[k]||0)+t.L).toFixed(3);}
-  {const obs=tesObs();let gc=0,ck=0;for(const e of add){const t=e.tes;if(!t||t.k!=='pis')continue;const q=tesHit(t.a,t.b,t.od/20*c-.3*c,obs);if(!q)continue;if((q.e.st&&q.e.st.k==='perde')||q.e.hcs)gc++;else ck++;}res.gec=gc;res.hits=ck;}
+  {const obs=tesObs();let gc=0,ck=0;for(const e of add){const t=e.tes;if(!t||t.k!=='pis')continue;const q=tesHit(t.a,t.b,t.od/20*c-.3*c,obs);if(!q)continue;if((q.e.st&&q.e.st.k==='perde')||(q.e.hcs&&q.e.hcs.k!=='hd'&&q.e.hcs.k!=='ank'))gc++;else ck++;}res.gec=gc;res.hits=ck;}
   res.tch=tesTouch();if(doc.tes&&doc.tes.su&&doc.tes.su.res)doc.tes.su.res.tch=res.tch;doc.tes=doc.tes||{};doc.tes.pis=Object.assign({},doc.tes.pis||{},{res});dirty();if(!o.auto)rebuildAll();return res;}
 function pisResHtml(R){if(!R)return '';const f=v=>fmt(+(+v).toFixed(2)),f3=v=>fmt(+(+v).toFixed(3)),W='style="white-space:normal"',ok=b=>`<b style="color:${b?'#2b8a3e':'#e03131'}">${b?'✓':'✗'}</b>`;
   const rows=Object.keys(R.len).sort().map(k=>`<tr><td ${W}>${esc((k[0]==='v'?TRE('Havalandırma','Vent'):TRE('Pis su','Drain'))+' PVC Ø'+k.slice(1))}</td><td style="text-align:right">${f(R.len[k])} m</td></tr>`).join('');
