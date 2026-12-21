@@ -513,7 +513,7 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 - KALAN: radyede kayma/sürtünme denetimi; t131/t139 .py beklentileri bu oturumda koşturulamadı.
 
 
-## RADYE KAYMA DENETİMİ (21.12.2026, Uğur 'Kayma denetimine geç'; bu haftanın son işi) — dev'de, canlıdan önce sor
+## RADYE KAYMA DENETİMİ (21.12.2026, Uğur 'Kayma denetimine geç') — CANLIDA 93b5927, sürüm 20261221-1917, artifact 1797869919-ede6. Sonra Uğur 'İki eksiği de yap, öyle kapatayım': perde yükleri temele + bodrumlu iki aşamalı temel kuvveti
 - TBDY 16.8.4 (metin pergel/kaynak/mevzuat/TBDY-2018.pdf): Vth ≤ Rth + 0,3Rpt (16.9), Rth = Ptv·tanδ/γRh (16.10), Tablo 16.3 tanδ 0,6/0,4/0,5/0,5, γRh 1,1. Rpt alınmadı (güvenli taraf, YORUM); drenajsız Ac·cu (16.11) EKSİK.
 - Kod: YON.tbdy td/tdTab/refSl, slideTd, raftSlide(rows,Wr), slideWarn (res.okC), rcRaftSlide (R.M.sup mesnet elemanları: kolon + perde, colBaseG, zemin kat duvarı stfWP, Wr = 25·hacim × G katsayısı), stfSlide (çelik, U satırı), slRow; zemHtml #zmTd; rcRaftFit/stRaftG kalınlığı yalnız okC'ye göre büyütür.
 - Sonuç: örnek apartman 0,70 m radye kayma u 1,54 (yetmiyor; kayma dişi ya da bodrum perdesi pasif direnci gerekir), örnek çelik 1,50 m u 0,27.
