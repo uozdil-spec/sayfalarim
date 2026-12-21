@@ -13006,6 +13006,12 @@ async function awRebuild(c){if(!okNeed())return;const R0=hcbPlan(c);if(R0.w&&R0.
   const old=doc.entities.filter(e=>e.hcs&&e.hcs.wd),parts=old.map(e=>[e.id,JSON.stringify(e)]),P=progOpen(TRE('Ahşap karkas yeniden kuruluyor','Rebuilding the timber frame'));let n=0,nw=[];
   try{P(TRE('Karkas, levhalar ve ankrajlar','Frame, sheets and anchors'),.02);await pause(0);UNDOX=true;removeIds(old.map(e=>e.id));const pre=new Set(doc.entities.map(e=>e.id));
     n=await runG(hcbBuildG(c),P.part(.03,.97,null));nw=doc.entities.filter(e=>!pre.has(e.id));
+    /* boru geçişi: yeni levhayı kesen temiz/pis su borusu için levhada delik (boru dış çapı + 2 mm; levha dayanımına etkisi ihmal, YORUM) */
+    {P(TRE('Boru geçişleri','Pipe crossings'),.97);await pause(0);const K=OK,sc=1/um(),bb=e=>{const b=occBB(e);if(!b)return null;return [0,1,2].map(i=>[Math.min(...b.P.map(p=>p[i])),Math.max(...b.P.map(p=>p[i]))]);},pp=doc.entities.filter(e=>e.tes&&(e.tes.k==='su'||e.tes.k==='pis')&&e.tes.a&&e.tes.b&&e.br).map(e=>({e,b:bb(e)})).filter(z=>z.b);
+      for(const e of nw){if(!e.hcs||e.hcs.k!=='levha'||!e.br)continue;const b=bb(e);if(!b)continue;let h=null,v0=null;
+        for(const z of pp){if([0,1,2].some(k=>b[k][1]<z.b[k][0]||z.b[k][1]<b[k][0]))continue;let v=0;try{v=K.getVolume(K.common(occShape(e),occShape(z.e)));}catch(er){}if(!(v>1e-9))continue;
+          if(!h){h=occShape(e);v0=K.getVolume(h);}const r=((+z.e.tes.od||32)/2+1)/1000*sc;try{h=K.cut(h,tfAlong(K,L=>K.makeCylinder(r,L),z.e.tes.a,z.e.tes.b));}catch(er){console.error(er);}}
+        if(h){const v1=K.getVolume(h),hs=e.hcs;if(stEntSwapC(e,h)){e.hcs=hs;hs.hv=(hs.hv||0)+(v0-v1)*um()**3;}}}}
     const B=bldDoc(),KS=(B.k||[]).map(k=>k.id),h=+c.h||3;if(KS.length)for(const e of nw){const zc=e.hcs.cl?(e.hcs.cl[0][2]+e.hcs.cl[1][2])/2:e.hcs.pc?e.hcs.pc[2]:null;if(zc!=null)e.kat=KS[Math.max(0,Math.min(KS.length-1,Math.floor((zc+.001)/h)))];}}
   catch(er){console.error(er);toast('⚠ '+er.message,8000);}finally{UNDOX=false;}
   if(!n){restorePart({part:parts.concat(nw.map(e=>[e.id,null]))});closeModal(false);toast(TRE('Karkas kurulamadı; eski hâli geri getirildi.','Frame could not be built; the previous state was restored.'),6000);return;}
