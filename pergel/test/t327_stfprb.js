@@ -12,6 +12,6 @@ async function T(ev,log,W){
       const J=R.M.J,A=c0.stl.cl[0],el=els.find(q=>{const a=J[q.f.i-1],b=J[q.f.j-1];return Math.min(a.z,b.z)<.01;});const g=colBaseG(R,el);out.push('colBaseG '+c0.ad+' '+g.map(x=>x.n+':N'+x.N.toFixed(0)+' Mx'+x.Mx.toFixed(0)+' My'+x.My.toFixed(0)+' H'+x.Hx.toFixed(0)+','+x.Hy.toFixed(0)).join(' ; '));
       const brs=doc.entities.filter(e=>e.stl&&e.stl.k==='capraz');out.push('capraz '+brs.length+' brEl fk '+[...new Set(R.EL.filter(q=>q.f.e&&q.f.e.stl&&q.f.e.stl.k==='capraz').map(q=>q.f.k+(q.vw?'v':'')))].join(','));}
     out.push('zem '+JSON.stringify(zemDoc())+' D '+(depSp(yukDoc())||{}).D+' SDS '+(depSp(yukDoc())||{}).SDS);
-    out.push('err '+errs.length);return out.join('\\n');})()`));
+    return out.join('\\n');})()`));
   log('err: '+errs.slice(0,3).join(' | '));
 }
