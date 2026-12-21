@@ -491,4 +491,4 @@ WUF-W TAMAMLAMA CANLIDA: 5945d15, sürüm 20261221-1456, artifact 1797854276-3ff
 ## Deprem düzeltmeleri (21.12.2026)
 - Ahşap güçlendirme dev'de (bkz. CLAUDE.md 'DEPREM DÜZELTMELERİ'): awFix/awEdHtml/awEdRead/awPrev/awFails/awRebuild, c.yz, q.nf, m.f2. Testler t320_awfix, t322_awui. Canlıya almadan önce Uğur'a sor.
 - Yığma SS 1,2 teşhisi t321_ygprb: kesme 43/58 yetmez, E11 + ρh 0,003 hepsini geçirir; pencere köşe mesafesi 1,4 < 1,5 m (8), temel 6/13. Uğur'un seçimi bekleniyor.
-- Yığma ek duvar önerisi dev'de (bkz. CLAUDE.md 'DEPREM DÜZELTMELERİ' 3): ygTodoHtml, res.dir dL, yigmaCheck Şekil 11.3 önerisi, ygFoot res.sug. Test t323_ygek. Ahşapla birlikte canlıya almadan önce Uğur'a sor.
+- Yığma ek duvar önerisi + ahşap güçlendirme CANLIDA (9660e3a, 20261221-1553, artifact 1797857832-1157) (bkz. CLAUDE.md 'DEPREM DÜZELTMELERİ' 3): ygTodoHtml, res.dir dL, yigmaCheck Şekil 11.3 önerisi, ygFoot res.sug. Test t323_ygek. Ahşapla birlikte canlıya almadan önce Uğur'a sor.
