@@ -7,8 +7,8 @@ async function T(ev,log,W){
   ev(`closeModal(false)`);
   log('a1 SS 0,3: '+ev(`(()=>{YGC=null;dirtyN++;const R=ygCache();return JSON.stringify({ok:R.ok,todo:ygTodoHtml(R).length})})()`));
   const H=`(()=>{YGC=null;dirtyN++;const R=ygCache(),out=[];let bad=0;
-    for(const k of R.kat)for(const d of k.dir){const P=k.piers.filter(p=>p.dir===d.d),sl=P.reduce((a,p)=>a+p.l,0),sv=P.reduce((a,p)=>a+p.sh.Vr,0),df=P.reduce((a,p)=>a+Math.max(0,p.VEd-p.sh.Vr,p.v2?p.VEd-2e3*p.l*p.t:0),0),q=sv/sl,dL=df>1e-6?df/q:0;
-      if(Math.abs(dL-d.dL)>1e-9*(1+dL)||Math.abs(q-d.qm)>1e-9*q||d.nF!==P.filter(p=>!p.okV).length)bad++;out.push(k.K.ad+' '+(d.d?'Y':'X')+': nF '+d.nF+' ΔV '+Math.round(df)+' q '+q.toFixed(1)+' ΔL '+dL.toFixed(2)+' / Σℓ '+sl.toFixed(2));}
+    for(const k of R.kat)for(const d of k.dir){const P=k.piers.filter(p=>p.dir===d.d),sve=P.reduce((a,p)=>a+p.VEd,0),sl=P.reduce((a,p)=>a+p.l,0),sv=P.reduce((a,p)=>a+p.sh.Vr,0),df=P.reduce((a,p)=>a+Math.max(0,p.VEd-p.sh.Vr,p.v2?p.VEd-2e3*p.l*p.t:0),0),q=sv/sl,nf=P.filter(p=>!p.okV).length,dL=nf?Math.max(0,sve-sv)/q:0;
+      if(Math.abs(dL-d.dL)>1e-9*(1+dL)||Math.abs(q-d.qm)>1e-9*q||d.nF!==P.filter(p=>!p.okV).length)bad++;out.push(k.K.ad+' '+(d.d?'Y':'X')+': nF '+d.nF+' ΣVEd '+Math.round(sve)+' ΣVr '+Math.round(sv)+' def '+Math.round(df)+' q '+q.toFixed(1)+' ΔL '+dL.toFixed(2)+' / Σℓ '+sl.toFixed(2));}
     return 'elle fark '+bad+' | '+out.join(' · ');})()`;
   ev(`Object.assign(yukDoc(),{ss:'1.2',s1:'0.35'})`);
   log('a2 SS 1,2 '+ev(H));
@@ -21,7 +21,7 @@ async function T(ev,log,W){
     return 'hata '+bad+' | '+out.join(' · ');})()`));
   /* Şekil 11.3 önerisi uygulanınca */
   log('a4 köşe: '+ev(`(()=>{const C=yigmaCheck(null).filter(x=>/Şekil 11\\.3/.test(x[1])),msg=C.map(x=>x[1]),mv=[];
-    for(const [w,m] of C){const r=m.match(/^(\\S+): köşeye.*?öneri: (\\d+) cm duvarın ortasına/);if(!r)continue;const o=w.ar.ac.find(o=>o.ad===r[1]),L=Math.hypot(w.wa.b[0]-w.wa.a[0],w.wa.b[1]-w.wa.a[1])/stCm(1);o.s+= (stCm(o.s)<stCm(L)/2?1:-1)*(+r[2]);mv.push(r[1]);}
+    for(const [w,m] of C){const r=m.match(/^(\\S+): köşeye.*?öneri: (?:köşe tarafından )?(\\d+) cm (duvarın ortasına|daraltın)/);if(!r)continue;const o=w.ar.ac.find(o=>o.ad===r[1]),L=Math.hypot(w.wa.b[0]-w.wa.a[0],w.wa.b[1]-w.wa.a[1])/stCm(1),sg=o.s<L/2?1:-1,c=+r[2];if(r[3]==='daraltın'){o.w-=c;o.s+=sg*c/2;}else o.s+=sg*c;mv.push(r[1]);}
     const C2=yigmaCheck(null).filter(x=>/Şekil 11\\.3/.test(x[1]));return 'önce '+C.length+' (öneri '+msg.filter(m=>/öneri/.test(m)).length+'), taşınan '+mv.length+', sonra '+C2.length+' | '+msg[0]+(C2.length?' | kalan: '+C2.map(x=>x[1]).join(' ; '):'');})()`));
   /* rapor: TR, EN, telefon */
   ev(`(()=>{YGC=null;dirtyN++;showYigma();})()`);await wait(400);
