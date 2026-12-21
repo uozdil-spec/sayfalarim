@@ -486,3 +486,8 @@ t9BWuf + YON_W358: Cpr 1,4, Sh = 0, Mf = Mpr; 8.3 sınırlar (W920, 220 kg/m, tb
 CANLIDA: 08cbf56, sürüm 20261221-1446, artifact 1797853672-2b89 (Uğur 'Canlıya al'). AISC 358 diğer bağlantılar planı (RBS, BFP, WUF-W) BİTTİ.
 WUF-W TAMAMLAMA (21.12.2026, dev a4e8744): Uğur s. 77–81 fotoğraflarını gönderdi. 8.6 Adım 5 (kesme, 2.5), Adım 6–8 (2.6–2.8 AISC 341'e gönderir; 341 metni yok → yabancı satır yok, yerli TBDY 9.14 + Esaslar 13.9 satırları kolon profili girilince; panel ve moment oranı Kolon kartında), Şekil 8.3 a 6–13, b ≥ 25, c 30°±10, d ≥ 50, e 13–25 mm, kolon ≤ W920. t318 79/79, t319 TR/EN temiz. Canlıya almadan önce sor.
 WUF-W TAMAMLAMA CANLIDA: 5945d15, sürüm 20261221-1456, artifact 1797854276-3ff3 (Uğur 'Canlıya al').
+
+
+## Deprem düzeltmeleri (21.12.2026)
+- Ahşap güçlendirme dev'de (bkz. CLAUDE.md 'DEPREM DÜZELTMELERİ'): awFix/awEdHtml/awEdRead/awPrev/awFails/awRebuild, c.yz, q.nf, m.f2. Testler t320_awfix, t322_awui. Canlıya almadan önce Uğur'a sor.
+- Yığma SS 1,2 teşhisi t321_ygprb: kesme 43/58 yetmez, E11 + ρh 0,003 hepsini geçirir; pencere köşe mesafesi 1,4 < 1,5 m (8), temel 6/13. Uğur'un seçimi bekleniyor.
