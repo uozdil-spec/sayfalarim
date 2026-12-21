@@ -14,5 +14,7 @@ async function T(ev,log,W){
   log(ev(`(()=>{Object.assign(yukDoc(),{ss:'0.8',s1:'0.22'});return (${SUM})('SS 0,8');})()`));
   log(ev(`(()=>{Object.assign(yukDoc(),{ss:'1.2',s1:'0.35'});const o=ygDoc(),k={fb:o.fb,fm:o.fm,harc:o.harc};Object.assign(o,{fb:25,fm:15});const r=(${SUM})('SS 1,2 fb25 fm15');Object.assign(o,k);return r+' | ygDoc '+JSON.stringify(k);})()`));
   log(ev(`(()=>{const y=yukDoc(),s0=y.sys;y.sys='E11';const r=(${SUM})('SS 1,2 E11 donatılı');y.sys=s0;return r;})()`));
+  for(const rh of [.001,.002,.003])log(ev(`(()=>{const y=yukDoc(),o=ygDoc(),s0=y.sys;y.sys='E11';o.rh=${rh};const r=(${SUM})('SS 1,2 E11 ρh ${rh}');y.sys=s0;delete o.rh;return r;})()`));
+  log(ev(`(()=>{const R=(YGC=null,dirtyN++,ygCache());const p=R.kat[0].piers.reduce((a,p)=>!a||p.VEd/p.sh.Vr>a.VEd/a.sh.Vr?p:a,null);return 'en kötü parça: '+JSON.stringify({l:p.l,t:p.t,H:p.H,VEd:p.VEd,Vr:p.sh&&p.sh.Vr,sh:p.sh,NEd:p.NEd});})()`));
   log('ygDoc: '+ev(`JSON.stringify(ygDoc())`)+' yuk: '+ev(`(()=>{const y=yukDoc();return JSON.stringify({sys:y.sys,ss:y.ss,s1:y.s1,zs:y.zs,bks:y.bks,R:y.R,D:y.D})})()`));
   log('hatalar: '+JSON.stringify(errs));}
