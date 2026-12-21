@@ -1,0 +1,10 @@
+async function T(ev,log,W){
+  const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);ev(`insSampleAW()`);
+  for(let i=0;i<300;i++){await wait(500);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/.test(s)&&!/hazırlanıyor/.test(s))break;}
+  ev(`closeModal(false)`);
+  log('yetersiz: '+ev(`JSON.stringify(HCLAST.R.M.filter(m=>m.geo&&m.r.u>1+1e-9).map(m=>m.k+' '+m.r.W.map(x=>(+x.v).toFixed(3)).join('/')+' '+(m.pp?JSON.stringify(m.pp):'')+' '+m.r.W[0].d.slice(0,160)))`));
+  log('katmanlar: '+ev(`JSON.stringify(doc.layers.map((l,i)=>i+':'+(l.name||l.ad||l.n)).slice(10,22))`));
+  log('çakışan: '+ev(`(()=>{const A=doc.entities.filter(e=>e.hcs&&e.hcs.k==='hd');const o=[];for(const e of doc.entities){if(!(e.l===14||e.l===17)||!e.br)continue;const b=occBB(e);o.push(e.l+' '+(e.t)+' '+JSON.stringify(e.ar||e.st||{}).slice(0,80)+' z '+Math.min(...b.P.map(p=>p[2])).toFixed(1)+'..'+Math.max(...b.P.map(p=>p[2])).toFixed(1));if(o.length>6)break;}return JSON.stringify(o);})()`));
+  log('parça hacmi: '+ev(`(()=>{const K=OK,s=1/um(),S=v=>v.map(x=>x*s);const P=Math.PI;const out=[];for(const m of HCLAST.R.M){if(m.k!=='hd')continue;const p=m.pp;const vs=m.sh.map(q=>{let g;if(q.k==='box'){g=K.translate(K.makeBox((q.hi[0]-q.lo[0])*s,(q.hi[1]-q.lo[1])*s,(q.hi[2]-q.lo[2])*s),q.lo[0]*s,q.lo[1]*s,q.lo[2]*s);for(const o of q.ho||[])g=K.cut(g,tfAlong(K,LL=>K.makeCylinder(o.r*s,LL),S(o.A),S(o.B)));}else{g=tfAlong(K,LL=>K.makeCylinder(q.r*s,LL),S(q.A),S(q.B));if(q.ri)g=K.cut(g,tfAlong(K,LL=>K.makeCylinder(q.ri*s,LL),S([q.A[0],q.A[1],q.A[2]-.001]),S([q.B[0],q.B[1],q.B[2]+.001])));}return +(K.getVolume(g)*1000).toFixed(1);});
+      const e=doc.entities.find(e=>e.hcs&&e.hcs.k==='hd'&&e.hcs.cl[0][0]===m.A[0]&&e.hcs.cl[0][1]===m.A[1]);out.push(JSON.stringify({pp:p,vs,sum:vs.reduce((a,b)=>a+b,0),occ:e&&+(okVol(e)*1000).toFixed(1)}));if(out.length>=3)break;}return out.join(' || ');})()`));}
