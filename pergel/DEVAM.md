@@ -473,4 +473,4 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 - t9BCol YERLİ bölümü: Ff = Muc/(db − tbf) (YORUM, yabancıyla aynı); 13.24 başlıkta yerel eğilme φ .90·6,25·Fyc·tcf² (en üst katta ×0,5 — kuvvet uca 10tcf’den yakın YORUM; bp < 0,15bcf ise gerekmez); 13.25a/b gövdede yerel akma φ 1,00 Fyc·tcw(5k|2,5k + lb), lb = tbf + 2tp (YORUM); 13.26a/b/c buruşma φ .75, Qf 1; rijitlik levhası kuvveti Ff − min(φRn). YON_E139. Fark satırı 5k/6k ve 6,25tf²/Yc farkını yazar.
 - Neden YABANCI notu güncellendi (Esaslar genel madde, alın levhası akma çizgisi yalnız AISC 358’de). Kılavuz TR+EN.
 - t313 105/105 (el hesabı 13.24/13.25/13.26), t251/t250 geçti, uzak tarayıcı t312: TR+EN 4 satır, EKSİK yok, NaN yok, hata yok.
-- Canlıya almak için Uğur’dan onay bekleniyor.
+- CANLIDA: Uğur 'Canlıya al' → daf3993, sürüm 20261221-1349, artifact 1797850265-a294; canlı sayfa açıldı.
