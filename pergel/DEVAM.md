@@ -492,3 +492,9 @@ WUF-W TAMAMLAMA CANLIDA: 5945d15, sürüm 20261221-1456, artifact 1797854276-3ff
 - Ahşap güçlendirme dev'de (bkz. CLAUDE.md 'DEPREM DÜZELTMELERİ'): awFix/awEdHtml/awEdRead/awPrev/awFails/awRebuild, c.yz, q.nf, m.f2. Testler t320_awfix, t322_awui. Canlıya almadan önce Uğur'a sor.
 - Yığma SS 1,2 teşhisi t321_ygprb: kesme 43/58 yetmez, E11 + ρh 0,003 hepsini geçirir; pencere köşe mesafesi 1,4 < 1,5 m (8), temel 6/13. Uğur'un seçimi bekleniyor.
 - Yığma ek duvar önerisi + ahşap güçlendirme CANLIDA (9660e3a, 20261221-1553, artifact 1797857832-1157) (bkz. CLAUDE.md 'DEPREM DÜZELTMELERİ' 3): ygTodoHtml, res.dir dL, yigmaCheck Şekil 11.3 önerisi, ygFoot res.sug. Test t323_ygek. Ahşapla birlikte canlıya almadan önce Uğur'a sor.
+
+
+## GÖRSEL DENETİM (21.12.2026, dev'de 893a596, canlıdan önce Uğur'a sor)
+Kural: her yeni işin test adımına t325_gor.js görsel denetimi eklenir (örneği birkaç açıdan çiz + probe katman özeti).
+Düzeltilenler: mantolama havada şerit (mntGone), ahşap makas tek düzlem + delikli metal plaka (Esaslar 4.7.1/4.11.6; plaka dayanımı üreticiden EKSİK, mertek bağa oturma Denk 4.25 EKSİK satırı), kereste dokusu + lif yönü (timberAx/matUVAx), tesisat/elektrik varsayılan kapalı (MEPN, mepSet, Görünüm paneli + Tesisat penceresi). t326_denetim: yalıtım en üst = mertek üstü, bağ∩mertek 0, plaka∩diğer 0, plaka hacmi formülle %0, tesisat aç/kapa/geri al, EN.
+Bulunan, düzeltilmedi: örnek çelik binada temel yok (ankraj çubukları boşta). Betonarme, hafif çelik, yığma: göze batan hata yok (yazılım çizimi sınırlı).
