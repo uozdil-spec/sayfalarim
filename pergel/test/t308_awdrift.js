@@ -8,7 +8,7 @@ async function T(ev,log,W){
     let me=0;const out=[];for(const r of D.rows){let mY=0,mE=0;for(const k in L){if(!k.startsWith(r.k+r.d))continue;mY=Math.max(mY,L[k].F*1000/L[k].a);mE=Math.max(mE,L[k].F*1000/L[k].e);}
       me=Math.max(me,Math.abs(mY/r.DY-1),Math.abs(mE/r.DE-1),Math.abs(D.lamU*D.RI*mY/3000/r.vY-1));out.push((r.k+1)+r.d+' Δ '+r.DY.toFixed(3)+'/'+r.DE.toFixed(3)+' λδ/h '+r.vY.toFixed(5)+'/'+r.vE.toFixed(5)+' '+r.okY+'/'+r.okE);}
     const q=AW.cand.find(q=>AW.ch.has(q.key)&&q.df);
-    return 'Ks '+D.Ks.toFixed(2)+' (bağımsız '+Ks.toFixed(2)+') λ '+D.lam+' λu '+D.lamU+' sınır '+D.lim+' R/I '+D.RI+' en büyük göreli hata '+me.toExponential(2)+' | '+out.join(' ; ')+' | panel b '+q.l+' F '+q.F.toFixed(3)+' fc '+q.df.fc.toExponential(4)+' fn '+q.df.fn.toExponential(4)+' fs '+q.df.fs.toExponential(4)+' | satırlar '+O.rows.filter(r=>/ötele|drift/i.test(r.k)).length+' yetersiz '+O.rows.filter(r=>r.ok===false).map(r=>r.k).join(','));})()`);
+    return 'Ks '+D.Ks.toFixed(2)+' (bağımsız '+Ks.toFixed(2)+') λ '+D.lam+' λu '+D.lamU+' sınır '+D.lim+' R/I '+D.RI+' en büyük göreli hata '+me.toExponential(2)+' | '+out.join(' ; ')+' | panel b '+q.l+' F '+q.F.toFixed(3)+' fc '+q.df.fc.toExponential(4)+' fn '+q.df.fn.toExponential(4)+' fs '+q.df.fs.toExponential(4)+' | satırlar '+O.rows.filter(r=>/ötele|drift/i.test(r.k)).length+' yetersiz '+O.rows.filter(r=>r.ok===false).map(r=>r.k).join(',');})()`);
   log('örnek (DD-3 yok): '+run('{}'));
   log('DD-3 girildi (SS .3 S1 .08): '+run('{ss3:".3",s13:".08"}'));
   log('hatalar: '+JSON.stringify(errs));}
