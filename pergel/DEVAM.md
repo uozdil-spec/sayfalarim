@@ -462,3 +462,4 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 
 - 21.12 AISC 358: aisc.org/aisc/publications/current-standards/aisc-358/ → 358-22 PDF 0 $ ama 'Add to Cart' + giriş gerekir (Uğur'un adımı; hesap açılmadı). Standards Under Public Review: belge yok (358-27 taslağı kapanmış). Sumner/DG4 satırları YABANCI etiketiyle olduğu gibi kaldı. t310 a3 sonrası: bad 0, en büyük 0,983, çakışma 0, hata yok.
 - 21.12 CANLIDA: 7b967f0, sürüm 20261221-1059, artifact 1797840073-2e07 (Uğur 'Canlıya al').
+- 21.12 AISC 358-22 kısmi dosya (Uğur): Bölüm 1–4 + 10 (ConXL). 2.4.1 φd 1,00 / φn 0,90 ve Denk 2.4-2 Cpr doğrulandı (Ek 9B ile aynı). Bölüm 6 (alın levhası) yok → Uğur'dan istendi.
