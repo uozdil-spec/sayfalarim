@@ -474,3 +474,7 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 - Neden YABANCI notu güncellendi (Esaslar genel madde, alın levhası akma çizgisi yalnız AISC 358’de). Kılavuz TR+EN.
 - t313 105/105 (el hesabı 13.24/13.25/13.26), t251/t250 geçti, uzak tarayıcı t312: TR+EN 4 satır, EKSİK yok, NaN yok, hata yok.
 - CANLIDA: Uğur 'Canlıya al' → daf3993, sürüm 20261221-1349, artifact 1797850265-a294; canlı sayfa açıldı.
+
+## 21.12.2026 — AISC 358-22 diğer bağlantılar (Uğur 'AISC diğer bağlantılar' + 'Başla')
+- Plan 3 adım: 1 RBS (Bölüm 5), 2 BFP (Bölüm 7), 3 WUF-W (Bölüm 8, metnin kalanı Drive PDF'ten okunacak). Her adım canlıdan önce sorulur.
+- 1 RBS dev'de (1042698): t9BRbs + YON_R358, kart girdileri ra/rb/rc (D9/ST9D). Yabancı satırlar + yerli TBDY 9B.4 + fark. t314_rbs 66/66, t315_rbs.js uzak tarayıcı TR/EN, kart 9 girdi, hata yok. Canlı onayı bekleniyor.
