@@ -24,7 +24,7 @@ async function T(ev,log,W){
     const ex=[Math.cos(az),Math.sin(az),0].map(x=>-x),ey=[0,0,0],d=[Math.cos(el)*Math.sin(az),-Math.cos(el)*Math.cos(az),-Math.sin(el)];
     /* kamera: bakış yönü d (aşağı ve içeri), sağ r, yukarı up */
     const r=[Math.cos(az),Math.sin(az),0],up=[-Math.sin(el)*Math.sin(az),Math.sin(el)*Math.cos(az),Math.cos(el)],T=[];let bx=[Infinity,-Infinity,Infinity,-Infinity];
-    for(const m of TR){if(re&&!re.test(m.ly))continue;const c=hex(m.col),p=m.p;for(let i=0;i<p.length;i+=9){const a=[p[i],p[i+1],p[i+2]],b=[p[i+3],p[i+4],p[i+5]],q=[p[i+6],p[i+7],p[i+8]];
+    for(const m of TR){if(re&&!re.test(m.ly))continue;if(V.nly&&new RegExp(V.nly,'i').test(m.ly))continue;const c=hex(V.lc&&LC[m.ly]?LC[m.ly]:m.col),p=m.p;for(let i=0;i<p.length;i+=9){const a=[p[i],p[i+1],p[i+2]],b=[p[i+3],p[i+4],p[i+5]],q=[p[i+6],p[i+7],p[i+8]];
         if(cl){const cx=(a[0]+b[0]+q[0])/3,cy=(a[1]+b[1]+q[1])/3,cz=(a[2]+b[2]+q[2])/3;if(cx<cl[0]||cx>cl[1]||cy<cl[2]||cy>cl[3]||cz<cl[4]||cz>cl[5])continue;}
         const ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],wx=q[0]-a[0],wy=q[1]-a[1],wz=q[2]-a[2];let nx=uy*wz-uz*wy,ny=uz*wx-ux*wz,nz=ux*wy-uy*wx;const ln=Math.hypot(nx,ny,nz);if(ln<1e-12)continue;nx/=ln;ny/=ln;nz/=ln;
         const pr=P3=>[P3[0]*r[0]+P3[1]*r[1]+P3[2]*r[2],P3[0]*up[0]+P3[1]*up[1]+P3[2]*up[2],P3[0]*d[0]+P3[1]*d[1]+P3[2]*d[2]];const A=pr(a),B=pr(b),C=pr(q);
