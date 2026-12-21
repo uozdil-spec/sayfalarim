@@ -511,3 +511,11 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 - Örnek apartman: zemin örnek qt 250 kN/m², ks 14000 (YABANCI Bowles 40·qk, yönetmelikte yok); rcRaftFit radyeyi hesap yetene dek 5 cm kalınlaştırır (üst kot sabit, ≤ 2,5 m): T01 0,60 → 0,70 m, elastik zemin yeterli (V 462/523, zımbalama 0,75, qo 221). Rijit yöntemle aynı radye 'yetersiz' (4 şerit yukarı) — doğru.
 - Kılavuz TR+EN 'Radye temel hesabı'. Test t329_raftfix.js (b1 dağıtım ~1e-13, b2 rijit/FE, b3 kalınlık + hacim, b4 çakışma 0), t328_stf.js (FE denge %0), t325 görsel.
 - KALAN: radyede kayma/sürtünme denetimi; t131/t139 .py beklentileri bu oturumda koşturulamadı.
+
+
+## RADYE KAYMA DENETİMİ (21.12.2026, Uğur 'Kayma denetimine geç'; bu haftanın son işi) — dev'de, canlıdan önce sor
+- TBDY 16.8.4 (metin pergel/kaynak/mevzuat/TBDY-2018.pdf): Vth ≤ Rth + 0,3Rpt (16.9), Rth = Ptv·tanδ/γRh (16.10), Tablo 16.3 tanδ 0,6/0,4/0,5/0,5, γRh 1,1. Rpt alınmadı (güvenli taraf, YORUM); drenajsız Ac·cu (16.11) EKSİK.
+- Kod: YON.tbdy td/tdTab/refSl, slideTd, raftSlide(rows,Wr), slideWarn (res.okC), rcRaftSlide (R.M.sup mesnet elemanları: kolon + perde, colBaseG, zemin kat duvarı stfWP, Wr = 25·hacim × G katsayısı), stfSlide (çelik, U satırı), slRow; zemHtml #zmTd; rcRaftFit/stRaftG kalınlığı yalnız okC'ye göre büyütür.
+- Sonuç: örnek apartman 0,70 m radye kayma u 1,54 (yetmiyor; kayma dişi ya da bodrum perdesi pasif direnci gerekir), örnek çelik 1,50 m u 0,27.
+- BULUNAN HATALAR (düzeltilmedi, uygulamada uyarı): (1) temKolList yalnız kolon → radye/sürekli temel eğilme, zımbalama, zemin hesaplarında perde taban yükleri yok; (2) bodrumlu binada TBDY 4.10.3.2/4.10.1.5 iki aşamalı hesap yok; (3) örnek apartman resRun çatlamamış kesitle, Donatı penceresi çatlamış kesitle çözüyor → farklı sonuç.
+- Test t330_slide.js (o=rc|st).
