@@ -16,7 +16,7 @@ async function T(ev,log,W){
     const e=eid!=null?doc.entities.find(x=>x.id===eid):null;const ly=e?(e.l||''):'';const out=[];
     for(let i=0;i<n;i++){const k=I?I[i]:i;v.fromBufferAttribute(P,k).applyMatrix4(o.matrixWorld);out.push((v.x+O[0])*um(),(v.y+O[1])*um(),(v.z+O[2])*um());}
     window.__tri.push({ly,col,eid,p:out});});return __tri.length;})()`);
-  const TR=ev('__tri');let nt=0;for(const m of TR)nt+=m.p.length/9;log('örgü '+TR.length+', üçgen '+nt);
+  const TR=ev('__tri');let nt=0;for(const m of TR)nt+=m.p.length/9;log('örgü '+TR.length+', üçgen '+nt);log('katmanlar: '+JSON.stringify([...new Set(TR.map(m=>m.ly))].slice(0,40))+' eid örnek '+JSON.stringify(TR.slice(0,3).map(m=>m.eid)));
   const views=cfg.v||[{az:35,el:30,t:'genel'}];const cv=document.createElement('canvas'),Wd=innerWidth,Hd=innerHeight;cv.width=Wd;cv.height=Hd;cv.style.cssText='position:fixed;left:0;top:0;z-index:20;background:#fff';document.body.appendChild(cv);
   const g=cv.getContext('2d'),nc=views.length>1?2:1,nr=Math.ceil(views.length/nc),cw=Wd/nc,ch=Hd/nr;g.fillStyle='#fff';g.fillRect(0,0,Wd,Hd);
   const hex=s=>{const m=/^#?([0-9a-f]{6})$/i.exec(s||'');const n=m?parseInt(m[1],16):0x999999;return [n>>16&255,n>>8&255,n&255];};
