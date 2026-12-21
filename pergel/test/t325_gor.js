@@ -12,7 +12,7 @@ async function T(ev,log,W){
   const T3=[];ev(`scene.updateMatrixWorld(true)`);
   const ents=ev('doc.entities');const byId=new Map(ents.map(e=>[e.id,e]));
   ev(`(()=>{window.__tri=[];const v=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry||!o.geometry.attributes.position)return;let p=o;while(p){if(p.visible===false)return;p=p.parent;}
-    const g=o.geometry,P=g.attributes.position,I=g.index?g.index.array:null,n=I?I.length:P.count,m=Array.isArray(o.material)?o.material[0]:o.material,col=m&&m.color?'#'+m.color.getHexString():'#999',eid=o.userData&&o.userData.id;
+    const g=o.geometry,P=g.attributes.position,I=g.index?g.index.array:null,n=I?I.length:P.count,m=Array.isArray(o.material)?o.material[0]:o.material,col=m&&m.color?'#'+m.color.getHexString():'#999',eid=(()=>{let q=o;while(q&&(q.userData==null||q.userData.id==null))q=q.parent;return q?q.userData.id:null;})();
     const e=eid!=null?doc.entities.find(x=>x.id===eid):null;const ly=e?(e.l||''):'';const out=[];
     for(let i=0;i<n;i++){const k=I?I[i]:i;v.fromBufferAttribute(P,k).applyMatrix4(o.matrixWorld);out.push((v.x+O[0])*um(),(v.y+O[1])*um(),(v.z+O[2])*um());}
     window.__tri.push({ly,col,eid,p:out});});return __tri.length;})()`);
@@ -36,4 +36,4 @@ async function T(ev,log,W){
   log('hatalar: '+JSON.stringify(errs));
   /* günlüğü tuvale de yaz; sonra sayfayı ~40 sn meşgul tut (tarayıcı aracı yalnız ekran görüntüsü döndürsün) */
   const lines=document.getElementById('out').textContent.split('\n').slice(-8);g.fillStyle='rgba(255,255,230,.92)';g.fillRect(0,Hd-14*lines.length-6,Wd,14*lines.length+6);g.fillStyle='#000';g.font='12px monospace';lines.forEach((t,i)=>g.fillText(t.slice(0,220),6,Hd-14*(lines.length-i)+8));
-  document.title='BİTTİ';await wait(200);const tb=Date.now();while(Date.now()-tb<(cfg.busy||40000)){}}
+  document.title='BİTTİ';await wait(200);const tb=Date.now();while(Date.now()-tb<(cfg.busy||0)){}}
