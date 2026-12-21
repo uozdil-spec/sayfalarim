@@ -8,7 +8,7 @@ lib = ("const DEP={sys:{}},DEP2={Ct:{}};const TRE=(a,b)=>a,fmt=n=>String(n),esc=
 d = tempfile.mkdtemp(); open(os.path.join(d, 'lib.js'), 'w').write(lib)
 open(os.path.join(d, 'run.js'), 'w').write(r"""const L=require('./lib.js');const C=JSON.parse(require('fs').readFileSync(0,'utf8'));
 console.log(JSON.stringify(C.map(c=>{const r=L.stl9(c);if(r.err)return {err:r.err};const B=L.t9Sec(c.n,c.ur);
- return {rows:r.rows.map(x=>x.h?['§'+x.h,null,null,'']:[x.k,x.v,x.ok==null?null:x.ok,x.d||'']),uy:r.uy,B:{d:B.d,tf:B.tf,bf:B.bf,tw:B.P.tw,r:B.P.r,Zx:B.Zx,A:B.A},G:L.t9Grade(c.kl,B)};})));""")
+ return {rows:r.rows.map(x=>x.h?['§'+x.h,null,null,'']:[x.k,x.v,x.ok==null?null:x.ok,x.d||'']),uy:r.uy,B:{d:B.d,tf:B.tf,bf:B.bf,tw:B.P.tw,r:B.P.r,Zx:B.Zx,A:B.A},G:L.t9Grade(c.kl,B),K:c.kpn?(()=>{const K=L.t9Sec(c.kpn,c.ur);return {P:{b:K.P.b,h:K.P.h,tw:K.P.tw,r:K.P.r},tf:K.tf,G:L.t9Grade(c.kkl||c.kl,K)};})():null};})));""")
 BASE = dict(sys='C11', alt='mac', rol='kiris', yon='ydkt', kl='S275', ur='erw', P=0, P2=0, Lb=1.5, kb='', kbk='', nb=2, ust='', Vd=80, ln=6, lh=0,
             bc='cjp', Hort=3, pz='a', tdp=0, M1=0, M2=0, K=1, L=0, tip='x', U=1, dA=0, e=0, Vu=0, VE=0, Lbay=0, nl='tek', kol=0, di=0, hi=3, I=1,
             Asc=0, Fysc=0, w=0, be=0, dn=0, dcl=400, kt='I', tp=0, bp=0, gb=0, pf=0, pb=0, hst=0, ts=0, kpn='', kkl='', kus='ara', tcp=0, ra=0, rb=0, rc=0,
@@ -16,6 +16,7 @@ BASE = dict(sys='C11', alt='mac', rol='kiris', yon='ydkt', kl='S275', ur='erw', 
 C = []
 def case(**kw): o = dict(BASE); o.update(kw); C.append(o); return len(C) - 1
 c1 = case(tp=10, hp=250); c2 = case(n='IPE 600', kl='S355', tp=8, hp=380, ln=8, Vd=120); c3 = case(n='HE 700 B', tp=18, hp=500, ln=9)
+c4 = case(tp=10, hp=250, kpn='HE 300 B'); c5 = case(tp=10, hp=250, kpn='HE 240 A', kus='ust'); c6 = case(n='IPE 600', kl='S355', tp=12, hp=380, ln=8, kpn='HE 1000 B')
 out = subprocess.run(['node', 'run.js'], cwd=d, input=json.dumps(C), capture_output=True, text=True)
 if out.returncode: print(out.stderr); sys.exit(1)
 R = json.loads(out.stdout); bad = 0
@@ -43,7 +44,28 @@ for nm, ci in [('IPE400', c1), ('IPE600 S355', c2), ('HE700B', c3)]:
     chk(nm + ' YABANCI', any(x[0].startswith('§YABANCI STANDART: ANSI/AISC 358-22 Bölüm 8') for x in rs), True)
     chk(nm + ' YERLİ', any(x[0].startswith('§YERLİ: TBDY 2018 Ek 9B Tablo 9B.3') for x in rs), True)
     chk(nm + ' fark', row(rs, 'Fark (yabancı / yerli)') is not None, True)
-    chk(nm + ' EKSİK notu', any('EKSİK' in u for u in r['uy']), True)
+    chk(nm + ' EKSİK yok', any('EKSİK' in u for u in r['uy']) or any('EKSİK' in (x[3] or '') for x in rs), False)
+    chk(nm + ' Adım 6–8 satırı', row(rs, 'Süreklilik levhası, panel bölgesi, kolon–kiriş moment oranı (8.6 Adım 6–8)') is not None, True)
+    chk(nm + ' Şekil 8.3 e', row(rs, 'Şekil 8.3: e')[3], '13–25 mm (8.5-3)')
+E=2e5
+for nm, ci in [('HE300B ara', c4), ('HE240A üst', c5), ('HE1000B kolon d>920', c6)]:
+    r = R[ci]; rs = r['rows']; B = r['B']; G = r['G']; K = r['K']; o = C[ci]; top = o['kus'] == 'ust'
+    Fyc, Ryc = K['G']['Fy'], K['G']['Ry']; tcf, tcw, bcf, dc = K['tf'], K['P']['tw'], K['P']['b'], K['P']['h']; kc = tcf + K['P']['r']
+    t1 = .4*math.sqrt(1.8*B['bf']*B['tf']*G['Ry']*G['Fy']/(Ryc*Fyc)); t2 = B['bf']/6
+    rw = [x for x in rs if x[0].startswith('tcf ≥ 0,4')]; chk(nm + ' 9.14a', rw[-1][1], t1); chk(nm + ' 9.14a ok', rw[-1][2], tcf >= t1)
+    chk(nm + ' 9.14b', [x for x in rs if x[0].startswith('tcf ≥ bbf/6')][-1][1], t2)
+    Mpr = 1.4*G['Ry']*G['Fy']*B['Zx']; Ff = Mpr/(B['d'] - B['tf'])
+    chk(nm + ' Ff', row(rs, 'Kolon başlığı gereken kuvveti Ff')[1], Ff/1000)
+    fb = .9*6.25*Fyc*tcf**2*(.5 if top else 1); chk(nm + ' 13.24', row(rs, 'Başlıkta yerel eğilme')[1], fb/1000)
+    lb = B['tf']; wy = Fyc*tcw*((2.5 if top else 5)*kc + lb); chk(nm + ' 13.25', row(rs, 'Gövdede yerel akma')[1], wy/1000)
+    lr = lb/dc; rr = (tcw/tcf)**1.5; q = math.sqrt(E*Fyc*tcf/tcw)
+    cp = .75*((.4*tcw**2*(1+3*lr*rr)*q if lr <= .2 else .4*tcw**2*(1+(4*lr-.2)*rr)*q) if top else .8*tcw**2*(1+3*lr*rr)*q)
+    chk(nm + ' 13.26', row(rs, 'Gövdede yerel buruşma')[1], cp/1000)
+    m = min(fb, wy, cp); st = row(rs, 'Rijitlik (süreklilik) levhası, Çelik Esaslar 13.9')
+    chk(nm + ' levha gerekli', st[1] is not None, Ff > m)
+    if Ff > m: chk(nm + ' levha kuvveti', st[1], (Ff - m)/1000)
+    chk(nm + ' kolon ≤ W920', row(rs, 'Kolon yüksekliği ≤ W920')[2], dc <= 920)
+chk('HE1000B kolon d>920 kaldı', row(R[c6]['rows'], 'Kolon yüksekliği ≤ W920')[2], False)
 chk('HE700B ağırlık > 220 (kaldı)', row(R[c3]['rows'], 'Kiriş birim boy ağırlığı ≤ 220')[2], False)
 chk('NaN yok', 'NaN' in json.dumps(R), False)
 print('TOPLAM', 'GEÇTİ' if bad == 0 else 'KALDI %d' % bad); sys.exit(1 if bad else 0)
