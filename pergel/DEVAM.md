@@ -504,7 +504,7 @@ Bulunan, düzeltilmedi: örnek çelik binada temel yok (ankraj çubukları boşt
 Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst üste biniyor) → Uğur 'Radye'. Kod: YON_STF, stfForces, stfAnc, stfCols, stfRaftCheck, stfWP, stfRaftRes, stTabRegrout, stRaftG, showStfCalc; rcAllRaft e.st.stf → stfRaftRes. Ankraj çubuğu artık beton üstünden hef (stTabGeo). Örnek radye 23,05×16,6×1,5 m. Test t328_stf.js + t325 görsel. KALAN: betonarme rijit radye şerit dengesi (rcAllRaft), kayma denetimi.
 
 
-## GERÇEK HATALAR (21.12.2026, Uğur 'Gerçek hataları düzelt') — dev'de, canlıdan önce sor
+## GERÇEK HATALAR (21.12.2026, Uğur 'Gerçek hataları düzelt') — CANLIDA 85b4e36, sürüm 20261221-1851, artifact 1797868391-1e5a
 - stripEq(Ld,Ls,wsw): rijit radye şeritleri kendi yükü + öz ağırlığıyla dengede, doğrusal tepki; net yük yukarıysa null (hesaplanmadı → rcAllRaft ok=false, sNeg), |e| > Ls/6 ise sep (uyarı). Betonarme rcAllRaft + çelik stfRaftCheck.
 - wkPt: nokta yük hücrenin dört düğümüne iki doğrusal (bileşke yeri birebir); wkPut 8×8 örnekle, wkLine da wkPt ile. Önce düğüme yuvarlama FE moment dengesini %39,6 kaydırıyordu. Bütün elastik zemin hesapları (radye, sürekli temel, çelik radye) etkilenir.
 - wkFound genel: o.items (çelik levha izleri + cs), o.xload (sürtünme kuvvet çifti kenar yükü).
