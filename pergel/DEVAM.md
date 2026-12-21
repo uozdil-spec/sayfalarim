@@ -498,3 +498,7 @@ WUF-W TAMAMLAMA CANLIDA: 5945d15, sürüm 20261221-1456, artifact 1797854276-3ff
 Kural: her yeni işin test adımına t325_gor.js görsel denetimi eklenir (örneği birkaç açıdan çiz + probe katman özeti).
 Düzeltilenler: mantolama havada şerit (mntGone), ahşap makas tek düzlem + delikli metal plaka (Esaslar 4.7.1/4.11.6; plaka dayanımı üreticiden EKSİK, mertek bağa oturma Denk 4.25 EKSİK satırı), kereste dokusu + lif yönü (timberAx/matUVAx), tesisat/elektrik varsayılan kapalı (MEPN, mepSet, Görünüm paneli + Tesisat penceresi). t326_denetim: yalıtım en üst = mertek üstü, bağ∩mertek 0, plaka∩diğer 0, plaka hacmi formülle %0, tesisat aç/kapa/geri al, EN.
 Bulunan, düzeltilmedi: örnek çelik binada temel yok (ankraj çubukları boşta). Betonarme, hafif çelik, yığma: göze batan hata yok (yazılım çizimi sınırlı).
+
+
+## ÇELİK BİNA RADYESİ (21.12.2026)
+Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst üste biniyor) → Uğur 'Radye'. Kod: YON_STF, stfForces, stfAnc, stfCols, stfRaftCheck, stfWP, stfRaftRes, stTabRegrout, stRaftG, showStfCalc; rcAllRaft e.st.stf → stfRaftRes. Ankraj çubuğu artık beton üstünden hef (stTabGeo). Örnek radye 23,05×16,6×1,5 m. Test t328_stf.js + t325 görsel. KALAN: betonarme rijit radye şerit dengesi (rcAllRaft), kayma denetimi.
