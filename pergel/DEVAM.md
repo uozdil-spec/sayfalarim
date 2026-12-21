@@ -467,3 +467,10 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 - 21.12 AISC 358-22 CANLIDA: 4808804, sürüm 20261221-1153, artifact 1797843295-84e0.
 - 21.12 KOLON TARAFI (dev): t9BCol — Yc 4/8 bulon rijitleştirilmemiş/süreklilik levhalı (pso = psi = pf + (tbf − tcp)/2, psi ≤ s YORUM), Ct ve buruşma durumu 'kolon ucu' seçiminden (YORUM), w = 0 (CJP), Vu = Vuc (YORUM), ezilme lc: basınç başlığındaki bulonlarda bir sıra c − dh (8ES pb − dh, c − dh, pb − dh), öbürü 2,4dtFu (YORUM). Yerli: TBDY 9.14, Esaslar 13.10b/13.14 φ 0,75; Esaslar tekil kuvvet maddeleri EKSİK. t313 node.
 - 21.12 KOLON TARAFI CANLIDA: 300fcc8, sürüm 20261221-1244, artifact 1797846380-0edc.
+
+## 21.12.2026 — Çelik Esaslar 13.9 yerli kolon tarafı satırları (dev, 6d52abf)
+- Uğur 'Kendin bul, ekle'. Resmî metin zaten depoda: pergel/kaynak/mevzuat/Celik-Esaslar-2018-RG30333.pdf (RG 30333 s. 296–298), OCR metni yanında.
+- t9BCol YERLİ bölümü: Ff = Muc/(db − tbf) (YORUM, yabancıyla aynı); 13.24 başlıkta yerel eğilme φ .90·6,25·Fyc·tcf² (en üst katta ×0,5 — kuvvet uca 10tcf’den yakın YORUM; bp < 0,15bcf ise gerekmez); 13.25a/b gövdede yerel akma φ 1,00 Fyc·tcw(5k|2,5k + lb), lb = tbf + 2tp (YORUM); 13.26a/b/c buruşma φ .75, Qf 1; rijitlik levhası kuvveti Ff − min(φRn). YON_E139. Fark satırı 5k/6k ve 6,25tf²/Yc farkını yazar.
+- Neden YABANCI notu güncellendi (Esaslar genel madde, alın levhası akma çizgisi yalnız AISC 358’de). Kılavuz TR+EN.
+- t313 105/105 (el hesabı 13.24/13.25/13.26), t251/t250 geçti, uzak tarayıcı t312: TR+EN 4 satır, EKSİK yok, NaN yok, hata yok.
+- Canlıya almak için Uğur’dan onay bekleniyor.
