@@ -6,7 +6,7 @@ async function T(ev,log,W){
     for(const x of [{bc:'a4',tp:25,bp:200,gb:110,pf:50,dbt:24,bk:'10.9',kpn:'HE 300 B'},{bc:'a4s',tp:30,bp:200,gb:120,pf:45,hst:100,dbt:24,bk:'10.9',ts:12},{n:'IPE 600',bc:'a8s',tp:35,bp:250,gb:130,pf:45,pb:95,hst:200,dbt:27,bk:'10.9',ln:7,ts:15}]){
       const r=stl9(Object.assign(${B},x));if(r.err){out.push('err '+r.err);continue;}
       const txt=JSON.stringify(r.rows)+JSON.stringify(r.uy);const a=r.rows.filter(q=>/358/.test((q.h||'')+(q.k||''))).length,kol=r.rows.filter(q=>/6\.7-1[3-9]|6\.7-2[0-2]|9\.14/.test(q.k||'')).length;
-      out.push(x.bc+' satır '+r.rows.length+' 358 '+a+' kolon '+kol+' NaN '+/NaN|undefined/.test(txt)+' Sumner '+/Sumner/.test(txt)+' örnek: '+(r.rows.find(q=>/tp,req/.test(q.k||''))||{}).k);}
+      out.push(x.bc+' satır '+r.rows.length+' 358 '+a+' kolon '+kol+' NaN '+/NaN|undefined/.test(txt)+' Sumner '+/Sumner/.test(txt)+' esaslar139 '+r.rows.filter(q=>/13\.2[4-6]|13\.9/.test(q.k||'')).length+' EKSİK '+/EKSİK|not checked/.test(txt)+' örnek: '+(r.rows.find(q=>/tp,req/.test(q.k||''))||{}).k);}
     S.lang=L0;return out.join(' | ');})()`));
   log('kart: '+ev(`(()=>{const e=doc.entities.find(e=>e.st&&e.st.k==='kiris');return 'kiriş var '+!!e;})()`));
   log('hatalar: '+JSON.stringify(errs));}
