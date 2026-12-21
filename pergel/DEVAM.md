@@ -478,4 +478,4 @@ EKSİK (ahşap): göreli kat ötelemesi (Kser), ankraj/temel bağlantısı model
 ## 21.12.2026 — AISC 358-22 diğer bağlantılar (Uğur 'AISC diğer bağlantılar' + 'Başla')
 - Plan 3 adım: 1 RBS (Bölüm 5), 2 BFP (Bölüm 7), 3 WUF-W (Bölüm 8, metnin kalanı Drive PDF'ten okunacak). Her adım canlıdan önce sorulur.
 - 1 RBS dev'de (1042698): t9BRbs + YON_R358, kart girdileri ra/rb/rc (D9/ST9D). Yabancı satırlar + yerli TBDY 9B.4 + fark. t314_rbs 66/66, t315_rbs.js uzak tarayıcı TR/EN, kart 9 girdi, hata yok. CANLIDA: a19c76d, sürüm 20261221-1358, artifact 1797850833-79f0 (Uğur 'Canlıya al').
-- 2 BFP dev'de (c69ead3): t9BBfp + YON_B358 (ayrıntı CLAUDE.md). t316_bfp 79/79, t317_bfp.js uzak tarayıcı TR/EN, kart 15 girdi, hata yok. Canlı onayı bekleniyor.
+- 2 BFP dev'de (c69ead3): t9BBfp + YON_B358 (ayrıntı CLAUDE.md). t316_bfp 79/79, t317_bfp.js uzak tarayıcı TR/EN, kart 15 girdi, hata yok. CANLIDA: 5526729, sürüm 20261221-1405, artifact 1797851233-3bad (Uğur 'Canlıya al').
