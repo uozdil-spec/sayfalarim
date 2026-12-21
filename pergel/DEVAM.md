@@ -500,5 +500,5 @@ Düzeltilenler: mantolama havada şerit (mntGone), ahşap makas tek düzlem + de
 Bulunan, düzeltilmedi: örnek çelik binada temel yok (ankraj çubukları boşta). Betonarme, hafif çelik, yığma: göze batan hata yok (yazılım çizimi sınırlı).
 
 
-## ÇELİK BİNA RADYESİ (21.12.2026)
+## ÇELİK BİNA RADYESİ (21.12.2026) — CANLIDA a5026ab, sürüm 20261221-1829, artifact 1797867038-f4a5
 Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst üste biniyor) → Uğur 'Radye'. Kod: YON_STF, stfForces, stfAnc, stfCols, stfRaftCheck, stfWP, stfRaftRes, stTabRegrout, stRaftG, showStfCalc; rcAllRaft e.st.stf → stfRaftRes. Ankraj çubuğu artık beton üstünden hef (stTabGeo). Örnek radye 23,05×16,6×1,5 m. Test t328_stf.js + t325 görsel. KALAN: betonarme rijit radye şerit dengesi (rcAllRaft), kayma denetimi.
