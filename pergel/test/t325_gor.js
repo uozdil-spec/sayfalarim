@@ -13,7 +13,7 @@ async function T(ev,log,W){
   const ents=ev('doc.entities');const byId=new Map(ents.map(e=>[e.id,e]));
   ev(`(()=>{window.__tri=[];const v=new THREE.Vector3();scene.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry||!o.geometry.attributes.position)return;let p=o;while(p){if(p.visible===false)return;p=p.parent;}
     const g=o.geometry,P=g.attributes.position,I=g.index?g.index.array:null,n=I?I.length:P.count,m=Array.isArray(o.material)?o.material[0]:o.material,col=m&&m.color?'#'+m.color.getHexString():'#999',eid=o.userData&&o.userData.id;
-    const e=eid!=null?doc.entities.find(x=>x.id===eid):null;const ly=e?e.layer:'';const out=[];
+    const e=eid!=null?doc.entities.find(x=>x.id===eid):null;const ly=e?(e.l||''):'';const out=[];
     for(let i=0;i<n;i++){const k=I?I[i]:i;v.fromBufferAttribute(P,k).applyMatrix4(o.matrixWorld);out.push((v.x+O[0])*um(),(v.y+O[1])*um(),(v.z+O[2])*um());}
     window.__tri.push({ly,col,eid,p:out});});return __tri.length;})()`);
   const TR=ev('__tri');let nt=0;for(const m of TR)nt+=m.p.length/9;log('örgü '+TR.length+', üçgen '+nt);
@@ -33,4 +33,7 @@ async function T(ev,log,W){
     T.sort((s,t)=>t[3]-s[3]);const sc=Math.min((cw-20)/(bx[1]-bx[0]||1),(ch-30)/(bx[3]-bx[2]||1)),X=x=>ox+10+(x-bx[0])*sc,Y=y=>oy+20+(bx[3]-y)*sc;
     for(const t of T){g.beginPath();g.moveTo(X(t[0][0]),Y(t[0][1]));g.lineTo(X(t[1][0]),Y(t[1][1]));g.lineTo(X(t[2][0]),Y(t[2][1]));g.closePath();const cs=`rgb(${t[4]})`;g.fillStyle=cs;g.strokeStyle=cs;g.lineWidth=.6;g.fill();g.stroke();}
     g.fillStyle='#000';g.font='13px sans-serif';g.fillText((V.t||'')+' az '+(V.az??35)+' el '+(V.el??30)+' · '+T.length+' üçgen · 1 m = '+sc.toFixed(1)+' px',ox+8,oy+14);g.strokeStyle='#888';g.strokeRect(ox,oy,cw,ch);});
-  log('hatalar: '+JSON.stringify(errs));}
+  log('hatalar: '+JSON.stringify(errs));
+  /* günlüğü tuvale de yaz; sonra sayfayı ~40 sn meşgul tut (tarayıcı aracı yalnız ekran görüntüsü döndürsün) */
+  const lines=document.getElementById('out').textContent.split('\n').slice(-8);g.fillStyle='rgba(255,255,230,.92)';g.fillRect(0,Hd-14*lines.length-6,Wd,14*lines.length+6);g.fillStyle='#000';g.font='12px monospace';lines.forEach((t,i)=>g.fillText(t.slice(0,220),6,Hd-14*(lines.length-i)+8));
+  document.title='BİTTİ';await wait(200);const tb=Date.now();while(Date.now()-tb<(cfg.busy||40000)){}}
