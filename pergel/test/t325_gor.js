@@ -3,8 +3,8 @@
 async function T(ev,log,W){
   const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}'),wait=ms=>new Promise(r=>setTimeout(r,ms)),errs=[];W.addEventListener('error',e=>errs.push(e.message));
   const fn={aw:'insSampleAW',hc:'insSampleHC',st:'insSampleST',yg:'insSampleYG',rc:'insSampleRC'}[cfg.s||'aw'];
-  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);const t0=Date.now();ev(fn+'()');
-  for(let i=0;i<600;i++){await wait(500);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/.test(s)&&!/hazırlanıyor/.test(s))break;}
+  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);const t0=Date.now();if(cfg.pre){ev(cfg.pre);await wait(3000);}else ev(fn+'()');
+  for(let i=0;i<(cfg.pre?0:600);i++){await wait(500);const s=ev(`(()=>{const m=document.querySelector('#modal');return m&&getComputedStyle(m).display!=='none'&&m.textContent||''})()`);if(/hazır|ready/.test(s)&&!/hazırlanıyor/.test(s))break;}
   ev(`closeModal(false)`);log(fn+' '+(Date.now()-t0)+' ms, nesne '+ev('doc.entities.length'));
   if(cfg.q){try{log('q: '+ev(cfg.q));}catch(e){log('q HATA '+e.message);}}
   /* sahne üçgenleri: dünya koordinatı (m) */
