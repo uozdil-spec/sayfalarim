@@ -3490,6 +3490,11 @@ function extents(onlySel){
     else{const o=objMap.get(e.id);if(o){o.updateMatrixWorld(true);const ob=o.userData.bb.clone().applyMatrix4(o.matrixWorld);ob.min.x+=O[0];ob.min.y+=O[1];ob.min.z+=O[2];ob.max.x+=O[0];ob.max.y+=O[1];ob.max.z+=O[2];b.union(ob);}}}
   return b;
 }
+/* the origin shift from the raw coordinates, before any object is built, so a big survey-coordinate drawing is built once and not twice */
+function preOrigin(){const b=new THREE.Box3(),v=new THREE.Vector3(),P=q=>{if(q&&isFinite(q[0])&&isFinite(q[1]))b.expandByPoint(v.set(q[0],q[1],q[2]||0));};
+  for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||e.cg)continue;if(isWire(e)){const a=wirePts(e).a;for(let i=0;i<a.length;i+=3)b.expandByPoint(v.set(a[i],a[i+1],a[i+2]));}
+    else if(e.pts){P(e.pts[0]);P(e.pts[e.pts.length>>1]);}else if(e.p)P(e.p);else if(e.c)P(e.c);else if(e.v&&e.v.length>2)P([e.v[0],e.v[1],e.v[2]]);}
+  if(!b.isEmpty()){const c=b.getCenter(v);if(Math.abs(c.x)+Math.abs(c.y)+Math.abs(c.z)>5e4){O[0]=Math.round(c.x/1000)*1000;O[1]=Math.round(c.y/1000)*1000;O[2]=Math.round(c.z/1000)*1000;}}}
 function setOrigin(){const b=extents();O[0]=O[1]=O[2]=0;if(!b.isEmpty()){const c=b.getCenter(new THREE.Vector3());if(Math.abs(c.x)+Math.abs(c.y)+Math.abs(c.z)>5e4){O[0]=Math.round(c.x/1000)*1000;O[1]=Math.round(c.y/1000)*1000;O[2]=Math.round(c.z/1000)*1000;}}}
 function zoomFit(anim,onlySel){
   const b=extents(!!onlySel&&sel.size>0);let c=new THREE.Vector3(600*ucm()-O[0],400*ucm()-O[1],-O[2]),r=900*ucm();
@@ -18241,7 +18246,7 @@ function loadDoc(d,keepUndo){
   if(!doc.sid)doc.sid=Date.now().toString(36);lastKey=null;WF.h=null;wfBar(false);if(booted)$('#startBox').classList.remove('on');
   indexLayers();syncUnits();sel.clear();if(!keepUndo){undoStack=[];redoStack=[];}measure=null;
   for(const e of doc.entities)if(e.br&&!e.v){e.v=[];e.f=[];e.nm=[];e.fi=[];if(OK)try{occDress(e);}catch(_){}}
-  setTool(null);O[0]=O[1]=O[2]=0;rebuildAll();setOrigin();if(O[0]||O[1]||O[2])rebuildAll();
+  setTool(null);O[0]=O[1]=O[2]=0;preOrigin();const o0=O.slice();rebuildAll();setOrigin();if(O[0]!==o0[0]||O[1]!==o0[1]||O[2]!==o0[2])rebuildAll();
   uiLayers();uiProps();uiStatus();uiHist();uiName();zoomFit(false);dirty();
   if(doc.bld)insFix(0);
 }
