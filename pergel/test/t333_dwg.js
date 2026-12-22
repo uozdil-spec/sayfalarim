@@ -33,11 +33,11 @@ async function T(ev,log,W){
   log('çizim çağrısı (görünür nesne) '+st.dc+' · gizli (toplu çizilen) '+st.hid+' · üçgen '+st.tri+' · çizgi parçası '+st.seg);
   /* geometri sınır denetimi: sahnede çizilen her şeyin kutusu çizim alanının içinde mi */
   const u=ev('um()'),O=ev('O.slice()');
-  ev(`(()=>{window.__geo={t:[],l:[]};const v=new THREE.Vector3();scene.traverse(o=>{if(!(o.isMesh||o.isLineSegments||o.isLine)||!o.geometry||!o.geometry.attributes.position)return;let p=o;while(p){if(p.visible===false)return;p=p.parent;}if(o.parent===gridGroup||o.userData.ghost)return;
+  const BIG=n>200;ev(`(()=>{window.__geo={t:[],l:[]};window.__bx=[1e300,-1e300,1e300,-1e300,1e300,-1e300];const v=new THREE.Vector3();scene.traverse(o=>{if(!(o.isMesh||o.isLineSegments||o.isLine)||!o.geometry||!o.geometry.attributes.position)return;let p=o;while(p){if(p.visible===false)return;p=p.parent;}if(o.parent===gridGroup||o.userData.ghost)return;
     const g=o.geometry,P=g.attributes.position,I=g.index?g.index.array:null,nn=I?I.length:P.count,m=Array.isArray(o.material)?o.material[0]:o.material,col=m&&m.color?'#'+m.color.getHexString():'#999',op=m&&m.transparent?m.opacity:1,out=[];
-    for(let i=0;i<nn;i++){const k=I?I[i]:i;v.fromBufferAttribute(P,k).applyMatrix4(o.matrixWorld);out.push((v.x+O[0])*um(),(v.y+O[1])*um(),(v.z+O[2])*um());}
-    (o.isMesh?__geo.t:__geo.l).push({col,op,p:out,ro:o.renderOrder});});return 1;})()`);
-  const G=ev('__geo');let bx=[1e300,-1e300,1e300,-1e300,1e300,-1e300];for(const m of G.t.concat(G.l))for(let i=0;i<m.p.length;i+=3){bx[0]=Math.min(bx[0],m.p[i]);bx[1]=Math.max(bx[1],m.p[i]);bx[2]=Math.min(bx[2],m.p[i+1]);bx[3]=Math.max(bx[3],m.p[i+1]);bx[4]=Math.min(bx[4],m.p[i+2]);bx[5]=Math.max(bx[5],m.p[i+2]);}
+    const B=__bx,uu=um();for(let i=0;i<nn;i++){const k=I?I[i]:i;v.fromBufferAttribute(P,k).applyMatrix4(o.matrixWorld);const x=(v.x+O[0])*uu,y=(v.y+O[1])*uu,z=(v.z+O[2])*uu;if(x<B[0])B[0]=x;if(x>B[1])B[1]=x;if(y<B[2])B[2]=y;if(y>B[3])B[3]=y;if(z<B[4])B[4]=z;if(z>B[5])B[5]=z;if(!${BIG})out.push(x,y,z);}
+    if(!${BIG})(o.isMesh?__geo.t:__geo.l).push({col,op,p:out,ro:o.renderOrder});});return 1;})()`);
+  const G=ev('__geo'),bx=ev('__bx');
   const rows=Math.ceil(n/30),EX=[410000-10,410000+Math.min(n,30)*60+50,4550000-12,4550000+rows*40+40];
   const out=bx[0]<EX[0]||bx[1]>EX[1]||bx[2]<EX[2]||bx[3]>EX[3];log('çizilen geometri kutusu x '+bx[0].toFixed(1)+'..'+bx[1].toFixed(1)+' y '+bx[2].toFixed(1)+'..'+bx[3].toFixed(1)+' z '+bx[4].toFixed(2)+'..'+bx[5].toFixed(2)+(out?'  HATA: çizim alanı dışına taşıyor':'  ok: çizim alanı içinde'));
   /* yazılımla çizim: üst, ön, sağ, 3B; çizim sırası renderOrder */

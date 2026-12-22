@@ -2090,9 +2090,9 @@ function rebuildWires(){
   const N=96,sx=X1>X0?N/(X1-X0)*(1-1e-9):0,sy=Y1>Y0?N/(Y1-Y0)*(1-1e-9):0,LS=new Int32Array(N*N).fill(-1),FS=new Int32Array(N*N).fill(-2),FK=new Array(N*N).fill(null);
   const cells=(b,f)=>{if(!b){for(let c=0;c<N*N;c++)f(c);return;}const i0=Math.max(0,Math.floor((b[0]-X0)*sx)),i1=Math.min(N-1,Math.floor((b[2]-X0)*sx)),j0=Math.max(0,Math.floor((b[1]-Y0)*sy)),j1=Math.min(N-1,Math.floor((b[3]-Y0)*sy));
     for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)f(j*N+i);};
-  const tris=(m,arr)=>{const ps=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:ps.count;for(let i=0;i<n;i++){v.fromBufferAttribute(ps,ix?ix.getX(i):i).applyMatrix4(m.matrixWorld);arr.push(v.x,v.y,v.z);}};
+  const tris=(m,a)=>{a.ms.push(m);const g=m.geometry;a.n+=g.index?g.index.count:g.attributes.position.count;};
   for(const q of it){
-    if(q.k==='I'){const o=q.o;o.updateMatrixWorld(true);o.traverse(m=>{if(m.isMesh&&m.userData.hb){const k2='B|'+m.material.uuid;let a=hb.get(k2);if(!a)hb.set(k2,a={m:m.material,r:ORD0-100,arr:[]});tris(m,a.arr);}});
+    if(q.k==='I'){const o=q.o;o.updateMatrixWorld(true);o.traverse(m=>{if(m.isMesh&&m.userData.hb){const k2='B|'+m.material.uuid;let a=hb.get(k2);if(!a)hb.set(k2,a={m:m.material,r:ORD0-100,ms:[],n:0});tris(m,a);}});
       const wl=new Map();for(const c of insEnts(q.e)){if(!isWire(c)||c.t==='point')continue;const w=wirePts(c),a=w.a,n=a.length/3,col=disp(c.col||'#888888');let arr=wl.get(col);if(!arr)wl.set(col,arr=[]);
         if(w.pairs)for(let k=0;k+5<a.length;k+=6)arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[k+3]-O[0],a[k+4]-O[1],a[k+5]-O[2]);
         else for(let i=0;i+1<n||(w.closed&&i<n&&n>2);i++){const k=i*3,j=((i+1)%n)*3;arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[j]-O[0],a[j+1]-O[1],a[j+2]-O[2]);}}
@@ -2102,10 +2102,12 @@ function rebuildWires(){
     let need=0;cells(q.b,c=>{const a=LS[c]+1,f=FK[c]===q.key?FS[c]:FS[c]+2;if(a>need)need=a;if(f>need)need=f;});const st=need%2===0?need:need+1;
     cells(q.b,c=>{if(st>FS[c]){FS[c]=st;FK[c]=q.key;}else if(st===FS[c]&&FK[c]!==q.key)FK[c]='*';});
     if(q.k==='T'){const tr=q.w.tri,k2=st+'|'+q.col+'|'+q.top;let ta=fb.get(k2);if(!ta)fb.set(k2,ta=[]);for(let k=0;k<tr.length;k+=3)ta.push(tr[k]-O[0],tr[k+1]-O[1],tr[k+2]-O[2]);continue;}
-    ordStage.set(q.e.id,st);if(q.bt){const k2=st+'|'+q.key;let a=hb.get(k2);if(!a)hb.set(k2,a={m:q.ms[0].material,r:ORD0+st,arr:[]});for(const m of q.ms)tris(m,a.arr);}
+    ordStage.set(q.e.id,st);if(q.bt){const k2=st+'|'+q.key;let a=hb.get(k2);if(!a)hb.set(k2,a={m:q.ms[0].material,r:ORD0+st,ms:[],n:0});for(const m of q.ms)tris(m,a);}
     else q.o.traverse(m=>{if(!m.isGroup)m.renderOrder=ORD0+st;});}
   for(const [k,ta] of fb){const [sg,col,ops]=k.split('|'),opa=+ops||1,mk2='f'+col+(opa<1?'|'+opa:''),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ta,3));const m=new THREE.Mesh(g,meshMats[mk2]||(meshMats[mk2]=new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,transparent:true,opacity:opa,depthWrite:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));m.renderOrder=ORD0+(+sg);wireGroup.add(m);}
-  for(const a of hb.values()){if(!a.arr.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a.arr,3));const m=new THREE.Mesh(g,a.m);m.renderOrder=a.r;m.userData.hbat=1;wireGroup.add(m);}
+  for(const a of hb.values()){if(!a.n)continue;const F=new Float32Array(a.n*3);let w=0;for(const m of a.ms){const ps=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:ps.count,M=m.matrixWorld.elements;
+      for(let i=0;i<n;i++){const k=ix?ix.getX(i):i,x=ps.getX(k),y=ps.getY(k),z=ps.getZ(k);F[w++]=M[0]*x+M[4]*y+M[8]*z+M[12];F[w++]=M[1]*x+M[5]*y+M[9]*z+M[13];F[w++]=M[2]*x+M[6]*y+M[10]*z+M[14];}}
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(F,3));const m=new THREE.Mesh(g,a.m);m.renderOrder=a.r;m.userData.hbat=1;wireGroup.add(m);}
   const anySol=doc.entities.some(e=>SOLT[e.t]&&LM.get(e.l)&&LM.get(e.l).on);
   for(const a of by.values()){const arr=a.arr;if(!arr.length)continue;let o;
     if(a.ins){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));wireGroup.add(new THREE.LineSegments(lg,insLM[a.ins]||(insLM[a.ins]=new THREE.LineBasicMaterial({color:a.ins}))));continue;}
