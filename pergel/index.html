@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261221-1952">
+<meta name="surum" content="20261222-1423">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261221-1952" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261221-1952" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261221-1952">
-<link rel="manifest" href="manifest.webmanifest?v=20261221-1952">
+<link rel="icon" href="ikon.svg?v=20261222-1423" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261222-1423" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261222-1423">
+<link rel="manifest" href="manifest.webmanifest?v=20261222-1423">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261221-1952"></script>
+<script async src="../sayac.js?v=20261222-1423"></script>
 </head>
 <body>
 <div id="app">
@@ -3384,7 +3384,7 @@ function buildObj(e,pv){
     case 'sphere':add(zs(e.r),0,0,0,null,true);pos=e.c;break;
     case 'extrude':{const p0=e.pts[0],sh=new THREE.Shape();(e.ch?extContour(e).pts:e.pts).forEach((p,i)=>i?sh.lineTo(p[0]-p0[0],p[1]-p0[1]):sh.moveTo(p[0]-p0[0],p[1]-p0[1]));sh.closePath();for(const hl of e.holes||[]){if(!hl||hl.length<3)continue;const ph=new THREE.Path();hl.forEach((p,i)=>i?ph.lineTo(p[0]-p0[0],p[1]-p0[1]):ph.moveTo(p[0]-p0[0],p[1]-p0[1]));ph.closePath();sh.holes.push(ph);}
       add(new THREE.ExtrudeGeometry(sh,{depth:e.h,bevelEnabled:false}),0,0,0);pos=[p0[0],p0[1],e.z];break;}
-    case 'hatch':{const p0=e.pts[0],sh=new THREE.Shape();e.pts.forEach((p,i)=>i?sh.lineTo(p[0]-p0[0],p[1]-p0[1]):sh.moveTo(0,0));sh.closePath();for(const hl of e.holes||[]){const ph=new THREE.Path();hl.forEach((p,i)=>i?ph.lineTo(p[0]-p0[0],p[1]-p0[1]):ph.moveTo(p[0]-p0[0],p[1]-p0[1]));ph.closePath();sh.holes.push(ph);}const op=e.op||.5,col=disp(e.col||(LM.get(e.l)||{}).color||'#888888')+'|'+op;
+    case 'hatch':{const p0=e.pts[0],mk=(lp,P)=>{lp.forEach((p,i)=>i?P.lineTo(p[0]-p0[0],p[1]-p0[1]):P.moveTo(p[0]-p0[0],p[1]-p0[1]));P.closePath();return P;},sh=hatchNest([e.pts].concat(e.holes||[])).map(g=>{const S2=mk(g.o,new THREE.Shape());for(const hl of g.h)S2.holes.push(mk(hl,new THREE.Path()));return S2;});const op=e.op||.5,col=disp(e.col||(LM.get(e.l)||{}).color||'#888888')+'|'+op;
       add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
     case 'mesh':{if(!e.v){g.userData.pend=1;break;}const geo=new THREE.BufferGeometry(),n=e.v.length,a=new Float32Array(n);for(let i=0;i<n;i+=3){a[i]=e.v[i]-O[0];a[i+1]=e.v[i+1]-O[1];a[i+2]=e.v[i+2]-O[2];}
       geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.br&&e.nm&&e.nm.length===n?occWind(e):e.f);
@@ -18443,8 +18443,8 @@ function parseDXF(txt){
               if(et===1){const x1=nx(),y1=nx(),x2=nx(),y2=nx();loop.push([x1,y1],[x2,y2]);}
               else if(et===2){const cx=nx(),cy=nx(),rr=nx(),a1=nx(),a2=nx();let ccw=1;if(is(73))ccw=nx();hatchArc(loop,cx,cy,rr,rr,0,a1,a2,ccw);}
               else if(et===3){const cx=nx(),cy=nx(),mx=nx(),my=nx(),ratio=nx(),a1=nx(),a2=nx();let ccw=1;if(is(73))ccw=nx();const ra=Math.hypot(mx,my);hatchArc(loop,cx,cy,ra,ra*ratio,Math.atan2(my,mx),a1,a2,ccw);}
-              else if(et===4){nx();if(is(73))nx();if(is(74))nx();const nk=is(95)?nx():0,nc=is(96)?nx():0;for(let j=0;j<nk&&is(40);j++)nx();for(let j=0;j<nc&&is(10);j++){const x=nx(),y=is(20)?nx():0;if(is(42))nx();loop.push([x,y]);}
-                if(is(97)){const nf2=nx();for(let j=0;j<nf2&&is(11);j++){nx();if(is(21))nx();}}if(is(12)){nx();if(is(22))nx();}if(is(13)){nx();if(is(23))nx();}}
+              else if(et===4){const dg2=nx()|0;if(is(73))nx();if(is(74))nx();const nk=is(95)?nx():0,nc=is(96)?nx():0,kn=[],cp=[],wt=[],fp=[];for(let j=0;j<nk&&is(40);j++)kn.push(nx());for(let j=0;j<nc&&is(10);j++){const x=nx(),y=is(20)?nx():0;if(is(42))wt.push(nx());cp.push([x,y]);}
+                while(is(42))wt.push(nx());if(is(97)){const nf2=nx();for(let j=0;j<nf2&&is(11);j++){const x=nx(),y=is(21)?nx():0;fp.push([x,y]);}}if(is(12)){nx();if(is(22))nx();}if(is(13)){nx();if(is(23))nx();}hatchSpline(loop,dg2,kn,cp,wt,fp);}
               else break;}}
           if(is(97)){const ns=nx();for(let j=0;j<ns&&is(330);j++)k++;}
           if(loop.length>2)r.loops.push(loop);}
@@ -18510,9 +18510,9 @@ function dwgToRaw(db){
           if(bp.vertices){for(const q of bulgePts(bp.vertices.map(v=>[v.x,v.y,0,v.bulge||0]),true))loop.push([q[0],q[1]]);}
           else for(const ed of bp.edges||[]){
             if(ed.type===1&&ed.start&&ed.end)loop.push([ed.start.x,ed.start.y],[ed.end.x,ed.end.y]);
-            else if(ed.type===2)hatchArc(loop,ed.center.x,ed.center.y,ed.radius,ed.radius,0,dg(ed.startAngle),dg(ed.endAngle),ed.isCCW===false?0:1);
-            else if(ed.type===3){const ra=Math.hypot(ed.end.x,ed.end.y);hatchArc(loop,ed.center.x,ed.center.y,ra,ra*ed.lengthOfMinorAxis,Math.atan2(ed.end.y,ed.end.x),dg(ed.startAngle),dg(ed.endAngle),ed.isCCW===false?0:1);}
-            else if(ed.type===4)for(const q of (ed.fitDatum&&ed.fitDatum.length?ed.fitDatum:ed.controlPoints||[]))loop.push([q.x,q.y]);}
+            else if(ed.type===2)hatchArc(loop,ed.center.x,ed.center.y,ed.radius,ed.radius,0,dg(ed.startAngle),dg(ed.endAngle),(ed.isCCW==null||ed.isCCW)?1:0);
+            else if(ed.type===3){const ra=Math.hypot(ed.end.x,ed.end.y);hatchArc(loop,ed.center.x,ed.center.y,ra,ra*ed.lengthOfMinorAxis,Math.atan2(ed.end.y,ed.end.x),dg(ed.startAngle),dg(ed.endAngle),(ed.isCCW==null||ed.isCCW)?1:0);}
+            else if(ed.type===4){const cp=(ed.controlPoints||[]).map(c=>c.point||c);hatchSpline(loop,ed.degree,ed.knots||[],cp.map(q=>[q.x,q.y]),(ed.controlPoints||[]).map(c=>c.weight==null?1:c.weight),(ed.fitDatum||[]).map(q=>[(q.point||q).x,(q.point||q).y]));}}
           if(loop.length>2)r.loops.push(loop);}
         r.lines=(e.definitionLines||[]).map(q=>[dg(q.angle),Math.hypot((q.offset||{}).x||0,(q.offset||{}).y||0)]);break;}
       case 'ELLIPSE':r.c=P(e.center);r.m=P(e.majorAxisEndPoint);r.ratio=e.axisRatio;r.t1=e.startAngle||0;r.t2=e.endAngle==null?Math.PI*2:e.endAngle;break;
@@ -18540,8 +18540,24 @@ function bulgePts(pts,closed){const p=[],n=pts.length;for(let i=0;i<n;i++){const
       for(let k=1;k<ns;k++){const t=a0+ang*k/ns;p.push([cx+rad*Math.cos(t),cy+rad*Math.sin(t),a[2]||0]);}}}
   return p;}
 /* hatch boundary arc / elliptic arc; clockwise edges store their angles mirrored */
-function hatchArc(loop,cx,cy,ra,rb,rot,a1,a2,ccw){let s=a1,e2=a2;if(!ccw){s=-a1;e2=-a2;}let sw=e2-s;if(ccw){while(sw<=1e-9)sw+=360;}else{while(sw>=-1e-9)sw-=360;}
+/* hatch loops → filled areas by the even-odd rule (as AutoCAD 'normal' style and hatchLines): a loop inside an odd number of loops is a hole of its nearest container, inside an even number it is a new outer area (islands, separate areas) */
+function hatchNest(loops){if(loops.length<2)return [{o:loops[0],h:[]}];const A=loops.map(polyArea),B=loops.map(lp=>{let b=[1e300,1e300,-1e300,-1e300];for(const q of lp){if(q[0]<b[0])b[0]=q[0];if(q[1]<b[1])b[1]=q[1];if(q[0]>b[2])b[2]=q[0];if(q[1]>b[3])b[3]=q[1];}return b;});
+  const pin=(x,y,lp)=>{let c=false;for(let i=0,j=lp.length-1;i<lp.length;j=i++){const a=lp[i],b=lp[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+  const inside=(i,j)=>{if(A[j]<=A[i])return false;const b=B[j],q=B[i];if(q[0]<b[0]||q[1]<b[1]||q[2]>b[2]||q[3]>b[3])return false;const lp=loops[i];let y=0,n=0;const st=Math.max(1,Math.floor(lp.length/7));for(let k=0;k<lp.length&&n<7;k+=st,n++)if(pin(lp[k][0],lp[k][1],loops[j]))y++;return y*2>n;};
+  const par=loops.map((_,i)=>{let best=-1;for(let j=0;j<loops.length;j++)if(j!==i&&inside(i,j)&&(best<0||A[j]<A[best]))best=j;return best;});
+  const dep=i=>{let d=0,k=par[i];while(k>=0&&d<loops.length){d++;k=par[k];}return d;},D=loops.map((_,i)=>dep(i)),out=new Map();
+  loops.forEach((lp,i)=>{if(D[i]%2===0)out.set(i,{o:lp,h:[]});});loops.forEach((lp,i)=>{if(D[i]%2===1&&out.has(par[i]))out.get(par[i]).h.push(lp);});return [...out.values()];}
+function hatchArc(loop,cx,cy,ra,rb,rot,a1,a2,ccw){let s=a1,e2=a2;if(!ccw){s=-a1;e2=-a2;}if(!(isFinite(s)&&isFinite(e2)&&isFinite(ra)&&isFinite(rb)))return;let sw=e2-s;
+  /* start = end: a zero-length edge, not a full circle (a full circle is stored 0..360) */
+  if(Math.abs(sw)<1e-12){const cr=Math.cos(rot),sr=Math.sin(rot),t=s*RAD,x=ra*Math.cos(t),y=rb*Math.sin(t);loop.push([cx+x*cr-y*sr,cy+x*sr+y*cr]);return;}
+  if(ccw){while(sw<=1e-9)sw+=360;}else{while(sw>=-1e-9)sw-=360;}
   const n=Math.max(2,Math.ceil(Math.abs(sw)/6)),cr=Math.cos(rot),sr=Math.sin(rot);for(let i=0;i<=n;i++){const t=(s+sw*i/n)*RAD,x=ra*Math.cos(t),y=rb*Math.sin(t);loop.push([cx+x*cr-y*sr,cy+x*sr+y*cr]);}}
+/* hatch boundary spline edge: exact (rational) B-spline from knots + control points; fit points only when no valid knot vector */
+function hatchSpline(loop,deg,kn,cp,wt,fp){deg=deg|0;const n=cp.length,ok=q=>q&&isFinite(q[0])&&isFinite(q[1]);
+  if(deg>=1&&n>deg&&kn.length>=n+deg+1&&cp.every(ok)){const rat=wt.length===n&&wt.some(w=>Math.abs(w-1)>1e-12)&&wt.every(w=>w>0),H=cp.map((q,i)=>rat?[q[0]*wt[i],q[1]*wt[i],wt[i]]:[q[0],q[1],1]),u0=kn[deg],u1=kn[n];
+    if(u1>u0){const m=Math.min(800,Math.max(64,n*16));for(let i=0;i<=m;i++){const u=i===m?u1-1e-9*(u1-u0):u0+(u1-u0)*i/m,q=bspline(deg,kn,H,u);loop.push([q[0]/q[2],q[1]/q[2]]);}return;}}
+  const F=fp.filter(ok);if(F.length>1){for(const q of F)loop.push([q[0],q[1]]);return;}
+  for(const q of cp)if(ok(q))loop.push([q[0],q[1]]);}
 function bspline(deg,knots,cp,u){const n=cp.length;let k=deg;while(k<n-1&&u>=knots[k+1])k++;const d=[];for(let j=0;j<=deg;j++)d[j]=cp[j+k-deg].slice();
   for(let r=1;r<=deg;r++)for(let j=deg;j>=r;j--){const i=j+k-deg,den=knots[i+deg-r+1]-knots[i],al=den?(u-knots[i])/den:0;for(let c=0;c<3;c++)d[j][c]=(1-al)*d[j-1][c]+al*d[j][c];}return d[deg];}
 function importRaw(R,name){
@@ -18590,7 +18606,7 @@ function importRaw(R,name){
       case 'POINT':push({t:'point',p:tp(...r.p),name:''});break;
       case 'FILL':push({t:'fill',pts:r.pts.map(q=>tp(q[0],q[1],q[2]))});break;
       case 'HATCH':{if(!r.loops||!r.loops.length){nskip++;skipped.HATCH=1;break;}let zz=r.elev||0;
-        const lp=r.loops.map(loop=>{const o=[];for(const q of loop){const w=tp(q[0],q[1],r.elev||0);zz=w[2];if(!o.length||Math.hypot(o[o.length-1][0]-w[0],o[o.length-1][1]-w[1])>1e-9)o.push([w[0],w[1]]);}return o;}).filter(o=>o.length>2).sort((u,v)=>polyArea(v)-polyArea(u));
+        const lp=r.loops.map(loop=>{const o=[];for(const q of loop){const w=tp(q[0],q[1],r.elev||0);if(!isFinite(w[0])||!isFinite(w[1]))continue;zz=w[2];if(!o.length||Math.hypot(o[o.length-1][0]-w[0],o[o.length-1][1]-w[1])>1e-9)o.push([w[0],w[1]]);}return o;}).filter(o=>o.length>2).sort((u,v)=>polyArea(v)-polyArea(u));
         if(!lp.length){nskip++;skipped.HATCH=1;break;}
         const o={t:'hatch',pts:lp[0],z:zz};if(lp.length>1)o.holes=lp.slice(1);
         if(r.solid){o.pat='solid';o.op=.85;o.gap=1;o.ang=0;}
