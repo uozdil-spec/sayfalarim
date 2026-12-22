@@ -20,6 +20,10 @@ async function T(ev,log,W){
       E.push({type:'LWPOLYLINE',layer:'SEV',colorIndex:256,flag:0,elevation:0,vertices:[0,1,2,3,4,5].map(t=>({x:x+t*2,y:y+36+Math.sin(t),bulge:0}))});
       for(let q=0;q<4;q++)E.push({type:'INSERT',layer:'AGAC',colorIndex:256,name:'AGAC1',insertionPoint:{x:x+2+q*2,y:y-7,z:0},xScale:.5,yScale:.5,zScale:.5,rotation:0});
       E.push({type:'TEXT',layer:'YAZI',colorIndex:256,text:{text:'A'+k,textHeight:.6,startPoint:{x:x,y:y-9},rotation:0,halign:0}});}
+    /* çizim sırası: kırmızı çizgi → üstüne mavi dolu tarama → üstüne sarı çizgi (tarama kırmızıyı örter, sarı taramanın üstünde) */
+    {const x=BX-40,y=BY;E.push({type:'LINE',layer:'YAPI',colorIndex:1,startPoint:{x:x,y:y+5,z:0},endPoint:{x:x+20,y:y+5,z:0}});
+     E.push({type:'HATCH',layer:'ALAN',colorIndex:5,solidFill:1,extrusionDirection:{x:0,y:0,z:1},definitionLines:[],boundaryPaths:[{vertices:[{x:x+5,y:y},{x:x+15,y:y},{x:x+15,y:y+10},{x:x+5,y:y+10}]}]});
+     E.push({type:'LINE',layer:'YAPI',colorIndex:2,startPoint:{x:x,y:y+7,z:0},endPoint:{x:x+20,y:y+7,z:0}});}
     const tree=[{type:'CIRCLE',layer:'0',colorIndex:0,center:{x:0,y:0,z:0},radius:2},{type:'HATCH',layer:'0',colorIndex:0,solidFill:1,extrusionDirection:{x:0,y:0,z:1},definitionLines:[],boundaryPaths:[{edges:[{type:2,center:P(0,0),radius:1.5,startAngle:0,endAngle:2*Math.PI,isCCW:1}]}]},
       {type:'LINE',layer:'0',colorIndex:0,startPoint:{x:-2,y:0,z:0},endPoint:{x:2,y:0,z:0}},{type:'LINE',layer:'0',colorIndex:0,startPoint:{x:0,y:-2,z:0},endPoint:{x:0,y:2,z:0}}];
     return {entities:E,header:{INSUNITS:6},tables:{LAYER:{entries:['TARAMA_0','TARAMA_1','TARAMA_2','ALAN','YAPI','SEV','AGAC','YAZI'].map((nm,i)=>({name:nm,colorIndex:[8,9,253,4,1,3,92,7][i]}))},BLOCK_RECORD:{entries:[{name:'AGAC1',basePoint:{x:0,y:0,z:0},entities:tree}]}}};};
@@ -39,7 +43,7 @@ async function T(ev,log,W){
     const B=__bx,uu=um();for(let i=0;i<nn;i++){const k=I?I[i]:i;v.fromBufferAttribute(P,k).applyMatrix4(o.matrixWorld);const x=(v.x+O[0])*uu,y=(v.y+O[1])*uu,z=(v.z+O[2])*uu;if(x<B[0])B[0]=x;if(x>B[1])B[1]=x;if(y<B[2])B[2]=y;if(y>B[3])B[3]=y;if(z<B[4])B[4]=z;if(z>B[5])B[5]=z;if(!${BIG})out.push(x,y,z);}
     if(!${BIG})(o.isMesh?__geo.t:__geo.l).push({col,op,p:out,ro:o.renderOrder});});return 1;})()`);
   const G=ev('__geo'),bx=ev('__bx');
-  const rows=Math.ceil(n/30),EX=[410000-10,410000+Math.min(n,30)*60+50,4550000-12,4550000+rows*40+40];
+  const rows=Math.ceil(n/30),EX=[410000-50,410000+Math.min(n,30)*60+50,4550000-12,4550000+rows*40+40];
   const out=bx[0]<EX[0]||bx[1]>EX[1]||bx[2]<EX[2]||bx[3]>EX[3];log('çizilen geometri kutusu x '+bx[0].toFixed(1)+'..'+bx[1].toFixed(1)+' y '+bx[2].toFixed(1)+'..'+bx[3].toFixed(1)+' z '+bx[4].toFixed(2)+'..'+bx[5].toFixed(2)+(out?'  HATA: çizim alanı dışına taşıyor':'  ok: çizim alanı içinde'));
   /* yazılımla çizim: üst, ön, sağ, 3B; çizim sırası renderOrder */
   if(cfg.draw===false){log('hatalar: '+JSON.stringify(errs));return;}
