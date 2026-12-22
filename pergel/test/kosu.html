@@ -7,7 +7,7 @@
 /* Yalnız deneme içindir: ?s=dosya.js (bu klasörden) içindeki async function T(ev,log) çalıştırılır; ev(kod) Pergel içinde değerlendirir. */
 (async()=>{const out=document.getElementById('out'),log=(...a)=>{out.textContent+='\n'+a.map(v=>typeof v==='string'?v:JSON.stringify(v)).join(' ');};
   try{const q=new URLSearchParams(location.search),s=q.get('s');if(!/^[A-Za-z0-9_\-]+\.js$/.test(s||''))throw Error('?s= deneme dosyası yok');
-    let h=await (await fetch('../index.html',{cache:'no-store'})).text();const i=h.lastIndexOf('\n})();');h=h.slice(0,i)+'\nwindow.__ev=s=>eval(s);'+h.slice(i);
+    const ix=q.get('ix'),ixu=ix&&/^https:\/\/raw\.githack\.com\/uozdil-spec\/sayfalarim\/[A-Za-z0-9_\/-]+\/pergel\/index\.html$/.test(ix)?ix:'../index.html';let h=await (await fetch(ixu,{cache:'no-store'})).text();const i=h.lastIndexOf('\n})();');h=h.slice(0,i)+'\nwindow.__ev=s=>eval(s);'+h.slice(i);
     h=h.replace('<head>','<head><base href="'+new URL('../',location.href).href+'">');
     const f=document.getElementById('f');f.srcdoc=h;await new Promise(r=>f.onload=r);const W=f.contentWindow;
     for(let k=0;k<240&&!(W.__ev&&W.__ev('typeof OK!=="undefined"&&!!OK'));k++)await new Promise(r=>setTimeout(r,500));

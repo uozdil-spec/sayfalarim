@@ -2072,18 +2072,46 @@ function fatMat(col,px){const k=col+'|'+px;let m=fatMats[k];if(!m)m=fatMats[k]=n
 /* draw order: the list order of doc.entities. Lines are batched; every filled thing (fill, solid hatch) opens a new stage so it covers what came before it */
 const ORD0=-1e6;let ordStage=new Map();
 function rebuildWires(){
-  wiresDirty=false;clearGroup(wireGroup);const by=new Map(),fb=new Map(),fat=!!(THREE.LineSegments2&&THREE.LineMaterial&&THREE.LineSegmentsGeometry);let st=0;ordStage=new Map();
+  wiresDirty=false;clearGroup(wireGroup);const by=new Map(),fb=new Map(),hb=new Map(),fat=!!(THREE.LineSegments2&&THREE.LineMaterial&&THREE.LineSegmentsGeometry);ordStage=new Map();
+  /* draw order: a fill must cover the earlier things it overlaps, lines must lie on the earlier fills they overlap. Only overlapping things need their own stage, so the
+     order is tracked per cell of a coarse grid (by bounding box): far-apart lines and fills share a stage and draw as one batch (a big DWG: tens of thousands of
+     hatches, a few dozen batches instead of one draw call each). Overlapping fills of different colours stay in their file order. */
+  const it=[],v=new THREE.Vector3();let X0=Infinity,Y0=Infinity,X1=-Infinity,Y1=-Infinity;
+  const bbA=(a,o)=>{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(let k=0;k<a.length;k+=3){const x=a[k]-o,y=a[k+1];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;}return [x0,y0,x1,y1];};
+  const add=(q,b)=>{if(!(b[0]<=b[2]&&b[1]<=b[3]))b=null;q.b=b;it.push(q);if(b){if(b[0]<X0)X0=b[0];if(b[1]<Y0)Y0=b[1];if(b[2]>X1)X1=b[2];if(b[3]>Y1)Y1=b[3];}};
   for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||HID.has(e.id)||offKat(e))continue;
-    if(!isWire(e)){if(e.t==='hatch'){st++;ordStage.set(e.id,st);const o=objMap.get(e.id);if(o)o.traverse(m=>{if(!m.isGroup)m.renderOrder=ORD0+st*2;});}continue;}
-    const col=disp(irrCol(e)||e.col||ly.color),lw=e.lw!=null?e.lw:(ly.lw||0),px=fat&&lw>0?Math.max(1.6,lw*4.5):1,tr=wirePts(e).tri,top=wirePts(e).op||1;
-    if(tr&&tr.length){st++;let ta=fb.get(st+'|'+col+'|'+top);if(!ta)fb.set(st+'|'+col+'|'+top,ta=[]);for(let k=0;k<tr.length;k+=3)ta.push(tr[k]-O[0],tr[k+1]-O[1],tr[k+2]-O[2]);}
-    const key=st+'|'+col+'|'+px;let arr=by.get(key);if(!arr)by.set(key,arr=[]);
-    pushSegs(arr,e,PLAIN[e.t]?(e.lt||ly.lt):null);}
-  for(const [k,ta] of fb){const [sg,col,ops]=k.split('|'),opa=+ops||1,mk2='f'+col+(opa<1?'|'+opa:''),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ta,3));const m=new THREE.Mesh(g,meshMats[mk2]||(meshMats[mk2]=new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,transparent:true,opacity:opa,depthWrite:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));m.renderOrder=ORD0+(+sg)*2;wireGroup.add(m);}
+    if(!isWire(e)){if(e.t==='hatch'){const o=objMap.get(e.id);if(!o)continue;o.updateMatrixWorld(true);const ms=[];o.traverse(m=>{if(m.isMesh)ms.push(m);});const bt=ms.length&&ms.every(m=>m.userData.hb);
+        const b=o.userData.bb;add({k:'F',e,o,ms,bt,key:bt?ms[0].material.uuid:'u'+e.id},b&&!b.isEmpty()?[b.min.x,b.min.y,b.max.x,b.max.y]:null);}
+      else if(e.t==='ins'){const o=objMap.get(e.id);if(o&&o.userData.bat)it.push({k:'I',e,o});}continue;}
+    const w=wirePts(e);if(!w.bb2)w.bb2=bbA(w.a,0);const b=[w.bb2[0]-O[0],w.bb2[1]-O[1],w.bb2[2]-O[0],w.bb2[3]-O[1]];
+    const col=disp(irrCol(e)||e.col||ly.color),lw=e.lw!=null?e.lw:(ly.lw||0),px=fat&&lw>0?Math.max(1.6,lw*4.5):1,top=w.op||1;
+    if(w.tri&&w.tri.length)add({k:'T',e,w,col,top,key:'f'+col+'|'+top},b);
+    add({k:'L',e,col,px,lt:PLAIN[e.t]?(e.lt||ly.lt):null},b.slice());}
+  const N=96,sx=X1>X0?N/(X1-X0)*(1-1e-9):0,sy=Y1>Y0?N/(Y1-Y0)*(1-1e-9):0,LS=new Int32Array(N*N).fill(-1),FS=new Int32Array(N*N).fill(-2),FK=new Array(N*N).fill(null);
+  const cells=(b,f)=>{if(!b){for(let c=0;c<N*N;c++)f(c);return;}const i0=Math.max(0,Math.floor((b[0]-X0)*sx)),i1=Math.min(N-1,Math.floor((b[2]-X0)*sx)),j0=Math.max(0,Math.floor((b[1]-Y0)*sy)),j1=Math.min(N-1,Math.floor((b[3]-Y0)*sy));
+    for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++)f(j*N+i);};
+  const tris=(m,arr)=>{const ps=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:ps.count;for(let i=0;i<n;i++){v.fromBufferAttribute(ps,ix?ix.getX(i):i).applyMatrix4(m.matrixWorld);arr.push(v.x,v.y,v.z);}};
+  for(const q of it){
+    if(q.k==='I'){const o=q.o;o.updateMatrixWorld(true);o.traverse(m=>{if(m.isMesh&&m.userData.hb){const k2='B|'+m.material.uuid;let a=hb.get(k2);if(!a)hb.set(k2,a={m:m.material,r:ORD0-100,arr:[]});tris(m,a.arr);}});
+      const wl=new Map();for(const c of insEnts(q.e)){if(!isWire(c)||c.t==='point')continue;const w=wirePts(c),a=w.a,n=a.length/3,col=disp(c.col||'#888888');let arr=wl.get(col);if(!arr)wl.set(col,arr=[]);
+        if(w.pairs)for(let k=0;k+5<a.length;k+=6)arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[k+3]-O[0],a[k+4]-O[1],a[k+5]-O[2]);
+        else for(let i=0;i+1<n||(w.closed&&i<n&&n>2);i++){const k=i*3,j=((i+1)%n)*3;arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[j]-O[0],a[j+1]-O[1],a[j+2]-O[2]);}}
+      for(const [col,arr] of wl){const k2='I|'+col;let a=by.get(k2);if(!a)by.set(k2,a={ins:col,arr:[]});for(const x of arr)a.arr.push(x);}continue;}
+    if(q.k==='L'){let need=-1;cells(q.b,c=>{const a=FS[c]+1,l=LS[c];if(a>need)need=a;if(l>need)need=l;});const st=need%2===0?need+1:need;cells(q.b,c=>{if(st>LS[c])LS[c]=st;});
+      const key=st+'|'+q.col+'|'+q.px;let a=by.get(key);if(!a)by.set(key,a={st,col:q.col,px:q.px,arr:[]});pushSegs(a.arr,q.e,q.lt);continue;}
+    let need=0;cells(q.b,c=>{const a=LS[c]+1,f=FK[c]===q.key?FS[c]:FS[c]+2;if(a>need)need=a;if(f>need)need=f;});const st=need%2===0?need:need+1;
+    cells(q.b,c=>{if(st>FS[c]){FS[c]=st;FK[c]=q.key;}else if(st===FS[c]&&FK[c]!==q.key)FK[c]='*';});
+    if(q.k==='T'){const tr=q.w.tri,k2=st+'|'+q.col+'|'+q.top;let ta=fb.get(k2);if(!ta)fb.set(k2,ta=[]);for(let k=0;k<tr.length;k+=3)ta.push(tr[k]-O[0],tr[k+1]-O[1],tr[k+2]-O[2]);continue;}
+    ordStage.set(q.e.id,st);if(q.bt){const k2=st+'|'+q.key;let a=hb.get(k2);if(!a)hb.set(k2,a={m:q.ms[0].material,r:ORD0+st,arr:[]});for(const m of q.ms)tris(m,a.arr);}
+    else q.o.traverse(m=>{if(!m.isGroup)m.renderOrder=ORD0+st;});}
+  for(const [k,ta] of fb){const [sg,col,ops]=k.split('|'),opa=+ops||1,mk2='f'+col+(opa<1?'|'+opa:''),g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(ta,3));const m=new THREE.Mesh(g,meshMats[mk2]||(meshMats[mk2]=new THREE.MeshBasicMaterial({color:col,side:THREE.DoubleSide,transparent:true,opacity:opa,depthWrite:false,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1})));m.renderOrder=ORD0+(+sg);wireGroup.add(m);}
+  for(const a of hb.values()){if(!a.arr.length)continue;const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(a.arr,3));const m=new THREE.Mesh(g,a.m);m.renderOrder=a.r;m.userData.hbat=1;wireGroup.add(m);}
   const anySol=doc.entities.some(e=>SOLT[e.t]&&LM.get(e.l)&&LM.get(e.l).on);
-  for(const [key,arr] of by){if(!arr.length)continue;const [sg,col,pxs]=key.split('|'),px=+pxs;let o;
+  for(const a of by.values()){const arr=a.arr;if(!arr.length)continue;let o;
+    if(a.ins){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));wireGroup.add(new THREE.LineSegments(lg,insLM[a.ins]||(insLM[a.ins]=new THREE.LineBasicMaterial({color:a.ins}))));continue;}
+    const px=a.px,col=a.col;
     if(px>1){const g=new THREE.LineSegmentsGeometry();g.setPositions(arr);o=new THREE.LineSegments2(g,fatMat(col,px));}
-    else o=segObj(arr,lineMat(col));o.renderOrder=ORD0+(+sg)*2+1;wireGroup.add(o);
+    else o=segObj(arr,lineMat(col));o.renderOrder=ORD0+a.st;wireGroup.add(o);
     if(anySol){const h=px>1?new THREE.LineSegments2(o.geometry,ghostOf(o.material,true)):new THREE.LineSegments(o.geometry,ghostOf(o.material,false));h.renderOrder=o.renderOrder;h.userData.ghost=1;wireGroup.add(h);}}
 }
 /* bring to front / send to back: move the objects to the end or the start of the list */
@@ -3385,7 +3413,7 @@ function buildObj(e,pv){
     case 'extrude':{const p0=e.pts[0],sh=new THREE.Shape();(e.ch?extContour(e).pts:e.pts).forEach((p,i)=>i?sh.lineTo(p[0]-p0[0],p[1]-p0[1]):sh.moveTo(p[0]-p0[0],p[1]-p0[1]));sh.closePath();for(const hl of e.holes||[]){if(!hl||hl.length<3)continue;const ph=new THREE.Path();hl.forEach((p,i)=>i?ph.lineTo(p[0]-p0[0],p[1]-p0[1]):ph.moveTo(p[0]-p0[0],p[1]-p0[1]));ph.closePath();sh.holes.push(ph);}
       add(new THREE.ExtrudeGeometry(sh,{depth:e.h,bevelEnabled:false}),0,0,0);pos=[p0[0],p0[1],e.z];break;}
     case 'hatch':{const p0=e.pts[0],mk=(lp,P)=>{lp.forEach((p,i)=>i?P.lineTo(p[0]-p0[0],p[1]-p0[1]):P.moveTo(p[0]-p0[0],p[1]-p0[1]));P.closePath();return P;},sh=hatchNest([e.pts].concat(e.holes||[])).map(g=>{const S2=mk(g.o,new THREE.Shape());for(const hl of g.h)S2.holes.push(mk(hl,new THREE.Path()));return S2;});const op=e.op||.5,col=disp(e.col||(LM.get(e.l)||{}).color||'#888888')+'|'+op;
-      add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
+      {const hm=add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);if(BATW&&!pv&&!(e.mat&&MATS[e.mat]))hm.userData.hb=1;}pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
     case 'mesh':{if(!e.v){g.userData.pend=1;break;}const geo=new THREE.BufferGeometry(),n=e.v.length,a=new Float32Array(n);for(let i=0;i<n;i+=3){a[i]=e.v[i]-O[0];a[i+1]=e.v[i+1]-O[1];a[i+2]=e.v[i+2]-O[2];}
       geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.br&&e.nm&&e.nm.length===n?occWind(e):e.f);
       if(e.br){if(e.nm&&e.nm.length===n)geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(e.nm),3));else geo.computeVertexNormals();const SG=RM&&e.ar&&e.ar.k==='merdiven'?stairSkin(geo):RM&&!e.fin&&(e.wa||(e.st&&/^(kolon|perde|kiris|tabla|doseme)$/.test(e.st.k)))?realSkin(geo,e,realKind(e)):null,m=add(geo,0,0,0,SG,true),EA=[];
@@ -3399,7 +3427,8 @@ function buildObj(e,pv){
           if(w.pairs)for(let k=0;k+5<a.length;k+=6)arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[k+3]-O[0],a[k+4]-O[1],a[k+5]-O[2]);
           else for(let i=0;i+1<n||(w.closed&&i<n&&n>2);i++){const k=i*3,j=((i+1)%n)*3;arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[j]-O[0],a[j+1]-O[1],a[j+2]-O[2]);}}
         else if(!FLAT[c.t]&&c.t!=='text'&&c.t!=='point')g.add(buildObj(c,pv));}
-      for(const [col,arr] of wl){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));g.add(new THREE.LineSegments(lg,pv?pvLine:(insLM[col]||(insLM[col]=new THREE.LineBasicMaterial({color:col})))));}
+      if(BATW&&!pv){const bb=new THREE.Box3(),q=new THREE.Vector3();for(const arr of wl.values())for(let k=0;k<arr.length;k+=3)bb.expandByPoint(q.set(arr[k],arr[k+1],arr[k+2]));if(wl.size){g.userData.wbb=bb;g.userData.bat=1;}}
+      else for(const [col,arr] of wl){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));g.add(new THREE.LineSegments(lg,pv?pvLine:(insLM[col]||(insLM[col]=new THREE.LineBasicMaterial({color:col})))));}
       pos=null;break;}
     case 'prefab':{for(const q of PREFABS[e.k]||[]){const col=q[q.length-1],mat=pv?pvMesh:REALON?realMat('',col):meshMat(col);
         if(q[0]==='cyl')add(zc(q[4],q[5],20),q[1],q[2],q[3]+q[5]/2,mat,true);
@@ -3409,14 +3438,18 @@ function buildObj(e,pv){
         else add(new THREE.BoxGeometry(q[4],q[5],q[6]),q[1],q[2],q[3]+q[6]/2,mat,true);}
       pos=e.p;rot=e.rot||0;sc=(e.s||1)*ucm();break;}
   }
-  g.updateMatrixWorld(true);g.userData.bb=new THREE.Box3().setFromObject(g);
+  g.updateMatrixWorld(true);g.userData.bb=new THREE.Box3().setFromObject(g);if(g.userData.wbb){g.userData.bb.union(g.userData.wbb);delete g.userData.wbb;}
   if(!pv&&REALON&&e.t==='mesh'&&e.st&&!e.fin&&(e.st.k==='doseme'||(e.st.k==='temel'&&e.st.tip==='radye')))try{for(const q of realFloor(e)||[]){const m=new THREE.Mesh(q.geo,realMat(q.fin));m.receiveShadow=true;m.userData.fin=q.fin;g.add(m);}}catch(_){}
   if(pos)g.position.set(pos[0]-O[0],pos[1]-O[1],pos[2]-O[2]);
   g.rotation.z=rot*RAD;g.scale.setScalar(sc);
   return g;
 }
-function dropObj(id){capRev++;const o=objMap.get(id);if(o){objGroup.remove(o);dispose(o);objMap.delete(id);}}
-function syncObj(e){if(DEF)return;dropObj(e.id);const ly=LM.get(e.l);if(!ly||!ly.on||HID.has(e.id))return;const o=buildObj(e,false);objGroup.add(o);objMap.set(e.id,o);if(e.t==='hatch'){wiresDirty=true;const st=ordStage.get(e.id);if(st!=null)o.traverse(m=>{if(!m.isGroup)m.renderOrder=ORD0+st*2;});}
+let BATW=false;
+function dropObj(id){capRev++;const o=objMap.get(id);if(o){if(o.userData.bat)wiresDirty=true;objGroup.remove(o);dispose(o);objMap.delete(id);}}
+function syncObj(e){if(DEF)return;dropObj(e.id);const ly=LM.get(e.l);if(!ly||!ly.on||HID.has(e.id))return;BATW=true;let o;try{o=buildObj(e,false);}finally{BATW=false;}objGroup.add(o);objMap.set(e.id,o);
+  /* plain hatch fills (also inside blocks) and block lines are drawn by rebuildWires in batches; the object stays for picking, snapping and its box */
+  o.traverse(m=>{if(m.isMesh&&m.userData.hb){m.visible=false;o.userData.bat=1;}});if(o.userData.bat||e.t==='ins')wiresDirty=true;
+  if(e.t==='hatch'){wiresDirty=true;const st=ordStage.get(e.id);if(st!=null)o.traverse(m=>{if(!m.isGroup)m.renderOrder=ORD0+st;});}
   /* 3D surfaces (solids, terrain, blocks) are drawn before the lines, so lines lying on them (spot labels, pipes, sketches) stay visible; depth still hides lines behind them */
   else if(e.t!=='img')o.traverse(m=>{if(m.isMesh)m.renderOrder=ORD0-100;});}
 function rebuildAll(){if(DEF)return;ANNH=null;sphStale=true;sphT=0;lblList=null;clearGroup(objGroup);objMap.clear();for(const e of doc.entities)if(!isWire(e)&&!FLAT[e.t])syncObj(e);wiresDirty=selDirty=snapDirty=cntDirty=true;gridKey='';if(RESV&&RESV.leg&&!RESV.stale)setTimeout(()=>{if(RESV&&RESV.leg){resDraw();requestRender();}},0);requestRender();}
