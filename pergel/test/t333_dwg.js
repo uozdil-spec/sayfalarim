@@ -23,10 +23,11 @@ async function T(ev,log,W){
     const tree=[{type:'CIRCLE',layer:'0',colorIndex:0,center:{x:0,y:0,z:0},radius:2},{type:'HATCH',layer:'0',colorIndex:0,solidFill:1,extrusionDirection:{x:0,y:0,z:1},definitionLines:[],boundaryPaths:[{edges:[{type:2,center:P(0,0),radius:1.5,startAngle:0,endAngle:2*Math.PI,isCCW:1}]}]},
       {type:'LINE',layer:'0',colorIndex:0,startPoint:{x:-2,y:0,z:0},endPoint:{x:2,y:0,z:0}},{type:'LINE',layer:'0',colorIndex:0,startPoint:{x:0,y:-2,z:0},endPoint:{x:0,y:2,z:0}}];
     return {entities:E,header:{INSUNITS:6},tables:{LAYER:{entries:['TARAMA_0','TARAMA_1','TARAMA_2','ALAN','YAPI','SEV','AGAC','YAZI'].map((nm,i)=>({name:nm,colorIndex:[8,9,253,4,1,3,92,7][i]}))},BLOCK_RECORD:{entries:[{name:'AGAC1',basePoint:{x:0,y:0,z:0},entities:tree}]}}};};
+  const mem=()=>{try{const m=W.performance.memory;return m?' bellek '+(m.usedJSHeapSize/1048576).toFixed(0)+' MB':'';}catch(e){return '';}};
   const t0=performance.now();ev(`(()=>{const db=__mk(${n});window.__R=dwgToRaw(db);return 1;})()`);const t1=performance.now();
   ev(`(()=>{window.__res=importRaw(__R,'t333');return __res.doc.entities.length;})()`);const t2=performance.now();
-  ev(`finishImport(__res,'t333.dwg')`);const t3=performance.now();ev(`(()=>{try{closeModal(false);}catch(e){}})()`);
-  ev(`(()=>{rebuildAll();return 1;})()`);const t4=performance.now();ev(`rebuildWires()`);const t5=performance.now();ev('updCam()');
+  log('içe aktarıldı'+mem());ev(`finishImport(__res,'t333.dwg')`);const t3=performance.now();log('açıldı '+(t3-t2).toFixed(0)+' ms'+mem());ev(`(()=>{try{closeModal(false);}catch(e){}})()`);
+  ev(`(()=>{rebuildAll();return 1;})()`);const t4=performance.now();log('rebuildAll '+(t4-t3).toFixed(0)+' ms'+mem());ev(`rebuildWires()`);const t5=performance.now();log('rebuildWires '+(t5-t4).toFixed(0)+' ms'+mem());ev('updCam()');
   const st=ev(`(()=>{let dc=0,hid=0,tri=0,seg=0;scene.updateMatrixWorld(true);scene.traverse(o=>{if(!(o.isMesh||o.isLine||o.isLineSegments))return;let p=o,vis=true;while(p){if(p.visible===false){vis=false;break;}p=p.parent;}if(!vis){hid++;return;}dc++;const g=o.geometry;if(o.isMesh)tri+=(g.index?g.index.count:g.attributes.position.count)/3;else seg+=g.attributes.position.count/2;});return {ent:doc.entities.length,dc,hid,tri:Math.round(tri),seg:Math.round(seg)};})()`);
   log('nesne '+st.ent+' · içe aktarma '+(t2-t0).toFixed(0)+' ms (dwgToRaw '+(t1-t0).toFixed(0)+', importRaw '+(t2-t1).toFixed(0)+') · açılış '+(t3-t2).toFixed(0)+' ms · rebuildAll '+(t4-t3).toFixed(0)+' ms · rebuildWires '+(t5-t4).toFixed(0)+' ms');
   log('çizim çağrısı (görünür nesne) '+st.dc+' · gizli (toplu çizilen) '+st.hid+' · üçgen '+st.tri+' · çizgi parçası '+st.seg);
