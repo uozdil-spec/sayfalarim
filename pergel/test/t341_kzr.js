@@ -20,9 +20,9 @@ async function T(ev,log,W){
     return {n:ks.length,D,L,H:r.H,raftOk:r.ok,w:r.w.slice(0,14),pun:r.pun,p7W:r.p7W&&{ad:r.p7W.ad,r:r.p7W.r},dmax,eq:eq.slice(0,3),
       cap:{Qks:v.Qks,QksEl,Qku:v.Qku,QkuEl,Qtv:C.Qtv,QtvEl,Qtc:C.Qtc,QtcEl,Qty:C.Qty,QtyEl,My,Hl,Hs,kh:kz.kh},worst:pr.worst&&{u:pr.worst.u,ad:pr.worst.ad,c:pr.worst.c,P:pr.worst.P,H:pr.worst.H},Pmax:pr.Pmax,Pmin:pr.Pmin,Hmax:pr.Hmax,fe:pr.fe,pw:pr.w.slice(0,10),
       pr0:pr.pr&&pr.pr.map(q=>({k:q.k,bar:q.bar,n2:q.n2,Lt:q.Lt,w:q.w})),lat:pr.lat&&{kh:pr.lat.kh,p:pr.lat.p.map(q=>({lamL:q.lamL,u:q.w&&q.w.u,Md:q.w&&q.w.Md,Vmax:q.Vmax,Vr:q.Vr,fit:q.fit})),w:pr.lat.w},
-      pp:wp&&{ad:wp.ad,R:wp.R,up:wp.up,frac:wp.frac,Vpr:wp.Vpr,VprEl,r:wp.r},nUnder:r.piled.PP.filter(q=>q.under!=null).length,vO,vF,zb,zs,okR:pr.rOk,ok:pr.ok};})())`));
+      pp:wp&&{ad:wp.ad,R:wp.R,up:wp.up,frac:wp.frac,Vpr:wp.Vpr,VprEl,r:wp.r},nUnder:r.piled.PP.filter(q=>q.under!=null).length,vO,vF,zb,zs,okR:pr.rOk,ok:pr.ok,blk:pr.blk,sp:e.st.kz&&e.st.kz.s};})())`));
   log('(a–e) '+JSON.stringify(a).slice(0,6000));
-  if(!a.none){ok(a.dmax<1e-6,'(a) denge');ok(Math.abs(a.cap.Qks-a.cap.QksEl)<1e-9&&Math.abs(a.cap.Qku-a.cap.QkuEl)<1e-9,'(c) örnek Qks/Qku');ok(Math.abs(a.cap.Qtv-a.cap.QtvEl)<1e-6&&Math.abs(a.cap.Qtc-a.cap.QtcEl)<1e-6,'(c) Qtv/Qtc');ok(a.fe,'(b) ızgara tepkisi kullanıldı');ok(a.worst&&a.worst.u<=1+1e-9,'(c) kazık yeterli');
+  if(!a.none){ok(a.dmax<1e-6,'(a) denge');ok(Math.abs(a.cap.Qks-a.cap.QksEl)<1e-9&&Math.abs(a.cap.Qku-a.cap.QkuEl)<1e-9,'(c) örnek Qks/Qku');ok(Math.abs(a.cap.Qtv-a.cap.QtvEl)<1e-6&&Math.abs(a.cap.Qtc-a.cap.QtcEl)<1e-6,'(c) Qtv/Qtc');ok(a.fe,'(b) ızgara tepkisi kullanıldı');ok(a.cap.Qty===a.cap.QtyEl,'(c) Qty Broms');if(a.blk){const b=a.blk,G={sb:1.5,u:2},Qb=2*(b.Bx+b.By)*b.L*75/G.sb+9*120*b.Bx*b.By/G.u;ok(Math.abs(Qb-b.Qb)<1e-6*Qb&&b.u<=1,'(c) blok');}else ok(false,'(c) blok yok');ok(a.worst&&a.worst.u<=1+1e-9,'(c) kazık yeterli');
     if(a.pp)ok(Math.abs(a.pp.Vpr-a.pp.VprEl)<1e-6*a.pp.Vpr,'(d) zımbalama Vpr');ok(Math.abs(a.vO-a.vF)<1e-6*a.vF,'(e) hacim');ok(a.zb>0&&a.zs>0,'(e) metraj');}
   log('hata: '+errs.length+(errs.length?' '+errs.slice(0,3).join(' | '):''));ok(!errs.length,'hata yok');
   log('SONUÇ: '+nOk+' geçti, '+nNo+' kaldı · hata: '+errs.length);
