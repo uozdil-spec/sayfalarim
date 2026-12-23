@@ -15,7 +15,7 @@ async function T(ev,log,W){
   ok(R.filter(r=>/^Bulon/.test(r[0])).reduce((a,r)=>a+r[1],0)===nb,'bulon adedi metrajda ('+nb+')');ok(R.filter(r=>/^Çivi/.test(r[0])).reduce((a,r)=>a+r[1],0)===nc,'çivi adedi metrajda ('+nc+')');
   const kg=ev(`(()=>{const u3=um()**3;return doc.entities.filter(e=>e.ahj&&['kb','ka','kg','py'].includes(e.ahj.k)).reduce((a,e)=>a+okVol(e)*u3*7850,0);})()`),kgR=R.filter(r=>/^Çelik levha/.test(r[0])).reduce((a,r)=>a+r[3],0);
   ok(Math.abs(kg-kgR)<.05,'çelik levha kg = Σ OCC hacim × 7850 ('+kg.toFixed(2)+' / '+kgR.toFixed(2)+')');
-  log('takeoffRows: '+ev(`JSON.stringify(takeoffRows().filter(r=>r.layer&&/birleşim|connection/i.test(r.layer)).map(r=>r.type+' '+r.n))`));
+  log('takeoffRows: '+ev(`(()=>{const t=takeoffRows(),R=Array.isArray(t)?t:(t.rows||t.out||Object.values(t).find(Array.isArray)||[]);return JSON.stringify(R.filter(r=>r&&r.layer&&/birleşim|connection/i.test(r.layer)).map(r=>r.type+' '+r.n));})()`));
   /* pencere: telefon 390 */
   W.frameElement.style.width='390px';W.frameElement.style.height='800px';await wait(1200);
   ev(`(()=>{S.lang='tr';showAhsap();})()`);await wait(400);ev(`(()=>{const b=[...document.querySelectorAll('#modal button')].find(x=>/Metraj listesi/.test(x.textContent));b&&b.click();})()`);await wait(300);
