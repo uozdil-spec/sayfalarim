@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261223-1841">
+<meta name="surum" content="20261223-1842">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261223-1841" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261223-1841" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1841">
-<link rel="manifest" href="manifest.webmanifest?v=20261223-1841">
+<link rel="icon" href="ikon.svg?v=20261223-1842" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261223-1842" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1842">
+<link rel="manifest" href="manifest.webmanifest?v=20261223-1842">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261223-1841"></script>
+<script async src="../sayac.js?v=20261223-1842"></script>
 </head>
 <body>
 <div id="app">
@@ -8194,7 +8194,7 @@ function rcAllStrip(R,kat,o){const T=YON.ts500,mU=um(),Z=fndSoil(o),sem=Z.sem,fe
       /* üstündeki duvar/merdiven yükü şerit boyunca düzgün yayılı kabul edilir (eğilme yok); zemin basıncı denetlenir */
       Object.assign(res,{bot:bar,top,stir:st,Mb:0,Mt:0,Vd:0,tie:true,qS:gq1/(Lw*Bw)+sw1/Bw,qo:Math.max(qd1/(Lw*Bw)+1.4*sw1/Bw,gq1/(Lw*Bw)+sw1/Bw),qt:Z.qt,sem,nWall:wl1.length,Pgq:gq1,Pw:gq1});if(wl1.length)fndSoilWarn(res,w,Z,res.qo,res.qS,false,YON.zem.sRad,0,'');w.push(TRE(wl1.length?'Üzerinde kolon yok: duvar yükü düzgün yayılı kabul edildi, en az donatı (bağ)':'Üzerinde kolon yok: en az donatı (bağ)',wl1.length?'No column: wall load taken as uniform, minimum steel (tie)':'No column on it: minimum steel (tie)'));res.tr=null;res.ok=!bar.fail&&!top.fail;out.push(res);continue;}
     let Mb=0,Mt=0,Vd=0,qSmax=0,upS=false,qo=0,trM=null;
-    if(fe){/* elastik zemin (Winkler) ızgarası: kutunun planı, eksen doğrultusu u */const F0=planFoot(e).map(p=>[p[0]*mU,p[1]*mU]),u=[cs,sn],wl=walls.filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],F0)),h=Math.min(.25,Math.max(.1,Math.min(Lw/40,Bw/3))),Fd=wkFound(R,F0,u,H,m,Object.assign({},o||{},{p7:false}),mine.map(c=>c.el).concat(WIs),wl,h),E=Fd.env;
+    if(fe){/* elastik zemin (Winkler) ızgarası: kutunun planı, eksen doğrultusu u */const F0=planFoot(e).map(p=>[p[0]*mU,p[1]*mU]),u=[cs,sn],wl=walls.filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],F0)),h=Math.min(.25,Math.max(.1,Math.min(Lw/40,Bw/3))),Fd=wkFound(R,F0,u,H,m,Object.assign({},o||{},{p7:'ts'}),mine.map(c=>c.el).concat(WIs),wl,h),E=Fd.env;
       Mb=E.bu*Bw;Mt=E.tu*Bw;Vd=E.Vu*Bw;qSmax=E.qS;qo=E.qo;upS=E.up;trM=E.bv;res.fe=true;res.s=E.s;res.ks=Z.ks;res.pun=Fd.pun.r;res.punAd=Fd.pun.ad;res.punPw=Fd.pun;res.dist=Fd.dist;res.distAd=Fd.distAd;res.nWall=wl.length;
       if(Fd.pun.r>1)w.push(TRE('Zımbalama yetersiz ('+(Fd.pun.ad||'')+'): kalınlığı artırın','Punching insufficient ('+(Fd.pun.ad||'')+'): increase thickness'));/* TBDY 7.11.7 kirişsiz plak temel içindir; sürekli temel kiriş gibi çalışır: perdede TS 500 8.3.1 (YORUM), tek doğrultu kesme ayrıca */punSum(res,w,[],Fd.tW,false);}
     else{/* rijit: şeridin planındaki zemin kat duvarı + merdiven doğrudan yükü 0,5 m noktalar olarak */const F0=planFoot(e).map(p=>[p[0]*mU,p[1]*mU]),wl=walls.filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],F0)),WP=[];res.nWall=wl.length;
@@ -8443,13 +8443,14 @@ function wkFound(R,P,u,H,m,o,cols,walls,h,holes){const Z=fndSoil(o),Ec=(3250*Mat
     const geo=new Map();for(const el of mine){const F=foot.get(el.id);let e1=[F[1][0]-F[0][0],F[1][1]-F[0][1]],e2=[F[2][0]-F[1][0],F[2][1]-F[1][1]],l1=Math.hypot(...e1),l2=Math.hypot(...e2);if(l1<l2){[e1,e2]=[e2,e1];[l1,l2]=[l2,l1];}const u1=[e1[0]/l1,e1[1]/l1],u2=[-u1[1],u1[0]],cc=[F.reduce((s2,p)=>s2+p[0],0)/F.length,F.reduce((s2,p)=>s2+p[1],0)/F.length];geo.set(el.id,{L:l1,t:l2,u1,u2,cc});}
     const inOther=(x,y,id)=>{for(const [k2,F2] of foot)if(k2!==id&&ptInPoly([x,y],F2))return true;return false;},inRaft=(x,y)=>ptInPoly([x,y],P)&&!(holes||[]).some(hl=>ptInPoly([x,y],hl));
     const hs=Math.min(G.ha,G.hb)/4,per=(g,id)=>{const A=g.L/2+dm/2,B=g.t/2+dm/2,pts=[];[[1,0,1,0,2*B],[-1,0,-1,0,2*B],[0,1,0,1,2*A],[0,-1,0,-1,2*A]].forEach(([sx,sy,nx,ny,len],sd)=>{const nk=Math.max(4,Math.ceil(len/hs));for(let k2=0;k2<nk;k2++){const t=-len/2+len*(k2+.5)/nk,la=sx?sx*A:t,lb=sy?sy*B:t,x=g.cc[0]+la*g.u1[0]+lb*g.u2[0],y=g.cc[1]+la*g.u1[1]+lb*g.u2[1],n=[nx*g.u1[0]+ny*g.u2[0],nx*g.u1[1]+ny*g.u2[1]];if(!inRaft(x,y)||inOther(x,y,id))continue;pts.push({x,y,n,sd,ds:len/nk});}});return pts;};
-    /* deprem birleşimleri D ile (7.11.7): ayrı yük takımı ve çözüm */
-    const eqI=cmb.map((c0,k)=>c0.eq?k:-1).filter(k=>k>=0),CFp=new Map();for(const el of mine)CFp.set(el.id,el.wall?el.csP:colBaseG(R,el.el,1));
+    /* deprem birleşimleri D ile (7.11.7): ayrı yük takımı ve çözüm (o.p7 'ts': yalnız TS 500 perde satırları — sürekli temel) */
+    if(!(o&&o.p7==='ts')){const eqI=cmb.map((c0,k)=>c0.eq?k:-1).filter(k=>k>=0),CFp=new Map();for(const el of mine)CFp.set(el.id,el.wall?el.csP:colBaseG(R,el.el,1));
     const ldP=eqI.map(k=>mkLd(cmb[k],el=>CFp.get(el.id))),solP=ldP.length?wkSolve(G.nodes.length,G.el,kn,ldP.map(q=>q.Pn),eqI.map(k=>pre[k])):[];SOL=cmb.map((c0,k)=>c0.eq?{S:solP[eqI.indexOf(k)],cn:ldP[eqI.indexOf(k)].cn}:{S:sol[k],cn:colN[k]});
     /* YORUM: ızgara yükü ızgara çizgileri boyunca taşır; çevre üzerindeki tek nokta değeri ağ adımına bağlıdır (yerel tepe). Tasarım değeri vpd = çevrenin her kenarı boyunca ortalama (kenar başına ∫vn ds / kenar boyu); kenarlar arası fark dışmerkezliği (moment aktarımını) taşır. Yerel en büyük değer bilgi olarak verilir. */
     for(const el of mine){const g=geo.get(el.id),pts=per(g,el.id);let best={r:-1},pk={r:-1};SOL.forEach((q,k)=>{if(!q.S||!q.S.ok)return;const sm=[0,0,0,0],sl=[0,0,0,0];for(const p of pts){const v=shAt(q.S,p.x,p.y),nu=Math.abs(p.n[0]*G.u[0]+p.n[1]*G.u[1]),nv=Math.abs(p.n[0]*G.v[0]+p.n[1]*G.v[1]);if(v.vu==null&&nu>1e-6||v.vv==null&&nv>1e-6)continue;const vn=nu*(v.vu||0)+nv*(v.vv||0);sm[p.sd]+=vn*p.ds;sl[p.sd]+=p.ds;if(vn/dm/fct>pk.r)pk={r:vn/dm/fct,tau:vn/dm,vn,n:cmb[k].n,ci:k,x:p.x,y:p.y,nx:p.n[0],ny:p.n[1]};}
         for(let sd=0;sd<4;sd++){if(sl[sd]<dm/2)continue;const vn=sm[sd]/sl[sd],tau=vn/dm,r=tau/fct;if(r>best.r)best={r,tau,vn,n:cmb[k].n,ci:k,eq:cmb[k].eq,sd,ls:sl[sd]};}});best.pk=pk;
       if(best.r>=0)p7.push(Object.assign(best,{id:el.id,ad:el.ad,wall:!!el.wall,np:pts.length,fct,d,L:g.L,t:g.t,rho:best.tau>fct&&best.tau<=1.5*fct?(best.tau-.5*fct)/(m.fyd*1000):null,big:best.tau>1.5*fct,thin:d+Tm.temCc+20<250}));}
+    }
     /* perdede TS 500 8.3.1 (YORUM): ayak izi yerel eksende, kenar uzaklıkları radye sınırına ışınla */
     for(const el of mine){if(!el.wall)continue;const g=geo.get(el.id),far=(dx,dy)=>{let t=0;for(let k2=1;k2<=400;k2++){const pp=[g.cc[0]+dx*(k2*.05),g.cc[1]+dy*(k2*.05)];if(!inRaft(pp[0],pp[1]))break;t=k2*.05;}return t;},a=[Math.max(0,far(-g.u1[0],-g.u1[1])-g.L/2),Math.max(0,far(g.u1[0],g.u1[1])-g.L/2),Math.max(0,far(-g.u2[0],-g.u2[1])-g.t/2),Math.max(0,far(g.u2[0],g.u2[1])-g.t/2)];let best=null;
       sol.forEach((S,k)=>{const cn=colN[k].get(el.id);if(!cn||cn.N<=0||!S.ok)return;const pm=cn.My*g.u1[0]-cn.Mx*g.u1[1],rMy=cn.My-pm*g.u1[0],rMx=cn.Mx+pm*g.u1[1],ex=Math.abs(pm)/cn.N,ey=Math.hypot(rMx,rMy)/cn.N;
