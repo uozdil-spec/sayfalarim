@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261223-2150">
+<meta name="surum" content="20261223-2202">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261223-2150" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261223-2150" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-2150">
-<link rel="manifest" href="manifest.webmanifest?v=20261223-2150">
+<link rel="icon" href="ikon.svg?v=20261223-2202" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261223-2202" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-2202">
+<link rel="manifest" href="manifest.webmanifest?v=20261223-2202">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261223-2150"></script>
+<script async src="../sayac.js?v=20261223-2202"></script>
 </head>
 <body>
 <div id="app">
@@ -8295,6 +8295,7 @@ function punSum(res,w,p7,tW,fe){const mx=(a,f)=>a.filter(f).reduce((b,x)=>!b||x.
   const W=fe?res.p7W:res.tWm;res.punW=W?W.r:null;res.punWAd=W?W.ad:'';res.punWk=fe?'7117':'ts500';
   /* TBDY 7.11.10–11: τpd > fctd, kalınlık ≥ 250 mm ve τpd ≤ 1,5fctd ise çiroz zımbalama donatısıyla: ρ ≥ (τpd − 0,5fctd)/fyd (Denk 7.29a), en az 4 adet/m², aralık ≤ d/2, yüzden ≤ d/4 */
   res.punWok=!W||W.r<=1;res.punRebs=[];if(fe){const need=res.p7.filter(x=>x.wall&&x.r>1);res.punRebs=need.filter(x=>x.reb&&x.zone&&!x.zone.fail).map(x=>Object.assign({ad:x.ad,id:x.id,rho:x.rho,r:x.r},x.reb,{cnt:x.zone.n,len:x.zone.len,c:x.zone.c,c0:x.zone.c0}));if(W&&W.r>1)res.punWok=need.every(x=>x.reb&&x.zone&&!x.zone.fail);if(W&&W.reb)res.punReb=Object.assign({ad:W.ad,rho:W.rho},W.reb);
+    const wide=res.punRebs.filter(x=>res.H>0&&x.c0>3*(res.H-YON.ts500.temCc-20)/1000);if(wide.length)w.push(TRE('Çiroz bölgesi '+wide.map(x=>x.ad+' '+fmt(+x.c.toFixed(2))+' m').join(', ')+' uzanıyor: ortalama τpd perdeden 3d uzakta da fctd’yi aşıyor, radyenin kesme dayanımı genel olarak yetersiz; kalınlığı artırmak daha uygun olabilir','Punching tie zone reaches '+wide.map(x=>x.ad+' '+fmt(+x.c.toFixed(2))+' m').join(', ')+': τpd exceeds fctd even 3d from the wall; increasing the thickness may be better'));
     if(need.some(x=>x.reb&&x.zone&&x.zone.fail))w.push(TRE('Zımbalama donatısı bölgesi bulunamadı (6 m içinde τpd ≤ fctd olan çevre yok): kalınlığı artırın','Punching tie zone not found within 6 m: increase thickness'));}
   if(W&&W.r>1&&W.reb)w.push(TRE('Perde altında zımbalama ('+W.ad+', TBDY 7.11.7, oran '+fmt(+W.r.toFixed(2))+'): beton tek başına yetmiyor; çiroz zımbalama donatısıyla yeterli (7.11.11: ρ ≥ '+fmt(+(W.rho*1e4).toFixed(1))+' cm²/m², Ø'+W.reb.ph+' '+W.reb.n+' adet/m², '+W.reb.s+' mm aralık, perde yüzünden ≤ d/4 başlar, aralık ≤ d/2; '+res.punRebs.length+' perde, toplam '+res.punRebs.reduce((a,x)=>a+x.cnt,0)+' çiroz, metrajda)','Punching under wall ('+W.ad+', ratio '+fmt(+W.r.toFixed(2))+'): concrete alone is not enough; OK with punching ties (7.11.11: ρ ≥ '+fmt(+(W.rho*1e4).toFixed(1))+' cm²/m², Ø'+W.reb.ph+' '+W.reb.n+'/m², '+W.reb.s+' mm; '+res.punRebs.length+' walls, '+res.punRebs.reduce((a,x)=>a+x.cnt,0)+' ties, in the quantities)'));
   else if(W&&W.r>1){const ex=fe&&W.rho!=null?TRE(' (TBDY 7.11.10: zımbalama donatısıyla aşılabilir, ρ ≥ '+fmt(+(W.rho*1e4).toFixed(1))+' cm²/m²)',' (TBDY 7.11.10: punching reinforcement ρ ≥ '+fmt(+(W.rho*1e4).toFixed(1))+' cm²/m²)'):'';w.push(TRE('Perde altında zımbalama yetersiz ('+W.ad+', '+(fe?'TBDY 7.11.7':'TS 500 8.3.1, YORUM')+', oran '+fmt(+W.r.toFixed(2))+'): kalınlığı artırın'+ex,'Punching under shear wall insufficient ('+W.ad+', ratio '+fmt(+W.r.toFixed(2))+'): increase thickness'+ex));}
