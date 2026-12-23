@@ -12,10 +12,15 @@ async function T(ev,log,W){
       const out={n:E.length,kb:P.length,bul:Bl.length,kol:C.length,lay:P[0]&&P[0].ahj.lay,vol:[],clash:[],pair:0};
       for(const p of P){const L=p.ahj.lay,mm=1e-9,v=okVol(p)*u3,f=(L.Ca*L.Cb*L.tf+L.tp*(L.webLc*L.webBot+L.webLb*L.webTop)-4*Math.PI*(L.dp/2)**2*L.tp)*mm;out.vol.push(['levha',p.ad,v,f]);}
       const PA=E.filter(e=>e.ahj&&e.ahj.k==='ka');out.ka=PA.length;out.ank=E.filter(e=>e.ahj&&e.ahj.k==='ank').length;out.tem=E.filter(e=>e.ahj&&e.ahj.k==='tem').length;
-      for(const c of C){const p=P.find(q=>q.ahj.col===c.id),pa=PA.find(q=>q.ahj.col===c.id);if(!p)continue;const L=p.ahj.lay,mm=1e-9,v=okVol(c)*u3,len=c.ah.len*1000;let f=c.ah.b*10*c.ah.h*10*len-L.sl*(L.webLc+2)*(L.webBot+2)-2*Math.PI*(L.dh/2)**2*(L.Cb-L.sl);
+      const PYC=new Set(E.filter(e=>e.ahj&&e.ahj.k==='py'&&e.ahj.col!=null).map(e=>e.ahj.col));for(const c of C){const p=P.find(q=>q.ahj.col===c.id),pa=PA.find(q=>q.ahj.col===c.id);if(!p||PYC.has(c.id))continue;const L=p.ahj.lay,mm=1e-9,v=okVol(c)*u3,len=c.ah.len*1000;let f=c.ah.b*10*c.ah.h*10*len-L.sl*(L.webLc+2)*(L.webBot+2)-2*Math.PI*(L.dh/2)**2*(L.Cb-L.sl);
         if(pa){const A=pa.ahj.lay;f-=A.sl*(A.webLc+2)*(A.webBot+2)+2*Math.PI*(A.dh/2)**2*(A.Cb-A.sl);}out.vol.push(['kolon',c.ad,v,f*mm]);}
       for(const p of PA){const L=p.ahj.lay,v=okVol(p)*u3,f=L.Bs*L.Bt*L.tb+L.webLc*L.tp*(L.hs+L.webBot-L.tb)+L.tp*L.Cb*(L.hs-L.tf-L.tb)-L.tp*L.tp*(L.hs-L.tf-L.tb)+L.Ca*L.Cb*L.tf-L.webLc*L.tp*L.tf-2*Math.PI*(L.dp/2)**2*L.tp-4*Math.PI*(L.adp/2)**2*L.tb;out.vol.push(['ayak',p.ad,v,f*1e-9]);}
       for(const t of E.filter(e=>e.ahj&&e.ahj.k==='tem')){const L=doc.entities.find(q=>q.id===t.ahj.p).ahj.lay,v=okVol(t)*u3,f=(L.tem[0]*L.tem[1]*L.tem[2]-4*Math.PI*(L.ad/2)**2*(L.hef+1))*1e-9;out.vol.push(['temel',t.ad,v,f]);}
+      /* köşe gönyesi: T·hk·(wp + wb − T) − delikler; çivi başı n·π(hd/2)²·hh */
+      {const Y=YON_AH.kg,KG=E.filter(e=>e.ahj&&e.ahj.k==='kg'),CV=E.filter(e=>e.ahj&&e.ahj.k==='civ');out.kg=KG.length;out.kgj=KG.filter(e=>e.ahj.lay).length;out.civ=CV.reduce((a,e)=>a+e.ahj.n,0);out.nn=KG.reduce((a,e)=>a+e.ahj.nn,0);
+        for(const g of KG){const b=occBB(g),hk=(b.z[1]-b.z[0])*u*1000,v=okVol(g)*u3,f=(Y.t*hk*(Y.wp+Y.wb-Y.t)-g.ahj.nn*Math.PI*((Y.d+.5)/2)**2*Y.t)*1e-9;out.vol.push(['gönye',g.ad,v,f]);}
+        for(const c of CV){const v=okVol(c)*u3,f=c.ahj.n*Math.PI*(Y.hd/2)**2*Y.hh*1e-9;out.vol.push(['çivi başı',c.ad,v,f]);}
+        out.py=E.filter(e=>e.ahj&&e.ahj.k==='py').length;out.pyb=E.filter(e=>e.ahj&&e.ahj.k==='bul'&&(e.ahj.on==='payanda'||doc.entities.find(q=>q.id===e.ahj.p)&&doc.entities.find(q=>q.id===e.ahj.p).ahj.k==='py')).length;out.pay=E.filter(e=>e.ah&&e.ah.k==='pay').length;}
       for(const b of Bl){const L=P[0].ahj.lay;const v=okVol(b)*u3;out.vol.push(['bulon',b.ad,v,null]);break;}
       /* çakışma: her çift, kutu kesişirse OCC common */
       const S=E.filter(e=>e.t==='mesh'||e.t==='box').map(e=>({e,h:occShape(e),b:occBB(e)}));
@@ -24,10 +29,20 @@ async function T(ev,log,W){
         try{const v=OK.getVolume(OK.common(S[i].h,S[j].h))*u3;if(v>1e-9)out.clash.push([S[i].e.ad,S[j].e.ad,v]);}catch(er){out.clash.push([S[i].e.ad,S[j].e.ad,'HATA']);}}
       return out;})()`);
     log(k+': '+r.n+' nesne ('+r.ms+' ms), kolon '+s.kol+', levha '+s.kb+', bulon '+s.bul+', çift '+s.pair+(s.lay?', M'+s.lay.d+' '+s.lay.opt+' zb '+s.lay.zb+' sb '+s.lay.sb+' ek '+s.lay.ek:' YERLEŞİM YOK'));
-    ok(s.kb===s.kol,'her kolonda levha ('+s.kb+'/'+s.kol+')');ok(s.bul===4*s.kb+2*s.ka,'bulon sayısı');ok(s.ka===s.kol&&s.ank===4*s.ka&&s.tem===s.ka,'her kolonda ayak, 4 ankraj, temel ('+s.ka+'/'+s.ank+'/'+s.tem+')');
+    ok(s.kb===s.kol,'her kolonda levha ('+s.kb+'/'+s.kol+')');ok(s.bul===4*s.kb+2*s.ka+8*s.pay,'bulon sayısı');ok(s.py===2*s.pay,'her payandada 2 levha ('+s.py+'/'+s.pay+')');ok(s.civ===s.nn,'çivi başı = delik ('+s.civ+')');log('  gönye '+s.kg+' ('+s.kgj+' birleşim), çivi '+s.civ+', payanda levhası '+s.py);ok(s.ka===s.kol&&s.ank===4*s.ka&&s.tem===s.ka,'her kolonda ayak, 4 ankraj, temel ('+s.ka+'/'+s.ank+'/'+s.tem+')');
     let mx=0;for(const [t,ad,v,f] of s.vol)if(f!=null){const e=Math.abs(v-f)/f;mx=Math.max(mx,e);if(e>1e-6)ok(false,t+' '+ad+' hacim '+v+' ≠ '+f);}
     log('  hacim en büyük bağıl fark '+mx.toExponential(2));ok(!s.clash.length,'çakışma yok '+JSON.stringify(s.clash.slice(0,6)));
   }
+  if(cfg.kgc!==0){const g=ev(`(()=>{const p=doc.entities.find(e=>e.ahj&&e.ahj.k==='kg'&&e.ahj.lay);if(!p)return null;const j=p.ahj,r=ahKgCalc({mal:j.mal,sn:j.sn,lay:j.lay,f:{Fz:1,N:1,dep:1,D:2,nem:'az',sN:'kalici',sF:'anlik'}});return {rk:ahMat(j.mal==='gl'?'lamine':j.mal,j.sn).rk,lay:j.lay,rows:r.err?[]:r.rows.filter(x=>!x.h).map(x=>[x.k,x.v,x.ok,x.d]),err:r.err,uy:r.uy,D:r.D};})()`);
+    if(g){const L=g.lay,d=L.d,fu=600,My=.3*fu*Math.pow(d,2.6),fh=.082*g.rk*Math.pow(d,-.3),t1=L.Ln-L.t,Fv=Math.min(.4*fh*t1*d,1.15*Math.sqrt(2*My*fh*d)),Rd=L.nbr*Math.min(L.nP,L.nB)*Fv*1*1.1/1.3/1000;
+      const rz=g.rows.find(x=>/Kalkma Fz|Uplift Fz/.test(x[0]));log('gönye ('+L.typ+'): Fv '+Fv.toFixed(1)+' N, Rd '+Rd.toFixed(3)+' kN; kart '+(rz&&rz[1])+' beklenen '+(1/Rd).toFixed(5)+' D '+g.D+(g.err?' HATA '+g.err:''));
+      ok(rz&&Math.abs(rz[1]-1/Rd)<1e-9&&g.D===1,'gönye kalkma elle aynı, sünek (D = 1)');ok(!g.rows.some(x=>x[1]!=null&&!isFinite(x[1])),'gönye NaN yok');
+      log('gönye kartı: yetersiz '+JSON.stringify(g.rows.filter(x=>x[2]===false).map(x=>x[0])));if(cfg.v)for(const x of g.rows)log('  '+x[0]+' | '+(x[1]!=null?(+x[1]).toFixed(3):'')+' | '+x[3]);}
+    const y=ev(`(()=>{const p=doc.entities.find(e=>e.ahj&&e.ahj.k==='py'&&e.ahj.lay);if(!p)return null;const j=p.ahj,r=ahPyCalc({mal:j.mal,sn:j.sn,lay:j.lay,f:{S:1,dep:0,D:2,nem:'az',sF:'anlik'}});return {rk:ahMat(j.mal==='gl'?'lamine':j.mal,j.sn).rk,lay:j.lay,rows:r.err?[]:r.rows.filter(x=>!x.h).map(x=>[x.k,x.v,x.ok,x.d]),err:r.err};})()`);
+    if(y){const L=y.lay,d=L.d,fu=400,My=.3*fu*Math.pow(d,2.6),fh0=.082*(1-.01*d)*y.rk,t1=L.t1b,md=Math.min(fh0*t1*d,fh0*t1*d*(Math.sqrt(2+4*My/(fh0*d*t1*t1))-1),2.3*Math.sqrt(My*fh0*d)),ne=Math.min(2,Math.pow(2,.9)*Math.pow(L.a1b/(13*d),.25)),Rd=1.1*2*ne*md/1.3/1000;
+      const rb=y.rows.find(x=>/Payanda bulonları|Brace bolts/.test(x[0]));log('payanda: Rd '+Rd.toFixed(3)+' kN, kart '+(rb&&rb[1])+' beklenen '+(1/Rd).toFixed(5)+(y.err?' HATA '+y.err:''));
+      ok(rb&&Math.abs(rb[1]-1/Rd)<1e-9,'payanda bulonları elle aynı');ok(!y.rows.some(x=>x[1]!=null&&!isFinite(x[1])),'payanda NaN yok');
+      log('payanda kartı: yetersiz '+JSON.stringify(y.rows.filter(x=>x[2]===false).map(x=>x[0])));if(cfg.v)for(const x of y.rows)log('  '+x[0]+' | '+(x[1]!=null?(+x[1]).toFixed(3):'')+' | '+x[3]);}}
   if(cfg.noCalc){log(bad?'KALDI '+bad:'TAMAM');return;}
   /* hesap kartı: el hesabı */
   const h=ev(`(()=>{const p=doc.entities.find(e=>e.ahj&&e.ahj.k==='kb');if(!p)return null;const j=p.ahj;const r=ahKbCalc({mal:j.mal,sn:j.sn,lay:j.lay,end:j.end,ov:j.ov,l1:j.l1,f:{N:10,Fz:5,Fa:3,Fp:1,dep:1,D:2,nem:'az',sN:'kalici',sF:'anlik'}});return {rk:ahMat(j.mal==='gl'?'lamine':j.mal,j.sn).rk,lay:j.lay,mal:j.mal,sn:j.sn,rows:r.rows.filter(x=>!x.h).map(x=>[x.k,x.v,x.ok,x.d]),sun:r.sun,D:r.D,uy:r.uy};})()`);
