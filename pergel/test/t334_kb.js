@@ -11,7 +11,11 @@ async function T(ev,log,W){
     const s=ev(`(()=>{const u=um(),u3=u*u*u,E=doc.entities,P=E.filter(e=>e.ahj&&e.ahj.k==='kb'),Bl=E.filter(e=>e.ahj&&e.ahj.k==='bul'),C=E.filter(e=>e.ah&&e.ah.k==='kolon');
       const out={n:E.length,kb:P.length,bul:Bl.length,kol:C.length,lay:P[0]&&P[0].ahj.lay,vol:[],clash:[],pair:0};
       for(const p of P){const L=p.ahj.lay,mm=1e-9,v=okVol(p)*u3,f=(L.Ca*L.Cb*L.tf+L.tp*(L.webLc*L.webBot+L.webLb*L.webTop)-4*Math.PI*(L.dp/2)**2*L.tp)*mm;out.vol.push(['levha',p.ad,v,f]);}
-      for(const c of C){const p=P.find(q=>q.ahj.col===c.id);if(!p)continue;const L=p.ahj.lay,mm=1e-9,v=okVol(c)*u3,len=c.ah.len*1000,f=(c.ah.b*10*c.ah.h*10*len-L.sl*(L.webLc+2)*(L.webBot+2)-2*Math.PI*(L.dh/2)**2*(L.Cb-L.sl))*mm;out.vol.push(['kolon',c.ad,v,f]);}
+      const PA=E.filter(e=>e.ahj&&e.ahj.k==='ka');out.ka=PA.length;out.ank=E.filter(e=>e.ahj&&e.ahj.k==='ank').length;out.tem=E.filter(e=>e.ahj&&e.ahj.k==='tem').length;
+      for(const c of C){const p=P.find(q=>q.ahj.col===c.id),pa=PA.find(q=>q.ahj.col===c.id);if(!p)continue;const L=p.ahj.lay,mm=1e-9,v=okVol(c)*u3,len=c.ah.len*1000;let f=c.ah.b*10*c.ah.h*10*len-L.sl*(L.webLc+2)*(L.webBot+2)-2*Math.PI*(L.dh/2)**2*(L.Cb-L.sl);
+        if(pa){const A=pa.ahj.lay;f-=A.sl*(A.webLc+2)*(A.webBot+2)+2*Math.PI*(A.dh/2)**2*(A.Cb-A.sl);}out.vol.push(['kolon',c.ad,v,f*mm]);}
+      for(const p of PA){const L=p.ahj.lay,v=okVol(p)*u3,f=L.Bs*L.Bt*L.tb+L.webLc*L.tp*(L.hs+L.webBot-L.tb)+L.tp*L.Cb*(L.hs-L.tf-L.tb)-L.tp*L.tp*(L.hs-L.tf-L.tb)+L.Ca*L.Cb*L.tf-L.webLc*L.tp*L.tf-2*Math.PI*(L.dp/2)**2*L.tp-4*Math.PI*(L.adp/2)**2*L.tb;out.vol.push(['ayak',p.ad,v,f*1e-9]);}
+      for(const t of E.filter(e=>e.ahj&&e.ahj.k==='tem')){const L=doc.entities.find(q=>q.id===t.ahj.p).ahj.lay,v=okVol(t)*u3,f=(L.tem[0]*L.tem[1]*L.tem[2]-4*Math.PI*(L.ad/2)**2*L.hef)*1e-9;out.vol.push(['temel',t.ad,v,f]);}
       for(const b of Bl){const L=P[0].ahj.lay;const v=okVol(b)*u3;out.vol.push(['bulon',b.ad,v,null]);break;}
       /* çakışma: her çift, kutu kesişirse OCC common */
       const S=E.filter(e=>e.t==='mesh'||e.t==='box').map(e=>({e,h:occShape(e),b:occBB(e)}));
@@ -20,7 +24,7 @@ async function T(ev,log,W){
         try{const v=OK.getVolume(OK.common(S[i].h,S[j].h))*u3;if(v>1e-9)out.clash.push([S[i].e.ad,S[j].e.ad,v]);}catch(er){out.clash.push([S[i].e.ad,S[j].e.ad,'HATA']);}}
       return out;})()`);
     log(k+': '+r.n+' nesne ('+r.ms+' ms), kolon '+s.kol+', levha '+s.kb+', bulon '+s.bul+', çift '+s.pair+(s.lay?', M'+s.lay.d+' '+s.lay.opt+' zb '+s.lay.zb+' sb '+s.lay.sb+' ek '+s.lay.ek:' YERLEŞİM YOK'));
-    ok(s.kb===s.kol,'her kolonda levha ('+s.kb+'/'+s.kol+')');ok(s.bul===4*s.kb,'levha başına 4 bulon');
+    ok(s.kb===s.kol,'her kolonda levha ('+s.kb+'/'+s.kol+')');ok(s.bul===4*s.kb+2*s.ka,'bulon sayısı');ok(s.ka===s.kol&&s.ank===4*s.ka&&s.tem===s.ka,'her kolonda ayak, 4 ankraj, temel ('+s.ka+'/'+s.ank+'/'+s.tem+')');
     let mx=0;for(const [t,ad,v,f] of s.vol)if(f!=null){const e=Math.abs(v-f)/f;mx=Math.max(mx,e);if(e>1e-6)ok(false,t+' '+ad+' hacim '+v+' ≠ '+f);}
     log('  hacim en büyük bağıl fark '+mx.toExponential(2));ok(!s.clash.length,'çakışma yok '+JSON.stringify(s.clash.slice(0,6)));
   }
@@ -37,4 +41,9 @@ async function T(ev,log,W){
     const nan=h.rows.filter(x=>x[1]!=null&&!isFinite(x[1]));ok(!nan.length,'NaN yok');
     log('kart: '+h.rows.length+' satır, yetersiz: '+JSON.stringify(h.rows.filter(x=>x[2]===false).map(x=>x[0])));
     if(cfg.v)for(const x of h.rows)log('  '+x[0]+' | '+(x[1]!=null?(+x[1]).toFixed(3):'')+' | '+x[3]);}
+  {const r=ev(`(()=>{const p=doc.entities.find(e=>e.ahj&&e.ahj.k==='ka');if(!p)return null;const j=p.ahj,r=ahKaCalc({mal:j.mal,sn:j.sn,lay:j.lay,f:{N:20,Fz:5,Fa:2,Fp:1,dep:0,nem:'az',sN:'kalici',sF:'anlik'}});return {lay:j.lay,rows:r.rows.filter(x=>!x.h).map(x=>[x.k,x.v,x.ok,x.d]),uy:r.uy};})()`);
+    if(!r){bad++;log('ayak yok');}else{const L=r.lay,tp=L.tp,Ag=tp*(L.webLc+L.Cb-tp),h0=L.hs-L.tf-L.tb,I=Math.min(tp*L.webLc**3/12+(L.Cb-tp)*tp**3/12,tp*L.Cb**3/12+(L.webLc-tp)*tp**3/12),i=Math.sqrt(I/Ag),Fe=Math.PI**2*2e5/(2*h0/i)**2,Fcr=235/Fe<=2.25?Math.pow(.658,235/Fe)*235:.877*Fe,Pc=.9*Fcr*Ag/1e3;
+      const rc=r.rows.find(x=>/Artı gövde basınç|Cruciform compression/.test(x[0]));ok(rc&&Math.abs(rc[1]-20/Pc)<1e-9,'artı gövde basıncı elle ('+(20/Pc).toFixed(4)+')');
+      const T=5/4+Math.max(2*L.hs/(4*L.as),1*L.hs/(4*L.at)),Ab=Math.PI*L.ad**2/4,V=Math.hypot(2,1)/4,frv=V*1e3/Ab,F2=Math.min(300,1.3*300-300/(.75*180)*frv),Rt=.75*F2*Ab/1e3,ra=r.rows.find(x=>/Ankraj çekme|Anchor tension/.test(x[0]));ok(ra&&Math.abs(ra[1]-T/Rt)<1e-9,'ankraj çekmesi elle ('+(T/Rt).toFixed(4)+')');
+      const nan=r.rows.filter(x=>x[1]!=null&&!isFinite(x[1]));ok(!nan.length,'ayak NaN yok');log('ayak kartı: '+r.rows.length+' satır, yetersiz: '+JSON.stringify(r.rows.filter(x=>x[2]===false).map(x=>x[0])));if(cfg.v)for(const x of r.rows)log('  '+x[0]+' | '+(x[1]!=null?(+x[1]).toFixed(3):'')+' | '+x[3]);}}
   log('hatalar: '+JSON.stringify(errs));log(bad?'KALDI '+bad:'TAMAM');}
