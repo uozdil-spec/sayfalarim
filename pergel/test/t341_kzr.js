@@ -12,7 +12,7 @@ async function T(ev,log,W){
     const A=F.G.A,H=r.H/1000,eq=cmb.map((c0,k)=>{const gF=(c0.f&&c0.f.G)||1,qF=(c0.f&&c0.f.Q)||0;let N=0;for(const el of items){const f=colBaseG(R,el).find(x=>x.n===c0.n);N+=f.N;}for(const w of WI){const f=w.cs.find(x=>x.n===c0.n);if(f)N+=f.N;}for(const W of walls)N+=(W.w*gF+(W.q||0)*qF)*W.L;N+=gF*25*H*A;const S=F.sol[k];return {n:c0.n,N,R:S.rp.reduce((s,v)=>s+v,0),ok:S.ok};});
     const dmax=Math.max(...eq.map(x=>Math.abs(x.N-x.R)/Math.max(1,x.N)));
     const pr=rcAllPile(R,null,o).find(x=>x.e===e),key=pr.keys[0],C=pr.cap[key],kz=kzDoc(),v=kz.t[key],G=YON.tbdy.kzGR.n,K=KZSMP,D=ks[0].st.D/100,L=ks[0].st.L;
-    const q0=pr.pr[0],My=kzSecMr(pr.m,D*1000,false,kzBars(D*1000,false,q0.bar.n0||q0.bar.n,q0.bar.ph,YON.uyg.kzCc,q0.sp.ph,0),0),aa=1/(18*K.cu*D),bb=1.5*D,Hl=(-bb+Math.sqrt(bb*bb+8*aa*My))/(2*aa),Hs=9*K.cu*D*(L-1.5*D),QtyEl=Math.floor(Math.min(Hl,Hs)/K.FSy),QksEl=Math.round(K.al*K.cu*Math.PI*D*L),QkuEl=Math.round(K.Nc*K.cub*Math.PI*D*D/4),QtvEl=QksEl/G.sb+QkuEl/G.u,QtcEl=QksEl/G.sc;
+    const q0=pr.pr[0],My=kzSecMr(pr.m,D*1000,false,kzBars(D*1000,false,q0.bar.n,q0.bar.ph,YON.uyg.kzCc,q0.sp.ph,0),0),aa=1/(18*K.cu*D),bb=1.5*D,Hl=(-bb+Math.sqrt(bb*bb+8*aa*My))/(2*aa),Hs=9*K.cu*D*(L-1.5*D),QtyEl=Math.floor(Math.min(Hl,Hs)/K.FSy),QksEl=Math.round(K.al*K.cu*Math.PI*D*L),QkuEl=Math.round(K.Nc*K.cub*Math.PI*D*D/4),QtvEl=QksEl/G.sb+QkuEl/G.u,QtcEl=QksEl/G.sc;
     /* rijit dağıtım (bilgi): kzDist ile en büyük */
     /* (d) kazık başı zımbalama elle: en kötü kazık */const wp=r.piled.wp,dm=(r.H-YON.ts500.temCc-20)/1000,VprEl=wp?r.m.fctd*1000*Math.PI*(wp.D+dm)*wp.frac*dm:null;
     /* (e) hacim */const vO=ks.reduce((s,q)=>s+okVol(q)*mU**3,0),vF=ks.reduce((s,q)=>s+Math.PI*(q.st.D/100)**2/4*q.st.L,0);
