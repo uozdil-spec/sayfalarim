@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261223-1844">
+<meta name="surum" content="20261223-1847">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261223-1844" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261223-1844" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1844">
-<link rel="manifest" href="manifest.webmanifest?v=20261223-1844">
+<link rel="icon" href="ikon.svg?v=20261223-1847" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261223-1847" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1847">
+<link rel="manifest" href="manifest.webmanifest?v=20261223-1847">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261223-1844"></script>
+<script async src="../sayac.js?v=20261223-1847"></script>
 </head>
 <body>
 <div id="app">
@@ -8442,7 +8442,7 @@ function wkFound(R,P,u,H,m,o,cols,walls,h,holes){const Z=fndSoil(o),Ec=(3250*Mat
     const shAt=(S,x,y)=>{const a=x*G.u[0]+y*G.u[1],b=x*G.v[0]+y*G.v[1],fi=(a-G.a0)/G.ha,fj=(b-G.b0)/G.hb;let vu=null,vv=null;{const i=Math.floor(fi+1e-9),j=Math.round(fj),k2=ekey.get(i+','+j+'u');if(k2!=null)vu=Math.abs(S.em[k2].V)/G.el[k2].wd;}{const i=Math.round(fi),j=Math.floor(fj+1e-9),k2=ekey.get(i+','+j+'v');if(k2!=null)vv=Math.abs(S.em[k2].V)/G.el[k2].wd;}return {vu,vv};};
     const geo=new Map();for(const el of mine){const F=foot.get(el.id);let e1=[F[1][0]-F[0][0],F[1][1]-F[0][1]],e2=[F[2][0]-F[1][0],F[2][1]-F[1][1]],l1=Math.hypot(...e1),l2=Math.hypot(...e2);if(l1<l2){[e1,e2]=[e2,e1];[l1,l2]=[l2,l1];}const u1=[e1[0]/l1,e1[1]/l1],u2=[-u1[1],u1[0]],cc=[F.reduce((s2,p)=>s2+p[0],0)/F.length,F.reduce((s2,p)=>s2+p[1],0)/F.length];geo.set(el.id,{L:l1,t:l2,u1,u2,cc});}
     const inOther=(x,y,id)=>{for(const [k2,F2] of foot)if(k2!==id&&ptInPoly([x,y],F2))return true;return false;},inRaft=(x,y)=>ptInPoly([x,y],P)&&!(holes||[]).some(hl=>ptInPoly([x,y],hl));
-    const hs=Math.min(G.ha,G.hb)/4,per=(g,id)=>{const A=g.L/2+dm/2,B=g.t/2+dm/2,pts=[];[[1,0,1,0,2*B],[-1,0,-1,0,2*B],[0,1,0,1,2*A],[0,-1,0,-1,2*A]].forEach(([sx,sy,nx,ny,len],sd)=>{const nk=Math.max(4,Math.ceil(len/hs));for(let k2=0;k2<nk;k2++){const t=-len/2+len*(k2+.5)/nk,la=sx?sx*A:t,lb=sy?sy*B:t,x=g.cc[0]+la*g.u1[0]+lb*g.u2[0],y=g.cc[1]+la*g.u1[1]+lb*g.u2[1],n=[nx*g.u1[0]+ny*g.u2[0],nx*g.u1[1]+ny*g.u2[1]];if(!inRaft(x,y)||inOther(x,y,id))continue;pts.push({x,y,n,sd,ds:len/nk});}});return pts;};
+    const hs=Math.min(G.ha,G.hb)/16,per=(g,id)=>{const A=g.L/2+dm/2,B=g.t/2+dm/2,pts=[];[[1,0,1,0,2*B],[-1,0,-1,0,2*B],[0,1,0,1,2*A],[0,-1,0,-1,2*A]].forEach(([sx,sy,nx,ny,len],sd)=>{const nk=Math.max(4,Math.ceil(len/hs));for(let k2=0;k2<nk;k2++){const t=-len/2+len*(k2+.5)/nk,la=sx?sx*A:t,lb=sy?sy*B:t,x=g.cc[0]+la*g.u1[0]+lb*g.u2[0],y=g.cc[1]+la*g.u1[1]+lb*g.u2[1],n=[nx*g.u1[0]+ny*g.u2[0],nx*g.u1[1]+ny*g.u2[1]];if(!inRaft(x,y)||inOther(x,y,id))continue;pts.push({x,y,n,sd,ds:len/nk});}});return pts;};
     /* deprem birleşimleri D ile (7.11.7): ayrı yük takımı ve çözüm (o.p7 'ts': yalnız TS 500 perde satırları — sürekli temel) */
     if(!(o&&o.p7==='ts')){const eqI=cmb.map((c0,k)=>c0.eq?k:-1).filter(k=>k>=0),CFp=new Map();for(const el of mine)CFp.set(el.id,el.wall?el.csP:colBaseG(R,el.el,1));
     const ldP=eqI.map(k=>mkLd(cmb[k],el=>CFp.get(el.id))),solP=ldP.length?wkSolve(G.nodes.length,G.el,kn,ldP.map(q=>q.Pn),eqI.map(k=>pre[k])):[];SOL=cmb.map((c0,k)=>c0.eq?{S:solP[eqI.indexOf(k)],cn:ldP[eqI.indexOf(k)].cn}:{S:sol[k],cn:colN[k]});
