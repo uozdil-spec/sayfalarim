@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261223-1842">
+<meta name="surum" content="20261223-1844">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261223-1842" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261223-1842" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1842">
-<link rel="manifest" href="manifest.webmanifest?v=20261223-1842">
+<link rel="icon" href="ikon.svg?v=20261223-1844" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261223-1844" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1844">
+<link rel="manifest" href="manifest.webmanifest?v=20261223-1844">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261223-1842"></script>
+<script async src="../sayac.js?v=20261223-1844"></script>
 </head>
 <body>
 <div id="app">
@@ -8688,7 +8688,7 @@ function showDonati(){if(isYigma(yukDoc().sys)){showYigma();return;}const B=bldD
     const footRow=(r,i)=>{if(r.kind==='kazik')return pileRow(r,i);if(r.kind==='bag')return tieRow(r,i);if(r.kind==='surekli')return stripRow(r,i);if(r.kind==='radye')return raftRow(r,i);const hd=`<div class="ckR" style="align-items:flex-start;border-bottom:1px solid var(--bd,#8884);padding:6px 0"><button type="button" class="btn" data-i="${i}">⤢</button><div style="flex:1;min-width:0">`,wr=(r.w||[]).map(x=>`<div class="muted" style="color:#e67e22">⚠ ${esc(x)}</div>`).join('');
       if(!r.bB||!r.bL)return hd+`<b>${esc(r.ad)}</b> ${wr}</div></div>`;const bar=b=>b&&!b.fail?`Ø${b.ph}/${b.s}`:'—',c=r.chk||{};
       return hd+`<b>${esc(r.ad)}</b> ${fmt(+r.B.toFixed(2))}×${fmt(+r.L.toFixed(2))}×${fmt(+(r.H/1000).toFixed(2))} m · ${esc(r.m.fck?('C'+r.m.fck):'')} · ${esc(TRE('kolon','column'))} ${fmt(+(r.cx*100).toFixed(0))}×${fmt(+(r.cy*100).toFixed(0))} cm<div>${esc(TRE('Alt ızgara','Bottom grid'))}: B ${esc(TRE('doğrultusu','direction'))} ${bar(r.bB)} · L ${esc(TRE('doğrultusu','direction'))} ${bar(r.bL)}${r.hook?' · '+esc(TRE('kancalı','hooked')):''}</div><div class="muted">Nu ${f1(r.Nu||0)} kN · M ${f1(r.MB)}/${f1(r.ML)} kNm/m · ${esc(TRE('zımbalama','punching'))} ${fmt(+(r.pun||0).toFixed(2))} · ${esc(TRE('kesme','shear'))} ${fmt(+(r.shu||0).toFixed(2))} · ${soilTxt(r)}${r.useM?'':' · '+esc(TRE('yalnız eksenel','axial only'))}</div>${r.top?`<div>${esc(TRE('Üst ızgara (ayrılma var)','Top grid (uplift)'))}: ${bar(r.top)}</div>`:''}${r.dev?`<div class="muted">${esc(TRE('Kolon donatısı kenetlenmesi','Column bar anchorage'))} Ø${r.dev.ph}: ${fmt(Math.round(r.dev.need))} ≤ ${fmt(Math.round(r.dev.avail))} mm</div>`:''}${r.xg?`<div class="muted">${esc(TRE('Bağ kirişi + zemin kat duvarından','From tie beams + ground-floor walls'))} +${f1(r.xg)} kN (G)</div>`:''}${wr}</div></div>`;};
-    const punTxt=r=>{const c=v=>`<b style="color:${v>1+1e-9?'#e03131':'inherit'}">${fmt(+v.toFixed(2))}</b>`;return esc(TRE('zımbalama','punching'))+(r.pun!=null?' '+esc(TRE('kolon','column'))+' '+c(r.pun)+' ('+esc(r.punAd||'')+')':'')+(r.punW!=null?' · '+esc(TRE('perde','wall'))+' '+c(r.punW)+' ('+esc(r.punWAd||'')+(r.punWk==='7117'?', TBDY 7.11.7':', TS 500')+(r.punReb?', '+esc(TRE('zımbalama donatılı','with punching ties')):'')+')':'')+((r.punPw||r.punW!=null)?`<details style="margin:2px 0"><summary style="cursor:pointer">${esc(TRE('Zımbalama hesabı','Punching calculation'))}</summary>${punHtml(r)}</details>`:'');};
+    const punTxt=r=>{const c=v=>`<b style="color:${v>1+1e-9?'#e03131':'inherit'}">${fmt(+v.toFixed(2))}</b>`;return esc(TRE('zımbalama','punching'))+(r.pun!=null?' '+esc(TRE('kolon','column'))+' '+c(r.pun)+' ('+esc(r.punAd||'')+')':'')+(r.punW!=null?' · '+esc(TRE('perde','wall'))+' '+c(r.punW)+' ('+esc(r.punWAd||'')+(r.punWk==='7117'?', TBDY 7.11.7':', TS 500')+(r.punReb?', '+esc(TRE('zımbalama donatılı','with punching ties')):'')+')':'')+((r.punPw||r.punW!=null)?`<details style="margin:2px 0"><summary style="cursor:pointer">${esc(TRE('Zımbalama hesabı','Punching calculation'))}</summary><div class="fcW">${punHtml(r)}</div></details>`:'');};
     const soilTxt=r=>esc(TRE('zemin','soil'))+' '+(r.qt!=null?`qo ${fmt(+(r.qo||0).toFixed(0))} / qt ${fmt(+r.qt.toFixed(0))} kN/m²`:esc(TRE('denetlenmedi (veri yok)','not checked (no data)')))+(r.s!=null?' · '+esc(TRE('oturma','settlement'))+' '+fmt(+r.s.toFixed(1))+' mm':'')+(r.dist?' · 1/'+Math.round(1/r.dist):'');
     const wallRow=(r,i)=>{const hd=`<div class="ckR" style="align-items:flex-start;border-bottom:1px solid var(--bd,#8884);padding:6px 0"><button type="button" class="btn" data-i="${i}">⤢</button><div style="flex:1;min-width:0">`;if(!r.bars)return hd+`<b>${esc(r.ad)}</b> ${(r.w||[]).map(x=>`<div class="muted" style="color:#e67e22">⚠ ${esc(x)}</div>`).join('')}</div></div>`;
       const st=r.sar,hz=r.hz;

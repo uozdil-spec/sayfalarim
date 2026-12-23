@@ -64,5 +64,9 @@ async function T(ev,log,W){
   const en=ev(`(()=>{S.lang='en';const e=doc.entities.find(q=>q.st&&q.st.k==='temel'&&q.st.tip==='radye');const R=RESV.R,r=rcAllRaft(R,null,fndOpt(S.don||RCDEF)).find(x=>x.e===e);const d=document.createElement('div');d.innerHTML=punHtml(r)+r.w.join(' ')+bodHtml(R);const t=d.textContent;S.lang='tr';return t;})()`);
   const trw=[...new Set((en.match(/[^\s]*[ğışçöüİĞŞÇÖÜ][^\s]*/g)||[]))];log('EN: '+en.length+' karakter, TR harfli: '+JSON.stringify(trw.slice(0,15)));ok(!trw.filter(w=>!/D(üst|up)|p,üst|üst\b/.test(w)).length,'EN metninde Türkçe kelime yok');
   const an=ev(`(()=>{S.lang='tr';try{showSolve();}catch(e){return 'showSolve '+e.message}const t=document.querySelector('#modal').textContent;closeModal(false);const i=t.indexOf('Bodrumlu bina');return i<0?'bodrum bölümü YOK':t.slice(i,i+420);})()`);log('analiz penceresi: '+an);ok(!/YOK/.test(an),'analiz penceresinde bodrum bölümü');
+  /* telefon 390 */
+  W.frameElement.style.width='390px';W.frameElement.style.height='800px';await wait(1500);
+  for(const lg of ['tr','en']){const t=ev(`(()=>{S.lang='${lg}';S.don=Object.assign(S.don||{},{t:'temel'});showDonati();const m=document.querySelector('#modal');m.querySelectorAll('details').forEach(d=>d.open=true);const d=m.querySelector('.box,.dlg,[role=dialog]')||m.firstElementChild,r=d.getBoundingClientRect(),dt=[...m.querySelectorAll('details')].map(x=>[x.clientWidth,x.scrollWidth]);const o=JSON.stringify({vw:innerWidth,dlg:[Math.round(r.left),Math.round(r.right)],det:dt.slice(0,2),yatayKay:document.documentElement.scrollWidth>innerWidth});closeModal(false);return o;})()`);log('telefon '+lg+': '+t);const j=JSON.parse(t);ok(!j.yatayKay&&j.dlg[1]<=j.vw+1,'telefon '+lg+' taşma yok');}
+  ev(`S.lang='tr'`);
   log('SONUÇ: '+nOk+' geçti, '+nNo+' kaldı · hata: '+errs.length+' '+errs.slice(0,3).join(' | '));
 }
