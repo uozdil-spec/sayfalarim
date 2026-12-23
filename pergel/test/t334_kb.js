@@ -15,7 +15,7 @@ async function T(ev,log,W){
       for(const c of C){const p=P.find(q=>q.ahj.col===c.id),pa=PA.find(q=>q.ahj.col===c.id);if(!p)continue;const L=p.ahj.lay,mm=1e-9,v=okVol(c)*u3,len=c.ah.len*1000;let f=c.ah.b*10*c.ah.h*10*len-L.sl*(L.webLc+2)*(L.webBot+2)-2*Math.PI*(L.dh/2)**2*(L.Cb-L.sl);
         if(pa){const A=pa.ahj.lay;f-=A.sl*(A.webLc+2)*(A.webBot+2)+2*Math.PI*(A.dh/2)**2*(A.Cb-A.sl);}out.vol.push(['kolon',c.ad,v,f*mm]);}
       for(const p of PA){const L=p.ahj.lay,v=okVol(p)*u3,f=L.Bs*L.Bt*L.tb+L.webLc*L.tp*(L.hs+L.webBot-L.tb)+L.tp*L.Cb*(L.hs-L.tf-L.tb)-L.tp*L.tp*(L.hs-L.tf-L.tb)+L.Ca*L.Cb*L.tf-L.webLc*L.tp*L.tf-2*Math.PI*(L.dp/2)**2*L.tp-4*Math.PI*(L.adp/2)**2*L.tb;out.vol.push(['ayak',p.ad,v,f*1e-9]);}
-      for(const t of E.filter(e=>e.ahj&&e.ahj.k==='tem')){const L=doc.entities.find(q=>q.id===t.ahj.p).ahj.lay,v=okVol(t)*u3,f=(L.tem[0]*L.tem[1]*L.tem[2]-4*Math.PI*(L.ad/2)**2*L.hef)*1e-9;out.vol.push(['temel',t.ad,v,f]);}
+      for(const t of E.filter(e=>e.ahj&&e.ahj.k==='tem')){const L=doc.entities.find(q=>q.id===t.ahj.p).ahj.lay,v=okVol(t)*u3,f=(L.tem[0]*L.tem[1]*L.tem[2]-4*Math.PI*(L.ad/2)**2*(L.hef+1))*1e-9;out.vol.push(['temel',t.ad,v,f]);}
       for(const b of Bl){const L=P[0].ahj.lay;const v=okVol(b)*u3;out.vol.push(['bulon',b.ad,v,null]);break;}
       /* çakışma: her çift, kutu kesişirse OCC common */
       const S=E.filter(e=>e.t==='mesh'||e.t==='box').map(e=>({e,h:occShape(e),b:occBB(e)}));

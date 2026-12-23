@@ -9722,7 +9722,7 @@ YON_AH.ka={hs:150,tf:10,tb:12,ae:30,ad:12,akl:'4.6',hef:100,tem:[500,500,500],aw
 function ahKaDesign(KB){if(!KB)return null;const Y=YON_AH.ka,d=KB.d,a3=Math.max(7*d,80),zc1=a3,zc2=zc1+5*d,webBot=zc2+YON_AH.kb.eSt;
   const Bs=KB.Ca+2*2*Y.ae,Bt=KB.Cb+2*2*Y.ae,as=KB.Ca/2+Y.ae,at=KB.Cb/2+Y.ae;
   return {hs:Y.hs,tf:Y.tf,tb:Y.tb,d,tp:KB.tp,sl:KB.sl,dh:KB.dh,dp:KB.dp,wd:KB.wd,wt:KB.wt,iso:KB.iso,kl:KB.kl,st:KB.st,Ca:KB.Ca,Cb:KB.Cb,t1c:KB.t1c,ax:KB.ax,webLc:KB.webLc,zc1,zc2,webBot,a3,
-    Bs,Bt,as,at,ad:Y.ad,akl:Y.akl,hef:Y.hef,tem:Y.tem.slice(),aiso:Y.iso[Y.ad],apul:Y.pul[Y.ad],adp:Y.ad+2,aw:Y.aw};}
+    Bs,Bt,as,at,ad:Y.ad,akl:Y.akl,hef:Y.hef,tem:Y.tem.slice(),aiso:Y.iso[Y.ad],apul:Y.pul[Y.ad],adp:Y.ad+2,aw:Y.aw,ae:Y.ae};}
 function ahKaBuild(list,c,L){const K=OK,u=1/um(),m=v=>v/1000,out=[],lyP=cubLayer(TRE(AHJN.kb[1],AHJN.kb[2]),AHJN.kb[3]),lyB=cubLayer(TRE(AHJN.bul[1],AHJN.bul[2]),AHJN.bul[3]),lyT=cubLayer(TRE(AHJN.tem[1],AHJN.tem[2]),AHJN.tem[3]);
   for(const col of list.filter(e=>e.ah.k==='kolon')){const [A]=col.ah.cl,cx=A[0],cy=A[1],zC=A[2];if(Math.abs(zC-m(L.hs))>1e-6)continue;
     const W=(s,t,z)=>L.ax==='y'?[(cx+t)*u,(cy+s)*u,z*u]:[(cx+s)*u,(cy+t)*u,z*u];
