@@ -5847,6 +5847,7 @@ function uiProps(){if(isRO()){const pr=$('#props');if(pr)pr.innerHTML='';return;
   if(e.stl&&list.length===1){const cn=stlCnCard(e);if(cn)row(TRE('Birleşim denetimi (Çelik Esaslar 2018, Bölüm 13)','Connection check (Steel Esaslar 2018, Ch. 13)'),cn);}
   if(e.stl&&list.length===1){const bp=stlBpCard(e);if(bp)row(TRE('Kolon ayağı / taban levhası (Çelik Esaslar 2018, 13.7–13.8)','Column base plate (Steel Esaslar 2018, 13.7–13.8)'),bp);}
   if(e.stl&&list.length===1){const c9=stl9Card(e);if(c9)row(TRE('Deprem denetimi (TBDY 2018 Bölüm 9)','Seismic check (TBDY 2018 Ch. 9)'),c9);}
+  if(e.ahj&&list.length===1){const ck=ahKbCard(e);if(ck)row(TRE('Kolon başlığı (Ahşap Esaslar 2024 4.11.4, TBDY 12.6)','Column cap (Timber Esaslar 2024 4.11.4, TBDY 12.6)'),ck);}
   if(e.ah&&e.ah.cl&&list.length===1){for(const idx of [0,1]){const w=el('span');w.style.cssText='display:flex;gap:4px';const ins=[0,1,2].map(k=>{const i=el('input',{type:'number',step:'any',value:fmt(+e.ah.cl[idx][k].toFixed(4))});i.style.width='4.4em';return i;});ins.forEach(i=>{i.onchange=()=>{if(!ahMove(e,idx,ins.map(q=>+q.value)))uiProps();};w.append(i);});row(TRE('Uç ','End ')+(idx?'B':'A')+' x,y,z (m)',w);const sb=el('button',{type:'button',className:'btn'});sb.textContent=TRE('En yakın noktaya yakala (0,5 m)','Snap to nearest point (0.5 m)');sb.onclick=()=>{ahSnap(e,idx,.5);};row('',sb);}ro(TRE('Boy (m)','Length (m)'),fmt(+e.ah.len.toFixed(3)));{const ck=ahChkCard(e);if(ck)row(TRE('Kesit denetimi (Esaslar 2024)','Section check (Esaslar 2024)'),ck);}{const kc=ahColCard(e);if(kc)row(TRE('Kolon / çekme denetimi (Esaslar 2024)','Column / tension check (Esaslar 2024)'),kc);{const bc=ahBearCard(e);if(bc)row(TRE('Liflere dik basınç (Esaslar 2024)','Perpendicular compression (Esaslar 2024)'),bc);}{const bo=ahBoltCard(e);if(bo)row(TRE('Bulon / çivi / vida — yatay yük (Esaslar 2024 4.11)','Bolt / nail / screw — lateral (Esaslar 2024 4.11)'),bo);}{const ax=ahAxCard(e);if(ax)row(TRE('Çivi / vida / bulon — eksenel yük (Esaslar 2024 4.11)','Nail / screw / bolt — axial'),ax);}{const bj=ahBjCard(e);if(bj)row(TRE('Birleşimdeki ahşap eleman: kesme, yarılma, net kesit, blok kopma (Esaslar 2024 4.11)','Joint timber member: shear, splitting, net section, block shear'),bj);}{const rg=ahRgCard(e);if(rg)row(TRE('Halka / kayma plakası / dişli plaka (Esaslar 2024 4.11.7–8)','Split ring / shear plate / toothed plate'),rg);}{const pl=ahPlCard(e);if(pl)row(TRE('Delikli metal plaka (Esaslar 2024 4.11.6)','Punched metal plate (Esaslar 2024 4.11.6)'),pl);}}{const nc=ahNotchCard(e);if(nc)row(TRE('Çentik kartı','Notch card'),nc);}const ci=ahCutInfo(e);if(ci){ro(TRE('Eğim','Slope'),fmt(+ci.al.toFixed(2))+'°');ro(TRE('Topuk yatay kesim boyu (m)','Seat cut length (m)'),fmt(+ci.seat.toFixed(4)));ro(TRE('Mahya şakül kesim boyu (m)','Plumb cut length (m)'),fmt(+ci.plumb.toFixed(4)));{const sv=ahCutSvg(e);if(sv){const d=el('div');d.innerHTML=sv;row(TRE('Birleşim kartı','Joint card'),d);}}ro(TRE('Kesimle giden hacim (m³)','Volume removed by cuts (m³)'),fmt(+ci.lost.toExponential(4)));}}
   if(e.st){const sp=el('span');sp.textContent=L('t_'+e.st.k)+(e.st.tip?' · '+L({kirisli:'stDk',asmolen:'stDa',kaset:'stDa2',kirissiz:'stDz',tekil:'stTt',surekli:'stTs',radye:'stTr',kazikli:'stTk',tabla:'tbTa',baslik:'tbBs',daire:'stKd',kare:'stKk'}[e.st.tip]||'stTip'):'')+(e.kat!=null&&katOf(e.kat)?' · '+katOf(e.kat).ad:'');row(L('stEl'),sp);
     const ia=el('input',{type:'text',value:e.ad||''});ia.onchange=()=>{pushUndo();if(ia.value.trim())e.ad=ia.value.trim();touch(e);uiTree&&uiTree();};row(L('stAd'),ia);
@@ -9101,18 +9102,20 @@ const AHN={pay:['AP','Ahşap payandalar','Timber knee braces','#b07a3c'],kolon:[
 function ahKs(t){const m=String(t).match(/^(\d+(?:[.,]\d+)?)\s*[x×/]\s*(\d+(?:[.,]\d+)?)$/);return m?[+m[1].replace(',','.'),+m[2].replace(',','.')]:null;}
 /* üyeler: {k,b,h cm, A,B m (başlangıç/bitiş, plan x,y ve z)}; yalnız düşey ya da yatay (x/y) üyeler */
 function ahPlan(c){const M=[],L=+c.L,W=+c.W,H=+c.H;if(!(L>0&&W>0&&H>0))return M;const kc=ahKs(c.kol),kb=ahKs(c.kir),kt=ahKs(c.tal);if(!kc||!kb||!kt)return M;
+  /* kolon başlığı (gizli T levha): kolon üstü flanş kalınlığı kadar alçalır, kiriş ucu bulon uç uzaklığı (a3,t) kadar kolonu geçer */
+  const KB=c.bir===false?null:ahKbDesign(c,kc,kb,kt);c._kb=KB;const tfm=KB?KB.tf/1000:0,ekb=KB?KB.ek/1000:0;
   const nx=Math.max(1,Math.ceil(L/Math.max(.5,+c.ar||2)-1e-9)),xs=[...Array(nx+1)].map((_,i)=>L*i/nx),ys=c.tur==='portal'?[0,W]:[0,W],hb=kb[1]/100;
   const nyc=c.tur==='pergola'?Math.max(1,Math.ceil(W/Math.max(.5,+c.ar||2)-1e-9)):1,yc=[...Array(nyc+1)].map((_,i)=>W*i/nyc);
-  for(const x of xs)for(const y of yc)M.push({k:'kolon',b:kc[0],h:kc[1],A:[x,y,0],B:[x,y,H-hb]});
+  for(const x of xs)for(const y of yc)M.push({k:'kolon',b:kc[0],h:kc[1],A:[x,y,0],B:[x,y,H-hb-tfm]});
   const zt=H; /* kirişlerin üstü = H */
-  if(c.tur==='portal'){const ek=(c.bag||'gecme')==='gecme'?Math.max(kc[0],kc[1],kt[0])/200:0;/* geçmede ana kiriş kolonun ve talinin dış yüzüne kadar uzar (tam oturma) */for(const x of xs)M.push({k:'kiris',b:kb[0],h:kb[1],A:[x,-ek,zt],B:[x,W+ek,zt],dir:'y'});
+  if(c.tur==='portal'){const ek=Math.max((c.bag||'gecme')==='gecme'?Math.max(kc[0],kc[1],kt[0])/200:0,ekb);/* geçmede ana kiriş kolonun ve talinin dış yüzüne kadar uzar (tam oturma) */for(const x of xs)M.push({k:'kiris',b:kb[0],h:kb[1],A:[x,-ek,zt],B:[x,W+ek,zt],dir:'y'});
     if((c.bag||'gecme')==='gecme'){/* YARIM GEÇME (lap joint): tali sürekli, üstü ana kirişle hizalı; kesişimde üst yarı talide, alt yarı ana kirişte kalır → tali ana kirişe, ana kiriş kolona oturur */const hw=kb[0]/200;
       for(const y of [0,W])M.push({k:'tali',b:kt[0],h:kt[1],A:[xs[0]-hw,y,zt],B:[xs[xs.length-1]+hw,y,zt],dir:'x',lap:1});}
     else if(c.bag==='ust')for(const y of [0,W])M.push({k:'tali',b:kt[0],h:kt[1],A:[0,y,zt+kt[1]/100],B:[L,y,zt+kt[1]/100],dir:'x'});
     else{/* aynı seviye: tali kirişler ana kirişlerin arasına, üst yüzleri hizalı (askı/bağlantı ile birleşir; üst üste binme yok) */const hw=kb[0]/200;
       for(const y of [0,W])for(let i=0;i<xs.length-1;i++){const x0=xs[i]+hw,x1=xs[i+1]-hw;if(x1-x0>.01)M.push({k:'tali',b:kt[0],h:kt[1],A:[x0,y,zt],B:[x1,y,zt],dir:'x'});}}}
-  else if(c.tur==='makas'){const ang=Math.max(10,Math.min(60,+c.egim||30))*Math.PI/180,rise=W/2*Math.tan(ang),P=(k,sc,A,B)=>M.push({k,b:sc[0],h:sc[1],A,B});for(const x of xs){M.push({k:'kiris',b:kb[0],h:kb[1],A:[x,0,zt],B:[x,W,zt],dir:'y'});P('ust',kb,[x,0,zt],[x,W/2,zt+rise]);P('ust',kb,[x,W,zt],[x,W/2,zt+rise]);P('dik',kt,[x,W/2,zt],[x,W/2,zt+rise]);P('cap',kt,[x,W/2,zt],[x,W/4,zt+rise/2]);P('cap',kt,[x,W/2,zt],[x,3*W/4,zt+rise/2]);}}
-  else{for(const y of yc)M.push({k:'kiris',b:kb[0],h:kb[1],A:[0,y,zt],B:[L,y,zt],dir:'x'});
+  else if(c.tur==='makas'){const ang=Math.max(10,Math.min(60,+c.egim||30))*Math.PI/180,rise=W/2*Math.tan(ang),P=(k,sc,A,B)=>M.push({k,b:sc[0],h:sc[1],A,B});for(const x of xs){M.push({k:'kiris',b:kb[0],h:kb[1],A:[x,-ekb,zt],B:[x,W+ekb,zt],dir:'y'});P('ust',kb,[x,0,zt],[x,W/2,zt+rise]);P('ust',kb,[x,W,zt],[x,W/2,zt+rise]);P('dik',kt,[x,W/2,zt],[x,W/2,zt+rise]);P('cap',kt,[x,W/2,zt],[x,W/4,zt+rise/2]);P('cap',kt,[x,W/2,zt],[x,3*W/4,zt+rise/2]);}}
+  else{for(const y of yc)M.push({k:'kiris',b:kb[0],h:kb[1],A:[-ekb,y,zt],B:[L+ekb,y,zt],dir:'x'});
     const n=Math.max(1,Math.floor(W*100/Math.max(10,+c.cit||50)));for(let i=0;i<=n;i++){const y=W*i/n;if(yc.some(v=>Math.abs(v-y)<1e-6))continue;}
     const cn=Math.max(1,Math.floor(L*100/Math.max(10,+c.cit||50)));for(let i=0;i<=cn;i++){const x=L*i/cn;M.push({k:'tali',b:kt[0],h:kt[1],A:[x,-.15,zt+kt[1]/100],B:[x,W+.15,zt+kt[1]/100],dir:'y'});}}
   const pa=+c.pay||0;if(pa>0&&c.tur!=='makas'){/* PAYANDA: kolondan kirişe 45° (a = kolon boyunca = kiriş boyunca); uçlar kolon ve kiriş katılarıyla OCC kesilir (çakışma yok) */
@@ -9585,10 +9588,145 @@ function ahBuild(c){if(!okNeed())return 0;const M=ahPlan(c);if(!M.length){toast(
     for(const t of lap){let h=occShape(t);for(const k of kir){try{const r=OK.cut(h,occShape(k));if(r)h=occSolid(r);}catch(er){}}const n=occEnt(h,t.l,null);if(n){for(const q of ['p','sx','sy','sz','rot'])delete t[q];Object.assign(t,n,{l:t.l,mat:'wood',ah:t.ah});}delete t._lap;}}
   /* payandaları kolon/kiriş/tali katılarıyla kes (üst üste binme olmasın) */
   const solidsOf=list.filter(e=>e.ah.k!=='pay');for(const e of list){if(e.ah.k!=='pay')continue;let h=occShape(e);for(const q of solidsOf){try{const r=OK.cut(h,occShape(q));if(r)h=r;}catch(er){}}const n=occEnt(h,e.l,null);if(n){const k=Object.assign({},e);delete k.br;Object.assign(e,n,{l:e.l,mat:'wood',ah:e.ah});}}
-  commit(list);for(const e of list){const a=AHN[e.ah.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}dirty();requestRender();zoomFit(true);return list.length;}
+  const jn=c._kb?ahKbBuild(list,c,c._kb):[];delete c._kb;
+  commit(list.concat(jn));for(const e of list){const a=AHN[e.ah.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}
+  for(const e of jn){const a=AHJN[e.ahj.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');const j=e.ahj;if(j._c){j.col=j._c.id;j.beam=j._b.id;delete j._c;delete j._b;}if(j._p){j.p=j._p.id;delete j._p;}}
+  dirty();requestRender();zoomFit(true);return list.length+jn.length;}
 function ahList(){const g={};for(const e of doc.entities){if(!e.ah)continue;const a=e.ah,key=a.k+'|'+a.b+'x'+a.h+'|'+a.sn;const r=g[key]||(g[key]={k:a.k,ks:a.b+'×'+a.h,sn:a.sn,n:0,L:0,V:0});r.n++;const lm=a.len;r.L+=lm;let v=lm*a.b/100*a.h/100;if(e.t==='mesh'&&OK){try{const w=okVol(e)*um()**3;if(isFinite(w)&&w>0)v=w;}catch(er){}}r.V+=v;}/* mesh: kesimli GERÇEK OCC hacmi */return Object.values(g);}
 /* ucu, başka ahşap üyenin en yakın eksen ucuna ya da orta noktasına yakala (en çok r m uzaklıkta) */
 function ahSnap(e,idx,r){const p=e.ah.cl[idx];let best=null;for(const q of doc.entities){if(q===e||!q.ah||!q.ah.cl)continue;const [A,B]=q.ah.cl;for(const c of [A,B,[(A[0]+B[0])/2,(A[1]+B[1])/2,(A[2]+B[2])/2]]){const d=Math.hypot(c[0]-p[0],c[1]-p[1],c[2]-p[2]);if(d<=r&&(!best||d<best.d))best={d,c};}}if(!best){toast(TRE('Yakında bağlanacak nokta yok','No point nearby'),3500);return false;}return ahMove(e,idx,best.c.map(v=>+v.toFixed(6)));}
+/* ===== AHŞAP KOLON BAŞLIĞI (kolon–kiriş birleşimi): gizli çelik T levha (kolon ve kiriş yarığına girer) + bulon, pul, somun.
+   Yerli kurallar: TBDY 2018 12.6.1 (tekrarlı yükte elemanlar ayrılmaz → mekanik bağlantı), 12.6.2 (d ≤ 16 mm), 12.2.2.4 a (sünek: d ≤ 12 ve ahşap kalınlığı ≥ 10d), 12.3.3 a (sünek değilse deprem iç kuvveti × D);
+   Ahşap Esaslar 2024: 1.6.1 (kolon–kiriş birleşimi sünek), 3.5 (mafsal kabulü), 4.11.4 (bulon 6–30 mm, 4.6/4.8/5.6/8.8; ahşapta delik ≤ d + 1, çelikte ≤ max(d + 2; 1,1d); pul ≥ 3d, kalınlık ≥ 0,3d),
+   Tablo 4.25 (a1 = (4 + |cos α|)d, a2 = 4d, a3,t = maks(7d; 80), a3,c, a4,t = maks((2 + 2 sin α)d; 3d), a4,c = 3d), Denk 4.270–4.271 nef, Tablo 4.20 c (kalın çelik levha), 4.249–4.250 yarılma, 4.24 dik basınç,
+   4.11.4.2 (pul altı 3·fc,90,k); çelik levha ÇYTHYE 2018 Bölüm 13 (Tablo 13.7 Fnv/Fnt, 13.10b, 13.14, 13.4 kaynak). Sayfa görüntülerinden okundu (Esaslar RG s. 183–184, 186, 202–203).
+   Yerleşim (YORUM, uygulama): levha kalınlığı tp = maks(10, d) ≥ d (kalın levha), yarık tp + 2, flanş 10 mm kolon kesiti kadar; kirişte 2 bulon (liflere paralel 5d aralık), kolonda 2 bulon (üstten maks(7d; 80) ve 5d);
+   çelik kenar uzaklığı ≥ 22 mm (Tablo 13.9 M16 değeri; daha küçük çap tabloda yok → güvenli yan). */
+YON_AH.kb={tp:10,tf:10,sl:2,ds:[12,10,8],kl:'4.6',st:'S235',gap:3,eSt:22,hng:3,wTop:30,aw:4,
+  /* ISO 4014 / 4032 [anahtar ağzı s, baş k, somun m] mm; diş dibi çapı d3 (ISO 724) mm */
+  iso:{8:[13,5.3,6.8,6.466],10:[16,6.4,8.4,8.160],12:[18,7.5,10.8,9.853]}};
+const AHJN={kb:['KB','Ahşap birleşim levhaları','Timber connection plates','#6c7a86'],bul:['BL','Ahşap birleşim bulonları','Timber connection bolts','#9aa1a8']};
+/* yerleşim (mm): c = ahşap aracı girdileri, kc/kb/kt kesitler (cm) */
+function ahKbDesign(c,kc,kb,kt){const Y=YON_AH.kb,ax=c.tur==='pergola'?'x':'y',bb=kb[0]*10,hb=kb[1]*10,ht=kt[1]*10,Cb=(ax==='y'?kc[0]:kc[1])*10,Ca=(ax==='y'?kc[1]:kc[0])*10;
+  const bag=c.tur==='portal'?(c.bag||'gecme'):'';
+  /* kiriş yüzünde başka eleman (portal tali kirişleri): pul/somun üstü onların altında kalmalı */
+  const zf=bag==='gecme'?hb-ht-Y.gap:bag==='ayni'?hb-ht-Y.hng-Y.gap:Infinity,wl=bag==='gecme'?hb-ht/2-Y.gap:hb-Y.wTop;
+  for(const d of Y.ds){const tp=Math.max(Y.tp,d),sl=tp+Y.sl,t1b=(bb-sl)/2,t1c=(Cb-sl)/2,wd=Math.ceil(3*d),wt=Math.ceil(.3*d-1e-9);
+    if(t1b<2*d||t1c<2*d)continue;
+    const zMin=Math.max(2+2,3)*d/* a4,t, α = 90° (kalkmada yüklü kenar alt) */,zMax=Math.min(hb-3*d/* a4,c */,zf-wd/2);if(zMin>zMax+1e-9)continue;
+    const zb=Math.min(zMax,Math.max(zMin,hb/2)),webTop=zb+Y.eSt;if(webTop>wl+1e-9)continue;
+    if(Ca/2<4*d)continue;/* kolonda kiriş ekseni boyunca yatay kuvvet: a4,t (α = 90°) */
+    const a1=5*d,webL=a1+2*Y.eSt;if(webL>Ca+1e-9)continue;
+    const a3=Math.max(7*d,80),zc1=a3,zc2=zc1+5*d,webBot=zc2+Y.eSt,ek=Math.max(Ca/2,a1/2+a3);
+    return {d,tp,tf:Y.tf,sl,t1b,t1c,wd,wt,zb,webTop,webBot,webL,a1,a3,zc1,zc2,ek,ax,bb,hb,Cb,Ca,iso:Y.iso[d],kl:Y.kl,st:Y.st,dh:d+1,dp:Math.max(d+2,1.1*d)};}
+  return null;}
+/* 3B: her kolon üstüne levha + bulon; kolon ve kiriş yarık + delik ile kesilir (gerçek katı) */
+function ahKbBuild(list,c,L){const K=OK,u=1/um(),m=v=>v/1000,out=[],cuts=new Map(),lyP=cubLayer(TRE(AHJN.kb[1],AHJN.kb[2]),AHJN.kb[3]),lyB=cubLayer(TRE(AHJN.bul[1],AHJN.bul[2]),AHJN.bul[3]);
+  const cols=list.filter(e=>e.ah.k==='kolon'),beams=list.filter(e=>e.ah.k==='kiris'),add=(e,h)=>{(cuts.get(e)||cuts.set(e,[]).get(e)).push(h);};
+  for(const col of cols){const [A,B]=col.ah.cl,cx=A[0],cy=A[1],zT=B[2],zB0=zT+m(L.tf);
+    const bm=beams.find(b=>{const [P,Q]=b.ah.cl,zb=P[2]-b.ah.h/200;if(Math.abs(zb-zB0)>1e-4)return false;return L.ax==='y'?Math.abs(P[0]-cx)<1e-6&&cy>=Math.min(P[1],Q[1])-1e-9&&cy<=Math.max(P[1],Q[1])+1e-9:Math.abs(P[1]-cy)<1e-6&&cx>=Math.min(P[0],Q[0])-1e-9&&cx<=Math.max(P[0],Q[0])+1e-9;});
+    if(!bm)continue;
+    const [P,Q]=bm.ah.cl,sA=L.ax==='y'?[P[1],Q[1]]:[P[0],Q[0]],sc=L.ax==='y'?cy:cx,dEnd=Math.min(Math.abs(sc-sA[0]),Math.abs(sc-sA[1]))*1000,end=dEnd<L.Ca/2+L.a1/2+L.a3+1;
+    const W=(s,t,z)=>L.ax==='y'?[(cx+t)*u,(cy+s)*u,z*u]:[(cx+s)*u,(cy+t)*u,z*u];
+    const box=(s0,s1,t0,t1,z0,z1)=>{const a=W(s0,t0,z0),b=W(s1,t1,z1),lo=[0,1,2].map(i=>Math.min(a[i],b[i])),hi=[0,1,2].map(i=>Math.max(a[i],b[i]));return K.translate(K.makeBox(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]),lo[0],lo[1],lo[2]);};
+    const cyl=(s,z,t0,t1,r)=>tfAlong(K,LL=>K.makeCylinder(r*u,LL),W(s,t0,z),W(s,t1,z));
+    const hex=(s,z,t0,t1,sf)=>tfAlong(K,LL=>{const R=sf/Math.sqrt(3)*u,pts=[];for(let i=0;i<6;i++){const t=Math.PI/3*i+Math.PI/6;pts.push([R*Math.cos(t),R*Math.sin(t),0]);}const Ed=pts.map((q,i)=>K.makeLineEdge(V3(q),V3(pts[(i+1)%6])));return K.extrude(K.makeFace(K.makeWire(Ed)),0,0,LL);},W(s,t0,z),W(s,t1,z));
+    const hw=m(L.webL)/2,ts=m(L.sl)/2,e1=.001;
+    /* yarıklar ve delikler */
+    add(col,box(-hw-e1,hw+e1,-ts,ts,zT-m(L.webBot)-.002,zT+e1));add(bm,box(-hw-e1,hw+e1,-ts,ts,zB0-e1,zB0+m(L.webTop)+.002));
+    const Bb=[[-m(L.a1)/2,zB0+m(L.zb),m(L.bb)/2,bm],[m(L.a1)/2,zB0+m(L.zb),m(L.bb)/2,bm],[0,zT-m(L.zc1),m(L.Cb)/2,col],[0,zT-m(L.zc2),m(L.Cb)/2,col]];
+    for(const [s,z,w,tg] of Bb)add(tg,cyl(s,z,-w-.005,w+.005,m(L.dh)/2));
+    /* levha: flanş (kolon kesiti) + gövde, delikler */
+    let pl=K.fuse(box(-m(L.Ca)/2,m(L.Ca)/2,-m(L.Cb)/2,m(L.Cb)/2,zT,zB0),box(-hw,hw,-m(L.tp)/2,m(L.tp)/2,zT-m(L.webBot),zB0+m(L.webTop)));
+    for(const [s,z] of Bb)pl=K.cut(pl,cyl(s,z,-m(L.tp)/2-.002,m(L.tp)/2+.002,m(L.dp)/2));
+    const pe=occEnt(pl,lyP,null);if(!pe)continue;pe.ahj={k:'kb',ax:L.ax,lay:Object.assign({},L,{iso:L.iso.slice()}),end,ov:end?Math.max(0,dEnd-L.Ca/2):null,l1:Math.abs(sA[1]-sA[0])*1000,mal:c.mal,sn:c.sn,
+      f:{N:0,Fz:0,Fa:0,Fp:0,dep:0,D:2,nem:'az',sN:'kalici',sF:'anlik'},_c:col,_b:bm};out.push(pe);
+    /* bulonlar: baş + pul | gövde | pul + somun */
+    const [sf,kH,mN]=L.iso;for(const [s,z,w] of Bb){const wt=m(L.wt),wr=m(L.wd)/2,tail=m(mN)+.003,Lb=Math.ceil((2*w*1000+2*L.wt+mN+3)/10)*10;
+      let b=cyl(s,z,-w-wt,-w-wt+m(Lb),m(L.d)/2);b=K.fuse(b,hex(s,z,-w-wt-m(kH),-w-wt,sf/1000));b=K.fuse(b,cyl(s,z,-w-wt,-w,wr));b=K.fuse(b,cyl(s,z,w,w+wt,wr));b=K.fuse(b,hex(s,z,w+wt,w+wt+m(mN),sf/1000));
+      const be=occEnt(b,lyB,null);if(be){be.ahj={k:'bul',d:L.d,kl:L.kl,Lb,on:z>zT?'kiris':'kolon',_p:pe};out.push(be);}}}
+  for(const [e,hs] of cuts){let h=occShape(e);for(const q of hs){try{h=K.cut(h,q);}catch(er){}}const n=occEnt(h,e.l,null);if(n){for(const q of ['p','sx','sy','sz','rot'])delete e[q];Object.assign(e,n,{l:e.l,mat:'wood',ah:e.ah});}}
+  return out;}
+/* hesap: o = {mal, sn, lay, end, ov (mm), l1 (mm), f} — kN, mm */
+function ahKbCalc(o){const L=o.lay,F=o.f||{},Y=YON_AH,B=Y.bolt,lam=o.mal==='lamine'||o.mal==='gl',mal=lam?'lamine':'kereste',m=ahMat(mal,o.sn);if(!m)return {err:TRE('Malzeme tablosu yok','No material table')};
+  const ax=(lam?Y.axs.glh:Y.axs.mas)[o.sn],f90=lam?Y.fc90.GL:Y.fc90[o.sn],gm=Y.gam[mal],gC=B.gM,cn=Y.cN[F.nem||'az'],cyN=Y.cY[F.sN||'kalici'],cyF=Y.cY[F.sF||'anlik'];
+  const d=L.d,fu=B.fu[L.kl],My=B.my.k*fu*Math.pow(d,B.my.e),rk=m.rk,fh0=B.fh.k*(1-B.fh.c*d)*rk,k90=B.k90.yum[0]+B.k90.yum[1]*d,fhA=a=>{const r=a*Math.PI/180;return fh0/(k90*Math.sin(r)**2+Math.cos(r)**2);};
+  const f0=v=>fmt(+(+v).toFixed(0)),f1=v=>fmt(+(+v).toFixed(1)),f2=v=>fmt(+(+v).toFixed(2)),f3=v=>fmt(+(+v).toFixed(3));
+  const rows=[],uy=[],H=t=>rows.push({h:t}),R=(k,dem,cap,dd)=>{const r=cap>0?dem/cap:(dem>0?Infinity:0);rows.push({k,v:r,d:dd,ok:r<=1+1e-9});return r;},G=(k,ok,dd)=>rows.push({k,v:null,d:dd,ok});
+  /* bağlantı elemanı başına, kesme düzlemi başına Fv,Rk (Tablo 4.20 c, kalın levha tp ≥ d; Fax = 0) */
+  const fvPl=(t1,a)=>{const fh=fhA(a),md=[{k:'(c)',v:fh*t1*d},{k:'(d)',v:fh*t1*d*(Math.sqrt(2+4*My/(fh*d*t1*t1))-1)},{k:'(e)',v:2.3*Math.sqrt(My*fh*d)}];return md.reduce((p,x)=>x.v<p.v?x:p,md[0]);};
+  const nef=(n,a1,a)=>{const n0=Math.min(n,Math.pow(n,B.nef.p)*Math.pow(a1/(B.nef.q*d),.25));return n0+(n-n0)*Math.min(90,a)/90;};
+  const grp=(t1,a,n,a1,cy)=>{const g=fvPl(t1,a),ne=nef(n,a1,a),Rk=2*ne*g.v;return {g,ne,Rk,Rd:cn*cy*Rk/gC/1000};};
+  const sun=d<=12&&L.t1b>=10*d&&L.t1c>=10*d,D=F.dep&&!sun?(+F.D||2):1,N=+F.N||0,Fz=(+F.Fz||0)*D,Fa=(+F.Fa||0)*D,Fp=(+F.Fp||0)*D;
+  H(TRE('Birleşim','Connection'));
+  rows.push({k:TRE('Gizli çelik T levha','Concealed steel T-plate')+' '+L.tp+' mm '+L.st+' · '+TRE('kirişte 2, kolonda 2 bulon','2 bolts in beam, 2 in column')+' M'+d+' '+L.kl,v:null,d:TRE('Yarık '+L.sl+' mm; kirişte yarığın iki yanı t1 = '+f1(L.t1b)+' mm, kolonda t1 = '+f1(L.t1c)+' mm. Flanş '+L.tf+' mm kolon kesiti kadar: düşey yük kiriş → flanş → kolon ezilmeyle geçer. Mafsallı birleşim (Esaslar 3.5; modelde mafsal kabul edilir).','Slot '+L.sl+' mm; side timber t1 = '+f1(L.t1b)+' mm (beam), '+f1(L.t1c)+' mm (column). Flange '+L.tf+' mm over the column: vertical load passes by bearing. Pinned joint (Esaslar 3.5).')});
+  G(TRE('TBDY 12.6.1: elemanlar tekrarlı yükte ayrılmaz (kiriş ve kolon bulonla levhaya bağlı)','TBDY 12.6.1: members cannot separate under cyclic load (bolted to the plate)'),true);
+  G(TRE('Bulon çapı d = '+d+' mm: 6 ≤ d ≤ 30 (Esaslar 4.11.4), d ≤ 16 (TBDY 12.6.2)','Bolt d = '+d+' mm: 6–30 (Esaslar 4.11.4), ≤ 16 (TBDY 12.6.2)'),d>=6&&d<=16);
+  G(TRE('Sünek birleşim (TBDY 12.2.2.4 a: d ≤ 12 ve ahşap kalınlığı ≥ 10d = '+10*d+' mm)','Ductile (TBDY 12.2.2.4 a: d ≤ 12 and timber ≥ 10d = '+10*d+' mm)'),sun,sun?TRE('Deprem iç kuvveti R ile azaltılmış haliyle kullanılır (12.3.2).','Seismic forces reduced by R (12.3.2).'):TRE('Sağlanmıyor: deprem kuvvetleri D ile büyütülür (TBDY 12.3.3 a)'+(F.dep?' — D = '+D+' uygulandı.':'; deprem işaretlenirse uygulanır.'),'Not met: seismic forces × D (TBDY 12.3.3 a)'+(F.dep?', D = '+D+' applied.':'.')));
+  G(TRE('Delik: ahşapta '+L.dh+' ≤ d + 1, levhada '+f1(L.dp)+' ≤ maks(d + 2; 1,1d) mm (Esaslar 4.11.4)','Holes: timber '+L.dh+' ≤ d + 1, plate '+f1(L.dp)+' ≤ max(d + 2; 1.1d) mm'),L.dh<=d+1&&L.dp<=Math.max(d+2,1.1*d)+1e-9);
+  G(TRE('Pul Ø'+L.wd+' × '+L.wt+' mm: çap ≥ 3d, kalınlık ≥ 0,3d (Esaslar 4.11.4)','Washer Ø'+L.wd+' × '+L.wt+' mm: ≥ 3d, ≥ 0.3d'),L.wd>=3*d-1e-9&&L.wt>=.3*d-1e-9);
+  G(TRE('Levha tp = '+L.tp+' ≥ d: kalın levha (Esaslar 4.11, Tablo 4.20 c)','Plate tp = '+L.tp+' ≥ d: thick plate (Table 4.20 c)'),L.tp>=d);
+  H(TRE('Aralıklar (Esaslar Tablo 4.25)','Spacings (Esaslar Table 4.25)'));
+  G(TRE('Kiriş: a1 = '+L.a1+' ≥ (4 + |cos α|)d = '+5*d+' mm (α = 0° en elverişsiz)','Beam: a1 = '+L.a1+' ≥ (4 + |cos α|)d = '+5*d),L.a1>=5*d-1e-9);
+  G(TRE('Kiriş: alt kenar (kalkmada yüklü) a4,t = '+f1(L.zb)+' ≥ maks((2 + 2 sin 90°)d; 3d) = '+4*d+' mm','Beam: bottom (loaded in uplift) a4,t = '+f1(L.zb)+' ≥ '+4*d),L.zb>=4*d-1e-9);
+  G(TRE('Kiriş: üst kenar a4,c = '+f1(L.hb-L.zb)+' ≥ 3d = '+3*d+' mm','Beam: top a4,c = '+f1(L.hb-L.zb)+' ≥ 3d = '+3*d),L.hb-L.zb>=3*d-1e-9);
+  if(o.end)G(TRE('Kiriş ucu a3,t = '+f1(o.ov+L.Ca/2-L.a1/2)+' ≥ maks(7d; 80) = '+L.a3+' mm','Beam end a3,t = '+f1(o.ov+L.Ca/2-L.a1/2)+' ≥ max(7d; 80) = '+L.a3),o.ov+L.Ca/2-L.a1/2>=L.a3-1e-6);
+  G(TRE('Kolon: üst uç (kalkmada yüklü) a3,t = '+L.zc1+' ≥ maks(7d; 80) = '+L.a3+' mm; a1 = '+(L.zc2-L.zc1)+' ≥ 5d','Column: top end a3,t = '+L.zc1+' ≥ '+L.a3+'; a1 = '+(L.zc2-L.zc1)+' ≥ 5d'),L.zc1>=L.a3-1e-9&&L.zc2-L.zc1>=5*d-1e-9);
+  G(TRE('Kolon: yan kenar (kiriş ekseni boyunca yatayda) a4,t = '+f1(L.Ca/2)+' ≥ 4d = '+4*d+' mm','Column: side a4,t = '+f1(L.Ca/2)+' ≥ 4d'),L.Ca/2>=4*d-1e-9);
+  G(TRE('Çelik kenar uzaklığı '+YON_AH.kb.eSt+' mm (Tablo 13.9 M16 değeri; M'+d+' tabloda yok — YORUM, güvenli yan)','Steel edge distance '+YON_AH.kb.eSt+' mm (Table 13.9 M16 value; INTERPRETATION)'),true);
+  H(TRE('Kuvvetler','Forces')+(D>1?' (Fz, Fa, Fp × D = '+D+')':''));
+  if(!(N||Fz||Fa||Fp))uy.push(TRE('Kuvvet girilmedi: aşağıda dayanımlar gösteriliyor. Kiriş mesnet tepkisini ve rüzgâr/deprem kuvvetlerini yaz.','No forces entered: capacities are shown.'));
+  /* 1 düşey yük: kiriş altında dik basınç (yarık genişliği düşülür), kolon üstünde basınç */
+  const br=ahBear({mal,sn:o.sn,P:N,l:L.Ca,a:o.end?o.ov:Y.bearL,a2:Y.bearL,l1:o.l1||3000,h:L.hb/10,b:(L.bb-L.sl)/10,tip:'ayrik',nem:F.nem,sure:F.sN});
+  if(br&&!br.err)for(const x of br.rows)rows.push({k:TRE('Kiriş altı — ','Beam bearing — ')+x.k,v:N>0?x.v:null,d:x.d+TRE(' ; yarık düşüldü: b = '+f1(L.bb-L.sl)+' mm',' ; slot deducted'),ok:N>0?x.v<=1+1e-9:null});
+  {const Ac=L.Ca*L.Cb-L.sl*L.webL,fc=cn*cyN/gm*ax[1];if(N>0)R(TRE('Kolon üstü basınç (liflere paralel, Esaslar 4.2)','Column top compression (Esaslar 4.2)'),N*1e3/Ac,fc,'σ = N/(A − yarık) = '+f3(N*1e3/Ac)+' MPa ≤ fc,0,d = '+f3(fc)+' MPa');else rows.push({k:TRE('Kolon üstü basınç dayanımı','Column top compression capacity'),v:null,d:'fc,0,d·(A − yarık) = '+f2(fc*Ac/1e3)+' kN'});}
+  /* 2 kalkma Fz: kiriş bulonları (α = 90°), yarılma; kolon bulonları (α = 0°), kolon net kesit */
+  const gB90=grp(L.t1b,90,2,L.a1,cyF),gC0=grp(L.t1c,0,2,L.zc2-L.zc1,cyF),gB0=grp(L.t1b,0,2,L.a1,cyF),gC90=grp(L.t1c,90,2,L.zc2-L.zc1,cyF);
+  const dTxt=(g,t1,a)=>TRE('fh,'+a+',k = '+f2(fhA(a))+' MPa, My,Rk = '+f0(My)+' N·mm, t1 = '+f1(t1)+' mm; Tablo 4.20 c '+g.g.k+' = '+f0(g.g.v)+' N/düzlem; 2 düzlem × nef = '+f2(g.ne)+' → Rk = '+f2(g.Rk/1e3)+' kN; Rd = CN·CY·Rk/γM (1,30) = '+f2(g.Rd)+' kN',
+    'fh,'+a+',k = '+f2(fhA(a))+' MPa, t1 = '+f1(t1)+' mm; Table 4.20 c '+g.g.k+' = '+f0(g.g.v)+' N/plane; 2 planes × nef = '+f2(g.ne)+' → Rd = '+f2(g.Rd)+' kN');
+  const cap=(k,dem,g,t1,a)=>dem>0?R(k,dem,g.Rd,dTxt(g,t1,a)):rows.push({k,v:null,d:dTxt(g,t1,a)});
+  cap(TRE('Kalkma Fz — kiriş bulonları (α = 90°)','Uplift Fz — beam bolts (α = 90°)'),Fz,gB90,L.t1b,90);
+  {const he=L.zb,F90=14*L.bb*Math.sqrt(he/(1-he/L.hb)),Rd=cn*cyF/gC*F90/1e3,t=TRE('F90,Rk = 14·b·w·√(he/(1 − he/h)) = 14·'+L.bb+'·1·√('+f1(he)+'/(1 − '+f1(he)+'/'+L.hb+')) = '+f2(F90/1e3)+' kN (Denk 4.249); F90,Rd = CN·CY/Ω·F90,Rk = '+f2(Rd)+' kN (4.250, Ω = 1,30 YORUM); talep: kalkmanın tamamı bir yanda (YORUM, güvenli yan)','F90,Rk = 14·b·w·√(he/(1 − he/h)) = '+f2(F90/1e3)+' kN (Eq 4.249); F90,Rd = '+f2(Rd)+' kN');
+    Fz>0?R(TRE('Kiriş yarılması (Esaslar Denk 4.249–4.250)','Beam splitting (Eq 4.249–4.250)'),Fz,Rd,t):rows.push({k:TRE('Kiriş yarılma dayanımı','Beam splitting capacity'),v:null,d:t});}
+  cap(TRE('Kalkma Fz — kolon bulonları (α = 0°, Denk 4.270 nef)','Uplift Fz — column bolts (α = 0°, Eq 4.270)'),Fz,gC0,L.t1c,0);
+  {const An=L.Ca*L.Cb-L.sl*L.webL-2*L.dh*L.t1c,ft=cn*cyF/gm*ahCB(mal,Math.max(L.Ca,L.Cb))*ax[0];if(Fz>0)R(TRE('Kolon net kesit çekme (Denk 4.2)','Column net tension (Eq 4.2)'),Fz*1e3/An,ft,'An = A − yarık − 2·(d + 1)·t1 = '+f0(An)+' mm²; σ = '+f3(Fz*1e3/An)+' ≤ ft,0,d = '+f3(ft)+' MPa');}
+  /* 3 yatay Fa (kiriş ekseni boyunca) */
+  cap(TRE('Yatay Fa — kiriş bulonları (α = 0°)','Horizontal Fa — beam bolts (α = 0°)'),Fa,gB0,L.t1b,0);
+  cap(TRE('Yatay Fa — kolon bulonları (α = 90°, Denk 4.271 nef = n)','Horizontal Fa — column bolts (α = 90°)'),Fa,gC90,L.t1c,90);
+  /* 4 yatay Fp (bulon ekseni boyunca): pul altı basınç (4.11.4.2), bulon çekmesi, gövde levhası zayıf eksen eğilmesi */
+  {const Aw=Math.PI/4*(L.wd*L.wd-L.dh*L.dh),Rw=cn*cyF/gC*3*f90*Aw*2/1e3,At=Math.PI/4*L.iso[3]**2,Fub=YON_CEB.bc[L.kl][1],Rt=.75*Fub*At*2/1e3,Rb=Math.min(Rw,Rt),
+      t=TRE('2 bulon: pul altı 3·fc,90,k·Apul = 3·'+f90+'·'+f0(Aw)+' mm² → Rd = '+f2(Rw)+' kN (Esaslar 4.11.4.2, γM 1,30); bulon çekmesi φ·Fub·A(diş dibi) = 0,75·'+Fub+'·'+f1(At)+' × 2 = '+f2(Rt)+' kN (diş dibi Esaslar 4.11.4.2, φ ÇYTHYE 13.3.9 — YORUM)','2 bolts: washer bearing 3·fc,90,k·A → '+f2(Rw)+' kN; bolt tension φ·Fub·A(root) × 2 = '+f2(Rt)+' kN (INTERPRETATION)');
+    Fp>0?R(TRE('Yatay Fp (bulon ekseni boyunca) — pul / bulon','Horizontal Fp (along bolt axis) — washer / bolt'),Fp,Rb,t):rows.push({k:TRE('Yatay Fp dayanımı (pul / bulon)','Fp capacity (washer / bolt)'),v:null,d:t});
+    const K0=YON_CE.kal[L.st][0],Mp=.9*K0[0]*L.webL*L.tp*L.tp/4/1e6,lev=Math.max(L.zb,L.zc2)+L.tf/2,t2=TRE('φMp = 0,90·Fy·l·tp²/4 = '+f3(Mp)+' kN·m (l = '+L.webL+' mm); M = Fp·e, e = '+f1(lev)+' mm (flanştan en uzak bulona, YORUM)','φMp = '+f3(Mp)+' kN·m; M = Fp·e, e = '+f1(lev)+' mm (INTERPRETATION)');
+    Fp>0?R(TRE('Gövde levhası zayıf eksen eğilmesi (ÇYTHYE, plastik; YORUM)','Web plate weak-axis bending (plastic; INTERPRETATION)'),Fp*lev/1e3,Mp,t2):rows.push({k:TRE('Gövde levhası zayıf eksen eğilme dayanımı','Web plate weak-axis bending capacity'),v:null,d:t2});}
+  /* 5 çelik: bulon kesme (13.10b, iki düzlem), levha ezilmesi (13.14a), gövde çekme (kalkma) */
+  {const CE=YON_CEB,Fnv=CE.fn[L.kl][1],Ab=Math.PI*d*d/4,rv=.75*Fnv*Ab*2/1e3,K0=YON_CE.kal[L.st][0],lc=YON_AH.kb.eSt-L.dp/2,rb=.75*Math.min(1.2*lc*L.tp*K0[1],2.4*d*L.tp*K0[1])/1e3,Vb=Math.hypot(Fz,Fa)/2;
+    H(TRE('Çelik levha ve bulon (ÇYTHYE 2018 Bölüm 13)','Steel plate and bolts (Steel Esaslar 2018 Ch. 13)'));
+    const t=TRE('bulon başına: kesme φ·Fnv·Ab·2 = 0,75·'+Fnv+'·'+f1(Ab)+'·2 = '+f2(rv)+' kN (Tablo 13.7, Denk 13.10b); ezilme φ·min(1,2·lc·t·Fu; 2,4·d·t·Fu) = '+f2(rb)+' kN (Denk 13.14a, lc = '+f1(lc)+' mm, en kısa kenar — YORUM)','per bolt: shear '+f2(rv)+' kN (Eq 13.10b), bearing '+f2(rb)+' kN (Eq 13.14a)');
+    Vb>0?R(TRE('Bulon kesme / levha ezilmesi (en yüklü bulon √(Fz² + Fa²)/2)','Bolt shear / plate bearing (√(Fz² + Fa²)/2)'),Vb,Math.min(rv,rb),t):rows.push({k:TRE('Bulon kesme / levha ezilme dayanımı','Bolt shear / bearing capacity'),v:null,d:t});
+    const Ag=L.webL*L.tp,An=(L.webL-L.dp)*L.tp,Py=.9*K0[0]*Ag/1e3,Pu=.75*K0[1]*An/1e3,t3=TRE('akma φ·Fy·Ag = 0,90·'+K0[0]+'·'+f0(Ag)+' = '+f2(Py)+' kN; kopma φ·Fu·An = 0,75·'+K0[1]+'·'+f0(An)+' = '+f2(Pu)+' kN (Bölüm 5 çekme, U = 1)','yield '+f2(Py)+' kN; rupture '+f2(Pu)+' kN');
+    Fz>0?R(TRE('Gövde levhası çekme (kalkma)','Web plate tension (uplift)'),Fz,Math.min(Py,Pu),t3):rows.push({k:TRE('Gövde levhası çekme dayanımı','Web plate tension capacity'),v:null,d:t3});
+    const aMin=(CE.aMin.find(r=>L.tp<=r[0])||[0,5])[1];G(TRE('Flanş–gövde köşe kaynağı a = '+YON_AH.kb.aw+' ≥ Tablo 13.4 en az '+aMin+' mm (dört dikiş; flanş yalnız basınç aktarır, kaynak yapısal — YORUM)','Flange–web fillet weld a = '+YON_AH.kb.aw+' ≥ Table 13.4 min '+aMin+' mm (INTERPRETATION)'),YON_AH.kb.aw>=aMin);}
+  /* YABANCI STANDART karşılaştırması: orta çelik levhalı çift etkili birleşim */
+  {const g=fvPl(L.t1b,90);H(TRE('YABANCI STANDART — EN 1995-1-1 8.2.3 Denk 8.11 (f)–(h)','FOREIGN STANDARD — EN 1995-1-1 8.2.3 Eq 8.11 (f)–(h)'));
+    rows.push({k:TRE('Neden: Esaslar Tablo 4.20 d yalnız dış çelik levhayı verir; ortada çelik levhalı birleşim için madde yok. YERLİ hesap: Tablo 4.20 c kalın levha formülleri her kesme düzlemine (YORUM).','Why: Esaslar Table 4.20 d covers outer steel plates only; TURKISH result uses Table 4.20 c (thick plate) per shear plane (INTERPRETATION).'),v:null,
+      d:TRE('EN 1995-1-1 orta kalın levha: (f) fh·t1·d, (g) fh·t1·d[√(2 + 4My/(fh·d·t1²)) − 1], (h) 2,3√(My·fh·d) — kiriş α = 90°: '+g.k.replace(/[()]/g,'').replace('c','f').replace('d','g').replace('e','h')+' = '+f0(g.v)+' N/düzlem; YERLİ '+g.k+' = '+f0(g.v)+' N; fark %0 (formüller aynı). Tasarım yerli sonuçla.',
+        'EN 1995-1-1 central thick plate (f)/(g)/(h): '+f0(g.v)+' N/plane; TURKISH '+f0(g.v)+' N; difference 0% (same formulas). Design uses the Turkish result.')});}
+  const ok=rows.every(x=>x.ok!==false);return {rows,uy,ok,sun,D};}
+/* Özellikler kartı (levha ya da bulonu seçince) */
+function ahKbCard(e){const p=e.ahj&&e.ahj.k==='bul'?doc.entities.find(q=>q.id===e.ahj.p):e;if(!p||!p.ahj||p.ahj.k!=='kb')return null;const j=p.ahj,c=j.f,w=el('div');w.style.cssText='font-size:12px';
+  const lab=(l,x)=>{const d=el('label');d.style.cssText='display:inline-flex;gap:3px;align-items:center;margin:2px 6px 2px 0';d.append(document.createTextNode(l),x);return d;};
+  const inp=(k,l)=>{const i=el('input',{type:'number',step:'any',value:c[k]});i.style.width='4.6em';i.onchange=()=>{c[k]=+i.value||0;touch(p);draw();};return lab(l,i);};
+  const sel=(k,l,o)=>{const x=el('select');x.innerHTML=o.map(q=>'<option value="'+q[0]+'">'+q[1]+'</option>').join('');x.value=c[k];x.onchange=()=>{c[k]=x.value;touch(p);draw();};return lab(l,x);};
+  const ck=el('input',{type:'checkbox'});ck.checked=!!c.dep;ck.onchange=()=>{c.dep=ck.checked?1:0;touch(p);draw();};
+  const SU=[['kalici',TRE('kalıcı','permanent')],['orta',TRE('orta süreli','medium')],['anlik',TRE('anlık','instantaneous')]];
+  w.append(inp('N',TRE('N düşey (kN)','N vertical (kN)')),inp('Fz',TRE('Fz kalkma (kN)','Fz uplift (kN)')),inp('Fa',TRE('Fa kiriş ekseninde (kN)','Fa along beam (kN)')),inp('Fp',TRE('Fp bulon ekseninde (kN)','Fp along bolts (kN)')),
+    sel('sN',TRE('N süresi','N duration'),SU),sel('sF',TRE('Fz/Fa/Fp süresi','Fz/Fa/Fp duration'),SU),sel('nem',TRE('Nem','Moisture'),[['az','1'],['orta','2'],['cok','3']]),lab(TRE('Deprem kuvveti','Seismic'),ck),inp('D','D'));
+  const out=el('div');w.append(out);
+  const draw=()=>{const r=ahKbCalc({mal:j.mal,sn:j.sn,lay:j.lay,end:j.end,ov:j.ov,l1:j.l1,f:c});if(r.err){out.textContent=r.err;return;}
+    out.innerHTML='<table style="width:100%;border-collapse:collapse">'+r.rows.map(x=>x.h?'<tr><td colspan="2" style="padding:4px 2px 1px;font-weight:bold">'+esc(x.h)+'</td></tr>':'<tr><td style="padding:2px">'+esc(x.k)+'</td><td style="text-align:right;'+(x.ok!=null?'font-weight:bold;color:'+(x.ok?'#2a2':'#c22'):'')+'">'+(x.v!=null?fmt(+x.v.toFixed(3)):x.ok===true?'✓':x.ok===false?'✗':'')+'</td></tr>'+(x.d?'<tr><td colspan="2" style="opacity:.75;padding:0 2px 3px">'+esc(x.d)+'</td></tr>':'')).join('')+'</table>'+
+      r.uy.map(x=>'<div style="color:#c60;margin-top:2px">'+esc(x)+'</div>').join('')+'<div style="margin-top:3px;font-weight:bold;color:'+(r.ok?'#2a2':'#c22')+'">'+(r.ok?TRE('Birleşim yeterli','Connection OK'):TRE('Birleşim yetersiz','Connection fails'))+'</div>';};
+  draw();return w;}
 function showAhsap(){const tr=S.lang==='tr',c=Object.assign({},YON_AH.sab,S.ahsap||{});
   const kes=(m)=>(m==='gl'?YON_AH.gl:YON_AH.kes).map(([b,h])=>b+'x'+h);
   const sel=(id,v,list)=>`<select id="${id}">${list.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select>`;
