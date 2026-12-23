@@ -9880,7 +9880,7 @@ function ahNdPlan(list,c,kbE){if(c.tur!=='makas'||!OK)return [];const K=OK,Y=YON
   const byX=new Map();for(const e of list){if(!['kiris','ust','dik','cap'].includes(e.ah.k))continue;const x=+e.ah.cl[0][0].toFixed(6);(byX.get(x)||byX.set(x,[]).get(x)).push(e);}
   const un=v=>{const l=Math.hypot(v[0],v[1]);return [v[0]/l,v[1]/l];},yz=p=>[p[1],p[2]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]];
   /* üye katısının eksen boyunca kapladığı aralık (düğümden, dir yönünde, m) — gerçek (kesilmiş) OCC katısından */
-  const span=(e,x,P,dr)=>{try{const L=3,A=[x*u,(P[0]-dr[0]*L)*u,(P[1]-dr[1]*L)*u],B=[x*u,(P[0]+dr[0]*L)*u,(P[1]+dr[1]*L)*u],ln=tfAlong(K,LL=>K.makeCylinder(.0005*u,LL),A,B),cm=K.common(occShape(e),ln),bb=K.getBoundingBox(cm),q=bb.min?[bb.min.x??bb.min[0],bb.min.y??bb.min[1],bb.min.z??bb.min[2],bb.max.x??bb.max[0],bb.max.y??bb.max[1],bb.max.z??bb.max[2]]:[bb.xmin,bb.ymin,bb.zmin,bb.xmax,bb.ymax,bb.zmax];
+  const span=(e,x,P,dr)=>{try{const L=20,A=[x*u,(P[0]-dr[0]*L)*u,(P[1]-dr[1]*L)*u],B=[x*u,(P[0]+dr[0]*L)*u,(P[1]+dr[1]*L)*u],ln=tfAlong(K,LL=>K.makeCylinder(.0005*u,LL),A,B),cm=K.common(occShape(e),ln),bb=K.getBoundingBox(cm),q=bb.min?[bb.min.x??bb.min[0],bb.min.y??bb.min[1],bb.min.z??bb.min[2],bb.max.x??bb.max[0],bb.max.y??bb.max[1],bb.max.z??bb.max[2]]:[bb.xmin,bb.ymin,bb.zmin,bb.xmax,bb.ymax,bb.zmax];
       const ts=[[q[1],q[2]],[q[4],q[5]],[q[1],q[5]],[q[4],q[2]]].map(p=>((p[0]/u-P[0])*dr[0]+(p[1]/u-P[1])*dr[1]));return [Math.min(...ts),Math.max(...ts)];}catch(er){return null;}};
   const EX=(kbE||[]).map(k=>{const b=occBB(k);if(!b)return null;const xs=b.P.map(p=>p[0]/u),ys=b.P.map(p=>p[1]/u);return {x0:Math.min(...xs),x1:Math.max(...xs),y0:Math.min(...ys),y1:Math.max(...ys),z0:b.z[0]/u,z1:b.z[1]/u};}).filter(Boolean);
   const out=[];
@@ -9892,18 +9892,18 @@ function ahNdPlan(list,c,kbE){if(c.tur!=='makas'||!OK)return [];const K=OK,Y=YON
     if(V){const P=yz(V.ah.cl[0]),mm=[{e:T,dr:[1,0],ro:'thru'},{e:V,dr:[0,1],ro:'end'}];for(const q of C)mm.push({e:q,dr:un(sub(yz(q.ah.cl[1]),yz(q.ah.cl[0]))),ro:'end'});NS.push({nm:'alt',P,mem:mm});}
     for(const q of C){const P=yz(q.ah.cl[1]),r=R.find(r=>{const [A,B]=r.ah.cl,v=sub(yz(B),yz(A)),w=sub(P,yz(A));return Math.abs(v[0]*w[1]-v[1]*w[0])<1e-6;});if(!r)continue;NS.push({nm:'ust',P,mem:[{e:r,dr:un(sub(yz(r.ah.cl[1]),yz(r.ah.cl[0]))),ro:'thru'},{e:q,dr:un(sub(yz(q.ah.cl[0]),yz(q.ah.cl[1]))),ro:'end'}]});}
     /* zarf: alt başlık altı, üst başlık üstleri, alt başlık uçları (cov içeride) */
-    const HP=[[0,-1,-(zT-hT/2+cov)],[-1,0,-(ty0+cov)],[1,0,ty1-cov]];for(const r of R){const [A,B]=r.ah.cl,t=un(sub(yz(B),yz(A))),n=t[1]*(B[1]>A[1]?-1:1)>0?[-t[1],t[0]]:[t[1],-t[0]],nu=n[1]<0?[-n[0],-n[1]]:n,h=r.ah.h/100,p0=[A[1]+nu[0]*(h/2-cov),A[2]+nu[1]*(h/2-cov)];HP.push([nu[0],nu[1],nu[0]*p0[0]+nu[1]*p0[1]]);}
+    const HP=[[0,-1,-(zT-hT+cov)],[-1,0,-(ty0+cov)],[1,0,ty1-cov]];for(const r of R){const [A,B]=r.ah.cl,t=un(sub(yz(B),yz(A))),n=t[1]*(B[1]>A[1]?-1:1)>0?[-t[1],t[0]]:[t[1],-t[0]],nu=n[1]<0?[-n[0],-n[1]]:n,h=r.ah.h/100,p0=[A[1]+nu[0]*(h/2-cov),A[2]+nu[1]*(h/2-cov)];HP.push([nu[0],nu[1],nu[0]*p0[0]+nu[1]*p0[1]]);}
     for(const N of NS){const P=N.P,mem=[];let ok=true;
-      for(const M of N.mem){const e=M.e,h=e.ah.h/100,b=e.ah.b/100,hw=h/2-cov,sp=span(e,x,P,M.dr);if(!sp){ok=false;AHND.push([N.nm,e.ah.k,'span']);break;}const nr=[-M.dr[1],M.dr[0]];
-        let tEx=-1e9;for(const X of ex){const cs=[[X.y0,X.z0],[X.y1,X.z0],[X.y0,X.z1],[X.y1,X.z1]].map(p=>sub(p,P));const tt=cs.map(p=>p[0]*M.dr[0]+p[1]*M.dr[1]),nn=cs.map(p=>p[0]*nr[0]+p[1]*nr[1]);if(Math.max(...tt)<0||Math.min(...nn)>hw||Math.max(...nn)<-hw)continue;tEx=Math.max(tEx,Math.max(...tt));}
+      for(const M of N.mem){const e=M.e,h=e.ah.h/100,b=e.ah.b/100,hw=h/2-cov,O=e.ah.k==='kiris'?[P[0],e.ah.cl[0][2]-h/2]:P,sp=span(e,x,O,M.dr);if(!sp){ok=false;AHND.push([N.nm,e.ah.k,'span']);break;}const nr=[-M.dr[1],M.dr[0]];
+        let tEx=-1e9;for(const X of ex){const cs=[[X.y0,X.z0],[X.y1,X.z0],[X.y0,X.z1],[X.y1,X.z1]].map(p=>sub(p,O));const tt=cs.map(p=>p[0]*M.dr[0]+p[1]*M.dr[1]),nn=cs.map(p=>p[0]*nr[0]+p[1]*nr[1]);if(Math.max(...tt)<0||Math.min(...tt)>.6||Math.min(...nn)>hw||Math.max(...nn)<-hw)continue;tEx=Math.max(tEx,Math.max(...tt));}
         let t1,t2;if(M.ro==='thru'){t1=-a1/2;t2=a1/2;}else{t1=Math.max(sp[0]+a3,tEx>-1e8?tEx+gp+eS:-1e9);t2=t1+a1;if(t2+eS>sp[1]-1e-6){ok=false;AHND.push([N.nm,e.ah.k,'boy',sp,t1,t2,tEx]);break;}}
-        const ta=M.ro==='thru'?t1-eS:Math.min(0,t1-eS),tb=t2+eS;mem.push({e,k:e.ah.k,b,h,hw,dr:M.dr,nr,ro:M.ro,t1,t2,ta,tb,tmin:sp[0],tmax:sp[1],tEx});}
+        const ta=M.ro==='thru'?t1-eS:Math.min(0,t1-eS),tb=t2+eS;mem.push({e,k:e.ah.k,b,h,hw,O,dr:M.dr,nr,ro:M.ro,t1,t2,ta,tb,tmin:sp[0],tmax:sp[1],tEx});}
       if(!ok||mem.length<2)continue;
       /* levha: şeritlerin dışbükey zarfı, makas zarfıyla kırpılır */
-      let pts=[];for(const q of mem)for(const t of [q.ta,q.tb])for(const s of [-q.hw,q.hw])pts.push([P[0]+q.dr[0]*t+q.nr[0]*s,P[1]+q.dr[1]*t+q.nr[1]*s]);
+      let pts=[];for(const q of mem)for(const t of [q.ta,q.tb])for(const s of [-q.hw,q.hw])pts.push([q.O[0]+q.dr[0]*t+q.nr[0]*s,q.O[1]+q.dr[1]*t+q.nr[1]*s]);
       pts=ahHull(pts);for(const [a,bq,cq] of HP)pts=ahClip(pts,a,bq,cq);if(pts.length<3)continue;
       out.push({x,nm:N.nm,P,mem,pts,ex,ms,lay:{nm:N.nm,d,tp:Y.tp,sl,kl:Y.kl,st:Y.st,eSt:Y.eSt,gap:Y.gap,cov:Y.cov,dh:d+1,dp:Math.max(d+2,1.1*d),wd:3*d,wt:Math.ceil(.3*d),iso:Y.iso[d].slice(),
-        ms:mem.map(q=>({k:q.k,b:q.b*1000,h:q.h*1000,ro:q.ro,t1:q.t1*1000,t2:q.t2*1000,tmin:q.tmin*1000,tmax:q.tmax*1000,hw:q.hw*1000,t1s:(q.b*1000-(Y.tp+2))/2})),A:+(ahPolyA(pts)*1e6).toFixed(0)}});}}
+        ms:mem.map(q=>({k:q.k,b:q.b*1000,h:q.h*1000,ro:q.ro,t1:q.t1*1000,t2:q.t2*1000,tmin:q.tmin*1000,tmax:q.tmax*1000,hw:q.hw*1000,t1s:(q.b*1000-(Y.tp+2))/2})),A:ahPolyA(pts)*1e6}});}}
   return out;}
 function ahHull(P){const p=P.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]),cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]),lo=[],up=[];for(const q of p){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],q)<=1e-12)lo.pop();lo.push(q);}for(let i=p.length-1;i>=0;i--){const q=p[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],q)<=1e-12)up.pop();up.push(q);}up.pop();lo.pop();return lo.concat(up);}
 /* a·y + b·z ≤ c yarı düzlemiyle kırp */
@@ -9921,7 +9921,7 @@ function ahNdBuild(list,c,kbE){const K=OK,u=1/um(),m=v=>v/1000,out=[],cuts=new M
     let pl;try{pl=prism(N.pts,tp);}catch(er){continue;}
     for(const X of N.ex){const B=K.translate(K.makeBox((X.x1-X.x0+.2)*u,(X.y1-X.y0+2*gp)*u,(X.z1-X.z0+2*gp)*u),(X.x0-.1)*u,(X.y0-gp)*u,(X.z0-gp)*u);try{pl=K.cut(pl,B);}catch(er){}}
     const slot=prism(ahOffs(N.pts,gp),sl);for(const e of N.ms){try{const cm=K.common(occShape(e),slot);if(cm&&Math.abs(K.getVolume(cm))>1e-12)add(e,slot);}catch(er){}}
-    const BL=[];for(const q of N.mem)for(const t of [q.t1,q.t2]){const y=N.P[0]+q.dr[0]*t,z=N.P[1]+q.dr[1]*t;BL.push({y,z,w:q.b/2,e:q.e});}
+    const BL=[];for(const q of N.mem)for(const t of [q.t1,q.t2]){const y=q.O[0]+q.dr[0]*t,z=q.O[1]+q.dr[1]*t;BL.push({y,z,w:q.b/2,e:q.e});}
     for(const b of BL){add(b.e,cylX(b.y,b.z,-b.w-.005,b.w+.005,m(L.dh)/2));pl=K.cut(pl,cylX(b.y,b.z,-tp/2-.002,tp/2+.002,m(L.dp)/2));}
     const pe=occEnt(pl,lyP,null);if(!pe)continue;const F={sF:'anlik',nem:'az',dep:0,D:2};L.ms.forEach((_,i)=>F['F'+i]=0);pe.ahj={k:'nd',lay:L,mal:c.mal,sn:c.sn,f:F,_c:N.mem[0].e,_b:N.mem[1].e};out.push(pe);
     const [sf,kH,mN]=L.iso,wt=m(L.wt),wr=m(L.wd)/2;
