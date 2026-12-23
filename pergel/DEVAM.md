@@ -531,3 +531,4 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 - Makas düğümleri: topuk (kolon başlığı levhası dışlanır), mahya, alt orta, üst başlık ortası; levha 8 mm S235 makas düzleminde dışbükey zarf, makas zarfıyla kırpılır (10 mm içeride YORUM), üye başına 2×M8 4.6; kart ahNdCalc (Tablo 4.20 c kalın levha çift kesme nef, Tablo 4.25, 13.10b, 13.14a, 13.15–13.16, Denk 4.2). EKSİK: levha blok kopması, basınç burkulması, düğüm dengesi.
 - HATA (görsel denetimde bulundu): makas alt başlığı (kiris) kutusu cl z ORTADA; ilk sürüm üst kenar sanıp levhayı alttan taşırıyordu → düzeltildi.
 - Deneme: t334 8 tür çakışma 0, hacim ≤ 4,7e-13; t335 kartlar TR/EN, metraj kg = OCC, blok önerisi hacim = B²H − ankraj ortak hacmi, telefon 390; t325 görsel (makas yandan, topuk, mahya, ayak); t336 yoklama.
+- CANLIDA 23.12.2026 (b97f15e9, sürüm 20261223-1631, artifact 1798032708-5f06); canlı sayfada t335 TAMAM.
