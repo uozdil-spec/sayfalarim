@@ -9121,7 +9121,7 @@ function ahPlan(c){const M=[],L=+c.L,W=+c.W,H=+c.H;if(!(L>0&&W>0&&H>0))return M;
   const pa=+c.pay||0;if(pa>0&&c.tur!=='makas'){/* PAYANDA: kolondan kirişe 45° (a = kolon boyunca = kiriş boyunca); uçlar kolon ve kiriş katılarıyla OCC kesilir (çakışma yok) */
     const zb=H-hb,kbm=c.tur==='portal'?kb:kb,ht=kt[1]/100;
     for(const x of xs)for(const y of yc){if(c.tur==='portal'){const sg=y<W/2?1:-1;M.push({k:'pay',b:kt[0],h:kt[1],A:[x,y,zb-pa],B:[x,y+sg*pa,zb+.001],pf:1});
-        const nb=xs.filter(v=>Math.abs(v-x)>1e-9&&Math.abs(v-x)<=(L/nx)*1.0001);if(x===xs[0]||x===xs[xs.length-1])for(const v of nb){const sx=Math.sign(v-x);M.push({k:'pay',b:kt[0],h:kt[1],A:[x,y,zb-pa],B:[x+sx*pa,y,(c.bag==='ust'?zt+.001:zt-ht+.001)],pf:1});}}
+        const nb=xs.filter(v=>Math.abs(v-x)>1e-9&&Math.abs(v-x)<=(L/nx)*1.0001);if(x===xs[0]||x===xs[xs.length-1])for(const v of nb){const sx=Math.sign(v-x);const za=zb-pa-.15,zu=c.bag==='ust'?zt:zt-ht;/* aynı kolondaki iki payanda ucu (y ve x düzlemi) çakışmasın: x payandası 15 cm aşağıdan, 45° */M.push({k:'pay',b:kt[0],h:kt[1],A:[x,y,za],B:[x+sx*(zu-za),y,zu+.001],pf:1});}}
       else{for(const v of xs.filter(v=>Math.abs(v-x)>1e-9&&Math.abs(v-x)<=(L/nx)*1.0001)){const sx=Math.sign(v-x);M.push({k:'pay',b:kt[0],h:kt[1],A:[x,y,zb-pa],B:[x+sx*pa,y,zb+.001],pf:1});}}}}
   return M;}
 /* topuk (yatay) + mahya (şakül) kesimleri; kes={z m,y m,low} */
@@ -9589,7 +9589,7 @@ function ahBuild(c){if(!okNeed())return 0;const M=ahPlan(c);if(!M.length){toast(
   /* payandaları kolon/kiriş/tali katılarıyla kes (üst üste binme olmasın) */
   const solidsOf=list.filter(e=>e.ah.k!=='pay');for(const e of list){if(e.ah.k!=='pay')continue;let h=occShape(e);for(const q of solidsOf){try{const r=OK.cut(h,occShape(q));if(r)h=r;}catch(er){}}const n=occEnt(h,e.l,null);if(n){const k=Object.assign({},e);delete k.br;Object.assign(e,n,{l:e.l,mat:'wood',ah:e.ah});}}
   /* makas: dikme ve çaprazlar alt/üst başlıkla kesilir (üst üste binme olmasın) */
-  if(c.tur==='makas'){const hd=list.filter(e=>e.ah.k==='kiris'||e.ah.k==='ust');for(const e of list){if(e.ah.k!=='dik'&&e.ah.k!=='cap')continue;let h=occShape(e);for(const q of hd){try{const r=OK.cut(h,occShape(q));if(r)h=r;}catch(er){}}const n=occEnt(h,e.l,null);if(n){for(const q of ['p','sx','sy','sz','rot'])delete e[q];Object.assign(e,n,{l:e.l,mat:'wood',ah:e.ah});}}}
+  if(c.tur==='makas'){const hd=list.filter(e=>e.ah.k==='kiris'||e.ah.k==='ust');for(const e of list.filter(e=>e.ah.k==='dik').concat(list.filter(e=>e.ah.k==='cap'))){let h=occShape(e);for(const q of (e.ah.k==='cap'?hd.concat(list.filter(q=>q.ah.k==='dik'||q.ah.k==='cap'&&q._cd)):hd)){try{const r=OK.cut(h,occShape(q));if(r)h=r;}catch(er){}}const n=occEnt(h,e.l,null);if(n){for(const q of ['p','sx','sy','sz','rot'])delete e[q];Object.assign(e,n,{l:e.l,mat:'wood',ah:e.ah});}if(e.ah.k==='cap')e._cd=1;}for(const e of list)delete e._cd;}
   const jn=(c._kb?ahKbBuild(list,c,c._kb):[]).concat(c._ka?ahKaBuild(list,c,c._ka):[]).concat(c.bir===false?[]:ahKgBuild(list,c,c._kb)).concat(c.bir===false?[]:ahPyBuild(list,c));delete c._kb;delete c._ka;
   commit(list.concat(jn));for(const e of list){const a=AHN[e.ah.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');}
   for(const e of jn){const a=AHJN[e.ahj.k][0];cnt[a]=(cnt[a]||0)+1;e.ad=a+String(cnt[a]).padStart(2,'0');const j=e.ahj;if(j._c){j.col=j._c.id;j.beam=j._b?j._b.id:null;delete j._c;delete j._b;}if(j._q){j.br=j._q.id;delete j._q;}if(j._p){j.p=j._p.id;delete j._p;}}
@@ -9897,30 +9897,35 @@ function ahPyPlan(list){const Y=YON_AH.py,d=Y.d,m=v=>v/1000,P=[];const cols=list
         a3,a1b,a1c,a1t,tc:tc*1000,t1b:(br.ah.b*10-(Y.tp+2))/2,t1c:(Cn*1000-(Y.tp+2))/2,t1t:(tb*1000-(Y.tp+2))/2,bw:bw*1000,bh:bh*1000,Cs:Cs*1000,Cn:Cn*1000,hm:hm*1000,tb:tb*1000,th:deg(th),ph:deg(ph),wb:2*Y.eSt,len:len*1000}});}
   return P;}
 function ahPyBuild(list,c){const K=OK,u=1/um(),m=v=>v/1000,out=[],cuts=new Map(),lyP=cubLayer(TRE(AHJN.py[1],AHJN.py[2]),AHJN.py[3]),lyB=cubLayer(TRE(AHJN.bul[1],AHJN.bul[2]),AHJN.bul[3]),add=(e,h)=>{(cuts.get(e)||cuts.set(e,[]).get(e)).push(h);};
-  for(const J of ahPyPlan(list)){const L=J.lay,A=J.A,nax=J.nax,sax=J.sax,sg=Math.sign(J.hv[sax])||1;
-    /* düzlem koordinatı: s (yatay, kolon ekseninden payanda yönünde), z; n (düzleme dik) */
-    const W=(s,z,n)=>{const p=[A[0],A[1],z];p[sax]+=sg*s;p[nax]+=n;return p.map(v=>v*u);};
-    const box=(s0,s1,z0,z1,n0,n1)=>{const a=W(s0,z0,n0),b=W(s1,z1,n1),lo=[0,1,2].map(i=>Math.min(a[i],b[i])),hi=[0,1,2].map(i=>Math.max(a[i],b[i]));return K.translate(K.makeBox(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]),lo[0],lo[1],lo[2]);};
-    const axb=(t0,t1,w,th)=>{const p0=W(t0*J.es,A[2]+t0*J.ez,0),p1=W(t1*J.es,A[2]+t1*J.ez,0);return tfAlong(K,LL=>{const sx=nax===0?th:w,sy=nax===0?w:th;return K.translate(K.makeBox(sx*u,sy*u,LL),-sx*u/2,-sy*u/2,0);},p0,p1);};
-    const cyl=(s,z,n0,n1,r)=>tfAlong(K,LL=>K.makeCylinder(r*u,LL),W(s,z,n0),W(s,z,n1));
-    const hex=(s,z,n0,n1,sf)=>tfAlong(K,LL=>{const R=sf/Math.sqrt(3)*u,pts=[];for(let i=0;i<6;i++){const t=Math.PI/3*i+Math.PI/6;pts.push([R*Math.cos(t),R*Math.sin(t),0]);}const Ed=pts.map((q,i)=>K.makeLineEdge(V3(q),V3(pts[(i+1)%6])));return K.extrude(K.makeFace(K.makeWire(Ed)),0,0,LL);},W(s,z,n0),W(s,z,n1));
-    const eS=m(L.eSt),gp=m(L.gap),tp=m(L.tp),sl=m(L.sl),wb=m(L.wb),tc=m(L.tc),zA=A[2];
-    /* bulon yerleri: payanda (eksen boyunca), kolon (eksende, düşey), üst eleman (alt yüzden h/2, yatay) */
-    const tb1=tc+m(L.a3),tb2=tb1+m(L.a1b),tt1=J.len-m(L.a3),tt2=tt1-m(L.a1b),zr=J.zBot+J.hm/2,sB=J.len*J.es;
-    const bB=[[tb1*J.es,zA+tb1*J.ez,J.bw/2,J.br],[tb2*J.es,zA+tb2*J.ez,J.bw/2,J.br],[tt1*J.es,zA+tt1*J.ez,J.bw/2,J.br],[tt2*J.es,zA+tt2*J.ez,J.bw/2,J.br],
-      [0,zA-m(L.a1c)/2,J.Cn/2,J.col],[0,zA+m(L.a1c)/2,J.Cn/2,J.col],[sB-m(L.a1t)/2,zr,J.tb/2,J.top],[sB+m(L.a1t)/2,zr,J.tb/2,J.top]];
-    /* levha: kolon parçası + payanda (alt uç) | payanda (üst uç) + üst eleman parçası */
-    const cz0=zA-m(L.a1c)/2-eS,cz1=zA+m(L.a1c)/2+eS,ts0=sB-m(L.a1t)/2-eS,ts1=sB+m(L.a1t)/2+eS,tz1=zr+eS;
-    const p1=K.fuse(box(-eS,J.Cs/2,cz0,cz1,-tp/2,tp/2),axb(0,tb2+eS,wb,tp)),p2=K.fuse(box(ts0,ts1,J.zBot,tz1,-tp/2,tp/2),axb(tt2-eS,J.len+.03,wb,tp));
-    /* yarıklar */
-    const s1=K.fuse(box(-eS-gp,J.Cs/2+.002,cz0-gp,cz1+gp,-sl/2,sl/2),axb(0,tb2+eS+gp,wb+2*gp,sl)),s2=K.fuse(box(ts0-gp,ts1+gp,J.zBot-.002,tz1+gp,-sl/2,sl/2),axb(tt2-eS-gp,J.len+.03,wb+2*gp,sl));
-    add(J.col,s1);add(J.br,s1);add(J.br,s2);add(J.top,s2);
-    let p=[p1,p2];for(const [s,z,w,tg] of bB){add(tg,cyl(s,z,-w-.005,w+.005,m(L.dh)/2));p=p.map(q=>K.cut(q,cyl(s,z,-tp/2-.002,tp/2+.002,m(L.dp)/2)));}
-    let parent=null;for(const [i,q] of p.entries()){const pe=occEnt(q,lyP,null);if(!pe)continue;if(!parent){parent=pe;pe.ahj={k:'py',lay:L,mal:c.mal,sn:c.sn,f:{S:0,dep:0,D:2,nem:'az',sF:'anlik'},_c:J.col,_b:J.top,_q:J.br};}else pe.ahj={k:'py',_p:parent};out.push(pe);}
-    if(!parent)continue;
-    const [sf,kH,mN]=L.iso,wt=m(L.wt),wr=m(L.wd)/2;for(const [s,z,w,tg] of bB){const Lb=Math.ceil((2*w*1000+2*L.wt+mN+3)/10)*10;
-      let b=cyl(s,z,-w-wt,-w-wt+m(Lb),m(L.d)/2);b=K.fuse(b,hex(s,z,-w-wt-m(kH),-w-wt,sf/1000));b=K.fuse(b,cyl(s,z,-w-wt,-w,wr));b=K.fuse(b,cyl(s,z,w,w+wt,wr));b=K.fuse(b,hex(s,z,w+wt,w+wt+m(mN),sf/1000));
-      const be=occEnt(b,lyB,null);if(be){be.ahj={k:'bul',d:L.d,kl:L.kl,Lb,on:tg===J.col?'kolon':tg===J.br?'payanda':'kiris',_p:parent};out.push(be);}}}
+  const PL=ahPyPlan(list),GR=[];for(const J of PL){const g=GR.find(q=>q[0].col===J.col&&q[0].nax===J.nax&&Math.abs(q[0].A[2]-J.A[2])<1e-6);if(g)g.push(J);else GR.push([J]);}
+  for(const G of GR){const sh=G.length>1;for(const J of G)J.lay.sh=sh?1:0;
+    const J0=G[0],L0=J0.lay,eS=m(L0.eSt),gp=m(L0.gap),tp=m(L0.tp),sl=m(L0.sl),wb=m(L0.wb),zA=J0.A[2];
+    /* düzlem koordinatı: s (yatay, kolon ekseninden J payandası yönünde), z; n (düzleme dik) */
+    const W=(J,s,z,n)=>{const p=[J.A[0],J.A[1],z],sg=Math.sign(J.hv[J.sax])||1;p[J.sax]+=sg*s;p[J.nax]+=n;return p.map(v=>v*u);};
+    const box=(J,s0,s1,z0,z1,n0,n1)=>{const a=W(J,s0,z0,n0),b=W(J,s1,z1,n1),lo=[0,1,2].map(i=>Math.min(a[i],b[i])),hi=[0,1,2].map(i=>Math.max(a[i],b[i]));return K.translate(K.makeBox(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2]),lo[0],lo[1],lo[2]);};
+    const axb=(J,t0,t1,w,th)=>{const p0=W(J,t0*J.es,zA+t0*J.ez,0),p1=W(J,t1*J.es,zA+t1*J.ez,0);return tfAlong(K,LL=>{const sx=J.nax===0?th:w,sy=J.nax===0?w:th;return K.translate(K.makeBox(sx*u,sy*u,LL),-sx*u/2,-sy*u/2,0);},p0,p1);};
+    const cyl=(J,s,z,n0,n1,r)=>tfAlong(K,LL=>K.makeCylinder(r*u,LL),W(J,s,z,n0),W(J,s,z,n1));
+    const hex=(J,s,z,n0,n1,sf)=>tfAlong(K,LL=>{const R=sf/Math.sqrt(3)*u,pts=[];for(let i=0;i<6;i++){const t=Math.PI/3*i+Math.PI/6;pts.push([R*Math.cos(t),R*Math.sin(t),0]);}const Ed=pts.map((q,i)=>K.makeLineEdge(V3(q),V3(pts[(i+1)%6])));return K.extrude(K.makeFace(K.makeWire(Ed)),0,0,LL);},W(J,s,z,n0),W(J,s,z,n1));
+    const bolt=(J,s,z,w,tg,parent,on)=>{const L=J.lay,[sf,kH,mN]=L.iso,wt=m(L.wt),wr=m(L.wd)/2,Lb=Math.ceil((2*w*1000+2*L.wt+mN+3)/10)*10;
+      let b=cyl(J,s,z,-w-wt,-w-wt+m(Lb),m(L.d)/2);b=K.fuse(b,hex(J,s,z,-w-wt-m(kH),-w-wt,sf/1000));b=K.fuse(b,cyl(J,s,z,-w-wt,-w,wr));b=K.fuse(b,cyl(J,s,z,w,w+wt,wr));b=K.fuse(b,hex(J,s,z,w+wt,w+wt+m(mN),sf/1000));
+      const be=occEnt(b,lyB,null);if(be){be.ahj={k:'bul',d:L.d,kl:L.kl,Lb,on,_p:parent};out.push(be);}};
+    /* kolon: tek payandada yüzden eksenin ötesine, ortak (aynı düzlemde iki yana) payandada iki yüz arası; bulonlar eksende */
+    const cz0=zA-m(L0.a1c)/2-eS,cz1=zA+m(L0.a1c)/2+eS,cs0=sh?-J0.Cs/2:-eS;
+    const cB=[[0,zA-m(L0.a1c)/2],[0,zA+m(L0.a1c)/2]];
+    let foot=box(J0,cs0,J0.Cs/2,cz0,cz1,-tp/2,tp/2);const cSl=box(J0,sh?-J0.Cs/2-.002:cs0-gp,J0.Cs/2+.002,cz0-gp,cz1+gp,-sl/2,sl/2);add(J0.col,cSl);
+    const parents=[];
+    for(const J of G){const L=J.lay,tc=m(L.tc),tb1=tc+m(L.a3),tb2=tb1+m(L.a1b),tt1=J.len-m(L.a3),tt2=tt1-m(L.a1b),zr=J.zBot+J.hm/2,sB=J.len*J.es;
+      foot=K.fuse(foot,axb(J,0,tb2+eS,wb,tp));const fs=axb(J,0,tb2+eS+gp,wb+2*gp,sl);add(J.col,fs);add(J.br,fs);add(J.br,cSl);
+      const ts0=sB-m(L.a1t)/2-eS,ts1=sB+m(L.a1t)/2+eS,tz1=zr+eS;
+      let top=K.fuse(box(J,ts0,ts1,J.zBot,tz1,-tp/2,tp/2),axb(J,tt2-eS,J.len+.03,wb,tp));const ts=K.fuse(box(J,ts0-gp,ts1+gp,J.zBot-.002,tz1+gp,-sl/2,sl/2),axb(J,tt2-eS-gp,J.len+.03,wb+2*gp,sl));add(J.br,ts);add(J.top,ts);
+      const bB=[[tb1*J.es,zA+tb1*J.ez,J.bw/2,J.br,'f'],[tb2*J.es,zA+tb2*J.ez,J.bw/2,J.br,'f'],[tt1*J.es,zA+tt1*J.ez,J.bw/2,J.br,'t'],[tt2*J.es,zA+tt2*J.ez,J.bw/2,J.br,'t'],[sB-m(L.a1t)/2,zr,J.tb/2,J.top,'t'],[sB+m(L.a1t)/2,zr,J.tb/2,J.top,'t']];
+      for(const [s,z,w,tg,k] of bB){add(tg,cyl(J,s,z,-w-.005,w+.005,m(L.dh)/2));const hc=cyl(J,s,z,-tp/2-.002,tp/2+.002,m(L.dp)/2);if(k==='f')foot=K.cut(foot,hc);else top=K.cut(top,hc);}
+      const pe=occEnt(top,lyP,null);if(!pe)continue;pe.ahj={k:'py',lay:L,mal:c.mal,sn:c.sn,f:{S:0,dep:0,D:2,nem:'az',sF:'anlik'},_c:J.col,_b:J.top,_q:J.br};out.push(pe);parents.push(pe);J._pe=pe;
+      for(const [s,z,w,tg] of bB)bolt(J,s,z,w,pe,tg===J.br?'payanda':'kiris');}
+    if(!parents.length)continue;
+    for(const [s,z] of cB){add(J0.col,cyl(J0,s,z,-J0.Cn/2-.005,J0.Cn/2+.005,m(L0.dh)/2));foot=K.cut(foot,cyl(J0,s,z,-tp/2-.002,tp/2+.002,m(L0.dp)/2));}
+    const fe=occEnt(foot,lyP,null);if(fe){fe.ahj={k:'py',_p:parents[0]};out.push(fe);}
+    for(const [s,z] of cB)bolt(J0,s,z,J0.Cn/2,parents[0],'kolon');}
   for(const [e,hs] of cuts){let h=occShape(e);for(const q of hs){try{h=K.cut(h,q);}catch(er){}}const n=occEnt(h,e.l,null);if(n){for(const q of ['p','sx','sy','sz','rot'])delete e[q];Object.assign(e,n,{l:e.l,mat:'wood',ah:e.ah});}}
   return out;}
 function ahPyCalc(o){const L=o.lay,F=o.f||{},Y=YON_AH,B=Y.bolt,lam=o.mal==='lamine'||o.mal==='gl',mal=lam?'lamine':'kereste',m=ahMat(mal,o.sn);if(!m)return {err:TRE('Malzeme tablosu yok','No material table')};
@@ -9946,12 +9951,12 @@ function ahPyCalc(o){const L=o.lay,F=o.f||{},Y=YON_AH,B=Y.bolt,lam=o.mal==='lami
   G(TRE('Kiriş: a1 = '+L.a1t+' ≥ (4 + |cos '+f0(ph)+'°|)d = '+f1((4+Math.abs(cr(ph)))*d)+'; alt/üst kenar '+f0(L.hm/2)+' ≥ a4,t = '+f1(Math.max((2+2*sr(ph))*d,3*d)),'Beam: a1 and a4,t'),L.a1t>=(4+Math.abs(cr(ph)))*d-1e-9&&L.hm/2>=Math.max((2+2*sr(ph))*d,3*d));
   G(TRE('Çelik kenar uzaklığı '+L.eSt+' mm (Tablo 13.9 M16 değeri; YORUM)','Steel edge distance '+L.eSt+' mm (INTERPRETATION)'),true);
   H(TRE('Dayanım (her bulon 2 kesme düzlemi; orta kalın levha Tablo 4.20 c düzlem başına — YORUM, kolon başlığıyla aynı)','Strength (2 shear planes per bolt; Table 4.20 c per plane — INTERPRETATION)'));
-  const gb=grp(L.t1b,0,L.a1b),gc=grp(L.t1c,th,L.a1c),gt=grp(L.t1t,ph,L.a1t);
+  const sh=!!L.sh,thc=sh?90:th,Sc=sh?2*S*Math.abs(sr(th)):S,gb=grp(L.t1b,0,L.a1b),gc=grp(L.t1c,thc,L.a1c),gt=grp(L.t1t,ph,L.a1t);
   R(TRE('Payanda bulonları (α = 0°)','Brace bolts (α = 0°)'),S,gb.Rd,TRE('Tablo 4.20 c '+gb.g.k+' = '+f0(gb.g.v)+' N/düzlem; 2 düzlem × nef = '+f3(gb.ne)+' → Rd = '+f2(gb.Rd)+' kN','Table 4.20 c '+gb.g.k+' = '+f0(gb.g.v)+' N/plane → Rd = '+f2(gb.Rd)+' kN'));
-  R(TRE('Kolon bulonları (α = '+f0(th)+'°)','Column bolts (α = '+f0(th)+'°)'),S,gc.Rd,'fh,α,k = '+f2(fhA(th))+' MPa; '+gc.g.k+' = '+f0(gc.g.v)+' N; nef = '+f3(gc.ne)+' → Rd = '+f2(gc.Rd)+' kN');
+  R(TRE('Kolon bulonları (α = '+f0(thc)+'°)'+(sh?', karşı payandayla ortak: yatay 2·S·sinθ (YORUM: biri çekmede biri basınçta, düşey bileşenler sıfırlanır)':''),'Column bolts (α = '+f0(thc)+'°)'+(sh?', shared with the opposite brace: 2·S·sinθ horizontal (INTERPRETATION)':'')),Sc,gc.Rd,'fh,α,k = '+f2(fhA(thc))+' MPa; '+gc.g.k+' = '+f0(gc.g.v)+' N; nef = '+f3(gc.ne)+' → Rd = '+f2(gc.Rd)+' kN');
   R(TRE('Kiriş bulonları (α = '+f0(ph)+'°)','Beam bolts (α = '+f0(ph)+'°)'),S,gt.Rd,'fh,α,k = '+f2(fhA(ph))+' MPa; '+gt.g.k+' = '+f0(gt.g.v)+' N; nef = '+f3(gt.ne)+' → Rd = '+f2(gt.Rd)+' kN');
   const spl=(b,h,he,F90,ad)=>{const Rk=14*b*Math.sqrt(he/(1-he/h))/1000,Rd=Y.cN[F.nem||'az']*cy/gC*Rk;return R(TRE(ad+' yarılması (Denk 4.249–4.250)',ad+' splitting (Eq 4.249–4.250)'),F90,Rd,'F90,Rk = 14·'+f0(b)+'·√('+f0(he)+'/(1 − '+f0(he)+'/'+f0(h)+')) = '+f2(Rk)+' kN; Rd = '+f2(Rd)+' kN; F⊥ = '+f2(F90)+' kN');};
-  spl(L.Cn,L.Cs,L.Cs/2,S*Math.abs(sr(th)),TRE('Kolon','Column'));spl(L.tb,L.hm,L.hm/2,S*Math.abs(sr(ph)),TRE('Kiriş','Beam'));
+  spl(L.Cn,L.Cs,L.Cs/2,(sh?2:1)*S*Math.abs(sr(th)),TRE('Kolon','Column'));spl(L.tb,L.hm,L.hm/2,S*Math.abs(sr(ph)),TRE('Kiriş','Beam'));
   const An=L.bw*L.bh-L.sl*(L.wb+2*L.gap)-2*(d+1)*L.t1b,ft=ax?ax[1]:0,ftd=cn*cy*ft/gm;R(TRE('Payanda net çekme','Brace net tension'),S*1000/An,ftd,'An = '+f0(An)+' mm²; σ = '+f2(S*1000/An)+' ≤ ft,0,d = '+f3(ftd)+' MPa');
   const [fy,fuS]=YON_CE.kal[L.st],Fnv=YON_CEB.fn[L.kl][1],Ab=Math.PI*d*d/4,Rv=.75*Fnv*Ab*2/1000,lc=L.eSt-L.dp/2,Rb=.75*Math.min(1.2*lc*L.tp*fuS,2.4*d*L.tp*fuS)/1000;
   R(TRE('Bulon kesmesi / levha ezilmesi (S/2 bulon başına)','Bolt shear / plate bearing (S/2 per bolt)'),S/2,Math.min(Rv,Rb),TRE('kesme 0,75·'+Fnv+'·Ab·2 = '+f2(Rv)+' kN (Tablo 13.7, Denk 13.10b), ezilme φ·min(1,2·lc·t·Fu; 2,4·d·t·Fu) = '+f2(Rb)+' kN (Denk 13.14a, lc = '+f1(lc)+' mm)','shear '+f2(Rv)+' kN, bearing '+f2(Rb)+' kN'));

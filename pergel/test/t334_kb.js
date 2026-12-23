@@ -3,7 +3,7 @@
 async function T(ev,log,W){
   const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}'),errs=[];W.addEventListener('error',e=>errs.push(e.message));
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
-  const cases={gecme:{tur:'portal',bag:'gecme'},ayni:{tur:'portal',bag:'ayni'},ust:{tur:'portal',bag:'ust'},pergola:{tur:'pergola'},makas:{tur:'makas'},pay:{tur:'portal',bag:'gecme',pay:.5},gl:{tur:'portal',bag:'gecme',mal:'gl',sn:'GL24h',kol:'14x28',kir:'12x24',tal:'10x20'}};
+  const cases={ppay:{tur:'pergola',pay:.5},gecme:{tur:'portal',bag:'gecme'},ayni:{tur:'portal',bag:'ayni'},ust:{tur:'portal',bag:'ust'},pergola:{tur:'pergola'},makas:{tur:'makas'},pay:{tur:'portal',bag:'gecme',pay:.5},gl:{tur:'portal',bag:'gecme',mal:'gl',sn:'GL24h',kol:'14x28',kir:'12x24',tal:'10x20'}};
   let bad=0;const ok=(c,m)=>{if(!c){bad++;log('  ✗ '+m);}else if(cfg.v)log('  ✓ '+m);};
   for(const k of (cfg.t||Object.keys(cases))){
     ev(`(()=>{doc.entities.length=0;rebuildAll();})()`);
@@ -29,7 +29,7 @@ async function T(ev,log,W){
         try{const v=OK.getVolume(OK.common(S[i].h,S[j].h))*u3;if(v>1e-9)out.clash.push([S[i].e.ad,S[j].e.ad,v]);}catch(er){out.clash.push([S[i].e.ad,S[j].e.ad,'HATA']);}}
       return out;})()`);
     log(k+': '+r.n+' nesne ('+r.ms+' ms), kolon '+s.kol+', levha '+s.kb+', bulon '+s.bul+', çift '+s.pair+(s.lay?', M'+s.lay.d+' '+s.lay.opt+' zb '+s.lay.zb+' sb '+s.lay.sb+' ek '+s.lay.ek:' YERLEŞİM YOK'));
-    ok(s.kb===s.kol,'her kolonda levha ('+s.kb+'/'+s.kol+')');ok(s.bul===4*s.kb+2*s.ka+8*s.pay,'bulon sayısı');ok(s.py===2*s.pay,'her payandada 2 levha ('+s.py+'/'+s.pay+')');ok(s.civ===s.nn,'çivi başı = delik ('+s.civ+')');log('  gönye '+s.kg+' ('+s.kgj+' birleşim), çivi '+s.civ+', payanda levhası '+s.py);ok(s.ka===s.kol&&s.ank===4*s.ka&&s.tem===s.ka,'her kolonda ayak, 4 ankraj, temel ('+s.ka+'/'+s.ank+'/'+s.tem+')');
+    ok(s.kb===s.kol,'her kolonda levha ('+s.kb+'/'+s.kol+')');const nf=s.py-s.pay;ok(s.bul===4*s.kb+2*s.ka+6*s.pay+2*nf,'bulon sayısı ('+s.bul+')');ok(s.py>=s.pay+Math.ceil(s.pay/2)&&s.py<=2*s.pay,'payanda levhaları: her payanda üstte 1, kolonda ortak ya da tek ('+s.py+'/'+s.pay+')');ok(s.civ===s.nn,'çivi başı = delik ('+s.civ+')');log('  gönye '+s.kg+' ('+s.kgj+' birleşim), çivi '+s.civ+', payanda levhası '+s.py);ok(s.ka===s.kol&&s.ank===4*s.ka&&s.tem===s.ka,'her kolonda ayak, 4 ankraj, temel ('+s.ka+'/'+s.ank+'/'+s.tem+')');
     let mx=0;for(const [t,ad,v,f] of s.vol)if(f!=null){const e=Math.abs(v-f)/f;mx=Math.max(mx,e);if(e>1e-6)ok(false,t+' '+ad+' hacim '+v+' ≠ '+f);}
     log('  hacim en büyük bağıl fark '+mx.toExponential(2));ok(!s.clash.length,'çakışma yok '+JSON.stringify(s.clash.slice(0,6)));
   }
