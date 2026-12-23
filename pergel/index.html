@@ -9614,7 +9614,7 @@ function ahKbDesign(c,kc,kb,kt){const Y=YON_AH.kb,ax=c.tur==='pergola'?'x':'y',b
   for(const d of Y.ds){const tp=Math.max(Y.tp,d),sl=tp+Y.sl,t1b=(bb-sl)/2,t1c=(Cb-sl)/2,wd=Math.ceil(3*d),wt=Math.ceil(.3*d-1e-9);
     if(t1b<2*d||t1c<2*d||Ca/2<4*d)continue;/* Ca/2 ≥ 4d: kolonda kiriş ekseni boyunca yatay kuvvet a4,t (α = 90°) */
     const opts=[{sb:2.5*d,zf:zfA}];if(band!=null)opts.push({sb:Math.max(2.5*d,band+wd/2+Y.gap),zf:Infinity});
-    for(const o of opts){const zMin=4*d/* a4,t = maks((2 + 2 sin 90°)d; 3d): kalkmada yüklü kenar alt */,zMax=Math.min(hb-3*d/* a4,c */,o.zf-wd/2);if(zMin>zMax+1e-9)continue;
+    for(const o of opts){const zMin=4*d/* a4,t = maks((2 + 2 sin 90°)d; 3d): kalkmada yüklü kenar alt */,zMax=Math.min(hb-3*d/* a4,c */,o.zf-wd/2,wl-Y.eSt/* yarık üstü */);if(zMin>zMax+1e-9)continue;
       const zb=Math.min(zMax,Math.max(zMin,hb/2)),webTop=zb+Y.eSt;if(webTop>wl+1e-9)continue;
       const sb=o.sb,a1=2*sb,webLb=a1+Y.dp(d)+2*Y.eSt-Y.dp(d),webLc=Math.min(webLb,Ca-2*Y.cEd);if(webLc<2*Y.eSt+1e-9)continue;
       const a3=Math.max(7*d,80),zc1=a3,zc2=zc1+5*d,webBot=zc2+Y.eSt,ek=Math.max(Ca/2,sb+a3);
