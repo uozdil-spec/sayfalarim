@@ -11,7 +11,7 @@ async function T(ev,log,W){
   log('rijit şerit: '+JSON.stringify(rg));ok(rg.nPun>0,'rijit şeritte kolon zımbalaması var');if(rg.hand)ok(Math.abs(rg.hand.Vpr-rg.hand.VprE)<1e-6*Math.max(1,rg.hand.Vpr),'rijit şerit kolon Vpr elle');ok(rg.walls>0,'rijit şeritte perde zımbalaması (TS 500, YORUM)');
   ev(`zemSet({ks:14000})`);await wait(200);
   const fe=JSON.parse(ev(`JSON.stringify((()=>{const R=__R,o=fndOpt(S.don||RCDEF),t0=performance.now(),L=rcAllStrip(R,null,o),t1=performance.now();return {n:L.length,fe:L.filter(r=>r.fe).length,p7:L.reduce((a,r)=>a+(r.p7||[]).length,0),wMax:Math.max(0,...L.map(r=>r.punW||0)),wAd:(L.slice().sort((a,b)=>(b.punW||0)-(a.punW||0))[0]||{}).punWAd,cMax:Math.max(0,...L.map(r=>r.pun||0)),c7:Math.max(0,...L.map(r=>r.p7C?r.p7C.r:0)),t:(t1-t0)/1000,ok:L.filter(r=>r.ok).length};})())`));
-  log('elastik şerit: '+JSON.stringify(fe));ok(fe.fe===fe.n&&fe.p7>0,'elastik şeritte 7.11.7 satırları');
+  log('elastik şerit: '+JSON.stringify(fe));ok(fe.fe>0&&fe.p7===0&&fe.wMax>0,'elastik şeritte 7.11.7 yok (kirişsiz plak temel değil), perdede TS 500');
   log('iki aşama kapalı: '+ev(`(()=>{const R=__R;return 'bod '+(R.bod?JSON.stringify({on:R.bod.on,a:R.bod.a}):'yok')+' · bodF aynen '+(bodF(R,R.EL[0],{EX:1,EY:.3})&&bodF(R,R.EL[0],{EX:1,EY:.3}).E1X==null);})()`));
   log('SONUÇ: '+nOk+' geçti, '+nNo+' kaldı · hata: '+errs.length+' '+errs.slice(0,3).join(' | '));
 }

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261223-1833">
+<meta name="surum" content="20261223-1841">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261223-1833" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261223-1833" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1833">
-<link rel="manifest" href="manifest.webmanifest?v=20261223-1833">
+<link rel="icon" href="ikon.svg?v=20261223-1841" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261223-1841" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261223-1841">
+<link rel="manifest" href="manifest.webmanifest?v=20261223-1841">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261223-1833"></script>
+<script async src="../sayac.js?v=20261223-1841"></script>
 </head>
 <body>
 <div id="app">
@@ -8194,9 +8194,9 @@ function rcAllStrip(R,kat,o){const T=YON.ts500,mU=um(),Z=fndSoil(o),sem=Z.sem,fe
       /* üstündeki duvar/merdiven yükü şerit boyunca düzgün yayılı kabul edilir (eğilme yok); zemin basıncı denetlenir */
       Object.assign(res,{bot:bar,top,stir:st,Mb:0,Mt:0,Vd:0,tie:true,qS:gq1/(Lw*Bw)+sw1/Bw,qo:Math.max(qd1/(Lw*Bw)+1.4*sw1/Bw,gq1/(Lw*Bw)+sw1/Bw),qt:Z.qt,sem,nWall:wl1.length,Pgq:gq1,Pw:gq1});if(wl1.length)fndSoilWarn(res,w,Z,res.qo,res.qS,false,YON.zem.sRad,0,'');w.push(TRE(wl1.length?'Üzerinde kolon yok: duvar yükü düzgün yayılı kabul edildi, en az donatı (bağ)':'Üzerinde kolon yok: en az donatı (bağ)',wl1.length?'No column: wall load taken as uniform, minimum steel (tie)':'No column on it: minimum steel (tie)'));res.tr=null;res.ok=!bar.fail&&!top.fail;out.push(res);continue;}
     let Mb=0,Mt=0,Vd=0,qSmax=0,upS=false,qo=0,trM=null;
-    if(fe){/* elastik zemin (Winkler) ızgarası: kutunun planı, eksen doğrultusu u */const F0=planFoot(e).map(p=>[p[0]*mU,p[1]*mU]),u=[cs,sn],wl=walls.filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],F0)),h=Math.min(.25,Math.max(.1,Math.min(Lw/40,Bw/3))),Fd=wkFound(R,F0,u,H,m,o,mine.map(c=>c.el).concat(WIs),wl,h),E=Fd.env;
+    if(fe){/* elastik zemin (Winkler) ızgarası: kutunun planı, eksen doğrultusu u */const F0=planFoot(e).map(p=>[p[0]*mU,p[1]*mU]),u=[cs,sn],wl=walls.filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],F0)),h=Math.min(.25,Math.max(.1,Math.min(Lw/40,Bw/3))),Fd=wkFound(R,F0,u,H,m,Object.assign({},o||{},{p7:false}),mine.map(c=>c.el).concat(WIs),wl,h),E=Fd.env;
       Mb=E.bu*Bw;Mt=E.tu*Bw;Vd=E.Vu*Bw;qSmax=E.qS;qo=E.qo;upS=E.up;trM=E.bv;res.fe=true;res.s=E.s;res.ks=Z.ks;res.pun=Fd.pun.r;res.punAd=Fd.pun.ad;res.punPw=Fd.pun;res.dist=Fd.dist;res.distAd=Fd.distAd;res.nWall=wl.length;
-      if(Fd.pun.r>1)w.push(TRE('Zımbalama yetersiz ('+(Fd.pun.ad||'')+'): kalınlığı artırın','Punching insufficient ('+(Fd.pun.ad||'')+'): increase thickness'));punSum(res,w,Fd.p7,Fd.tW,true);}
+      if(Fd.pun.r>1)w.push(TRE('Zımbalama yetersiz ('+(Fd.pun.ad||'')+'): kalınlığı artırın','Punching insufficient ('+(Fd.pun.ad||'')+'): increase thickness'));/* TBDY 7.11.7 kirişsiz plak temel içindir; sürekli temel kiriş gibi çalışır: perdede TS 500 8.3.1 (YORUM), tek doğrultu kesme ayrıca */punSum(res,w,[],Fd.tW,false);}
     else{/* rijit: şeridin planındaki zemin kat duvarı + merdiven doğrudan yükü 0,5 m noktalar olarak */const F0=planFoot(e).map(p=>[p[0]*mU,p[1]*mU]),wl=walls.filter(W=>ptInPoly([(W.a[0]+W.b[0])/2,(W.a[1]+W.b[1])/2],F0)),WP=[];res.nWall=wl.length;
       for(const W of wl){const n=Math.max(2,Math.ceil(W.L/.5));for(let i=0;i<n;i++){const t=(i+.5)/n,x=W.a[0]+(W.b[0]-W.a[0])*t-e.p[0]*mU,y2=W.a[1]+(W.b[1]-W.a[1])*t-e.p[1]*mU;WP.push({s:x*cs+y2*sn,g:W.w*W.L/n,q:(W.q||0)*W.L/n});}}
       const env=(combo,c0)=>{const gF=(c0&&c0.f&&c0.f.G)||1,qF=(c0&&c0.f&&c0.f.Q)||0,Ld=mine.map(c=>({s:c.s,N:combo.get(c.el.f.id).N,cs:c.along})).concat(WP.map(p=>({s:p.s,N:p.g*gF+p.q*qF,cs:0}))).concat(WIs.flatMap(wI=>{const r=c0&&wI.cs.find(x=>x.n===c0.n);return r?wallPts(wI,r).map(p=>({s:(p.x-e.p[0]*mU)*cs+(p.y-e.p[1]*mU)*sn,N:p.N,cs:0,pw:1})):[];})),P=Ld.reduce((a,c)=>a+c.N,0),Mc=Ld.reduce((a,c)=>a+c.N*c.s,0);if(P<=0)return null;const qf=s=>P/Lw+12*Mc*s/(Lw*Lw*Lw);return {Ld,P,qf};};
