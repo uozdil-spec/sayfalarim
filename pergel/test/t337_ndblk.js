@@ -11,10 +11,11 @@ async function T(ev,log,W){
   /* 1) blok kopma: çekmedeki uç üye (mahya: dikme), elle */
   for(const nm of ['mahya','alt','ust','topuk']){const n=N.find(x=>x.nm===nm);const i=n.ms.findIndex(q=>q.ro==='end'&&(nm!=='topuk'||q.k==='kiris'));const q=n.ms[i];
     const f={};f['F'+i]=10;const r=calc(n.id,f),b=r.rows.find(x=>x.k&&/blok kopma/.test(x.k));
-    const dq=n.dp+2,t=n.tp,Lv=n.eSt+(q.t2-q.t1),Rn=(a,b2,c)=>Math.min(.6*Fu*b2+Fu*c,.6*Fy*a+Fu*c),ic=Rn(2*Lv*t,2*(Lv-1.5*dq)*t,0),ed=Rn(Lv*t,(Lv-1.5*dq)*t,(q.hw-.5*dq)*t),exp=.75*Math.min(ic,ed)/1000;
+    const eo=b?+(b.d.match(/en dış bulondan ([\d.,]+) mm/)||[0,'0'])[1].replace(',','.'):0;ok(eo>=n.eSt-.05,nm+': kuvvet yönünde levha kenarı en az eSt ('+eo+' mm)');
+    const dq=n.dp+2,t=n.tp,Lv=eo+(q.t2-q.t1),Rn=(a,b2,c)=>Math.min(.6*Fu*b2+Fu*c,.6*Fy*a+Fu*c),ic=Rn(2*Lv*t,2*(Lv-1.5*dq)*t,0),ed=Rn(Lv*t,(Lv-1.5*dq)*t,(q.hw-.5*dq)*t),exp=.75*Math.min(ic,ed)/1000;
     log(nm+' '+q.k+': blok satırı '+(b?b.v.toFixed(5)+' · '+b.d.slice(0,120):'yok')+' · elle '+(10/exp).toFixed(5)+' (Rb '+exp.toFixed(3)+' kN, Lv '+Lv+')');
     /* elle değer: levha kenarı uç bulondan tam eSt ve yan kenar en az hw ise belirleyen ikisi arasındaki küçük */
-    ok(b&&(near(b.v,10/exp,1e-6)||b.v>=10/exp-1e-9),nm+': blok kopma oranı elle hesapla aynı ya da daha elverişsiz (kenar levha zarfından)');}
+    ok(b&&near(b.v,10/exp,2e-3),nm+': blok kopma oranı elle hesapla aynı (levha kenarı gerçek zarftan, 0,1 mm yazım yuvarlaması)');}
   /* 2) basınç: burkulma satırı */
   for(const nm of ['topuk','mahya','alt','ust']){const n=N.find(x=>x.nm===nm);n.ms.forEach((q,i)=>{if(q.ro!=='end')return;const f={};f['F'+i]=-10;const r=calc(n.id,f),b=r.rows.find(x=>x.k&&/burkulma/.test(x.k));const m=b&&b.d.match(/L = ([\d,.]+) mm/);log(nm+' '+q.k+' basınç: '+(b?('L '+(m?m[1]:'?')+' · oran '+b.v.toFixed(5)):'yok'));
     if(b){const L=+m[1].replace(',','.'),r0=n.tp/Math.sqrt(12),lam=L/r0,Fe=Math.PI**2*200000/(lam*lam||1e-9),Fcr=lam<=25?Fy:(Fy/Fe<=2.25?Math.pow(.658,Fy/Fe)*Fy:.877*Fe),Ag=2*q.hw*n.tp,Pc=.9*Fcr*Ag/1000;ok(near(b.v,10/Pc,2e-3),nm+' '+q.k+': burkulma oranı elle aynı');}
@@ -25,7 +26,7 @@ async function T(ev,log,W){
     const r=calc(n.id,f),q=r.rows.find(x=>x.k&&/dengede/.test(x.k));ok(q&&q.ok===true,nm+': dengeli kuvvetlerle düğüm dengede ('+(q?q.d:'yok')+')');
     f['F'+a]+=1;const r2=calc(n.id,f),q2=r2.rows.find(x=>x.k&&/dengede/.test(x.k));ok(q2&&q2.ok===false,nm+': 1 kN bozunca denge yetmez');}
   {const n=N.find(x=>x.nm==='topuk'),f={Pd:3};f.F0=5;f.F1=-2;const r=calc(n.id,f),q=r.rows.find(x=>x.k&&/kolon başlığına giden/.test(x.k));const u=n.ms[0].dr,v=n.ms[1].dr,ry=5*u[0]-2*v[0],rz=-3+5*u[1]-2*v[1];
-    log('topuk: '+(q?q.k:'yok'));ok(q&&q.k.includes(String((+(-rz).toFixed(2))).replace('.',','))&&q.k.includes(String(+ry.toFixed(2)).replace('.',',')),'topukta kolona giden kuvvet elle aynı');}
+    log('topuk: '+(q?q.k:'yok'));const nums=q?[...q.k.matchAll(/(-?[\d]+(?:[.,][\d]+)?) kN/g)].map(m=>+m[1].replace(',','.')):[];log('  elle düşey '+(-rz).toFixed(2)+' yatay '+ry.toFixed(2)+' · kartta '+nums.join(' / '));ok(nums.length>=2&&Math.abs(nums[0]-(-rz))<.006&&Math.abs(nums[1]-ry)<.006,'topukta kolona giden kuvvet elle aynı');}
   /* 4) ankraj: TS EN 1992-4 kenar kopması, elle */
   ev(`(()=>{doc.entities.length=0;rebuildAll();ahBuild(Object.assign({},YON_AH.sab,{L:6,W:4,tur:'portal',bag:'ayni',pay:.5}));})()`);await wait(500);
   const K=ev(`(()=>{const p=doc.entities.find(e=>e.ahj&&e.ahj.k==='ka');const j=p.ahj,L=j.lay,r=ahKaCalc({mal:j.mal,sn:j.sn,lay:L,f:{N:20,Fz:0,Fa:6,Fp:3,dep:0,nem:'az',sN:'kalici',sF:'anlik'}});return {L:{as:L.as,at:L.at,hef:L.hef,ad:L.ad,tem:L.tem},fck:YON_AH.ka.fck,rows:r.rows.map(x=>({k:x.k,v:x.v,d:x.d}))};})()`);
