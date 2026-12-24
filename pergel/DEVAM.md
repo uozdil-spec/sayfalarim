@@ -577,7 +577,7 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 ### ARAYÜZ DÜZENİ CANLIYA ALINDI (24.12.2026, Uğur 'Canlıya al, X Y Z olsun') — dbfa7ca, sürüm 20261224-1602, artifact 1798117525-858f
 - Koordinat adları varsayılan X sağa · Y yukarı (AutoCAD). AX(i): doc.axYX===true ise Y,X,Z. Harita düzeni yalnız Birimler penceresinde seçilince (doc.axYX); eski dosyalardaki doc.geo yok sayılır (undo sırasında herkese true yazılıyordu, ayırt edilemiyordu). Yalnız adlar değişir, sayılar aynı. Kılavuz TR+EN güncellendi. t347_xyz.js 10/10, t346 20/20.
 
-### ARAYÜZ 2: KALAN 10 ÖNERİ (24.12.2026, Uğur 'Kalan önerilere geç'; deneme dalında, CANLIDA DEĞİL)
+### ARAYÜZ 2: KALAN 10 ÖNERİ (24.12.2026, Uğur 'Kalan önerilere geç'; Uğur 'Canlıya al'; CANLIDA sürüm 20261224-1644)
 - 12 Dosya menüsü: #fileBtns .fmenu (data-fm) → fileMenu/popMenu (#popm, ok tuşları, Esc); üstte yalnız Yeni/Aç/Kaydet/Dışa aktar, Ayarlar çark (#topMore data-act=settings); 821–1440 px dosya düğmeleri yalnız simge.
 - 13 Durum çubuğu: Izgara/Yakala/Dik simgeli (IC grid/snap/ortho); yakalama türleri data-snp → snapMenu açılır onay listesi (Ayrıntılı ayarlar = showSnaps).
 - 10 Aramada yer: toolPath (Genel/İnşaat › sekme › TSUB grubu), palItems p + <em>; seçilen araç railFlash (Daha fazla kapalıysa açar).
