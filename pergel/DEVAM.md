@@ -574,5 +574,5 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 - Deneme: t346_arayuz.js 20/20 (136 araç şeritte bir kez, İnşaat sekmeleri, araç → sekme, adım çubuğu, kolon/duvar grubu, daralt 78, TR/EN taşma yok, boylar, telefon), t346b_shot.js / t346c_blok.js ekran görüntüsü, t346d_tur.js tur + kılavuz + arama. t296b/t297c/t299b/t305/t322/t326 hatasız.
 - Kalan öneriler (belgede 6–15): büyük/küçük düğme, sağ panel sekmeleri, katman klasörleri, iş alanına göre kütüphane, aramada yer, S favori çubuğu, üst çubuk, sonuç kartları, zengin ipucu. Açık soru: Y,X,Z koordinat sırası bilinçli mi?
 
-### ARAYÜZ DÜZENİ CANLIYA ALINDI (24.12.2026, Uğur 'Canlıya al, X Y Z olsun')
+### ARAYÜZ DÜZENİ CANLIYA ALINDI (24.12.2026, Uğur 'Canlıya al, X Y Z olsun') — dbfa7ca, sürüm 20261224-1602, artifact 1798117525-858f
 - Koordinat adları varsayılan X sağa · Y yukarı (AutoCAD). AX(i): doc.axYX===true ise Y,X,Z. Harita düzeni yalnız Birimler penceresinde seçilince (doc.axYX); eski dosyalardaki doc.geo yok sayılır (undo sırasında herkese true yazılıyordu, ayırt edilemiyordu). Yalnız adlar değişir, sayılar aynı. Kılavuz TR+EN güncellendi. t347_xyz.js 10/10, t346 20/20.
