@@ -64,7 +64,7 @@ async function T(ev,log,W){
   }
   /* 6. çok yazılı pafta: büyük yazılar (lejant) okunur kalır, yazı çizim süresi */
   for(const N of [3000,20000]){const r=ev(`(()=>{const d=newDoc();let id=1;const E=[],n=${N},k=Math.ceil(Math.sqrt(n));for(let i=0;i<n;i++)E.push({t:'text',l:1,id:id++,p:[(i%k)*10,Math.floor(i/k)*3,0],h:3,rot:0,al:'l',text:'Alan '+i});
-      E.push({t:'text',l:1,id:id++,p:[0,-12,0],h:6,rot:0,al:'l',text:'LEJANT'});d.entities=E;d.nextId=id;d.units='m';d.d2=1;loadDoc(d,true);V.az=-Math.PI/2;V.el=ELMAX;updCam();zoomFit(false);V.t.set(-O[0]+vw*.3,-O[1]+vh*.3,-O[2]);V.d=vh/2*.75/HALF;updCam();
+      E.push({t:'text',l:1,id:id++,p:[0,-12,0],h:6,rot:0,al:'l',text:'LEJANT'});d.entities=E;d.nextId=id;d.units='m';d.d2=1;loadDoc(d,true);V.az=-Math.PI/2;V.el=ELMAX;updCam();zoomFit(false);V.t.set(-O[0]+vw*.3,-O[1]-12+vh*.2,-O[2]);V.d=vh/2*.75/HALF;updCam();
       lblList=null;drawOverlay();const t=performance.now();for(let i=0;i<5;i++)drawOverlay();const ms=(performance.now()-t)/5;let lj=false;const f=octx.fillText;octx.fillText=function(s){if(s==='LEJANT')lj=true;return f.apply(this,arguments);};drawOverlay();octx.fillText=f;return {ms,lj,px:V.d*HALF};})()`);
     log(N+' yazı: üst katman '+r.ms.toFixed(1)+' ms/kare');chk(r.lj,N+' yazılı paftada büyük lejant yazısı okunur çiziliyor');}
   log('hatalar: '+JSON.stringify(errs));chk(!errs.length,'sayfa hatası yok');
