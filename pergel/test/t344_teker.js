@@ -17,10 +17,14 @@ async function T(ev,log,W){
     window.__R=dwgToRaw(db);window.__res=importRaw(__R,'t344');return __res.doc.entities.length;})()`);
   ev(`finishImport(__res,'t344.dwg')`);ev(`(()=>{try{closeModal(false);}catch(e){}})()`);
   log('açıldı: '+ev('doc.entities.length')+' nesne, O '+ev('JSON.stringify(O)')+mem());
+  /* hafif çizim: desenli taramalar ortalama renk + düşük çözünürlük — ekran kartı süresi (yazılımla çizen tarayıcıda göreli) */
+  if(cfg.lite){const r=ev(`(()=>{zoomFit(false);V.d*=${cfg.lz||.25};updCam();const g=renderer.getContext(),T=(l,pr)=>{HPLITE.value=l;renderer.setPixelRatio(pr);renderer.render(scene,cam);g.finish();const t=performance.now();for(let i=0;i<3;i++){renderer.render(scene,cam);g.finish();}return (performance.now()-t)/3;};
+      const o={tam:T(0,dpr),desenOrtalama:T(1,dpr),dusukCoz:T(0,Math.min(dpr,.7)),ikisi:T(1,Math.min(dpr,.7))};HPLITE.value=0;renderer.setPixelRatio(dpr);for(const k in o)o[k]=+o[k].toFixed(1);o.lite=LITE();o.gpu=GPUI.k;return o;})()`);
+    log('hafif çizim, kare başına ekran kartı süresi ms (yazılımla çizimde göreli): '+JSON.stringify(r));}
   /* ölçüm sargıları */
   ev(`(()=>{window.__pf={};const w=(n)=>{const f=eval(n);if(typeof f!=='function')return;eval(n+'=function(){const t=performance.now();try{return f.apply(this,arguments);}finally{const d=performance.now()-t,q=__pf[n]||(__pf[n]={n:0,s:0,m:0});q.n++;q.s+=d;if(d>q.m)q.m=d;}}');};
     for(const n of ['rebuildAll','rebuildWires','rebuildSel','drawOverlay','updGrid','updShadow','updArrow','updCam','zoomAt','buildSnap','updateCursor','resLabels','uiCounts','planSwap','lookSync','applyQuality','autoSave','putRecent'])try{w(n);}catch(e){}
-    const rr=${cfg.nogl?1:0}?(()=>{}):renderer.render.bind(renderer);renderer.render=function(s,c){const t=performance.now();try{return rr(s,c);}finally{const d=performance.now()-t,q=__pf['renderer.render']||(__pf['renderer.render']={n:0,s:0,m:0});q.n++;q.s+=d;if(d>q.m)q.m=d;}};return 1;})()`);
+    if(!renderer)return 1;const rr=${cfg.nogl?1:0}?(()=>{}):renderer.render.bind(renderer);renderer.render=function(s,c){const t=performance.now();try{return rr(s,c);}finally{const d=performance.now()-t,q=__pf['renderer.render']||(__pf['renderer.render']={n:0,s:0,m:0});q.n++;q.s+=d;if(d>q.m)q.m=d;}};return 1;})()`);
   const run=(nm,prog)=>ev(`new Promise(res=>{const fr=[],lt=[];let last=performance.now(),on=true;
       const po=window.PerformanceObserver?new PerformanceObserver(l=>{for(const e of l.getEntries())lt.push(Math.round(e.duration));}):null;try{po&&po.observe({entryTypes:['longtask']});}catch(e){}
       const tick=t=>{fr.push(t-last);last=t;if(on)requestAnimationFrame(tick);};requestAnimationFrame(t=>{last=t;requestAnimationFrame(tick);});
