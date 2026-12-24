@@ -53,13 +53,13 @@ async function T(ev,log,W){
         const res=importRaw(dwgToRaw(db),'t343');finishImport(res,'${fn.replace('/','_')}');await new Promise(r=>setTimeout(r,400));try{closeModal(false);}catch(_){}const E=doc.entities,B=${JSON.stringify(tb)},inT=p=>p[0]>=B[0]-1e-6&&p[0]<=B[0]+B[2]+1e-6&&p[1]<=B[1]+1e-6&&p[1]>=B[1]-B[3]-1e-6;
         const ml=E.filter(e=>e.t==='text'&&e.text==='xx'&&Math.hypot(e.p[0]+2237.13,e.p[1]-609.22)<15);const ld=E.filter(e=>e.t==='poly'&&e.pts.length===2&&Math.hypot(e.pts[0][0]+2577.70,e.pts[0][1]-142.43)<1e-2);
         const fb=fitExtents(),ab=extents(),far=[];extents(false,q=>{if(q.max.x<fb.min.x-1e-6||q.min.x>fb.max.x+1e-6||q.max.y<fb.min.y-1e-6||q.min.y>fb.max.y+1e-6||q.min.x<fb.min.x-1e3)far.push([Math.round(q.min.x),Math.round(q.max.x),Math.round(q.min.y),Math.round(q.max.y)]);});for(const e of E){if(e.t==='circle'&&e.r>1e4||e.t==='arc'&&e.r>1e4)far.push([e.t,e.r]);}
-        return {sk:res.skipped,nole:res.nole,tt:E.filter(e=>e.t==='text'&&inT(e.p)).map(e=>e.text),tl:E.filter(e=>e.t==='line'&&inT(e.p1)&&inT(e.p2)).length,ml:ml.length,ld:ld.length,ar:E.filter(e=>e.t==='fill'&&e.pts.some(q=>Math.hypot(q[0]+2577.70,q[1]-142.43)<1e-2)).length,
+        return {sk:res.skipped,nole:res.nole,nolep:res.nolep,tt:E.filter(e=>e.t==='text'&&inT(e.p)).map(e=>e.text),tl:E.filter(e=>e.t==='line'&&inT(e.p1)&&inT(e.p2)).length,ml:ml.length,ld:ld.length,ar:E.filter(e=>e.t==='fill'&&e.pts.some(q=>Math.hypot(q[0]+2577.70,q[1]-142.43)<1e-2)).length,
           wo:E.filter(e=>e.t==='hatch'&&e.wo).length,d2:doc.d2||0,fit:[fb.min.x,fb.max.x,fb.min.y,fb.max.y],all:[ab.min.x,ab.max.x,ab.min.y,ab.max.y],n:E.length,far:far.slice(0,6)};})()`);
     log(fn+': '+R.n+' nesne, atlanan '+JSON.stringify(R.sk)+', sığdırma x '+R.fit[0].toFixed(0)+'..'+R.fit[1].toFixed(0)+' y '+R.fit[2].toFixed(0)+'..'+R.fit[3].toFixed(0)+' (tüm: x '+R.all[0].toFixed(0)+'..'+R.all[1].toFixed(0)+'), dışarıda kalan '+JSON.stringify(R.far));
     chk(!R.sk.includes('ACAD_TABLE'),fn+': tablo atlanmadı');
     chk(R.tt.filter(t=>t===tb[4]).length>=1&&R.tl>=10,fn+': tablo yerinde: '+R.tl+' çizgi, yazılar '+JSON.stringify(R.tt.slice(0,8)));
     if(fn.startsWith('example')){chk(!R.sk.includes('MULTILEADER')&&R.ml===2&&R.ld===1&&R.ar===1,fn+': çok oklu açıklama: 2 satır yazı, çizgi, ok');chk(!R.sk.includes('WIPEOUT')&&R.wo>=2,fn+': örtme '+R.wo);}
-    else chk(R.nole===1&&!R.sk.includes('OLE2FRAME'),fn+': OLE çerçevesi çizildi, atlanan listesinde yok');
+    else chk(R.nole+R.nolep===1&&!R.sk.includes('OLE2FRAME'),fn+': OLE çizildi ('+(R.nolep?'önizleme resmiyle':'çerçevesi')+'), atlanan listesinde yok');
     if(cfg.draw&&fn==='example_2018.dwg')drawRegion(ev,[tb[0]-30,tb[0]+tb[2]+30,tb[1]-tb[3]-30,tb[1]+30],'example_2018 tablo');
   }
   /* 6. çok yazılı pafta: büyük yazılar (lejant) okunur kalır, yazı çizim süresi */
