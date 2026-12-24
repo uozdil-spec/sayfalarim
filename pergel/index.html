@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261224-1133">
+<meta name="surum" content="20261224-1139">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261224-1133" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261224-1133" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261224-1133">
-<link rel="manifest" href="manifest.webmanifest?v=20261224-1133">
+<link rel="icon" href="ikon.svg?v=20261224-1139" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261224-1139" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261224-1139">
+<link rel="manifest" href="manifest.webmanifest?v=20261224-1139">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261224-1133"></script>
+<script async src="../sayac.js?v=20261224-1139"></script>
 </head>
 <body>
 <div id="app">
@@ -1872,9 +1872,12 @@ const GPUI=(()=>{let r='',v='';try{const g=renderer&&renderer.getContext(),x=g&&
   const nm=t.replace(/^ANGLE \((.*)\)$/,'$1').split(',').map(q=>q.trim()).filter(q=>q&&!/^(direct3d|d3d|opengl|vulkan|metal)/i.test(q)).map((q,i,a)=>a[Math.min(1,a.length-1)]).slice(0,1).join('').replace(/^ANGLE [A-Za-z]+ Renderer:\s*/,'').replace(/\s*\(0x[0-9a-f]+\)/ig,'').replace(/\s*Direct3D.*$/i,'')||t;
   return {r:t,v,k,nm};})();
 function gpuLine(){const k=GPUI.k,n=GPUI.nm||'?';return k==='sw'?TRE('Yazılımla çiziliyor (ekran kartı kullanılmıyor): '+n,'Drawing in software (no graphics card in use): '+n):k==='igpu'?TRE('Tümleşik grafik: '+n,'Built-in graphics: '+n):k==='none'?TRE('Ekran kartı kullanılamıyor','No graphics card available'):TRE('Ekran kartı: '+n,'Graphics card: '+n);}
+function gpuHelp(){const k=GPUI.k;if(k!=='sw'&&k!=='igpu')return '';const li=a=>'<li>'+a.map(esc).join('</li><li>')+'</li>';
+  return '<ol class="muted" style="margin:6px 0 0 18px;padding:0">'+(k==='sw'?li(TRE(['Chrome: Ayarlar › Sistem › “Kullanılabilir olduğunda grafik hızlandırmayı kullan” açık olsun.','Chrome’u tamamen kapatıp yeniden açın.','Adres çubuğuna chrome://gpu yazıp “Hardware accelerated” satırlarına bakılabilir.'],['Chrome: Settings › System › “Use graphics acceleration when available” on.','Close Chrome completely and open it again.','chrome://gpu in the address bar shows whether drawing is “Hardware accelerated”.']))
+    :li(TRE(['Windows Ayarlar › Sistem › Ekran › Grafik.','Listede Google Chrome yoksa “Uygulama ekle” / “Göz at” ile C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe seçin.','Chrome › Seçenekler › “Yüksek performans” › Kaydet.','Chrome’u tamamen kapatıp yeniden açın; bu satır ekran kartının adını göstermeli.','NVIDIA kartlı bilgisayarda NVIDIA Denetim Masası › 3B ayarlarını yönet › Program ayarları › Chrome › “Yüksek performanslı NVIDIA işlemcisi” de seçilebilir.'],['Windows Settings › System › Display › Graphics.','If Google Chrome is not listed, use “Add an app” / “Browse” and pick C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe.','Chrome › Options › “High performance” › Save.','Close Chrome completely and open it again; this line should then name the graphics card.','On a computer with an NVIDIA card, NVIDIA Control Panel › Manage 3D settings › Program settings › Chrome › “High-performance NVIDIA processor” also works.'])))+'</ol>';}
 function gpuWarn(force){const k=GPUI.k;if((k!=='sw'&&k!=='igpu')||(!force&&(S.gpuSeen===GPUI.r||navigator.webdriver)))return;S.gpuSeen=GPUI.r;saveSet();
-  toast(k==='sw'?TRE('Pergel ekran kartını kullanamıyor, çizim yavaş olur. Tarayıcının ayarlarında “Kullanılabilir olduğunda donanım hızlandırmayı kullan” seçeneğini açıp tarayıcıyı yeniden başlatın.','Pergel cannot use the graphics card, so drawing is slow. Turn on “Use hardware acceleration when available” in the browser settings and restart the browser.')
-    :TRE('Tümleşik grafik kullanılıyor ('+GPUI.nm+'). Bilgisayarda ayrı bir ekran kartı varsa Windows Ayarlar › Sistem › Ekran › Grafik bölümünde tarayıcı için “Yüksek performans” seçilebilir.','Built-in graphics in use ('+GPUI.nm+'). If the computer has a separate graphics card, Windows Settings › System › Display › Graphics can set the browser to “High performance”.'),12000);}
+  toast(k==='sw'?TRE('Pergel ekran kartını kullanamıyor, çizim yavaş olur. Tarayıcının ayarlarında “Kullanılabilir olduğunda grafik hızlandırmayı kullan” seçeneğini açıp tarayıcıyı yeniden başlatın (adımlar Ayarlar penceresinin en üstünde).','Pergel cannot use the graphics card, so drawing is slow. Turn on “Use hardware acceleration when available” in the browser settings and restart the browser.')
+    :TRE('Tümleşik grafik kullanılıyor ('+GPUI.nm+'). Bilgisayarda ayrı bir ekran kartı varsa adımlar Pergel Ayarlar penceresinin en üstünde.','Built-in graphics in use ('+GPUI.nm+'). If the computer has a separate graphics card, the steps are at the top of Pergel’s Settings window.'),12000);}
 const scene=new THREE.Scene();
 const camP=new THREE.PerspectiveCamera(40,1,1,1e6),camO=new THREE.OrthographicCamera(-1,1,1,-1,-1e6,1e6);
 camP.up.set(0,0,1);camO.up.set(0,0,1);
@@ -19095,7 +19098,7 @@ function showDimStyle(){
 }
 function showSettings(){
   const opt=(list,cur)=>list.map(q=>`<option value="${q[0]}"${String(q[0])===String(cur)?' selected':''}>${q[1]}</option>`).join('');
-  openModal(L('settings'),`<p class="muted">${esc(L('seNote'))}</p>
+  openModal(L('settings'),`<div style="padding:8px 10px;border:1px solid var(--rule);border-radius:8px;margin-bottom:8px"><b>${esc(TRE('Grafik birimi','Graphics unit'))}:</b> <span id="seGPU">${esc(gpuLine())}</span>${gpuHelp()}</div><p class="muted">${esc(L('seNote'))}</p>
    <div class="row"><label for="seC">${L('seCol')}</label><div class="chk"><input id="seC" type="color" value="${selColor()}"></div></div>
    <div class="row"><label for="seW">${L('seW')}</label><select id="seW">${opt([2,3,4,5,6].map(n=>[n,n+' px']),S.selW||3)}</select></div>
    <div class="row"><label for="seS">${L('seSt')}</label><select id="seS">${opt([['1',L('seDash')],['0',L('seSolid')]],S.selDash===false?'0':'1')}</select></div>
@@ -19109,7 +19112,7 @@ function showSettings(){
    <div class="row"><label for="seSL">${L('seSbLbl')}</label><div class="chk"><input id="seSL" type="checkbox"${S.sbLbl?' checked':''}></div></div>
    <div class="row"><label for="seFG">${L('seFGrid')}</label><div class="chk"><input id="seFG" type="checkbox"${S.fGrid===false?'':' checked'}> <input id="seFC" type="color" value="${S.fGridCol||'#8b93a3'}" title="${esc(L('seFGridCol'))}"></div></div>
    <div class="row"><label>${esc(TRE('İnşaat eleman renkleri','Structural colours'))}</label><div class="chk" style="flex-wrap:wrap;gap:4px">${Object.keys(INSCOL0).map(k=>`<input type="color" data-ic="${k}" value="${insCol(k)}" title="${esc(TRE({kolon:'Kolon',kiris:'Kiriş',perde:'Perde',doseme:'Döşeme',temel:'Temel',bag:'Bağ kirişi',zd:'Zemin döşemesi',duvar:'Duvar',merdiven:'Merdiven'}[k],k))}">`).join('')}<label><input type="checkbox" id="insTex" ${S.insTex?'checked':''}> ${esc(TRE('Malzeme dokusu (beton/tuğla)','Material texture'))}</label></div></div>
-   <div class="row"><label for="seQ">${L('gq')}</label><select id="seQ">${opt([['fast',L('gqF')],['bal',L('gqB')],['nice',L('gqN')]],GQ())}</select></div><p class="muted">${esc(L('gqNote'))}</p><p class="muted" id="seGPU">${esc(gpuLine())}</p>`,
+   <div class="row"><label for="seQ">${L('gq')}</label><select id="seQ">${opt([['fast',L('gqF')],['bal',L('gqB')],['nice',L('gqN')]],GQ())}</select></div><p class="muted">${esc(L('gqNote'))}</p>`,
    [{label:L('seDef'),fn:()=>{delete S.hc;delete S.zsm;delete S.gpuSeen;delete S.howOff;delete S.howHide;delete S.howOpen;delete S.axMv;delete S.axStep;delete S.axDrag;delete S.lenAuto;delete S.mt;delete S.mtT;if(S.str)delete S.str.tabla;delete S.lbl;delete S.tPlan;delete S.p2d;delete S.real;delete S.wkLock;delete S.wkPad;delete S.wkKeys;delete S.wkSens;delete S.realExp;delete S.realG;delete S.wkLamp;delete S.visPos;delete S.insCol;delete S.insTex;insColApply();delete S.selCol;delete S.fGridCol;S.fGrid=true;S.selW=3;S.selDash=true;S.grips=true;S.gq='bal';S.ctxMenu=true;S.bolKeep=false;S.tOrbit=true;S.sbLbl=false;selBarK='';saveSet();applyQuality();closeModal(true);requestRender();showSettings();}},{label:L('ok'),val:true,pri:true}]);
   const up=()=>{S.selCol=$('#seC').value;S.selW=+$('#seW').value;S.selDash=$('#seS').value==='1';S.grips=$('#seG').checked;S.lenAuto=$('#seLn').checked;S.fGrid=$('#seFG').checked;S.fGridCol=$('#seFC').value;S.ctxMenu=$('#seCM').checked;S.howHide=!$('#seHow').checked;if(S.howHide)howShow(null);S.bolKeep=$('#seBK').checked;S.tOrbit=$('#seTO').checked;S.zsm=$('#seZS').checked;S.sbLbl=$('#seSL').checked;selBarK='';saveSet();drawSelBar();selDirty=true;requestRender();requestOverlay();};
   for(const id of ['seC','seW','seS','seG','seFG','seFC','seCM','seBK','seTO','seZS','seSL']){$('#'+id).onchange=up;$('#'+id).oninput=up;}
