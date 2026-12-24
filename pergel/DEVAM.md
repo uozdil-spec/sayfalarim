@@ -576,3 +576,17 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 
 ### ARAYÜZ DÜZENİ CANLIYA ALINDI (24.12.2026, Uğur 'Canlıya al, X Y Z olsun') — dbfa7ca, sürüm 20261224-1602, artifact 1798117525-858f
 - Koordinat adları varsayılan X sağa · Y yukarı (AutoCAD). AX(i): doc.axYX===true ise Y,X,Z. Harita düzeni yalnız Birimler penceresinde seçilince (doc.axYX); eski dosyalardaki doc.geo yok sayılır (undo sırasında herkese true yazılıyordu, ayırt edilemiyordu). Yalnız adlar değişir, sayılar aynı. Kılavuz TR+EN güncellendi. t347_xyz.js 10/10, t346 20/20.
+
+### ARAYÜZ 2: KALAN 10 ÖNERİ (24.12.2026, Uğur 'Kalan önerilere geç'; deneme dalında, CANLIDA DEĞİL)
+- 12 Dosya menüsü: #fileBtns .fmenu (data-fm) → fileMenu/popMenu (#popm, ok tuşları, Esc); üstte yalnız Yeni/Aç/Kaydet/Dışa aktar, Ayarlar çark (#topMore data-act=settings); 821–1440 px dosya düğmeleri yalnız simge.
+- 13 Durum çubuğu: Izgara/Yakala/Dik simgeli (IC grid/snap/ortho); yakalama türleri data-snp → snapMenu açılır onay listesi (Ayrıntılı ayarlar = showSnaps).
+- 10 Aramada yer: toolPath (Genel/İnşaat › sekme › TSUB grubu), palItems p + <em>; seçilen araç railFlash (Daha fazla kapalıysa açar).
+- 9 Kütüphane: libRender — Genel peyzaj+mobilya; İnşaat STLIB kesit çipleri (data-lks → S.str[k].ks + setTool), celiklib/hafif/ahsap, Eşyalar details (S.libFur); wsSet'te yeniden.
+- 8 Katman klasörleri: lyGroups/lyCatE (katmandaki nesnelere göre, boşsa ad), LYG tas/tem/mim/tes/yaz/dig, ≥12 katman ve ≥2 grup; .lyf/.lyfB, S.lyFold, klasör gözü tek geri alma.
+- 7 Sağ panel sekmeleri: #sideTabs, .sec[data-st] lay/tree/props/lib (Diğer lib'de), sideTab/sideAuto (seçimde props, bırakınca önceki; elle seçilen S.sTab), ctx Özellikler → sideTab.
+- 6 Büyük/küçük: grupta ilk 2 büyük, gerisi .tool.sm (yalnız masaüstü); RARE araçlar sekme sonunda .rmore 'Daha fazla (n)' + iğne S.rMore (RMO oturumluk, railTab kapatır); telefonda .rmore display:contents.
+- 15 İpucu: #ttip (ttShow/ttHtml: ad, kısayol, yer, h_ metni ≤230, HDEMO adımları sırayla yanar), rail/rctx/rrec düğmelerinde title kaldırıldı; toolBlock/toolDim soluk araç (salt okunur, bina yokken analiz/donatı/metraj/pafta/tesisat, gizli yokken unhide) — şeritten tık neden yazar, Model sekmesi + Yeni bina parlar.
+- 14 Sonuç kartları: SAMPC → openModal sonunda sampApply (sumCards .scd/.sc + .scr ✓/⚠, açıklama details.sdt 'Ayrıntı', turuncu uyarı açıkta); 6 örnek bina penceresi.
+- 11 Favoriler: Shift+Boşluk (S komutu 'Sündür' kısayolu olduğu için S kullanılmadı), sağ tık boş yer › Favori araçlar, komut arama; favOpen imleç yanında 4×3, favEdit ≤12, S.fav[gen|ins], FAV0.
+- Ayarlar › Varsayılana dön: railMin, rMore, fav, lyFold, sTab, libFur eklendi. IC: star/pin/chev/folder/gear/menu/snap/ortho (+link yoktu, eklendi). Kılavuz TR+EN 8 madde.
+- Test: t348_arayuz2.js 31/31, t348b_shot.js ekran görüntüsü (m=a|b|c|d). t346 20/20, t347 10/10, t346_font 39/39 ve eski arayüz denemeleri hatasız.
