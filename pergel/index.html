@@ -752,7 +752,8 @@ let doc,LM=new Map(),sel=new Set(),undoStack=[],redoStack=[];
 const O=[0,0,0];              // scene origin offset (keeps large survey coordinates precise)
 const wcache=new WeakMap();
 const WIRE={axg:1,axl:1,rpl:1,line:1,poly:1,circle:1,arc:1,ellipse:1,dim:1,area:1,fill:1,leader:1,spk:1,wsrc:1,valve:1,ctrl:1,spot:1,slope:1,bank:1},PLAIN={line:1,poly:1,circle:1,arc:1};
-const isWire=e=>WIRE[e.t]===1||(e.t==='hatch'&&e.pat!=='solid');
+const hpGL=e=>!!(e.pl&&e.pl.length&&e.pl.length<=16&&e.pl.every(L=>(L[5]||[]).length<=8));   // desenli tarama ekranda ekran kartında çizilir (hatchMat)
+const isWire=e=>WIRE[e.t]===1||(e.t==='hatch'&&e.pat!=='solid'&&!hpGL(e));
 const FLAT={text:1,point:1};   // drawn on the 2D overlay, no 3D object
 const AX=i=>(doc&&doc.geo===false?['X','Y','Z']:['Y','X','Z'])[i];
 function nextPtName(){let m=0;for(const e of doc.entities)if(e.t==='point'){const n=parseInt(e.name,10);if(n>m)m=n;}return String(m+1);}
@@ -2103,6 +2104,27 @@ function pdShape(m){const a=[],sh=m&7,h=.5;if(sh===2)a.push(-h,0,h,0,0,-h,0,h);e
   if(m&32){const n=20;for(let i=0;i<n;i++){const t0=i/n*2*Math.PI,t1=(i+1)/n*2*Math.PI;a.push(h*Math.cos(t0),h*Math.sin(t0),h*Math.cos(t1),h*Math.sin(t1));}}
   if(m&64)a.push(-h,-h,h,-h,h,-h,h,h,h,h,-h,h,-h,h,-h,-h);return a;}
 let pdPtMat={};const PDSH={};
+/* desenli tarama ekran kartında: alan üçgenlenir, her piksel kendi yerinde AutoCAD desen satırlarıyla (açı, taban, kaydırma, kesik) boyanır; çizgi her yakınlıkta
+   1 piksel, bellek ve hız alanın büyüklüğünden bağımsız (çizgi parçası üretilmez). Çizgiler 3 pikselden sıklaşınca ortalama yoğunluğa geçer (uzaktan desen dokusu,
+   YAKLAŞIK yalnız görüntü). Pafta, PDF ve DXF aynı satırları hatchPat ile gerçek çizgi olarak çizer. */
+const HPV=`varying vec2 vP;void main(){vec4 w=modelMatrix*vec4(position,1.0);vP=w.xy;gl_Position=projectionMatrix*viewMatrix*w;}`;
+const HPF=`precision highp float;varying vec2 vP;uniform vec3 uC;uniform float uO;uniform int uN;uniform vec4 uF[16];uniform vec2 uB[16];uniform float uD[128];uniform float uP[16];uniform float uK[16];uniform float uY[16];
+void main(){float a=0.0;
+ for(int i=0;i<16;i++){if(i>=uN)break;vec4 f=uF[i];float u=dot(vP,f.xy)-uB[i].x,v=dot(vP,vec2(-f.y,f.x))-uB[i].y,ov=f.z,k=floor(v/ov+0.5),dv=v-k*ov;
+  float px=max(length(vec2(dFdx(v),dFdy(v))),1e-12),pu=max(length(vec2(dFdx(u),dFdy(u))),1e-12),la=clamp(1.0-abs(dv)/px,0.0,1.0),on=1.0,P=uP[i];
+  if(P>0.0){float s=mod(u-k*f.w,P);on=0.0;float x=0.0;for(int j=0;j<8;j++){if(float(j)>=uK[i])break;float d=uD[i*8+j];
+    if(d>0.0){if(s>=x&&s<x+d)on=1.0;}else if(d==0.0){float q=abs(s-x);if(min(q,P-q)<pu)on=1.0;}x+=abs(d);}}
+  float r=px/ov,ai=mix(la*on,uY[i]*min(1.0,r),smoothstep(0.33,0.6,r));a=1.0-(1.0-a)*(1.0-ai);}
+ if(a<0.004)discard;gl_FragColor=vec4(uC,a*uO);}`;
+function hatchMat(e,col){const F=[],B=[],D=new Float32Array(128),Pp=new Float32Array(16),K=new Float32Array(16),Y=new Float32Array(16);
+  e.pl.forEach((L,i)=>{const t=L[0]*RAD,c=Math.cos(t),s=Math.sin(t),x=L[1]-O[0],y=L[2]-O[1];let bu=x*c+y*s,bv=-x*s+y*c,ou=L[3]*c+L[4]*s,ov=-L[3]*s+L[4]*c;
+    if(ov<0){ov=-ov;ou=-ou;}if(!(ov>1e-12))ov=1e12;const ds=L[5]||[],P=ds.reduce((z,d)=>z+Math.abs(d),0),k=Math.round(bv/ov);bv-=k*ov;bu-=k*ou;if(P>0)bu=((bu%P)+P)%P;
+    F.push(new THREE.Vector4(c,s,ov,ou));B.push(new THREE.Vector2(bu,bv));ds.forEach((d,j)=>D[i*8+j]=d);Pp[i]=P;K[i]=ds.length;
+    Y[i]=P>0?Math.min(1,(ds.reduce((z,d)=>z+(d>0?d:0),0)+ds.filter(d=>d===0).length*P*.02)/P):1;});
+  while(F.length<16){F.push(new THREE.Vector4(1,0,1,0));B.push(new THREE.Vector2(0,0));}
+  const key='hp'+col+'|'+JSON.stringify(e.pl.map((L,i)=>[F[i].x,F[i].y,F[i].z,F[i].w,B[i].x,B[i].y,Pp[i],(L[5]||[])].map(v=>Array.isArray(v)?v.map(q=>+q.toPrecision(9)):+(+v).toPrecision(9))));
+  return meshMats[key]||(meshMats[key]=new THREE.ShaderMaterial({uniforms:{uC:{value:new THREE.Color(col)},uO:{value:1},uN:{value:e.pl.length},uF:{value:F},uB:{value:B},uD:{value:D},uP:{value:Pp},uK:{value:K},uY:{value:Y}},
+    vertexShader:HPV,fragmentShader:HPF,transparent:true,depthWrite:false,side:THREE.DoubleSide,extensions:{derivatives:true}}));}
 function rebuildWires(){
   wiresDirty=false;clearGroup(wireGroup);const by=new Map(),fb=new Map(),hb=new Map(),fat=!!(THREE.LineSegments2&&THREE.LineMaterial&&THREE.LineSegmentsGeometry);ordStage=new Map();
   /* draw order: a fill must cover the earlier things it overlaps, lines must lie on the earlier fills they overlap. Only overlapping things need their own stage, so the
@@ -3453,7 +3475,7 @@ function buildObj(e,pv){
     case 'extrude':{const p0=e.pts[0],sh=new THREE.Shape();(e.ch?extContour(e).pts:e.pts).forEach((p,i)=>i?sh.lineTo(p[0]-p0[0],p[1]-p0[1]):sh.moveTo(p[0]-p0[0],p[1]-p0[1]));sh.closePath();for(const hl of e.holes||[]){if(!hl||hl.length<3)continue;const ph=new THREE.Path();hl.forEach((p,i)=>i?ph.lineTo(p[0]-p0[0],p[1]-p0[1]):ph.moveTo(p[0]-p0[0],p[1]-p0[1]));ph.closePath();sh.holes.push(ph);}
       add(new THREE.ExtrudeGeometry(sh,{depth:e.h,bevelEnabled:false}),0,0,0);pos=[p0[0],p0[1],e.z];break;}
     case 'hatch':{const p0=e.pts[0],mk=(lp,P)=>{lp.forEach((p,i)=>i?P.lineTo(p[0]-p0[0],p[1]-p0[1]):P.moveTo(p[0]-p0[0],p[1]-p0[1]));P.closePath();return P;},sh=hatchNest([e.pts].concat(e.holes||[])).map(g=>{const S2=mk(g.o,new THREE.Shape());for(const hl of g.h)S2.holes.push(mk(hl,new THREE.Path()));return S2;});const op=e.op||.5,col=disp(e.col||(LM.get(e.l)||{}).color||'#888888')+'|'+op;
-      {const hm=add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);if(BATW&&!pv&&!(e.mat&&MATS[e.mat]))hm.userData.hb=1;}pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
+      {const hm=add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.pat!=='solid'&&hpGL(e)?hatchMat(e,col.split('|')[0]):e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);if(BATW&&!pv&&!(e.mat&&MATS[e.mat]))hm.userData.hb=1;}pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
     case 'mesh':{if(!e.v){g.userData.pend=1;break;}const geo=new THREE.BufferGeometry(),n=e.v.length,a=new Float32Array(n);for(let i=0;i<n;i+=3){a[i]=e.v[i]-O[0];a[i+1]=e.v[i+1]-O[1];a[i+2]=e.v[i+2]-O[2];}
       geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.br&&e.nm&&e.nm.length===n?occWind(e):e.f);
       if(e.br){if(e.nm&&e.nm.length===n)geo.setAttribute('normal',new THREE.BufferAttribute(new Float32Array(e.nm),3));else geo.computeVertexNormals();const SG=RM&&e.ar&&e.ar.k==='merdiven'?stairSkin(geo):RM&&!e.fin&&(e.wa||(e.st&&/^(kolon|perde|kiris|tabla|doseme)$/.test(e.st.k)))?realSkin(geo,e,realKind(e)):null,m=add(geo,0,0,0,SG,true),EA=[];
