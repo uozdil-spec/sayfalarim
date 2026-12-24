@@ -62,6 +62,11 @@ async function T(ev,log,W){
     else chk(R.nole===1&&!R.sk.includes('OLE2FRAME'),fn+': OLE çerçevesi çizildi, atlanan listesinde yok');
     if(cfg.draw&&fn==='example_2018.dwg')drawRegion(ev,[tb[0]-30,tb[0]+tb[2]+30,tb[1]-tb[3]-30,tb[1]+30],'example_2018 tablo');
   }
+  /* 6. çok yazılı pafta: büyük yazılar (lejant) okunur kalır, yazı çizim süresi */
+  for(const N of [3000,20000]){const r=ev(`(()=>{const d=newDoc();let id=1;const E=[],n=${N},k=Math.ceil(Math.sqrt(n));for(let i=0;i<n;i++)E.push({t:'text',l:1,id:id++,p:[(i%k)*10,Math.floor(i/k)*3,0],h:1,rot:0,al:'l',text:'Alan '+i});
+      E.push({t:'text',l:1,id:id++,p:[0,-12,0],h:2.2,rot:0,al:'l',text:'LEJANT'});d.entities=E;d.nextId=id;d.units='m';d.d2=1;loadDoc(d,true);V.az=-Math.PI/2;V.el=ELMAX;updCam();zoomFit(false);updCam();
+      lblList=null;drawOverlay();const t=performance.now();for(let i=0;i<5;i++)drawOverlay();const ms=(performance.now()-t)/5;let lj=false;const f=octx.fillText;octx.fillText=function(s){if(s==='LEJANT')lj=true;return f.apply(this,arguments);};drawOverlay();octx.fillText=f;return {ms,lj,px:V.d*HALF};})()`);
+    log(N+' yazı: üst katman '+r.ms.toFixed(1)+' ms/kare');chk(r.lj,N+' yazılı paftada büyük lejant yazısı okunur çiziliyor');}
   log('hatalar: '+JSON.stringify(errs));chk(!errs.length,'sayfa hatası yok');
   log('SONUÇ '+ok+'/'+(ok+bad)+(bad?' HATALI':' TAMAM'));
 }

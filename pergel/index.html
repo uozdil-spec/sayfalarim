@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261224-1014">
+<meta name="surum" content="20261224-1017">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261224-1014" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261224-1014" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261224-1014">
-<link rel="manifest" href="manifest.webmanifest?v=20261224-1014">
+<link rel="icon" href="ikon.svg?v=20261224-1017" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261224-1017" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261224-1017">
+<link rel="manifest" href="manifest.webmanifest?v=20261224-1017">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261224-1014"></script>
+<script async src="../sayac.js?v=20261224-1017"></script>
 </head>
 <body>
 <div id="app">
@@ -3557,9 +3557,8 @@ function extents(onlySel,each){
    side stay together). Objects whose centre lies outside, or that are more than ten times the body's size, are left out of the fit only. */
 function fitExtents(){const L=[];const all=extents(false,q=>L.push([q.min.x,q.min.y,q.min.z,q.max.x,q.max.y,q.max.z]));const n=L.length;if(n<12)return all;
   const win=k=>{const c=new Float64Array(n);for(let i=0;i<n;i++)c[i]=(L[i][k]+L[i][k+3])/2;c.sort();const sz=L.map(q=>q[k+3]-q[k]).sort((a,b)=>a-b)[n>>1];
-    const qa=c[Math.floor(n*.25)],qb=c[Math.min(n-1,Math.floor(n*.75))];let lo=qa,hi=qb;const s0=Math.max(qb-qa,sz,1e-9);
-    for(let i=Math.floor(n*.25)-1;i>=0;i--){if(lo-c[i]>3*Math.max(hi-lo,s0))break;lo=c[i];}
-    for(let i=Math.min(n-1,Math.floor(n*.75))+1;i<n;i++){if(c[i]-hi>3*Math.max(hi-lo,s0))break;hi=c[i];}return [lo,hi];};
+    let ia=Math.floor(n*.25),ib=Math.min(n-1,Math.floor(n*.75));const s0=Math.max(c[ib]-c[ia],sz,1e-9);
+    for(let ch=true;ch;){ch=false;while(ia>0&&c[ia]-c[ia-1]<=3*Math.max(c[ib]-c[ia],s0)){ia--;ch=true;}while(ib<n-1&&c[ib+1]-c[ib]<=3*Math.max(c[ib]-c[ia],s0)){ib++;ch=true;}}return [c[ia],c[ib]];};
   const [x0,x1]=win(0),[y0,y1]=win(1),D=Math.hypot(x1-x0,y1-y0)||1e-9,b=new THREE.Box3(),t=1e-9*Math.max(1,Math.abs(x0)+Math.abs(y0));let k=0;
   for(const q of L){const cx=(q[0]+q[3])/2,cy=(q[1]+q[4])/2;if(cx<x0-t||cx>x1+t||cy<y0-t||cy>y1+t)continue;if(Math.hypot(q[3]-q[0],q[4]-q[1])>10*D)continue;b.expandByPoint(new THREE.Vector3(q[0],q[1],q[2]));b.expandByPoint(new THREE.Vector3(q[3],q[4],q[5]));k++;}
   return k?b:all;}
@@ -5577,7 +5576,7 @@ function drawOverlay(){
   const a={x:0,y:0},b={x:0,y:0},u={x:0,y:0};
   // texts
   if(!lblList){const pg=pdGL();lblList=flatIns(doc.entities).filter(e=>e.t==='text'||e.t==='dim'||e.t==='area'||(e.t==='point'&&!(pg&&pdImp(e)))||e.t==='leader'||e.t==='wsrc'||e.t==='valve'||e.t==='ctrl'||e.t==='spot'||e.t==='slope'||e.t==='bank'||e.t==='rpl'||e.t==='axg'||e.t==='axl');{const pr=e=>e.klb!=null?(LBLPR[lblKind(e)]||9):0;LBA=null;lblList=lblList.map((e,i)=>[e,i]).sort((x,y)=>pr(x[0])-pr(y[0])||x[1]-y[1]).map(x=>x[0]);}nLabel=0;for(const e of lblList)if(e.t!=='text')nLabel++;}
-  let nText=0;const LB=lblS(),LBX=[],lbHit=(r)=>LBX.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);window.__lbx=LBX;window.__lbl=0;
+  let nText=0;const TQ=[],TMAX=6000,LB=lblS(),LBX=[],lbHit=(r)=>LBX.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]);window.__lbx=LBX;window.__lbl=0;
   if(sel.size&&pdGL())for(const id of sel){const e=byId(id);if(e&&pdImp(e)&&e.p&&toScr(e.p[0],e.p[1],e.p[2]||0,a)){c.strokeStyle=selColor();c.lineWidth=2;c.beginPath();c.arc(a.x,a.y,5,0,7);c.stroke();}}
   for(const src of lblList){const ly=LM.get(src.l);if(!ly||!ly.on||HID.has(src.id)||offKat(src))continue;
    if(src.t==='point'&&pdImp(src)){const m=doc.pdm[0]|0,ps=+doc.pdm[1]||0,sz=ps<0?-ps/100*vh:.05*vh;if(!toScr(src.p[0],src.p[1],src.p[2],a)||a.x<-sz||a.x>vw+sz||a.y<-sz||a.y>vh+sz)continue;const sh=PDSH[m]||(PDSH[m]=pdShape(m));c.strokeStyle=sel.has(src.id)?selColor():disp(src.col||ly.color);c.lineWidth=1;c.beginPath();for(let k=0;k<sh.length;k+=4){c.moveTo(a.x+sh[k]*sz,a.y-sh[k+1]*sz);c.lineTo(a.x+sh[k+2]*sz,a.y-sh[k+3]*sz);}c.stroke();continue;}
@@ -5599,11 +5598,15 @@ function drawOverlay(){
           window.__lbl=(window.__lbl||0)+1;c.save();c.setTransform(dpr,0,0,dpr,0,0);c.fillStyle=c.strokeStyle=sel.has(src.id)?selColor():disp(e.tcol||irrCol(src)||src.col||ly.color);c.globalAlpha=.75;c.lineWidth=1;c.setLineDash([4,3]);c.beginPath();c.moveTo(cx,cy);c.lineTo(qx,qy);c.stroke();c.setLineDash([]);c.beginPath();c.arc(cx,cy,2,0,7);c.fill();c.restore();}
         a.x+=ok[0];a.y+=ok[1];}}
     {const wp=Math.hypot(ux,uy)*textW(e)+px+4;if(a.x<-wp||a.x>vw+wp||a.y<-wp||a.y>vh+wp)continue;}
-    const selc=sel.has(src.id);c.fillStyle=selc?selColor():disp(e.tcol||irrCol(src)||src.col||ly.color);
+    const selc=sel.has(src.id),fs=selc?selColor():disp(e.tcol||irrCol(src)||src.col||ly.color);
     if(px>vh*2.5)continue;
-    if(px<3||++nText>2500){if(px>.6){const w=textW(e);c.globalAlpha=.5;c.fillRect(a.x,a.y-1,Math.max(1,Math.hypot(ux,uy)*w),1);c.globalAlpha=1;}continue;}
-    const s=eh/72;c.setTransform(dpr*ux*s,dpr*uy*s,-dpr*vx*s,-dpr*vy*s,dpr*a.x,dpr*a.y);c.font=fontOf(e);c.textBaseline='alphabetic';c.textAlign=e.al==='c'?'center':e.al==='r'?'right':'left';c.fillText(e.text,0,0);
-    c.setTransform(dpr,0,0,dpr,0,0);}}
+    if(px<3){if(px>.6){const w=textW(e);c.fillStyle=fs;c.globalAlpha=.5;c.fillRect(a.x,a.y-1,Math.max(1,Math.hypot(ux,uy)*w),1);c.globalAlpha=1;}continue;}
+    TQ.push([e,a.x,a.y,ux,uy,vx,vy,eh,px,fs]);}}
+  /* readable texts: with very many on screen the largest are written and the rest shown as a thin bar (so a sheet's legend is not lost to the order of the file) */
+  if(TQ.length>TMAX){TQ.sort((p,q)=>q[8]-p[8]);c.globalAlpha=.5;for(let i=TMAX;i<TQ.length;i++){const t=TQ[i];c.fillStyle=t[9];c.fillRect(t[1],t[2]-1,Math.max(1,Math.hypot(t[3],t[4])*textW(t[0])),1);}c.globalAlpha=1;TQ.length=TMAX;}
+  c.textBaseline='alphabetic';let fl='';
+  for(const t of TQ){const e=t[0],s=t[7]/72,f=fontOf(e);c.setTransform(dpr*t[3]*s,dpr*t[4]*s,-dpr*t[5]*s,-dpr*t[6]*s,dpr*t[1],dpr*t[2]);if(f!==fl){c.font=f;fl=f;}c.fillStyle=t[9];c.textAlign=e.al==='c'?'center':e.al==='r'?'right':'left';c.fillText(e.text,0,0);}
+  c.setTransform(dpr,0,0,dpr,0,0);
   c.font='500 11px "IBM Plex Mono",ui-monospace,monospace';c.textBaseline='middle';c.textAlign='left';
   const tag=(x,y,str,col)=>{const w=c.measureText(str).width+12;x=Math.min(vw-w-4,Math.max(4,x));y=Math.min(vh-14,Math.max(14,y));c.fillStyle=col||TH.ink;c.beginPath();c.roundRect?c.roundRect(x,y-10,w,20,5):c.rect(x,y-10,w,20);c.fill();c.fillStyle=TH.bg;c.fillText(str,x+6,y+.5);};
   if(prevSegs.length){c.strokeStyle=TH.signal;c.lineWidth=1.4;c.beginPath();const q=prevSegs;for(let k=0;k+5<q.length;k+=6){if(toScr(q[k]+O[0],q[k+1]+O[1],q[k+2]+O[2],a)&&toScr(q[k+3]+O[0],q[k+4]+O[1],q[k+5]+O[2],b)){c.moveTo(a.x,a.y);c.lineTo(b.x,b.y);}}c.stroke();}
