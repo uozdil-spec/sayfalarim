@@ -4,7 +4,12 @@ async function T(ev,log,W){
   const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}'),n=cfg.n||1,errs=[];W.addEventListener('error',e=>errs.push(e.message));
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   /* libredwg-web convert() çıktısı biçiminde sahte veritabanı (isCCW sayı: 0/1, spline kontrol noktası {point,weight}) */
-  W.__mk=(n)=>{const E=[],P=(x,y)=>({x,y}),R=2000,BX=410000,BY=4550000;let k=0;
+  /* desenli tarama (AutoCAD acad.pat satırları; DWG'de açı radyan, taban ve kaydırma çizim koordinatında, kesikler ölçekli) */
+  W.__pat=(rows,s,rot)=>rows.map(r=>{const a=(r[0]+rot)*Math.PI/180,c=Math.cos(a),q=Math.sin(a),cr=Math.cos(rot*Math.PI/180),sr=Math.sin(rot*Math.PI/180);
+    return {angle:a,base:{x:(r[1]*cr-r[2]*sr)*s,y:(r[1]*sr+r[2]*cr)*s},offset:{x:(r[3]*c-r[4]*q)*s,y:(r[3]*q+r[4]*c)*s},numberOfDashLengths:r.length-5,dashLengths:r.slice(5).map(d=>d*s)};});
+  W.__GRASS=[[90,0,0,.707106781,.707106781,.1875,-1.226713563],[45,0,0,0,1,.1875,-.8125],[135,0,0,0,1,.1875,-.8125]];
+  W.__SAND=[[37.5,0,0,1.123,1.567,0,-1.52],[7.5,0,0,2.5,1.5,0,-.8],[-32.5,-1.5,0,2,1.8,0,-1.75],[-62.5,0,1.5,1.5,2.75,0,-1]];
+  W.__mk=(n,op)=>{op=op||{};const E=[],P=(x,y)=>({x,y}),R=2000,BX=410000,BY=4550000;let k=0;
     const L=(a,b)=>({type:1,start:P(...a),end:P(...b)});
     for(let i=0;i<n;i++)for(let j=0;j<4;j++){const x=BX+(i%30)*60+j*12,y=BY+Math.floor(i/30)*40;k++;
       /* üst kenarı büyük yarıçaplı, saat yönünde yay olan alan (yol kenarı gibi) */
@@ -19,6 +24,9 @@ async function T(ev,log,W){
       for(let q=0;q<10;q++)E.push({type:'LINE',layer:'YAPI',colorIndex:256,startPoint:{x:x+q,y:y-2,z:0},endPoint:{x:x+q+.5,y:y-4,z:0}});
       E.push({type:'LWPOLYLINE',layer:'SEV',colorIndex:256,flag:0,elevation:0,vertices:[0,1,2,3,4,5].map(t=>({x:x+t*2,y:y+36+Math.sin(t),bulge:0}))});
       for(let q=0;q<4;q++)E.push({type:'INSERT',layer:'AGAC',colorIndex:256,name:'AGAC1',insertionPoint:{x:x+2+q*2,y:y-7,z:0},xScale:.5,yScale:.5,zScale:.5,rotation:0});
+      if(op.pat){E.push({type:'HATCH',layer:'CIM',colorIndex:96,solidFill:0,extrusionDirection:{x:0,y:0,z:1},definitionLines:__pat(__GRASS,op.pat,0),boundaryPaths:[{vertices:[{x:x,y:y+12},{x:x+11,y:y+12},{x:x+11,y:y+38},{x:x,y:y+38}]}]});
+        E.push({type:'HATCH',layer:'KUM',colorIndex:42,solidFill:0,extrusionDirection:{x:0,y:0,z:1},definitionLines:__pat(__SAND,op.pat,30),boundaryPaths:[{vertices:[{x:x,y:y-12},{x:x+11,y:y-12},{x:x+11,y:y-8},{x:x,y:y-8}]}]});}
+      for(let q=0;q<(op.pt||0);q++)E.push({type:'POINT',layer:'NOKTA',colorIndex:7,position:{x:x+((q*37)%110)/10,y:y+12+((q*53)%260)/10,z:0}});
       E.push({type:'TEXT',layer:'YAZI',colorIndex:256,text:{text:'A'+k,textHeight:.6,startPoint:{x:x,y:y-9},rotation:0,halign:0}});}
     /* çizim sırası: kırmızı çizgi → üstüne mavi dolu tarama → üstüne sarı çizgi (tarama kırmızıyı örter, sarı taramanın üstünde) */
     {const x=BX-40,y=BY;E.push({type:'LINE',layer:'YAPI',colorIndex:1,startPoint:{x:x,y:y+5,z:0},endPoint:{x:x+20,y:y+5,z:0}});
@@ -26,13 +34,14 @@ async function T(ev,log,W){
      E.push({type:'LINE',layer:'YAPI',colorIndex:2,startPoint:{x:x,y:y+7,z:0},endPoint:{x:x+20,y:y+7,z:0}});}
     const tree=[{type:'CIRCLE',layer:'0',colorIndex:0,center:{x:0,y:0,z:0},radius:2},{type:'HATCH',layer:'0',colorIndex:0,solidFill:1,extrusionDirection:{x:0,y:0,z:1},definitionLines:[],boundaryPaths:[{edges:[{type:2,center:P(0,0),radius:1.5,startAngle:0,endAngle:2*Math.PI,isCCW:1}]}]},
       {type:'LINE',layer:'0',colorIndex:0,startPoint:{x:-2,y:0,z:0},endPoint:{x:2,y:0,z:0}},{type:'LINE',layer:'0',colorIndex:0,startPoint:{x:0,y:-2,z:0},endPoint:{x:0,y:2,z:0}}];
-    return {entities:E,header:{INSUNITS:6},tables:{LAYER:{entries:['TARAMA_0','TARAMA_1','TARAMA_2','ALAN','YAPI','SEV','AGAC','YAZI'].map((nm,i)=>({name:nm,colorIndex:[8,9,253,4,1,3,92,7][i]}))},BLOCK_RECORD:{entries:[{name:'AGAC1',basePoint:{x:0,y:0,z:0},entities:tree}]}}};};
+    return {entities:E,header:{INSUNITS:6,PDMODE:op.pdm||0,PDSIZE:op.pds||0},tables:{LAYER:{entries:['TARAMA_0','TARAMA_1','TARAMA_2','ALAN','YAPI','SEV','AGAC','YAZI','CIM','KUM','NOKTA'].map((nm,i)=>({name:nm,colorIndex:[8,9,253,4,1,3,92,7,96,42,7][i]}))},BLOCK_RECORD:{entries:[{name:'AGAC1',basePoint:{x:0,y:0,z:0},entities:tree}]}}};};
   const mem=()=>{try{const m=W.performance.memory;return m?' bellek '+(m.usedJSHeapSize/1048576).toFixed(0)+' MB':'';}catch(e){return '';}};
-  const t0=performance.now();ev(`(()=>{const db=__mk(${n});window.__R=dwgToRaw(db);return 1;})()`);const t1=performance.now();
+  const t0=performance.now();ev(`(()=>{const db=__mk(${n},${JSON.stringify(cfg.op||{})});window.__R=dwgToRaw(db);return 1;})()`);const t1=performance.now();
   ev(`(()=>{window.__res=importRaw(__R,'t333');return __res.doc.entities.length;})()`);const t2=performance.now();
   log('içe aktarıldı'+mem());ev(`(()=>{window.__pf={};const w=(n)=>{const f=eval(n);eval(n+'=function(){const t=performance.now();try{return f.apply(this,arguments);}finally{__pf[n]=(__pf[n]||0)+performance.now()-t;}}');};for(const n of ['loadDoc','rebuildAll','setOrigin','preOrigin','zoomFit','putRecent','uiLayers','uiProps','extents','pushUndo'])try{w(n);}catch(e){}return 1;})()`);ev(`finishImport(__res,'t333.dwg')`);const t3=performance.now();log('açıldı '+(t3-t2).toFixed(0)+' ms'+mem()+' · '+JSON.stringify(ev('__pf'),(k,v)=>typeof v==='number'?Math.round(v):v));ev(`(()=>{try{closeModal(false);}catch(e){}})()`);
   ev(`(()=>{rebuildAll();return 1;})()`);const t4=performance.now();log('rebuildAll '+(t4-t3).toFixed(0)+' ms'+mem());ev(`rebuildWires()`);const t5=performance.now();log('rebuildWires '+(t5-t4).toFixed(0)+' ms'+mem());ev('updCam()');
   const ovT=ev(`(()=>{try{zoomFit(false);}catch(e){}updCam();const t=performance.now();for(let i=0;i<5;i++)drawOverlay();const a=(performance.now()-t)/5;V.d*=.05;updCam();const t2=performance.now();for(let i=0;i<5;i++)drawOverlay();return [a,(performance.now()-t2)/5];})()`);log('yazı/üst katman çizimi (kare başına, CPU): tüm çizim '+ovT[0].toFixed(1)+' ms, yakın '+ovT[1].toFixed(1)+' ms');
+  if(cfg.zt){const r=ev(`(()=>{zoomFit(false);updCam();const t=[];for(let i=0;i<${cfg.zt};i++){const s=performance.now();zoomAt(innerWidth/2,innerHeight/2,i<${cfg.zt}/2?1.15:1/1.15);render();t.push(performance.now()-s);}t.sort((a,b)=>a-b);return [t[Math.floor(t.length/2)],t[t.length-1]];})()`);log('tekerle yakınlaştırma karesi (orta / en uzun): '+r[0].toFixed(1)+' / '+r[1].toFixed(1)+' ms');}
   if(cfg.q)try{log('q: '+JSON.stringify(ev(cfg.q)));}catch(e){log('q HATA '+e.message);}
   const st=ev(`(()=>{let dc=0,hid=0,tri=0,seg=0;scene.updateMatrixWorld(true);scene.traverse(o=>{if(!(o.isMesh||o.isLine||o.isLineSegments))return;let p=o,vis=true;while(p){if(p.visible===false){vis=false;break;}p=p.parent;}if(!vis){hid++;return;}dc++;const g=o.geometry;if(o.isMesh)tri+=(g.index?g.index.count:g.attributes.position.count)/3;else seg+=g.attributes.position.count/2;});return {ent:doc.entities.length,dc,hid,tri:Math.round(tri),seg:Math.round(seg)};})()`);
   log('nesne '+st.ent+' · içe aktarma '+(t2-t0).toFixed(0)+' ms (dwgToRaw '+(t1-t0).toFixed(0)+', importRaw '+(t2-t1).toFixed(0)+') · açılış '+(t3-t2).toFixed(0)+' ms · rebuildAll '+(t4-t3).toFixed(0)+' ms · rebuildWires '+(t5-t4).toFixed(0)+' ms');

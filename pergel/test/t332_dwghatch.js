@@ -5,8 +5,8 @@ const S=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 function fn(n){const i=S.indexOf('function '+n+'(');if(i<0)throw n;let d=0,k=S.indexOf('{',i);for(;;k++){if(S[k]==='{')d++;else if(S[k]==='}'&&--d===0)break;}return S.slice(i,k+1);}
 const ln=p=>{const i=S.indexOf(p);return S.slice(i,S.indexOf('\n',i));};
 const src=[ln('const RAD=Math.PI/180;'),ln('const UNITS={mm'),ln('const arcSpan='),ln('const ustr='),'const PLAIN={line:1,poly:1,circle:1,arc:1};',
- ...['newDoc','aciHex','ltMap','polyArea','dwgToRaw','parseDXF','bulgePts','hatchArc','hatchSpline','bspline','importRaw','hatchLines','hatchNest'].map(fn),
- 'return {dwgToRaw,parseDXF,importRaw,hatchLines,hatchNest};'].join('\n');
+ ...['newDoc','aciHex','ltMap','polyArea','dwgToRaw','parseDXF','bulgePts','hatchArc','hatchSpline','bspline','importRaw','hatchLines','hatchPat','hatchNest'].map(fn),ln('const HPMAX='),
+ 'return {dwgToRaw,parseDXF,importRaw,hatchLines,hatchNest,hatchPat};'].join('\n');
 const THREE=require(process.env.THREE||'three');const P=new Function('THREE',src)(THREE);
 let bad=0;const ok=(c,m)=>{console.log((c?'  ok ':'HATA ')+m);if(!c)bad++;};
 const H=edges=>({entities:[{type:'HATCH',layer:'0',colorIndex:256,solidFill:1,extrusionDirection:{x:0,y:0,z:1},boundaryPaths:[{edges}],definitionLines:[]}],tables:{LAYER:{entries:[]},BLOCK_RECORD:{entries:[]}},header:{}});
@@ -43,4 +43,25 @@ const box=pts=>{let b=[1e300,1e300,-1e300,-1e300];for(const q of pts){b[0]=Math.
 {const sq=(x,y,s)=>[[x,y],[x+s,y],[x+s,y+s],[x,y+s]];const N=P.hatchNest([sq(0,0,10),sq(2,2,6),sq(4,4,2),sq(20,0,3)]);
  const A=N.reduce((s,o)=>s+Math.abs(o.o.reduce((t,p,i,a)=>{const q=a[(i+1)%a.length];return t+p[0]*q[1]-q[0]*p[1];},0)/2)-o.h.reduce((u,hh)=>u+Math.abs(hh.reduce((t,p,i,a)=>{const q=a[(i+1)%a.length];return t+p[0]*q[1]-q[0]*p[1];},0)/2),0),0);
  ok(N.length===3&&Math.abs(A-(100-36+4+9))<1e-9,'ada/delik ayrımı: '+N.length+' dış, alan '+A+' (beklenen 77)');}
+/* 6) desenli tarama: satır ailesi (açı, taban, kaydırma, kesik). 10×10 kare, yatay çizgiler 1 aralıklı, kesik 0,5 / boşluk 0,5:
+   iç çizgi y = 1..9 (9 çizgi), her biri 10 m'de 5 m dolu → toplam 45 m; çizgi boyunca 0,25 kaydırma toplamı değiştirmez (dönem kenara tam sığar) */
+{const sq=(a,o)=>{const c=Math.cos(a*Math.PI/180),s=Math.sin(a*Math.PI/180),R=([x,y])=>[x*c-y*s+(o||0),x*s+y*c];return {R,pts:[[0,0],[10,0],[10,10],[0,10]].map(R)};};
+ const run=(a,ou,ds,sc)=>{const Q=sq(a,0),t=a*Math.PI/180,c=Math.cos(t),s=Math.sin(t),off=[ou*c-1*s,ou*s+1*c];
+   const db={entities:[{type:'HATCH',layer:'0',colorIndex:256,solidFill:0,extrusionDirection:{x:0,y:0,z:1},boundaryPaths:[{vertices:Q.pts.map(p=>({x:p[0],y:p[1]}))}],
+     definitionLines:[{angle:t,base:{x:0,y:0},offset:{x:off[0],y:off[1]},numberOfDashLengths:ds.length,dashLengths:ds}]}],tables:{LAYER:{entries:[]},BLOCK_RECORD:{entries:[]}},header:{}};
+   const h=P.importRaw(P.dwgToRaw(db),'t').doc.entities[0],a2=[];P.hatchLines(h,a2);let L=0,n=0;for(let k=0;k+5<a2.length;k+=6){L+=Math.hypot(a2[k+3]-a2[k],a2[k+4]-a2[k+1]);n++;}return {L,n,h};};
+ let r=run(0,0,[.5,-.5]);ok(Math.abs(r.L-45)<1e-9&&r.n===90,'kesikli yatay desen: toplam '+r.L.toFixed(6)+' m, '+r.n+' parça (45 m, 90)');
+ r=run(0,.25,[.5,-.5]);ok(Math.abs(r.L-45)<1e-9,'çizgi boyunca 0,25 kaydırmalı: toplam '+r.L.toFixed(6)+' m (45)');
+ r=run(30,.25,[.5,-.5]);ok(Math.abs(r.L-45)<1e-9,'30° döndürülmüş kare ve desen: toplam '+r.L.toFixed(6)+' m (45)');
+ r=run(0,0,[]);ok(Math.abs(r.L-90)<1e-9,'kesiksiz desen: 9 çizgi × 10 = '+r.L.toFixed(6)+' m (90)');
+ r=run(0,0,[0,-1]);ok(r.n===90,'nokta deseni (kesik 0): '+r.n+' nokta (9 × 10)');
+ /* kesiklerin yeri: kaydırma 0,25 ile k. çizginin ilk kesiği x = 0,25·k (mod 1) */
+ {const h=run(0,.25,[.5,-.5]).h,a2=[];P.hatchLines(h,a2);const y3=[];for(let k=0;k+5<a2.length;k+=6)if(Math.abs(a2[k+1]-3)<1e-9)y3.push(a2[k]);y3.sort((u,v)=>u-v);ok(Math.abs(y3[1]-.75)<1e-9,'3. çizginin kesik başlangıcı 0,75: '+y3.slice(0,3).map(v=>v.toFixed(3)).join(' '));}
+ /* blok içi tarama: 2 kat ölçekli, 90° döndürülmüş blok → kesikler 2 kat, çizgiler düşey */
+ {const t=0,db={entities:[{type:'INSERT',layer:'0',colorIndex:256,name:'B',insertionPoint:{x:100,y:0,z:0},xScale:2,yScale:2,zScale:2,rotation:Math.PI/2}],header:{},tables:{LAYER:{entries:[]},BLOCK_RECORD:{entries:[{name:'B',basePoint:{x:0,y:0,z:0},entities:[{type:'HATCH',layer:'0',colorIndex:256,solidFill:0,extrusionDirection:{x:0,y:0,z:1},boundaryPaths:[{vertices:[{x:0,y:0},{x:10,y:0},{x:10,y:10},{x:0,y:10}]}],definitionLines:[{angle:0,base:{x:0,y:0},offset:{x:0,y:1},numberOfDashLengths:2,dashLengths:[.5,-.5]}]}]}]}}};
+  const R=P.importRaw(P.dwgToRaw(db),'t').doc;let hs=R.entities.filter(e=>e.t==='hatch');if(!hs.length&&R.blocks)hs=Object.values(R.blocks).flatMap(b=>b.ents.filter(e=>e.t==='hatch'));
+  const h=hs[0];ok(h&&h.pl&&Math.abs(h.pl[0][5][0]-(R.entities.some(e=>e.t==='hatch')?1:.5))<1e-9,'blok içi tarama deseni okundu (kesik '+(h&&h.pl?h.pl[0][5][0]:'yok')+')');}
+ /* DXF: 53 açı, 43/44 taban, 45/46 kaydırma, 79 + 49 kesikler */
+ {const g=['0','SECTION','2','ENTITIES','0','HATCH','8','0','10','0','20','0','30','0','70','0','71','0','91','1','92','2','72','0','73','1','93','4','10','0','20','0','10','10','20','0','10','10','20','10','10','0','20','10','97','0','75','0','76','1','52','0','41','1','77','0','78','1','53','0','43','0','44','0','45','.25','46','1','79','2','49','.5','49','-.5','98','0','0','ENDSEC','0','EOF'].join('\n');
+  const h=P.importRaw(P.parseDXF(g),'t').doc.entities[0],a2=[];P.hatchLines(h,a2);let L=0;for(let k=0;k+5<a2.length;k+=6)L+=Math.hypot(a2[k+3]-a2[k],a2[k+4]-a2[k+1]);ok(Math.abs(L-45)<1e-9,'DXF desen satırı: toplam '+L.toFixed(6)+' m (45)');}}
 console.log(bad?('HATA: '+bad):'TAMAM');process.exit(bad?1:0);
