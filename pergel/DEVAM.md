@@ -594,5 +594,5 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 ### ARAYÜZ 3: RENKLİ SİMGE + DAHA AZ YER (24.12.2026; Uğur 'Canlıya al'; CANLIDA sürüm 20261224-1758)
 - Uğur: 'Butonlar bu kadar çok yer kaplamamalı… simgeler işlevine göre renkli, şık.' ui4 stili + tcCss (taşıyıcı simgeleri insCol ile aynı renk), sağ panel şerit/seçimde açılır, adım çubuğu kat çubuğu yanında. 1920×1080 çizim alanı %64 → %78. t350_renk 18/18; eski 12 deneme temiz.
 
-### DONATI ADIMI ✓ (24.12.2026; deneme dalında, CANLIDA DEĞİL)
+### DONATI ADIMI ✓ (24.12.2026; Uğur 'Canlıya al'; CANLIDA sürüm 20261224-1838)
 - Uğur 'Donatı adımı': Donatı penceresinde her betonarme tür tüm katlarda hesaplanınca adım çubuğu 5 kendiliğinden ✓/⚠; yığmada yığma hesabı; diğer sistemlerde gerekmez. t351_donadim.
