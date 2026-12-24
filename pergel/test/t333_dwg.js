@@ -24,8 +24,8 @@ async function T(ev,log,W){
       for(let q=0;q<10;q++)E.push({type:'LINE',layer:'YAPI',colorIndex:256,startPoint:{x:x+q,y:y-2,z:0},endPoint:{x:x+q+.5,y:y-4,z:0}});
       E.push({type:'LWPOLYLINE',layer:'SEV',colorIndex:256,flag:0,elevation:0,vertices:[0,1,2,3,4,5].map(t=>({x:x+t*2,y:y+36+Math.sin(t),bulge:0}))});
       for(let q=0;q<4;q++)E.push({type:'INSERT',layer:'AGAC',colorIndex:256,name:'AGAC1',insertionPoint:{x:x+2+q*2,y:y-7,z:0},xScale:.5,yScale:.5,zScale:.5,rotation:0});
-      if(op.pat){E.push({type:'HATCH',layer:'CIM',colorIndex:96,solidFill:0,extrusionDirection:{x:0,y:0,z:1},definitionLines:__pat(__GRASS,op.pat,0),boundaryPaths:[{vertices:[{x:x,y:y+12},{x:x+11,y:y+12},{x:x+11,y:y+38},{x:x,y:y+38}]}]});
-        E.push({type:'HATCH',layer:'KUM',colorIndex:42,solidFill:0,extrusionDirection:{x:0,y:0,z:1},definitionLines:__pat(__SAND,op.pat,30),boundaryPaths:[{vertices:[{x:x,y:y-12},{x:x+11,y:y-12},{x:x+11,y:y-8},{x:x,y:y-8}]}]});}
+      if(op.pat){E.push({type:'HATCH',layer:'CIM',colorIndex:96,solidFill:0,extrusionDirection:{x:0,y:0,z:1},definitionLines:W.__pat(W.__GRASS,op.pat,0),boundaryPaths:[{vertices:[{x:x,y:y+12},{x:x+11,y:y+12},{x:x+11,y:y+38},{x:x,y:y+38}]}]});
+        E.push({type:'HATCH',layer:'KUM',colorIndex:42,solidFill:0,extrusionDirection:{x:0,y:0,z:1},definitionLines:W.__pat(W.__SAND,op.pat,30),boundaryPaths:[{vertices:[{x:x,y:y-12},{x:x+11,y:y-12},{x:x+11,y:y-8},{x:x,y:y-8}]}]});}
       for(let q=0;q<(op.pt||0);q++)E.push({type:'POINT',layer:'NOKTA',colorIndex:7,position:{x:x+((q*37)%110)/10,y:y+12+((q*53)%260)/10,z:0}});
       E.push({type:'TEXT',layer:'YAZI',colorIndex:256,text:{text:'A'+k,textHeight:.6,startPoint:{x:x,y:y-9},rotation:0,halign:0}});}
     /* çizim sırası: kırmızı çizgi → üstüne mavi dolu tarama → üstüne sarı çizgi (tarama kırmızıyı örter, sarı taramanın üstünde) */
