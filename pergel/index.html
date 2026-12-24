@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261224-0952">
+<meta name="surum" content="20261224-1014">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261224-0952" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261224-0952" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261224-0952">
-<link rel="manifest" href="manifest.webmanifest?v=20261224-0952">
+<link rel="icon" href="ikon.svg?v=20261224-1014" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261224-1014" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261224-1014">
+<link rel="manifest" href="manifest.webmanifest?v=20261224-1014">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -469,7 +469,7 @@ button.cell b{color:var(--ink-2)}
 #verBar{position:fixed;left:50%;top:10px;transform:translateX(-50%);z-index:9999;display:none;align-items:center;gap:10px;padding:8px 10px 8px 14px;border-radius:10px;background:var(--accent);color:#fff;font:600 13px/1.3 system-ui,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.25);max-width:calc(100vw - 20px)}#verBar.on{display:flex}#verBar span{white-space:nowrap}#verBar button{border:0;border-radius:7px;padding:6px 12px;font:inherit;cursor:pointer;background:#fff;color:var(--accent)}#verBar button.x{background:transparent;color:#fff;padding:6px 8px}
 .annL{display:grid;gap:10px;margin:10px 0}.annR{display:flex;gap:8px;align-items:center}.annB{display:flex;gap:6px;flex-wrap:wrap}
 .axD{border:1px solid var(--line,#ccc3);border-radius:8px;padding:6px 8px;margin:0 0 6px}.axD .axR{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:4px 0}.axD input.axN{width:52px}.axD input.axL{width:60px}.axD .axDf{display:block;margin:2px 0}.axList .axI{display:flex;gap:6px;align-items:center;margin:2px 0}.axList .axI span{min-width:44px;font-weight:600}.axList .axI input{width:64px}.axP{width:100%;max-width:340px;height:auto;display:block;margin:4px auto;color:var(--fg,#333)}.axAdv summary{cursor:pointer;margin:4px 0}</style>
-<script async src="../sayac.js?v=20261224-0952"></script>
+<script async src="../sayac.js?v=20261224-1014"></script>
 </head>
 <body>
 <div id="app">
@@ -3474,7 +3474,7 @@ function buildObj(e,pv){
     case 'sphere':add(zs(e.r),0,0,0,null,true);pos=e.c;break;
     case 'extrude':{const p0=e.pts[0],sh=new THREE.Shape();(e.ch?extContour(e).pts:e.pts).forEach((p,i)=>i?sh.lineTo(p[0]-p0[0],p[1]-p0[1]):sh.moveTo(p[0]-p0[0],p[1]-p0[1]));sh.closePath();for(const hl of e.holes||[]){if(!hl||hl.length<3)continue;const ph=new THREE.Path();hl.forEach((p,i)=>i?ph.lineTo(p[0]-p0[0],p[1]-p0[1]):ph.moveTo(p[0]-p0[0],p[1]-p0[1]));ph.closePath();sh.holes.push(ph);}
       add(new THREE.ExtrudeGeometry(sh,{depth:e.h,bevelEnabled:false}),0,0,0);pos=[p0[0],p0[1],e.z];break;}
-    case 'hatch':{const p0=e.pts[0],mk=(lp,P)=>{lp.forEach((p,i)=>i?P.lineTo(p[0]-p0[0],p[1]-p0[1]):P.moveTo(p[0]-p0[0],p[1]-p0[1]));P.closePath();return P;},sh=hatchNest([e.pts].concat(e.holes||[])).map(g=>{const S2=mk(g.o,new THREE.Shape());for(const hl of g.h)S2.holes.push(mk(hl,new THREE.Path()));return S2;});const op=e.op||.5,col=disp(e.col||(LM.get(e.l)||{}).color||'#888888')+'|'+op;
+    case 'hatch':{const p0=e.pts[0],mk=(lp,P)=>{lp.forEach((p,i)=>i?P.lineTo(p[0]-p0[0],p[1]-p0[1]):P.moveTo(p[0]-p0[0],p[1]-p0[1]));P.closePath();return P;},sh=hatchNest([e.pts].concat(e.holes||[])).map(g=>{const S2=mk(g.o,new THREE.Shape());for(const hl of g.h)S2.holes.push(mk(hl,new THREE.Path()));return S2;});const op=e.wo?1:e.op||.5,col=(e.wo?TH.bg:disp(e.col||(LM.get(e.l)||{}).color||'#888888'))+'|'+op;
       {const hm=add(new THREE.ShapeGeometry(sh),0,0,0,pv?pvMesh:e.pat!=='solid'&&hpGL(e)?hatchMat(e,col.split('|')[0]):e.mat&&MATS[e.mat]?matMat(e.mat):(meshMats['h'+col]||(meshMats['h'+col]=new THREE.MeshBasicMaterial({color:col.split('|')[0],transparent:true,opacity:op,side:THREE.DoubleSide,depthWrite:false}))),true);if(BATW&&!pv&&!(e.mat&&MATS[e.mat]))hm.userData.hb=1;}pos=[p0[0],p0[1],(e.z||0)+.05*ucm()];break;}
     case 'mesh':{if(!e.v){g.userData.pend=1;break;}const geo=new THREE.BufferGeometry(),n=e.v.length,a=new Float32Array(n);for(let i=0;i<n;i+=3){a[i]=e.v[i]-O[0];a[i+1]=e.v[i+1]-O[1];a[i+2]=e.v[i+2]-O[2];}
       geo.setAttribute('position',new THREE.BufferAttribute(a,3));geo.setIndex(e.br&&e.nm&&e.nm.length===n?occWind(e):e.f);
@@ -3541,15 +3541,28 @@ function textW(e){const k=e.text+(e.bo?'|b':'')+(e.it?'|i':'');if(e._w==null||e.
 function textQuad(e){const w=textW(e),x0=e.al==='c'?-w/2:e.al==='r'?-w:0,c=Math.cos((e.rot||0)*RAD),s=Math.sin((e.rot||0)*RAD),p=e.p,h=e.h;
   return [[p[0]+x0*c,p[1]+x0*s,p[2]],[p[0]+(x0+w)*c,p[1]+(x0+w)*s,p[2]],[p[0]+(x0+w)*c-h*s,p[1]+(x0+w)*s+h*c,p[2]],[p[0]+x0*c-h*s,p[1]+x0*s+h*c,p[2]]];}
 
-function extents(onlySel){
-  const b=new THREE.Box3(),v=new THREE.Vector3();
-  for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||HID.has(e.id))continue;if(onlySel&&!sel.has(e.id))continue;if(e.cg&&!onlySel)continue;
-    if(isWire(e)){const a=wirePts(e).a;for(let i=0;i<a.length;i+=3)b.expandByPoint(v.set(a[i],a[i+1],a[i+2]));}
-    else if(e.t==='point')b.expandByPoint(v.set(e.p[0],e.p[1],e.p[2]));
-    else if(e.t==='text'){for(const q of textQuad(e))b.expandByPoint(v.set(q[0],q[1],q[2]));}
-    else{const o=objMap.get(e.id);if(o){o.updateMatrixWorld(true);const ob=o.userData.bb.clone().applyMatrix4(o.matrixWorld);ob.min.x+=O[0];ob.min.y+=O[1];ob.min.z+=O[2];ob.max.x+=O[0];ob.max.y+=O[1];ob.max.z+=O[2];b.union(ob);}}}
+function extents(onlySel,each){
+  const b=new THREE.Box3(),v=new THREE.Vector3(),b1=new THREE.Box3();
+  for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||HID.has(e.id))continue;if(onlySel&&!sel.has(e.id))continue;if(e.cg&&!onlySel)continue;b1.makeEmpty();
+    if(isWire(e)){const a=wirePts(e).a;for(let i=0;i<a.length;i+=3)b1.expandByPoint(v.set(a[i],a[i+1],a[i+2]));}
+    else if(e.t==='point')b1.expandByPoint(v.set(e.p[0],e.p[1],e.p[2]));
+    else if(e.t==='text'){for(const q of textQuad(e))b1.expandByPoint(v.set(q[0],q[1],q[2]));}
+    else{const o=objMap.get(e.id);if(o){o.updateMatrixWorld(true);b1.copy(o.userData.bb).applyMatrix4(o.matrixWorld);b1.min.x+=O[0];b1.min.y+=O[1];b1.min.z+=O[2];b1.max.x+=O[0];b1.max.y+=O[1];b1.max.z+=O[2];}}
+    if(b1.isEmpty()||![b1.min.x,b1.min.y,b1.min.z,b1.max.x,b1.max.y,b1.max.z].every(isFinite))continue;b.union(b1);if(each)each(b1);}
   return b;
 }
+/* the drawing's main body for Fit and for the first view of an opened file: a few stray objects far away (a lost point, a construction line,
+   a block inserted at a survey origin) or one absurdly large object would otherwise shrink the drawing to a dot. On each plan axis the
+   object centres are walked outwards from the middle half; a jump wider than three times the spread so far ends the body (two sheets side by
+   side stay together). Objects whose centre lies outside, or that are more than ten times the body's size, are left out of the fit only. */
+function fitExtents(){const L=[];const all=extents(false,q=>L.push([q.min.x,q.min.y,q.min.z,q.max.x,q.max.y,q.max.z]));const n=L.length;if(n<12)return all;
+  const win=k=>{const c=new Float64Array(n);for(let i=0;i<n;i++)c[i]=(L[i][k]+L[i][k+3])/2;c.sort();const sz=L.map(q=>q[k+3]-q[k]).sort((a,b)=>a-b)[n>>1];
+    const qa=c[Math.floor(n*.25)],qb=c[Math.min(n-1,Math.floor(n*.75))];let lo=qa,hi=qb;const s0=Math.max(qb-qa,sz,1e-9);
+    for(let i=Math.floor(n*.25)-1;i>=0;i--){if(lo-c[i]>3*Math.max(hi-lo,s0))break;lo=c[i];}
+    for(let i=Math.min(n-1,Math.floor(n*.75))+1;i<n;i++){if(c[i]-hi>3*Math.max(hi-lo,s0))break;hi=c[i];}return [lo,hi];};
+  const [x0,x1]=win(0),[y0,y1]=win(1),D=Math.hypot(x1-x0,y1-y0)||1e-9,b=new THREE.Box3(),t=1e-9*Math.max(1,Math.abs(x0)+Math.abs(y0));let k=0;
+  for(const q of L){const cx=(q[0]+q[3])/2,cy=(q[1]+q[4])/2;if(cx<x0-t||cx>x1+t||cy<y0-t||cy>y1+t)continue;if(Math.hypot(q[3]-q[0],q[4]-q[1])>10*D)continue;b.expandByPoint(new THREE.Vector3(q[0],q[1],q[2]));b.expandByPoint(new THREE.Vector3(q[3],q[4],q[5]));k++;}
+  return k?b:all;}
 /* the origin shift from the raw coordinates, before any object is built, so a big survey-coordinate drawing is built once and not twice */
 function preOrigin(){const b=new THREE.Box3(),v=new THREE.Vector3(),P=q=>{if(q&&isFinite(q[0])&&isFinite(q[1]))b.expandByPoint(v.set(q[0],q[1],q[2]||0));};
   for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||e.cg)continue;if(isWire(e)){const a=wirePts(e).a;for(let i=0;i<a.length;i+=3)b.expandByPoint(v.set(a[i],a[i+1],a[i+2]));}
@@ -3557,8 +3570,11 @@ function preOrigin(){const b=new THREE.Box3(),v=new THREE.Vector3(),P=q=>{if(q&&
   if(!b.isEmpty()){const c=b.getCenter(v);if(Math.abs(c.x)+Math.abs(c.y)+Math.abs(c.z)>5e4){O[0]=Math.round(c.x/1000)*1000;O[1]=Math.round(c.y/1000)*1000;O[2]=Math.round(c.z/1000)*1000;}}}
 function setOrigin(){const b=extents();O[0]=O[1]=O[2]=0;if(!b.isEmpty()){const c=b.getCenter(new THREE.Vector3());if(Math.abs(c.x)+Math.abs(c.y)+Math.abs(c.z)>5e4){O[0]=Math.round(c.x/1000)*1000;O[1]=Math.round(c.y/1000)*1000;O[2]=Math.round(c.z/1000)*1000;}}}
 function zoomFit(anim,onlySel){
-  const b=extents(!!onlySel&&sel.size>0);let c=new THREE.Vector3(600*ucm()-O[0],400*ucm()-O[1],-O[2]),r=900*ucm();
-  if(!b.isEmpty()){const s=b.getBoundingSphere(new THREE.Sphere());c=s.center;if(b.max.z-b.min.z<s.radius)c.z=Math.min(b.max.z,Math.max(b.min.z,S.elev));c.x-=O[0];c.y-=O[1];c.z-=O[2];r=Math.max(s.radius,1e-4);}
+  const os=!!onlySel&&sel.size>0,b=os?extents(true):fitExtents();let c=new THREE.Vector3(600*ucm()-O[0],400*ucm()-O[1],-O[2]),r=900*ucm();
+  if(!b.isEmpty()){const s=b.getBoundingSphere(new THREE.Sphere());c=s.center;if(b.max.z-b.min.z<s.radius)c.z=Math.min(b.max.z,Math.max(b.min.z,S.elev));c.x-=O[0];c.y-=O[1];c.z-=O[2];r=Math.max(s.radius,1e-4);
+    /* straight down onto a flat sheet (2D drawing, plan): fit width and height to the window, as AutoCAD's Zoom Extents */
+    if((D2()||PLAN()||(!S.persp&&V.el>ELMAX-.01))&&!b.isEmpty()){const hw=(b.max.x-b.min.x)/2,hh=(b.max.y-b.min.y)/2,ca=Math.abs(Math.cos(V.az)),sa=Math.abs(Math.sin(V.az)),sx=hw*sa+hh*ca,sy=hw*ca+hh*sa,half=Math.max(sy,sx*vh/vw,1e-4)*1.06;
+      tweenView({tx:c.x,ty:c.y,tz:c.z,d:half/HALF},anim);return;}}
   const d=r/Math.sin(20*RAD)*1.05/Math.min(1,vw/vh);
   tweenView({tx:c.x,ty:c.y,tz:c.z,d},anim);
 }
@@ -19386,7 +19402,12 @@ function parseDXF(txt){
       case 'ARC':r.c=pt(0);r.r=f(40,0);r.a1=f(50,0);r.a2=f(51,0);break;
       case 'LWPOLYLINE':{r.type='POLY';r.pts=[];const el=f(38,0);let cur=null;for(const q of g){if(q[0]===10){cur=[parseFloat(q[1]),0,el,0];r.pts.push(cur);}else if(cur&&q[0]===20)cur[1]=parseFloat(q[1]);else if(cur&&q[0]===42)cur[3]=parseFloat(q[1]);}r.closed=(f(70,0)&1)===1;break;}
       case 'TEXT':case 'ATTRIB':case 'ATTDEF':{r.type='TEXT';const ha=f(72,0),va=f(type==='TEXT'?73:74,0);r.p=(ha===1||ha===2||ha===4||va)&&ha!==3&&ha!==5&&g.some(q=>q[0]===11)?pt(1):pt(0);r.h=f(40,1);r.rot=f(50,0);r.text=ustr(s(1,''));r.al=ha===1||ha===4?'c':ha===2?'r':'l';if(type==='ATTDEF'){r.text=ustr(s(2,r.text));r.attdef=true;}break;}
-      case 'MTEXT':{r.p=pt(0);r.h=f(40,1);r.text=ustr(g.filter(q=>q[0]===3).map(q=>q[1]).join('')+s(1,''));r.rot=f(50,0);if(g.some(q=>q[0]===11))r.rot=Math.atan2(f(21,0),f(11,1))/RAD;r.att=f(71,1);r.ext=null;break;}
+      case 'MTEXT':{r.p=pt(0);r.h=f(40,1);r.text=ustr(g.filter(q=>q[0]===3).map(q=>q[1]).join('')+s(1,''));r.rot=f(50,0)/RAD;if(g.some(q=>q[0]===11))r.rot=Math.atan2(f(21,0),f(11,1))/RAD;r.att=f(71,1);r.w=f(41,0);r.ls=f(44,1);r.ext=null;break;}
+      case 'ACAD_TABLE':{const nm=ustr(s(2,''));if(!nm){r.skip=true;break;}r.type='INSERT';r.name=nm;r.p=pt(0);r.sx=r.sy=r.sz=1;r.rot=g.some(q=>q[0]===11)?Math.atan2(f(21,0),f(11,1))/RAD:0;break;}
+      case 'WIPEOUT':{const p0=pt(0),u=pt(1),v=pt(2),sy=f(23,1)||1;let cp=[];for(let j=0;j<g.length;j++)if(g[j][0]===14)cp.push({x:parseFloat(g[j][1]),y:g[j+1]&&g[j+1][0]===24?parseFloat(g[j+1][1]):0});
+        if(cp.length===2){const a=cp[0],b=cp[1];cp=[{x:a.x,y:a.y},{x:b.x,y:a.y},{x:b.x,y:b.y},{x:a.x,y:b.y}];}if(cp.length<3){r.skip=true;break;}
+        r.type='WIPE';r.pts=cp.map(q=>{const a=q.x+.5,b=sy-q.y-.5;return [p0[0]+u[0]*a+v[0]*b,p0[1]+u[1]*a+v[1]*b,p0[2]+u[2]*a+v[2]*b];});r.ext=null;break;}
+      case 'OLE2FRAME':{const a=pt(0),b=pt(1);r.type='OLE';r.pts=[[a[0],a[1],0,0],[b[0],a[1],0,0],[b[0],b[1],0,0],[a[0],b[1],0,0]];r.ext=null;break;}
       case 'INSERT':r.name=ustr(s(2,''));r.p=pt(0);r.sx=f(41,1);r.sy=f(42,1);r.sz=f(43,1);r.rot=f(50,0);break;
       case 'DIMENSION':r.type='INSERT';r.name=s(2,'');r.p=[0,0,0];r.sx=r.sy=r.sz=1;r.rot=0;r.ext=null;break;
       case '3DFACE':r.type='FACE';r.pts=[pt(0),pt(1),pt(2),pt(3)];r.ext=null;break;
@@ -19457,7 +19478,29 @@ function dwgToRaw(db){
       case 'POLYLINE2D':r.type='POLY';r.closed=!!(e.flag&1);r.pts=(e.vertices||[]).filter(v=>!(v.flag&16)).map(v=>[v.x,v.y,e.elevation||0,v.bulge||0]);break;
       case 'POLYLINE3D':r.type='POLY';r.closed=!!(e.flag&1);r.pts=(e.vertices||[]).filter(v=>!(v.flag&16)).map(v=>[v.x,v.y,v.z||0,0]);r.ext=null;break;
       case 'TEXT':case 'ATTRIB':case 'ATTDEF':{const t=e.text&&typeof e.text==='object'?e.text:e;r.type='TEXT';const al=(t.halign===1||t.halign===2||t.halign===4||t.valign)&&t.halign!==3&&t.halign!==5&&t.endPoint;if(e.type==='ATTDEF')r.attdef=true;const p=al?t.endPoint:t.startPoint;if(!p)return null;r.p=[p.x||0,p.y||0,t.elevation||0];r.h=t.textHeight||1;r.rot=dg(t.rotation);r.text=String(e.type==='ATTDEF'&&e.tag?e.tag:(t.text==null?'':t.text));r.al=t.halign===1||t.halign===4?'c':t.halign===2?'r':'l';r.ext=E(t.extrusionDirection||e.extrusionDirection);break;}
-      case 'MTEXT':r.p=P(e.insertionPoint);r.h=e.textHeight||1;r.text=String(e.text||'');r.rot=e.direction&&(e.direction.x||e.direction.y)?Math.atan2(e.direction.y,e.direction.x)/RAD:dg(e.rotation);r.att=e.attachmentPoint||1;r.ext=null;break;
+      case 'MTEXT':r.p=P(e.insertionPoint);r.h=e.textHeight||1;r.text=String(e.text||'');r.rot=e.direction&&(e.direction.x||e.direction.y)?Math.atan2(e.direction.y,e.direction.x)/RAD:dg(e.rotation);r.att=e.attachmentPoint||1;r.w=e.rectWidth>0?e.rectWidth:0;r.ls=e.lineSpacing>0?e.lineSpacing:1;r.ext=null;break;
+      /* table: its drawing (cell lines and texts) is an anonymous *T block, placed like an insert at the table's top-left corner */
+      case 'ACAD_TABLE':{const nm=BH.get(e.blockRecordHandle),dv=e.directionVector||{},dl=Math.hypot(dv.x||0,dv.y||0);r.p=P(e.startPoint);r.rot=dl>.99&&dl<1.01?Math.atan2(dv.y,dv.x)/RAD:0;r.sx=r.sy=r.sz=1;
+        if(nm){r.type='INSERT';r.name=nm;break;}
+        const rh=e.rowHeightArr||[],cw=e.columnWidthArr||[];if(!rh.length||!cw.length){r.skip=true;break;}
+        const W=cw.reduce((a,b)=>a+b,0),H=rh.reduce((a,b)=>a+b,0),it=[],c=Math.cos(r.rot*RAD),q=Math.sin(r.rot*RAD),X=(x,y)=>[r.p[0]+x*c-y*q,r.p[1]+x*q+y*c,r.p[2]];let y=0;const ln=(x1,y1,x2,y2)=>it.push(Object.assign({},r,{type:'LINE',p1:X(x1,y1),p2:X(x2,y2),ext:null}));
+        ln(0,0,W,0);for(const h of rh){y-=h;ln(0,y,W,y);}let x=0;ln(0,0,0,-H);for(const w of cw){x+=w;ln(x,0,x,-H);}
+        r.type='GROUP';r.items=it;break;}
+      /* multileader: leader lines, arrowheads, dogleg and the text */
+      case 'MULTILEADER':{const it=[],sc=e.contentScale>0?e.contentScale:1,base=Object.assign({},r,{ext:null});
+        for(const sec of e.leaderSections||[]){const lp=sec.lastLeaderLinePoint;
+          for(const L of sec.leaderLines||[]){const pts=(L.vertices||[]).map(P);if(lp)pts.push(P(lp));if(pts.length<2||e.leaderLineType===0)continue;it.push(Object.assign({},base,{type:'POLY',pts:pts.map(q=>[q[0],q[1],q[2],0]),closed:false}));
+            const a=pts[0],b=pts[1],dx=b[0]-a[0],dy=b[1]-a[1],dd=Math.hypot(dx,dy),al=(e.arrowheadSize>0?e.arrowheadSize:0)*sc;
+            if(al>0&&dd>1e-12){const ux=dx/dd,uy=dy/dd,hw=al/6,c=[a[0]+ux*al,a[1]+uy*al,a[2]];it.push(Object.assign({},base,{type:'FILL',pts:[a,[c[0]-uy*hw,c[1]+ux*hw,a[2]],[c[0]+uy*hw,c[1]-ux*hw,a[2]]]}));}}
+          if(lp&&e.landingEnabled!==false&&sec.doglegVector&&(sec.doglegLength||e.doglegLength)>0){const L2=(sec.doglegLength||e.doglegLength),v=sec.doglegVector,q=P(lp);it.push(Object.assign({},base,{type:'LINE',p1:q,p2:[q[0]+v.x*L2,q[1]+v.y*L2,q[2]]}));}}
+        if(e.hasMText!==false&&e.textContent&&e.textAnchor){const d=e.textDirection||{x:1,y:0};it.push(Object.assign({},base,{type:'MTEXT',p:P(e.textAnchor),h:(e.textHeight>0?e.textHeight:2.5),text:String(e.textContent),rot:Math.atan2(d.y||0,d.x||1)/RAD,att:e.textAttachmentPoint||1,w:e.textWidth>0?e.textWidth:0,ls:e.textLineSpacingFactor>0?e.textLineSpacingFactor:1}));}
+        if(!it.length){r.skip=true;break;}r.type='GROUP';r.items=it;break;}
+      /* wipeout: a polygon in the background colour that hides what was drawn before it */
+      case 'WIPEOUT':{const p0=e.position,u=e.uPixel,v=e.vPixel;let cp=e.clippingBoundaryPath||[];if(!p0||!u||!v){r.skip=true;break;}
+        if(cp.length===2||e.clippingBoundaryType===1){const a=cp[0]||{x:-.5,y:-.5},b=cp[1]||{x:.5,y:.5};cp=[{x:a.x,y:a.y},{x:b.x,y:a.y},{x:b.x,y:b.y},{x:a.x,y:b.y}];}
+        const sy=(e.imageSize&&e.imageSize.y)||1;r.type='WIPE';r.pts=cp.map(q=>{const a=q.x+.5,b=sy-q.y-.5;return [p0.x+u.x*a+v.x*b,p0.y+u.y*a+v.y*b,(p0.z||0)+(u.z||0)*a+(v.z||0)*b];});r.ext=null;if(r.pts.length<3)r.skip=true;break;}
+      /* OLE object (an embedded Excel sheet or picture): its content cannot be drawn, its frame is */
+      case 'OLE2FRAME':{const a=e.leftUpPoint,b=e.rightDownPoint;if(!a||!b){r.skip=true;break;}r.type='OLE';r.pts=[[a.x,a.y,0,0],[b.x,a.y,0,0],[b.x,b.y,0,0],[a.x,b.y,0,0]];r.ext=null;break;}
       case 'INSERT':r.name=e.name;r.p=P(e.insertionPoint);r.sx=e.xScale==null?1:e.xScale;r.sy=e.yScale==null?1:e.yScale;r.sz=e.zScale==null?1:e.zScale;r.rot=dg(e.rotation);break;
       case 'DIMENSION':r.type='INSERT';r.name=e.name;r.p=[0,0,0];r.sx=r.sy=r.sz=1;r.rot=0;r.ext=null;break;
       case '3DFACE':r.type='FACE';r.pts=[P(e.corner1),P(e.corner2),P(e.corner3),P(e.corner4||e.corner3)];r.ext=null;break;
@@ -19480,7 +19523,7 @@ function dwgToRaw(db){
     }
     return r;
   };
-  const T=db.tables||{};R.units=IU[(db.header||{}).INSUNITS]||null;{const H=db.header||{};R.pd=[+H.PDMODE||0,+H.PDSIZE||0];}
+  const T=db.tables||{},BH=new Map(((T.BLOCK_RECORD||{}).entries||[]).map(b=>[b.handle,b.name]));R.units=IU[(db.header||{}).INSUNITS]||null;{const H=db.header||{};R.pd=[+H.PDMODE||0,+H.PDSIZE||0];}
   for(const l of ((T.LAYER||{}).entries||[]))R.layers.push({name:l.name,aci:Math.abs(l.colorIndex||7),rgb:trueCol(l),off:!!(l.off||l.frozen)||l.colorIndex<0,lock:!!l.locked,lt:l.lineType||'',lw:-1});
   const model=[];
   for(const b of ((T.BLOCK_RECORD||{}).entries||[])){const ents=(b.entities||[]).map(cv).filter(Boolean);
@@ -19517,13 +19560,27 @@ function hatchSpline(loop,deg,kn,cp,wt,fp){deg=deg|0;const n=cp.length,ok=q=>q&&
   for(const q of cp)if(ok(q))loop.push([q[0],q[1]]);}
 function bspline(deg,knots,cp,u){const n=cp.length;let k=deg;while(k<n-1&&u>=knots[k+1])k++;const d=[];for(let j=0;j<=deg;j++)d[j]=cp[j+k-deg].slice();
   for(let r=1;r<=deg;r++)for(let j=deg;j>=r;j--){const i=j+k-deg,den=knots[i+deg-r+1]-knots[i],al=den?(u-knots[i])/den:0;for(let c=0;c<3;c++)d[j][c]=(1-al)*d[j-1][c]+al*d[j][c];}return d[deg];}
+/* MTEXT → plain lines as AutoCAD lays them out: \P paragraphs, stacked fractions (\S2^; → superscript ², as m²/m³ in quantity tables), other format codes dropped,
+   and with a reference width the words wrap to it (measured with the font Pergel draws text with) */
+const MSUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','(':'⁽',')':'⁾','n':'ⁿ'},MSUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','(':'₍',')':'₎'};
+function mtextPlain(t){
+  const st=(a,sep,b)=>{a=a.replace(/\\~/g,' ').trim();b=b.replace(/\\~/g,' ').trim();const sup=x=>[...x].every(c=>MSUP[c])?[...x].map(c=>MSUP[c]).join(''):null,sub=x=>[...x].every(c=>MSUB[c])?[...x].map(c=>MSUB[c]).join(''):null;
+    if(sep==='^'&&a&&!b){const u=sup(a);if(u)return u;}if(sep==='^'&&!a&&b){const u=sub(b);if(u)return u;}return a&&b?' '+a+'/'+b:a||b;};
+  return String(t||'').replace(/\\U\+([0-9A-Fa-f]{4})/g,(_,h)=>String.fromCharCode(parseInt(h,16))).replace(/%%[dD]/g,'°').replace(/%%[cC]/g,'Ø').replace(/%%[pP]/g,'±').replace(/%%%/g,'%')
+    .replace(/\\P/g,'\n').replace(/\\N/g,'\n').replace(/\\S([^;]*?)([\^\/#])([^;]*);/g,(_,a,sep,b)=>st(a,sep,b)).replace(/\\S([^;]*);/g,'$1')
+    .replace(/\\p[^;\\]*;/g,'').replace(/\\[ACFHQTWfLlOoKkX][^;\\]*;/g,'').replace(/\\[LlOoKk]/g,'').replace(/\\~/g,'\u00a0').replace(/\\([\\{}])/g,(_,c)=>c==='\\'?'\u0001':c==='{'?'\u0002':'\u0003').replace(/[{}]/g,'')
+    .replace(/\u0001/g,'\\').replace(/\u0002/g,'{').replace(/\u0003/g,'}');}
+function mtextLines(t,h,w){const ps=mtextPlain(t).split('\n');if(!(w>0)||!(h>0))return ps;const out=[],M=x=>textW({text:x,h});
+  for(const p of ps){if(!p.trim()){out.push('');continue;}const ws=p.split(/ +/);let cur='';
+    for(const wd of ws){const nx=cur?cur+' '+wd:wd;if(cur&&M(nx)>w*1.001){out.push(cur);cur=wd;}else cur=nx;}out.push(cur);}
+  return out;}
 function importRaw(R,name){
   const d=newDoc();d.layers=[];d.name=name||'';d.units=R.units||null;if(R.pd)d.pdm=R.pd.slice();const lid=new Map();
   const colOf=r=>r.rgb>=0?'#'+(r.rgb&0xffffff).toString(16).padStart(6,'0'):(r.aci>=1&&r.aci<=255?aciHex(r.aci):null);
   const layer=nm=>{let id=lid.get(nm);if(id)return id;id=d.layers.length+1;d.layers.push({id,name:nm,color:'#ffffff',on:true,lock:false});lid.set(nm,id);return id;};
   for(const l of R.layers){if(!l.name||lid.has(l.name))continue;const id=layer(l.name),ly=d.layers[id-1];ly.color=colOf(l)||'#ffffff';ly.on=!l.off;ly.lock=!!l.lock;const t=ltMap(l.lt);if(t)ly.lt=t;if(l.lw>0)ly.lw=l.lw/100;}
   layer('0');
-  let out=[],meshes=new Map();const skipped={},bmap=new Map();let nskip=0;const v3=new THREE.Vector3();d.blocks=d.blocks||{};
+  let out=[],meshes=new Map();const skipped={},bmap=new Map();let nskip=0,nole=0;const v3=new THREE.Vector3();d.blocks=d.blocks||{};
   const ocs=n=>{const N=new THREE.Vector3(n[0],n[1],n[2]);if(N.lengthSq()<1e-12)return null;N.normalize();if(Math.abs(N.x)<1e-9&&Math.abs(N.y)<1e-9&&N.z>0)return null;
     const ax=(Math.abs(N.x)<1/64&&Math.abs(N.y)<1/64)?new THREE.Vector3(0,1,0).cross(N):new THREE.Vector3(0,0,1).cross(N);ax.normalize();const ay=N.clone().cross(ax).normalize();return new THREE.Matrix4().makeBasis(ax,ay,N);};
   const emit=(r,M,depth,inh)=>{
@@ -19543,10 +19600,12 @@ function importRaw(R,name){
       case 'ARC':if(!(r.r>0))break;if(uni)push({t:'arc',c:tp(...r.c),r:r.r*sc,a1:r.a1+rz,a2:r.a2+rz});else{const sp=arcSpan(r),n=Math.max(2,Math.ceil(sp/5)),p=[];for(let i=0;i<=n;i++){const t=(r.a1+sp*i/n)*RAD;p.push(tp(r.c[0]+r.r*Math.cos(t),r.c[1]+r.r*Math.sin(t),r.c[2]));}poly(p,false);}break;
       case 'POLY':poly(bulgePts(r.pts,r.closed).map(q=>tp(q[0],q[1],q[2])),r.closed);break;
       case 'TEXT':if(r.text&&r.text.trim())push({t:'text',p:tp(...r.p),h:Math.abs(r.h*(M?Math.hypot(M.elements[4],M.elements[5],M.elements[6]):1))||1,rot:r.rot+rz,al:r.al||'l',text:r.text});break;
-      case 'MTEXT':{const clean=r.text.replace(/\\[Pp]/g,'\n').replace(/\\[ACFHQTWfLlOoKkp][^;\\]*;/g,'').replace(/\\S([^;]*);/g,'$1').replace(/\\~/g,' ').replace(/\\([\\{}])/g,'$1').replace(/[{}]/g,'');
-        const lines=clean.split('\n'),h=r.h,rr=r.rot*RAD,top=r.att<=3,mid=r.att>=4&&r.att<=6,al=[2,5,8].includes(r.att)?'c':[3,6,9].includes(r.att)?'r':'l';
-        const y0=top?-h:mid?(lines.length*1.6*h)/2-h:(lines.length-1)*1.6*h;
-        lines.forEach((ln,k)=>{if(!ln.trim())return;const oy=y0-k*1.6*h;const q=tp(r.p[0]-oy*Math.sin(rr),r.p[1]+oy*Math.cos(rr),r.p[2]);push({t:'text',p:q,h:Math.abs(h*sc)||1,rot:r.rot+rz,al,text:ln.trim()});});break;}
+      case 'MTEXT':{const h=r.h,rr=r.rot*RAD,lines=mtextLines(r.text,h,r.w||0),top=r.att<=3,mid=r.att>=4&&r.att<=6,al=[2,5,8].includes(r.att)?'c':[3,6,9].includes(r.att)?'r':'l',ls=h*5/3*(r.ls||1);
+        const y0=top?-h:mid?(h+(lines.length-1)*ls)/2-h:(lines.length-1)*ls;
+        lines.forEach((ln,k)=>{if(!ln.trim())return;const oy=y0-k*ls;const q=tp(r.p[0]-oy*Math.sin(rr),r.p[1]+oy*Math.cos(rr),r.p[2]);push({t:'text',p:q,h:Math.abs(h*sc)||1,rot:r.rot+rz,al,text:ln.trim()});});break;}
+      case 'GROUP':for(const c of r.items)emit(c,M,depth,inh);break;
+      case 'WIPE':{const pts=r.pts.map(q=>tp(q[0],q[1],q[2]));if(pts.length>2)push({t:'hatch',pts:pts.map(q=>[q[0],q[1]]),z:pts[0][2],pat:'solid',op:1,gap:1,ang:0,wo:1});break;}
+      case 'OLE':poly(r.pts.map(q=>tp(q[0],q[1],q[2])),true);nole++;break;
       case 'FACE':case 'MESH':{const key=l+'|'+(col||'');let m=meshes.get(key);if(!m){m={t:'mesh',l,v:[],f:[]};if(col)m.col=col;meshes.set(key,m);}const base=m.v.length/3;
         if(r.type==='FACE'){for(const p of r.pts)m.v.push(...tp(...p));m.f.push(base,base+1,base+2);const a=r.pts[2],b=r.pts[3];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])>1e-9)m.f.push(base,base+2,base+3);}
         else{for(let i=0;i<r.v.length;i+=3)m.v.push(...tp(r.v[i],r.v[i+1],r.v[i+2]));for(const q of r.f)m.f.push(base+q);}break;}
@@ -19585,7 +19644,7 @@ function importRaw(R,name){
   for(const r of R.ents)emit(r,null,0,null);
   for(const m of meshes.values()){m.id=d.nextId++;out.push(m);}
   d.entities=out;d.active=1;
-  return {doc:d,nskip,skipped:Object.keys(skipped)};
+  return {doc:d,nskip,skipped:Object.keys(skipped),nole};
 }
 function decodeText(buf){const u8=new Uint8Array(buf);try{return new TextDecoder('utf-8',{fatal:true}).decode(u8);}catch(_){try{return new TextDecoder('windows-1254').decode(u8);}catch(__){return new TextDecoder('latin1').decode(u8);}}}
 let dwgLib=null;const VER=(m=>m&&m.content?'?v='+m.content:'')(document.querySelector('meta[name=surum]'));
@@ -19654,7 +19713,7 @@ function finishImport(res,name){pushUndo();const ask=!res.doc.units;
     const D=Math.hypot(x1-x0,y1-y0);res.doc.units=!isFinite(D)||D<5000?'m':D<500000?'cm':'mm';}
   if(d2Flat(res.doc))res.doc.d2=1;loadDoc(res.doc,true);if(res.doc.d2===1){V.az=-Math.PI/2;V.el=ELMAX;updCam();zoomFit(false);}putRecent();if(ask)setTimeout(()=>showUnits(true),300);
   {const b=extents();if(!b.isEmpty()){const D=b.min.distanceTo(b.max),nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<1.5?1:m<2.25?2:m<3.75?2.5:m<7.5?5:10)*e;};
-    if(D>0&&(S.dimH<D*.004||S.dimH>D*.05)){S.dimH=nice(D*.012);S.textH=nice(D*.016);saveSet();uiProps();}}}const m=L('opened',name,res.doc.entities.length)+(res.nskip?'  ·  '+L('skipped',res.nskip,res.skipped.slice(0,6).join(', ')):'')+(res.doc.d2===1?'  ·  '+TRE('2B çizim olarak açıldı; 3B görmek için 3B düğmesine bas','Opened as a 2D drawing; press 3D to view in 3D'):'');log(m,'k');toast(m,6000);}
+    if(D>0&&(S.dimH<D*.004||S.dimH>D*.05)){S.dimH=nice(D*.012);S.textH=nice(D*.016);saveSet();uiProps();}}}const m=L('opened',name,res.doc.entities.length)+(res.nskip?'  ·  '+L('skipped',res.nskip,res.skipped.slice(0,6).join(', ')):'')+(res.nole?'  ·  '+TRE(res.nole+' OLE nesnesinin (gömülü Excel tablosu ya da resim) yalnız çerçevesi çizildi, içi okunamıyor',res.nole+' OLE object(s) (embedded Excel sheet or picture) drawn as their frame only; their content cannot be read'):'')+(res.doc.d2===1?'  ·  '+TRE('2B çizim olarak açıldı; 3B görmek için 3B düğmesine bas','Opened as a 2D drawing; press 3D to view in 3D'):'');log(m,'k');toast(m,6000);}
 $('#fileIn').addEventListener('change',e=>{const f=e.target.files[0];e.target.value='';if(f)openFile(f);});
 viewEl.addEventListener('dragover',e=>e.preventDefault());
 viewEl.addEventListener('drop',e=>{e.preventDefault();const f=e.dataTransfer&&e.dataTransfer.files[0];if(f)openFile(f);});
