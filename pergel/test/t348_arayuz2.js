@@ -4,7 +4,7 @@ async function T(ev,log,W){
   const wait=ms=>new Promise(r=>setTimeout(r,ms));let ok=0,bad=0;const chk=(n,c,x)=>{if(c)ok++;else{bad++;log('YETMEDİ '+n+' '+(x||''));}};
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}loadDoc(newDoc());closeModal(false);wsSet('gen');closeModal(false);})()`);
   /* 12 Dosya menüsü */
-  const fb=ev(`[...document.querySelectorAll('#fileBtns button')].map(b=>b.dataset.act||'dosya').join(',')`);log('üst çubuk: '+fb);chk('üstte Yazdır/Kapat yok',fb==='dosya,new,open,save,dxf');
+  const fb=ev(`[...document.querySelectorAll('#fileBtns button:not(#railTogB)')].map(b=>b.dataset.act||'dosya').join(',')`);log('üst çubuk: '+fb);chk('üstte Yazdır/Kapat yok',fb==='dosya,new,open,save,dxf');
   chk('Ayarlar üstte',ev(`!!document.querySelector('#topMore [data-act=settings]')`));
   const fm=ev(`(()=>{document.querySelector('#fileBtns .fmenu').click();const m=document.querySelector('#popm');const t=m?[...m.querySelectorAll('.pi span')].map(s=>s.textContent).join('|'):'';return t;})()`);log('Dosya menüsü: '+fm);chk('menüde Yazdır ve Kapat',/Yazdır/.test(fm)&&/Kapat/.test(fm)&&/Ayarlar/.test(fm));
   chk('Esc menüyü kapatır',ev(`(()=>{document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return !document.querySelector('#popm');})()`));

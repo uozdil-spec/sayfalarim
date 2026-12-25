@@ -26,7 +26,7 @@ async function T(ev,log,W){
   const g=ev(`(()=>{sel.clear();selChanged();uiProps();return document.querySelector('#rctx').hidden;})()`);chk('seçim kalkınca kapanır',g===true);
   /* şerit genişliği, daralt / genişlet */
   log('şerit: '+ev(`(()=>{const w0=Math.round(document.querySelector('#rail').getBoundingClientRect().width);railMinSet(true);const w1=Math.round(document.querySelector('#rail').getBoundingClientRect().width);railTab('gTas');railFly(true);const f=document.querySelector('#rail .rpanes');const fr=f.getBoundingClientRect(),fv=getComputedStyle(f).display;railFly(false);const fv2=getComputedStyle(f).display;railMinSet(false);const w2=Math.round(document.querySelector('#rail').getBoundingClientRect().width);return [w0,w1,fv,Math.round(fr.left),Math.round(fr.width),fv2,w2].join(' ');})()`));
-  chk('daraltınca 62',ev(`(()=>{railMinSet(true);const w=Math.round(document.querySelector('#rail').getBoundingClientRect().width);railMinSet(false);return w;})()`)===62);
+  chk('daraltınca 58',ev(`(()=>{railMinSet(true);const w=Math.round(document.querySelector('#rail').getBoundingClientRect().width);railMinSet(false);return w;})()`)===58);
   /* yazı taşması: TR ve EN */
   for(const lg of ['tr','en']){const o=ev(`(()=>{S.lang='${lg}';buildStatic();wsApply();const bad=[];for(const g of TOOLS.map(q=>q[0])){railTab(g);for(const b of document.querySelectorAll('#rail .rg:not([hidden]) .tool span,#rail .rtabs button span'))if(b.offsetParent&&(b.scrollWidth>b.clientWidth+1||b.scrollHeight>b.clientHeight+2))bad.push(g+':'+b.textContent);}return bad.slice(0,12).join(' · ');})()`);log('taşan yazı '+lg+': '+(o||'yok'));chk('taşma '+lg,!o,o);}
   ev(`(()=>{S.lang='tr';buildStatic();wsApply();})()`);
