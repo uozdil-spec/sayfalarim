@@ -43,7 +43,7 @@ def hand(nm, ci):
     Vh = 2*Mpr/(o['ln']*1000) + o['Vd']*1000; Mf = Mpr + Vh*Sh; Fpr = Mf/(d_ + tp)
     chk(nm + ' Vh', row(rs, 'Vh = 2Mpr')[1], Vh/1000); chk(nm + ' Mf', row(rs, 'Mf = Mpr + Vh')[1], Mf/1e6); chk(nm + ' Fpr', row(rs, 'Fpr = Mf/(d + tp)')[1], Fpr/1000)
     chk(nm + ' n gereken', row(rs, 'Bulon sayısı n ≥')[1], Fpr/(.9*rn)); chk(nm + ' tp gereken', row(rs, 'Levha kalınlığı tp ≥')[1], Fpr/(Fyp*bp))
-    Ag = bp*tp; An = (bp - 2*dh)*tp; chk(nm + ' kopma', row(rs, 'Levha çekme kopması')[1], .9*Fup*min(An, .85*Ag)/1000)
+    Ag = bp*tp; An = (bp - 2*dh)*tp; chk(nm + ' kopma (360-22 J4.1: Ae = An, 0,85Ag yok)', row(rs, 'Levha çekme kopması')[1], .9*Fup*An/1000)
     def bs(Lv, t_, ed, Fy_, Fu_):
         Agv = 2*Lv*t_; Anv = 2*(Lv - (np_ - .5)*dh)*t_
         f_ = lambda At: min(.6*Fu_*Anv + Fu_*At, .6*Fy_*Agv + Fu_*At)

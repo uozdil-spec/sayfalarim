@@ -25,9 +25,9 @@ def chk(nm, a, b, tol=1e-6):
     ok = (a == b) if not isinstance(b, (float, int)) or isinstance(b, bool) else (a is not None and abs(a - b) <= tol * max(1, abs(b)))
     print(('GEÇTİ ' if ok else 'KALDI ') + nm, a, b)
     if not ok: bad += 1
-def row(rs, key):
+def row(rs, key, has=None):
     for r in rs:
-        if r[0].startswith(key): return r
+        if r[0].startswith(key) and (has is None or has in r[0]): return r
     return None
 for nm, ci in [('IPE400', c1), ('IPE600 S355', c2), ('HE700B', c3)]:
     r = R[ci]; rs = r['rows']; B = r['B']; G = r['G']; o = C[ci]
@@ -45,7 +45,9 @@ for nm, ci in [('IPE400', c1), ('IPE600 S355', c2), ('HE700B', c3)]:
     chk(nm + ' YERLİ', any(x[0].startswith('§YERLİ: TBDY 2018 Ek 9B Tablo 9B.3') for x in rs), True)
     chk(nm + ' fark', row(rs, 'Fark (yabancı / yerli)') is not None, True)
     chk(nm + ' EKSİK yok', any('EKSİK' in u for u in r['uy']) or any('EKSİK' in (x[3] or '') for x in rs), False)
-    chk(nm + ' Adım 6–8 satırı', row(rs, 'Süreklilik levhası, panel bölgesi, kolon–kiriş moment oranı (8.6 Adım 6–8)') is not None, True)
+    chk(nm + ' Adım 7–8 satırı (Kolon kartı)', row(rs, 'Panel bölgesi ve kolon–kiriş moment oranı (8.6 Adım 7–8)') is not None, True)
+    chk(nm + ' AISC 341 E3.6f başlığı', any(x[0].startswith('§YABANCI STANDART: AISC 341-22 E3.6f') for x in rs), True)
+    chk(nm + ' metin yok yazısı kalmadı', any('metni Pergel’de yok' in (x[3] or '') for x in rs), False)
     chk(nm + ' Şekil 8.3 e', row(rs, 'Şekil 8.3: e')[3], '13–25 mm (8.5-3)')
 E=2e5
 for nm, ci in [('HE300B ara', c4), ('HE240A üst', c5), ('HE1000B kolon d>920', c6)]:
@@ -56,11 +58,18 @@ for nm, ci in [('HE300B ara', c4), ('HE240A üst', c5), ('HE1000B kolon d>920', 
     chk(nm + ' 9.14b', [x for x in rs if x[0].startswith('tcf ≥ bbf/6')][-1][1], t2)
     Mpr = 1.4*G['Ry']*G['Fy']*B['Zx']; Ff = Mpr/(B['d'] - B['tf'])
     chk(nm + ' Ff', row(rs, 'Kolon başlığı gereken kuvveti Ff')[1], Ff/1000)
-    fb = .9*6.25*Fyc*tcf**2*(.5 if top else 1); chk(nm + ' 13.24', row(rs, 'Başlıkta yerel eğilme')[1], fb/1000)
-    lb = B['tf']; wy = Fyc*tcw*((2.5 if top else 5)*kc + lb); chk(nm + ' 13.25', row(rs, 'Gövdede yerel akma')[1], wy/1000)
+    fb = .9*6.25*Fyc*tcf**2*(.5 if top else 1); chk(nm + ' 13.24', row(rs, 'Başlıkta yerel eğilme', 'Denk 13.24')[1], fb/1000)
+    lb = B['tf']; wy = Fyc*tcw*((2.5 if top else 5)*kc + lb); chk(nm + ' 13.25', row(rs, 'Gövdede yerel akma', 'Denk 13.25')[1], wy/1000)
     lr = lb/dc; rr = (tcw/tcf)**1.5; q = math.sqrt(E*Fyc*tcf/tcw)
     cp = .75*((.4*tcw**2*(1+3*lr*rr)*q if lr <= .2 else .4*tcw**2*(1+(4*lr-.2)*rr)*q) if top else .8*tcw**2*(1+3*lr*rr)*q)
-    chk(nm + ' 13.26', row(rs, 'Gövdede yerel buruşma')[1], cp/1000)
+    chk(nm + ' 13.26', row(rs, 'Gövdede yerel buruşma', 'Denk 13.26')[1], cp/1000)
+    # YABANCI AISC 341-22 E3.6f + AISC 360-22 J10 (bağımsız el hesabı)
+    Pf = .85*Mpr/(B['d'] - B['tf']); chk(nm + ' E3.6f Pf', row(rs, 'Kolon yüzünde gerekli kuvvet Pf')[1], Pf/1000)
+    chk(nm + ' E3-7 tlim', row(rs, 'Kolon başlığı tcf ≥ tlim = bbf/6')[1], B['bf']/6); chk(nm + ' E3-7 ok', row(rs, 'Kolon başlığı tcf ≥ tlim')[2], tcf >= B['bf']/6)
+    chk(nm + ' J10-1', row(rs, 'Başlıkta yerel eğilme', 'J10.1')[1], fb/1000); chk(nm + ' J10-2/3', row(rs, 'Gövdede yerel akma', 'J10.2')[1], wy/1000)
+    chk(nm + ' J10-4/5', row(rs, 'Gövdede yerel buruşma', 'J10.3')[1], cp/1000)
+    sA = row(rs, 'Süreklilik levhası (AISC 341-22 E3.6f.1)'); needA = tcf < B['bf']/6 or Pf > min(fb, wy, cp)
+    chk(nm + ' E3.6f karar', sA[2] is None, needA)
     m = min(fb, wy, cp); st = row(rs, 'Rijitlik (süreklilik) levhası, Çelik Esaslar 13.9')
     chk(nm + ' levha gerekli', st[1] is not None, Ff > m)
     if Ff > m: chk(nm + ' levha kuvveti', st[1], (Ff - m)/1000)

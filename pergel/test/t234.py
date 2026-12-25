@@ -5,7 +5,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 P = os.path.join(HERE, '..', 'index.html')
 t = open(P, encoding='utf-8').read()
 i = t.index('const STLD={'); j = t.index('function showYigma(')
-lib = ("const TRE=(a,b)=>a,fmt=n=>String(n),esc=s=>String(s),S={lang:'tr'},doc={entities:[]},el=()=>({}),$=()=>null;\n"
+lib = ("const DEP={sys:{}},DEP2={Ct:{}};const TRE=(a,b)=>a,fmt=n=>String(n),esc=s=>String(s),S={lang:'tr'},doc={entities:[]},el=()=>({}),$=()=>null;\n"
        + t[i:j] + "\nmodule.exports={stl9};\n")
 d = tempfile.mkdtemp()
 open(os.path.join(d, 'lib.js'), 'w').write(lib)
