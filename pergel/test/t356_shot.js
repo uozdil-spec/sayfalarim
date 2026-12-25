@@ -5,5 +5,5 @@ async function T(ev,log,W){const q=new URLSearchParams(location.search),w=+(q.ge
   if(q.get('th'))ev(`(()=>{document.documentElement.dataset.theme='${q.get('th')}';})()`);
   ev(`wsSet('${q.get('ws')||'gen'}')`);await wait(400);
   if(q.get('js'))ev(q.get('js'));
-  if(q.get('tool'))ev(`setTool('${q.get('tool')}')`);await wait(900);
+  if(q.get('tool'))ev(`setTool('${q.get('tool')}')`);await wait(2200);
   log(ev(`(()=>{const o={};['#katBar','#stpBar','#viewbar','#ptBox','#hud','#resBar','#view','#rail','#side','#tbT','#tbL','#tbR','#tbB'].forEach(s=>{const e=document.querySelector(s);if(e){const r=e.getBoundingClientRect();o[s]=[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height),getComputedStyle(e).display]}});return JSON.stringify(o);})()`));log('SONUÇ: 1/1');}
