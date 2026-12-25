@@ -615,3 +615,11 @@ Kalkan duvarı eğik üst başlık + eğime kesik dikmeler (m.cq), kaba boşluk 
 - Ankraj (stlBaseConc, ahKaFnd, hcAnchor): ccr,N = 1,5hef / scr,N = 3hef (Würth s. 43–45, ikincil); γMc = γc·γinst, γc 1,5, γinst ≥ 1,0 ETA'dan (Würth s. 25–26), başlıklı gömme ankraj değeri yok → YORUM; deprem payı seçilince 'deprem performans sınıfı C2' satırı (İMO s. 22–23: tüm Türkiye C2). Ek C αseis ve C2 dayanımları sunumlarda yok → uygulanmadı. Kılavuz TR+EN güncel.
 - BULUNAN, DÜZELTİLMEDİ (canlıda da var): örnek çelik binada EK002 × DL027 ve EK011 × DL029 kolon eki – düğüm levhası çakışması 8,96 cm³ (t274 'levha çakışma').
 - Deneme: t357_a341.py 54/54 (yeni), t318 106, t316, t314, t313, t234 (DEP stub düzeltildi), t250, t251, t248, t233, t249, t236, t238, t241, t252, t253 GEÇTİ; tarayıcı (raw.githack 8030419): t274 24/24 ek yeterli, hacim %0, sonuç main ile birebir; t325 st görsel temiz, hatalar []; t319 TR/EN temiz.
+
+
+## 25.12.2026 — Düğüm levhası kaynağı AISC 341-22 F2.6c.4 (Uğur 'Kaynakları büyüt'; dev, canlı değil)
+- YON_GUS.ai; stGusCalc o.ai (levha–kolon/kiriş/taban kaynağı; boru kaynağı aw ayrı), F2.6c.4 satırı belirleyici, yerli satır 'YERLİ:' önekli, 'kaynak kalınlığı: YERLİ gereken / YABANCI gereken' satırı; tabana uygulama YORUM.
+- stGusAi (a0 = Ry·Fy·tg/(2φFE) alt sınırı), stGusDesign/stGusOv; kart bgI; stGusGeo li = ai√2, köşe kesimi g < li; bir.ai, birRows iki kaynak satırı, Özellikler, kılavuz TR+EN.
+- Örnek: 96 levha yeterli (u ≤ 0,995), tg 12 → a 6, tg 15 → a 8; metraj a6 53,01 m, a8 60,83 m.
+- HATA: örnek çelik kurulumundan sonra UNDOX açık kalıyordu → elle düzenleme sonrası Geri al çalışmıyordu (canlıda da); düzeltildi.
+- Denemeler: t358_gusai.py yeni; t272 hacim formülü ai + köşe; t276–t281/t295 yardımcı TT → TQ (Pergel ipucu TT ile çakışma).
