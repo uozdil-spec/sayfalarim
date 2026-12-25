@@ -623,3 +623,5 @@ Kalkan duvarı eğik üst başlık + eğime kesik dikmeler (m.cq), kaba boşluk 
 - Örnek: 96 levha yeterli (u ≤ 0,995), tg 12 → a 6, tg 15 → a 8; metraj a6 53,01 m, a8 60,83 m.
 - HATA: örnek çelik kurulumundan sonra UNDOX açık kalıyordu → elle düzenleme sonrası Geri al çalışmıyordu (canlıda da); düzeltildi.
 - Denemeler: t358_gusai.py yeni; t272 hacim formülü ai + köşe; t276–t281/t295 yardımcı TT → TQ (Pergel ipucu TT ile çakışma).
+
+- 25.12.2026: AISC 360/341 satırları + F2.6c.4 düğüm levhası kaynağı + örnek çelik Geri al düzeltmesi CANLIDA (f6662e42, sürüm 20261225-1415, artifact 1798197821-4570; Uğur 'Canlıya al'). Canlıda t272: 96/96 levha yeterli (en büyük 0,995), kaynak 12 mm levhada a6, 15 mm levhada a8, çakışma 0, hatalar []; t325 st görsel temiz.
