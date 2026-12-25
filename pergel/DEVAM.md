@@ -603,3 +603,15 @@ Uğur 'Çelik temeline geç' → tekil temel denendi (çaprazlı kolonlarda üst
 
 ## 24.12.2026 — Ahşap/hafif çelik karkas görsel düzeltmeler (dev a4b1a44)
 Kalkan duvarı eğik üst başlık + eğime kesik dikmeler (m.cq), kaba boşluk 10 mm, ahşap lento iki yüzle hizalı, OSB dokusu, sihirbaz seçim notları (hbBrSync, bnWhy). Testler: t303_aw, t259_hc, t325 aw/hc, t356_secim 34/34. Çelik ve betonarme örnekler bu turda yeniden taranmadı (21.12 görsel denetimde temizdi). Canlıya alınmadı.
+
+## 25.12.2026 — YORUM satırları AISC 360-22 / 341-22 ve ankraj sunumlarıyla (Uğur 'Evet, başla'; DEV, CANLIDA DEĞİL — canlıya almadan sor)
+- Kaynaklar: /mnt/project-files/standartlar/ AISC-341-22.txt, AISC-360-22.txt (tam metin), Würth EN 1992-4 sunumu, İMO ankraj sunumu. TS EN 1992-4 ve ACI 318 yok.
+- G2.1: t9VnG2 etiketleri resmî (G2-1…G2-4; Pergel I profilleri haddelenmiş → (a) φv 1,0 ya da (b)). BFP/RBS/WUF kesme satırlarında YORUM kalktı.
+- J4.1 HATA: BFP başlık levhasında Ae ≤ 0,85Ag 360-16 kuralıydı, 360-22'de yok (D3 Tablo D3.1 durum 1, U = 1) → Ae = An. Aynı sınır Esaslar 13.4.1'e yanlış bağlanmıştı: ahşap kolon başlığı/düğüm levhası (ahKbCalc, ahNdCalc) ve kolon eki örtü levhası (stSplCalc) → An. Örnek çelik binada sonuç değişmedi (0,85Ag belirleyici değildi).
+- J4.3 J4-5 Ubs = 1, J4.4 J4-6 / E3 etiketleri resmî. Tablo J3.2: aJ32() — ISO 8.8/10.9 tabloda yok, oran 0,75/0,45/0,563·Fub (sayı aynı), Grup 120/150 tablo değeri yanında; sınıf eşleştirmesi YORUM kalır.
+- AISC 341-22: t9A341Cont (WUF-W kartında E3.6f: tcf ≥ bbf/6 E3-7, Pf = 0,85Mf/(αs d*) kullanıcı notu, J10.1/J10.2/J10.3). Kolon kartı (stl9, MAÇ-Y): E3.4a E3-1/2/3 (Mpr = Cpr·Ry·Fy·Z, RBS'de tam Z YORUM), E3.6e Ru = ΣMf/(db−tbf) − Vc (Vc = ΣMf/Hort YORUM), φv 1,0 J10.6, E3-6 t ≥ (dz+wz)/90 + takviye ≥ 6 mm; E3.6f(b) tlim. Bu satırlar ok döndürür (kırmızı görünebilir).
+- F2.6c.4 (düğüm levhası kaynağı ≥ 0,6·Ry·Fy·tp·L): stGusCalc'ta BİLGİ satırı (ok null, u null → tasarım değişmez). Örnek çelik binada 48 levhanın 96 kaynağının hepsi bu kurala göre yetmiyor (en büyük oran 1,94; a = 5 mm, tg 12–15 mm). Uğur'a soruldu: tasarım bu kurala göre mi boyutlansın?
+- Ry: AISC 341 Tablo A3.2 yalnız ASTM çelikleri; TBDY Ry YORUM kalır (WUF metni güncellendi).
+- Ankraj (stlBaseConc, ahKaFnd, hcAnchor): ccr,N = 1,5hef / scr,N = 3hef (Würth s. 43–45, ikincil); γMc = γc·γinst, γc 1,5, γinst ≥ 1,0 ETA'dan (Würth s. 25–26), başlıklı gömme ankraj değeri yok → YORUM; deprem payı seçilince 'deprem performans sınıfı C2' satırı (İMO s. 22–23: tüm Türkiye C2). Ek C αseis ve C2 dayanımları sunumlarda yok → uygulanmadı. Kılavuz TR+EN güncel.
+- BULUNAN, DÜZELTİLMEDİ (canlıda da var): örnek çelik binada EK002 × DL027 ve EK011 × DL029 kolon eki – düğüm levhası çakışması 8,96 cm³ (t274 'levha çakışma').
+- Deneme: t357_a341.py 54/54 (yeni), t318 106, t316, t314, t313, t234 (DEP stub düzeltildi), t250, t251, t248, t233, t249, t236, t238, t241, t252, t253 GEÇTİ; tarayıcı (raw.githack 8030419): t274 24/24 ek yeterli, hacim %0, sonuç main ile birebir; t325 st görsel temiz, hatalar []; t319 TR/EN temiz.
