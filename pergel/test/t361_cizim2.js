@@ -51,8 +51,8 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   chk('aynala: alan aynı, yarım daire x = 5 tarafında (aynalanmış dışa)',q.ok&&near(q.a,q.b,1e-12)&&near(q.m[0],5,1e-9)&&near(q.m[1],5,1e-9),JSON.stringify(q));
   /* DXF gidiş-dönüş */
   q=J(`loadDoc(newDoc());addEnt(bgSet({t:'poly',l:1,closed:true},[[0,0,0],[10,0,0]],[1,1]));addEnt({t:'ellipse',l:1,c:[50,0,0],rx:10,ry:4,t1:0,t2:Math.PI/2});addEnt({t:'circle',l:1,c:[100,0,0],r:3.75,dw:2.5});addEnt({t:'text',l:1,ml:1,p:[0,50,0],h:5,rot:0,al:'l',text:'a b\\nc',mw:40});
-    const R=parseDXF(dxfString());const pl=R.ents.filter(r=>r.type==='POLY'&&r.pts.some(p=>Math.abs(p[3]||0)>1e-9)),el=R.ents.find(r=>r.type==='ELLIPSE'),mt=R.ents.find(r=>r.type==='MTEXT');return {pl:pl.length,el:el?[el.ratio,el.t1,el.t2]:null,mt:mt?[mt.text,mt.h]:null,types:R.ents.map(r=>r.type)};`);
-  chk('DXF: ELLIPSE yay parametreleri, MTEXT, iki POLYLINE (yaylı + halka)',q.el&&near(q.el[0],.4)&&near(q.el[1],0)&&near(q.el[2],PI/2,1e-6)&&q.mt&&/a b/.test(q.mt[0])&&q.pl>=2,JSON.stringify(q));
+    const R=parseDXF(dxfString());const pl=R.ents.filter(r=>r.type==='POLY'&&r.pts.some(p=>Math.abs(p[3]||0)>1e-9)),tx=R.ents.filter(r=>r.type==='TEXT').map(r=>r.text);return {pl:pl.length,tx,types:R.ents.map(r=>r.type),r12:!R.ents.some(r=>r.type==='ELLIPSE'||r.type==='MTEXT')};`);
+  chk('DXF (R12): yaylı çoklu çizgi ve halka şişkinlikle, çok satırlı yazı satır satır TEXT, ELLIPSE/MTEXT yok',q.r12&&q.pl>=2&&q.tx.includes('a b')&&q.tx.includes('c'),JSON.stringify(q));
   q=J(`const s=dxfString(),R=parseDXF(s),d=importRaw(R,'x').doc;const p=d.entities.filter(e=>e.t==='poly');return p.map(e=>({n:e.pts.length,L:entQty(e).len/um()}));`);
   chk('DXF içe aktar: yaylı çoklu çizgi boyu ≈ 10π (içe aktarma yayı noktaya çevirir)',q.some(x=>Math.abs(x.L-10*PI)<0.05),JSON.stringify(q));
   /* arayüz: her yeni araç açılır, yan kutu ve Özellikler çizilir, hata yok */
