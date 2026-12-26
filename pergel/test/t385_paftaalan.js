@@ -43,4 +43,16 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(A.saveModel,'paftada açıkken kayıt modeli yazar (pafta görünümü kaydedilmez)');
   chk(A.k2===1&&A.kinds2.split('').sort().join('')==='bbkpv','Pafta 2: kâğıt, iki pencere kenarı (biri kapalı pencere), 1 pencere, kâğıt nesneleri: '+A.kinds2);
   chk(A.back&&A.cam&&A.tabsM==='Model*|Layout1|Pafta 2','Model sekmesi modeli, katmanları ve eski görünümü geri getirdi: '+A.tabsM);
+  /* metraj değişmez; paftadayken kaydet-aç modeli yazar ve açar; paftalı DWG (cfg.dwg, varsayılan GitHub'daki LibreDWG 2018 Dynblocks) */
+  const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}');
+  const Q=`(()=>{let n=0,l=0,a=0;for(const e of doc.entities){const q=entQty(e)||{};n++;l+=q.len||0;a+=q.area||0;}return [n,+l.toFixed(9),+a.toFixed(9)];})()`;
+  const B2=await ev(`(async()=>{const q0=${Q};lytEnter(0);await new Promise(r=>setTimeout(r,100));const J=JSON.stringify(cleanDoc());loadDoc(JSON.parse(J));await new Promise(r=>setTimeout(r,200));try{closeModal(false);}catch(_){}
+    const q1=${Q};return {q0,q1,pm:!!LYM,ly:(doc.lyts||[]).length,ro:isRO(),tabs:[...document.querySelectorAll('#lytBar button')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join('|')};})()`);
+  chk(JSON.stringify(B2.q0)===JSON.stringify(B2.q1)&&!B2.pm&&B2.ly===2&&!B2.ro&&/^Model\*/.test(B2.tabs),'paftadayken kaydedilen çizim açılınca model ve metraj aynı ('+B2.q0+'), paftalar yerinde, Model sekmesinde açılır');
+  const url=cfg.dwg||'https://raw.githubusercontent.com/LibreDWG/libredwg/master/test/test-data/2018/Dynblocks.dwg';let buf=null;try{const rr=await fetch(url);if(rr.ok)buf=await rr.arrayBuffer();}catch(_){}
+  if(buf){W.__buf=buf;const D=await ev(`(async()=>{const {lib,inst}=await loadDwgLib();const dwg=inst.dwg_read_data(__buf,0);const db=inst.convert(dwg);const res=importRaw(dwgToRaw(db),'t385d');finishImport(res,'t385d');await new Promise(r=>setTimeout(r,300));try{closeModal(false);}catch(_){}
+      const ids=doc.entities.map(e=>e.id).join(','),q0=${Q};lytEnter(0);await new Promise(r=>setTimeout(r,100));const k=doc.entities.map(e=>e.lyk?'k':e.vpb?'b':e.lyv?'v':'p').join('');buildSnap();const ns=(snapPts||[]).length/4;
+      setTool('measure');const me=!!tool;setTool(null);lytExit();await new Promise(r=>setTimeout(r,100));const q1=${Q};return {k,ns,me,same:ids===doc.entities.map(e=>e.id).join(','),q0,q1,ly:doc.lyts.length};})()`);
+    chk(D.k.includes('v')&&D.k.includes('b')&&D.ns>0&&D.me&&D.same&&JSON.stringify(D.q0)===JSON.stringify(D.q1),'paftalı DWG (Dynblocks): pafta çizim alanında ('+D.k+', '+D.ns+' yakalama noktası), ölçme açılır, Model\'e dönünce nesneler ve metraj aynı ('+D.q0+')');}
+  else chk(false,'Dynblocks DWG indirilemedi');
   log('SONUÇ '+ok+'/'+(ok+bad));}
