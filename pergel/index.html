@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1509">
+<meta name="surum" content="20261226-1523">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1509" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1509" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1509">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1509">
+<link rel="icon" href="ikon.svg?v=20261226-1523" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1523" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1523">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1523">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -855,7 +855,7 @@ button.cell svg.i{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1509"></script>
+<script async src="../sayac.js?v=20261226-1523"></script>
 </head>
 <body>
 <div id="app">
@@ -5168,7 +5168,7 @@ function gtSym(k){const C=(x,y,r,a0=0,a1=360)=>{const o=[],n=Math.max(8,Math.cei
     case 'run':return [[[.25,.2],[.75,.8]]].concat(ar(.75,.8,.5,.6));case 'trun':return [[[.15,.2],[.45,.8]],[[.45,.2],[.75,.8]],[[.15,.2],[.45,.2]]].concat(ar(.45,.8,.3,.6),ar(.75,.8,.3,.6));}return [];}
 /* AutoCAD TOLERANCE yazısı → satırlar: hücreler %%v, satırlar ^J; {\Fgdt;x} GDT simge harfleri (a açısallık … u doğruluk; m/l/s malzeme durumu, n çap) */
 /* açılışta AutoCAD'den farklı çizilebilen şeyler (sessiz yaklaşım yok) */
-const APXT={tol:['tolerans çerçevelerinin kutu ölçüleri Pergel düzeniyle çizildi (simgeler ve değerler dosyadaki gibi)','tolerance frame box sizes follow Pergel layout (symbols and values as in the file)'],tolh:['tolerans yazı yüksekliği dosyada yok, 2,5 alındı','tolerance text height missing in the file, 2.5 used'],spt:['uydurma toleransı sıfırdan büyük eğriler: AutoCAD bu eğriyi noktalardan geçirmeden, yayımlamadığı bir yöntemle kurar; DWG bu eğrinin yalnız noktalarını taşır. Pergel eğriyi noktalardan geçirdi. Kesin sonuç için dosyayı AutoCAD’de DXF olarak kaydedip açın (DXF eğrinin kendi tanımını taşır)','splines with a fit tolerance above zero: AutoCAD builds them with an unpublished method that does not pass through the points, and the DWG holds only the points. Pergel passed the curve through the points. For an exact result save the file as DXF in AutoCAD and open that (DXF holds the curve’s own definition)'],spk:['düğümü karekök kiriş ya da düzgün seçilmiş eğriler: yöntem uygulandı ama AutoCAD örneğiyle denetlenemedi (yalnız kiriş yöntemi denetlendi). Kesin sonuç için dosyayı AutoCAD’de DXF olarak kaydedip açın','splines with square-root-chord or uniform knots: the method was applied but could not be checked against an AutoCAD sample (only the chord method was checked). For an exact result save the file as DXF in AutoCAD and open that'],spcl:['kapalı, yalnız noktaları kayıtlı eğriler: AutoCAD’in kapalı eğri yöntemi yayımlanmamış, eğri noktalardan geçen yaklaşık kapalı eğriyle çizildi. Kesin sonuç için dosyayı AutoCAD’de DXF olarak kaydedip açın','closed fit-point splines: AutoCAD’s closed-spline method is unpublished; drawn with an approximate closed curve through the points. For an exact result save the file as DXF in AutoCAD and open that'],spc:['kapalı ya da kısa eğri noktalarından yaklaşık eğriyle çizildi','closed or short fit-point spline drawn with an approximate curve'],nub:['eşit olmayan ölçekli bloklardaki yaylı çoklu çizgilerin yayları elips yayı olur; 1° aralıklı noktalarla çizildi (boy/alan farkı on binde birin altında)','arcs of polylines in non-uniformly scaled blocks become elliptical; drawn with points every 1° (length/area error below 0.01%)'],ldr:['eski tip not oklarının boyu yazı yüksekliğinden alındı','old-style leader arrow size taken from text height'],grd:['bazı renk geçişi türleri en yakın türle çizildi (yarım küre, eğri, kaydırma)','some gradient kinds drawn with the nearest kind (hemispherical, curved, shift)']};
+const APXT={msm:['düzgünleştirilmiş kafes ağlar denetim ağı olarak çizildi (AutoCAD ağı yüzey yoğunluğuna göre düzgünleştirir)','smoothed polygon meshes drawn as their control mesh (AutoCAD smooths them by surface density)'],tol:['tolerans çerçevelerinin kutu ölçüleri Pergel düzeniyle çizildi (simgeler ve değerler dosyadaki gibi)','tolerance frame box sizes follow Pergel layout (symbols and values as in the file)'],tolh:['tolerans yazı yüksekliği dosyada yok, 2,5 alındı','tolerance text height missing in the file, 2.5 used'],spt:['uydurma toleransı sıfırdan büyük eğriler: AutoCAD bu eğriyi noktalardan geçirmeden, yayımlamadığı bir yöntemle kurar; DWG bu eğrinin yalnız noktalarını taşır. Pergel eğriyi noktalardan geçirdi. Kesin sonuç için dosyayı AutoCAD’de DXF olarak kaydedip açın (DXF eğrinin kendi tanımını taşır)','splines with a fit tolerance above zero: AutoCAD builds them with an unpublished method that does not pass through the points, and the DWG holds only the points. Pergel passed the curve through the points. For an exact result save the file as DXF in AutoCAD and open that (DXF holds the curve’s own definition)'],spk:['düğümü karekök kiriş ya da düzgün seçilmiş eğriler: yöntem uygulandı ama AutoCAD örneğiyle denetlenemedi (yalnız kiriş yöntemi denetlendi). Kesin sonuç için dosyayı AutoCAD’de DXF olarak kaydedip açın','splines with square-root-chord or uniform knots: the method was applied but could not be checked against an AutoCAD sample (only the chord method was checked). For an exact result save the file as DXF in AutoCAD and open that'],spcl:['kapalı, yalnız noktaları kayıtlı eğriler: AutoCAD’in kapalı eğri yöntemi yayımlanmamış, eğri noktalardan geçen yaklaşık kapalı eğriyle çizildi. Kesin sonuç için dosyayı AutoCAD’de DXF olarak kaydedip açın','closed fit-point splines: AutoCAD’s closed-spline method is unpublished; drawn with an approximate closed curve through the points. For an exact result save the file as DXF in AutoCAD and open that'],spc:['kapalı ya da kısa eğri noktalarından yaklaşık eğriyle çizildi','closed or short fit-point spline drawn with an approximate curve'],nub:['eşit olmayan ölçekli bloklardaki yaylı çoklu çizgilerin yayları elips yayı olur; 1° aralıklı noktalarla çizildi (boy/alan farkı on binde birin altında)','arcs of polylines in non-uniformly scaled blocks become elliptical; drawn with points every 1° (length/area error below 0.01%)'],ldr:['eski tip not oklarının boyu yazı yüksekliğinden alındı','old-style leader arrow size taken from text height'],grd:['bazı renk geçişi türleri en yakın türle çizildi (yarım küre, eğri, kaydırma)','some gradient kinds drawn with the nearest kind (hemispherical, curved, shift)']};
 function tolParse(str){const G={a:'ang',b:'perp',c:'flat',d:'psurf',e:'circ',f:'par',g:'cyl',h:'run',i:'sym',j:'pos',k:'pline',r:'conc',t:'trun',u:'str'},MM={l:'L',m:'M',s:'S'},rows=[];
   for(const ln of String(str||'').split(/\^J|\\P|\n/)){if(!ln.replace(/%%v/gi,'').trim())continue;const R={};let tn=0,dn=0;
     ln.split(/%%v/i).forEach((cel,ci)=>{let gd='';const t0=cel.replace(/\{\\F[gG][dD][tT][^;]*;([^}]*)\}/g,(m,x)=>{gd+=x.toLowerCase();return '';}).replace(/%%c/gi,()=>{gd+='n';return '';});const pl=(typeof mtextPlain==='function'?mtextPlain(t0):t0).replace(/[{}]/g,'').trim(),mat=[...gd].map(c=>MM[c]).find(Boolean)||'';
@@ -22444,7 +22444,7 @@ function parseDXF(txt){
       if(type==='POLYLINE'){const vs=[];while(i<P.length&&P[i][0]===0&&P[i][1].trim()==='VERTEX')vs.push(conv('VERTEX',grab()));if(i<P.length&&P[i][0]===0&&P[i][1].trim()==='SEQEND')grab();
         if(r.flag&64){r.type='MESH';r.v=[];r.f=[];const map=[];vs.forEach((v,k)=>{if((v.flag&192)===192){map[k]=r.v.length/3;r.v.push(v.p[0],v.p[1],v.p[2]);}});let nv=0;const vi=[];vs.forEach(v=>{if((v.flag&192)===192)vi.push(nv++);});
           for(const v of vs){if((v.flag&192)===128){const q=v.idx.map(x=>Math.abs(x)-1).filter(x=>x>=0&&x<nv);if(q.length>=3){r.f.push(q[0],q[1],q[2]);if(q.length===4)r.f.push(q[0],q[2],q[3]);}}}r.ext=null;}
-        else if(r.flag&16){r.type='MESH';r.v=[];r.f=[];for(const v of vs)r.v.push(v.p[0],v.p[1],v.p[2]);const M=r.m,Nn=r.n;if(M*Nn===vs.length)for(let a=0;a<M-1;a++)for(let b=0;b<Nn-1;b++){const q=a*Nn+b;r.f.push(q,q+1,q+Nn+1,q,q+Nn+1,q+Nn);}r.ext=null;}
+        else if(r.flag&16){const vv=vs.filter(v=>v.flag&64||!(v.flag&16)),G=meshGrid(vv.map(v=>v.p),r.m,r.n,r.flag);r.type='MESH';r.v=G.v;r.f=G.f;if(r.flag&4)r.msm=1;r.ext=null;}
         else{r.type='POLY';r.closed=(r.flag&1)===1;const d3=(r.flag&8)===8;r.pts=vs.filter(v=>!(v.flag&16)).map(v=>[v.p[0],v.p[1],d3?v.p[2]:r.elev,d3?0:v.bulge]);if(d3)r.ext=null;}}
       if(r.type==='SEQEND'||r.type==='BLOCK'||r.type==='ENDBLK'||r.type==='VIEWPORT'||r.type==='VERTEX')continue;
       list.push(r);}
@@ -22472,6 +22472,10 @@ function parseDXF(txt){
   }
   return R;
 }
+/* kafes ağ (POLYLINE 16, 3B çokgen ağı): M satır × N sütun köşe, satır satır; 1 = M yönünde kapalı, 32 = N yönünde kapalı (son satır/sütun ilkine bağlanır).
+   Düzgünleştirilmiş ağda (4) yalnız denetim ağı çizilir → YAKLAŞIK. */
+function meshGrid(P,M,N,flag){const v=[],f=[];for(const q of P)v.push(q[0],q[1],q[2]||0);if(!(M>=2&&N>=2)||M*N!==P.length)return {v,f:[]};
+  const cm=!!(flag&1),cn=!!(flag&32),ma=cm?M:M-1,nb=cn?N:N-1;for(let a=0;a<ma;a++)for(let b=0;b<nb;b++){const a2=(a+1)%M,b2=(b+1)%N,q00=a*N+b,q01=a*N+b2,q11=a2*N+b2,q10=a2*N+b;f.push(q00,q01,q11,q00,q11,q10);}return {v,f};}
 /* VEKİL NESNE ÇİZİMİ (proxy graphics): başka programların (ya da eski sürümün tanımadığı) nesneleri AutoCAD'in sakladığı önizleme çizimiyle çizilir.
    Biçim: ODA DWG belgesi "proxy entity graphics" (ezdxf proxygraphic.py ile aynı okuma): 8 bayt baş, sonra [boy, tür, veri] kayıtları, 4 bayta hizalı. */
 function pgHex(h){h=String(h||'').replace(/[^0-9a-fA-F]/g,'');const b=new Uint8Array(h.length>>1);for(let i=0;i<b.length;i++)b[i]=parseInt(h.substr(i*2,2),16);return b;}
@@ -22543,6 +22547,7 @@ function dwgToRaw(db){
         ln(0,0,W,0);for(const h of rh){y-=h;ln(0,y,W,y);}let x=0;ln(0,0,0,-H);for(const w of cw){x+=w;ln(x,0,x,-H);}
         r.type='GROUP';r.items=it;break;}
       /* multileader: leader lines, arrowheads, dogleg and the text */
+      case 'POLYMESH':{const G=meshGrid((e.vertices||[]).map(v=>[v.x,v.y,v.z]),e.m,e.n,e.flag);if(!G.f.length){r.skip=true;break;}r.type='MESH';r.v=G.v;r.f=G.f;if(e.flag&4)r.msm=1;r.ext=null;break;}
       case 'MULTILEADER':{const it=mlBuild(e,r,P);if(!it.length){r.skip=true;break;}r.type='GROUP';r.items=it;break;}
       /* wipeout: a polygon in the background colour that hides what was drawn before it */
       case 'WIPEOUT':{const p0=e.position,u=e.uPixel,v=e.vPixel;let cp=e.clippingBoundaryPath||[];if(!p0||!u||!v){r.skip=true;break;}
@@ -22894,7 +22899,7 @@ function importRaw(R,name){
         const L2=Math.hypot(C[1][0]-C[0][0],C[1][1]-C[0][1]),H2=Math.hypot(C[3][0]-C[0][0],C[3][1]-C[0][1]),h=Math.min(H2/6,L2/Math.max(6,bn.length*.7));
         if(h>0)push({t:'text',p:[C[0][0]+(C[3][0]-C[0][0])/2+(C[1][0]-C[0][0])*.04,C[0][1]+(C[3][1]-C[0][1])/2+(C[1][1]-C[0][1])*.04,C[0][2]],h,rot:Math.atan2(C[1][1]-C[0][1],C[1][0]-C[0][0])/RAD,al:'l',text:bn,xrl:xr});
         nimg++;imgF[bn]=1;break;}
-      case 'FACE':case 'MESH':{const key=l+'|'+(col||'');let m=meshes.get(key);if(!m){m={t:'mesh',l,v:[],f:[]};if(col)m.col=col;meshes.set(key,m);}const base=m.v.length/3;
+      case 'FACE':case 'MESH':{if(r.msm)apx.msm=1;const key=l+'|'+(col||'');let m=meshes.get(key);if(!m){m={t:'mesh',l,v:[],f:[]};if(col)m.col=col;meshes.set(key,m);}const base=m.v.length/3;
         if(r.type==='FACE'){for(const p of r.pts)m.v.push(...tp(...p));m.f.push(base,base+1,base+2);const a=r.pts[2],b=r.pts[3];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])>1e-9)m.f.push(base,base+2,base+3);}
         else{for(let i=0;i<r.v.length;i+=3)m.v.push(...tp(r.v[i],r.v[i+1],r.v[i+2]));for(const q of r.f)m.f.push(base+q);}break;}
       case 'ELLIPSE':{const N=r.ext?new THREE.Vector3(r.ext[0],r.ext[1],r.ext[2]).normalize():new THREE.Vector3(0,0,1),mj=new THREE.Vector3(...r.m),mn=N.clone().cross(mj).multiplyScalar(r.ratio);

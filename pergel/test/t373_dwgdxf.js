@@ -9,7 +9,7 @@ async function T(ev,log,W){
     const lname=id=>{const l=d.layers.find(x=>x.id===id);return l?l.name:'?';};
     const walk=(e,lay,dep)=>{if(e.t==='ins'&&dep<8){for(const c of insEnts(e,dep))walk(c,c.l!=null&&c.l!==e.l?lname(c.l):lay,dep+1);return;}put(e,lay);};
     for(const e of d.entities)walk(e,lname(e.l),0);return {u:d.units,n:out.length,E:out,sk:res.skipped||[],apx:res.apx||[],pxy:res.pxy||{}};}`;
-  const files=cfg.f?[cfg.f]:['example_r14','example_2000','example_2004','example_2007','example_2010','example_2013','example_2018','sample_2018'];
+  const files=cfg.f?[cfg.f]:['example_r14','example_2000','example_2004','example_2007','example_2010','example_2013','example_2018','sample_2018','2000/TS1'];
   for(const f of files){
     let bd,tx;try{bd=await (await fetch(RAW+f+'.dwg')).arrayBuffer();tx=await (await fetch(RAW+f+'.dxf')).text();}catch(e){chk(false,f+' indirilemedi');continue;}
     W.__buf=bd;W.__tx=tx;
@@ -31,5 +31,8 @@ async function T(ev,log,W){
     if(pos)log('   konum farkı '+pos+' '+JSON.stringify(pk));
     chk(A.u===B.u&&diff.length===0&&!pos,f+': DWG ve DXF her katman ve türde aynı ('+keys.length+' grup, fark '+diff.length+', bilinen '+kn.length+')');
   }
+  /* kafes ağ: 3×4, açık / N yönünde kapalı (32) / iki yönde kapalı (1+32) → 12 / 16 / 24 üçgen */
+  const mg=ev(`(()=>{const P=[];for(let a=0;a<3;a++)for(let b=0;b<4;b++)P.push([b,a,0]);return [0,32,33].map(f=>meshGrid(P,3,4,f).f.length/3);})()`);
+  chk(JSON.stringify(mg)==='[12,16,24]','kafes ağ kapalı yönler: '+JSON.stringify(mg));
   log('SONUÇ '+ok+'/'+(ok+bad));
 }
