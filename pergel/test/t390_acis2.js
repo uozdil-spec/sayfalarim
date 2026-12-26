@@ -9,7 +9,7 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
  const get=async(f,d)=>{let r=await fetch('a2000/'+f).catch(()=>null);if(!r||!r.ok)r=await fetch(RAW+d+'/'+f);return await r.arrayBuffer();};
  const OPEN=f=>`(async()=>{const {lib,inst}=await loadDwgLib();const db=inst.convert(inst.dwg_read_data(__buf,0));const raw=dwgToRaw(db,inst);const res=importRaw(raw,'${f}');
    const E=res.doc.entities.filter(e=>e.acis);const R=(db.entities||[]).filter(e=>e.data||e.sabBytes).map(e=>acisRead(e.data||e.sabBytes).recs.map(q=>({n:q.n,d:q.d.filter(t=>typeof t==='number')})));
-   return {nacis:res.nacis,sk:res.skipped,R,E:E.map(e=>{const s=OK.fromBREPBinary(b64d(e.br));let v=null;try{v=okVol(e);}catch(_){}/* Pergel'in metrajda kullandığı hacim (birim çevirmeden önce) */
+   window.__db=db;return {nacis:res.nacis,xint:res.xint,sk:res.skipped,R,E:E.map(e=>{const s=OK.fromBREPBinary(b64d(e.br));let v=null;try{v=okVol(e);}catch(_){}/* Pergel'in metrajda kullandığı hacim (birim çevirmeden önce) */
      let mv=0;for(const t of solTris(e)){const [a,b,c]=t;mv+=(a[0]*(b[1]*c[2]-b[2]*c[1])-a[1]*(b[0]*c[2]-b[2]*c[0])+a[2]*(b[0]*c[1]-b[1]*c[0]))/6;}
      return {v,a:OK.getSurfaceArea(s),mv,sol:OK.getSubShapes(s,'solid').length,valid:OK.isValid(s),nf:OK.getSubShapes(s,'face').length};})};})()`;
  /* 1) koni */
@@ -23,12 +23,25 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
  /* 2) ATMOS */
  W.__buf=await get('ATMOS-DC22S.dwg','2007');const A=await ev(OPEN('ATMOS-DC22S.dwg'));
  log('ATMOS nacis '+JSON.stringify(A.nacis)+' atlanan '+JSON.stringify(A.sk));
- chk(A.E.length>=57,'58 katıdan en az 57 açıldı ('+A.E.length+')');
+ chk(A.E.length===58,'58 katının hepsi açıldı ('+A.E.length+')');
  chk(A.E.every(e=>e.sol===1&&e.valid&&e.v>0),'açılan her katı kapalı, geçerli ve hacmi pozitif');
  const dm=A.E.map(e=>Math.abs(e.mv-e.v)/e.v),dmax=Math.max(...dm);chk(dmax<.02,'üçgen ağından (hızlı ağ) hacim kesin hacimle %2 içinde (yalnız kaba denetim): en büyük fark %'+(dmax*100).toFixed(4));
- chk(A.sk.length===1&&/kesişim eğrisi/.test(A.sk[0]),'açılamayan tek katı kesişim eğrili olan (EKSİK olarak yazılıyor): '+JSON.stringify(A.sk));
+ chk(A.sk.length===0,'atlanan katı yok: '+JSON.stringify(A.sk));
+ chk(A.xint&&A.xint.n===2&&A.xint.de<1e-9&&A.xint.ft>0,'2 kesişim eğrili kenar kuruldu, eğrinin iki yüzeye en büyük uzaklığı < 1e-9 (yüzeylerin kendi denklemiyle): '+JSON.stringify(A.xint));
+ /* bağımsız: kurulan kesişim eğrisi, AutoCAD dosyasındaki eğrinin (B-spline, kendi denetim noktaları ve düğümleriyle) toleransı içinde mi; uçları dosyadaki köşelerde mi */
+ const XC=await ev(`(()=>{const db=window.__db;const E=(db.entities||[]).filter(e=>e.data||e.sabBytes);const out=[];
+   E.forEach((en,i)=>{const A=acisRead(en.data||en.sabBytes);const ic=A.recs.filter(q=>q.n==='intcurve-curve');if(!ic.length)return;
+     const S=acisShape(A);const my=OK.getSubShapes(S.h,'edge').filter(e=>OK.curveType(e)==='bspline');
+     for(const q of ic){const tk=q.d.map(t=>typeof t==='number'?t:t&&typeof t==='object'&&t.s!=null?String(t.s):typeof t==='string'?t:null);const k0=tk.findIndex(t=>t==='nubs'||t==='nurbs');const rat=tk[k0]==='nurbs';let k=k0+1;const deg=tk[k++];k++;const nk=tk[k++];
+       const kn=[],mu=[];for(let j=0;j<nk;j++){kn.push(tk[k++]);mu.push(tk[k++]);}mu[0]++;mu[nk-1]++;const np=mu.reduce((a,b)=>a+b,0)-deg-1;const P=[],Wt=[];for(let j=0;j<np;j++){P.push(tk[k],tk[k+1],tk[k+2]);Wt.push(rat?tk[k+3]:1);k+=rat?4:3;}const ft=tk[k];
+       const F=OK.makeBSplineEdge(P,Wt,kn,mu,deg,false);let best=Infinity,e0=null;
+       for(const e of my){const pr=OK.curveParameters(e);let m=0;try{for(let j=0;j<=40;j++){const a=OK.curvePointAtParam(e,pr.first+(pr.last-pr.first)*j/40),r=OK.projectPointOnEdge(F,a).point;m=Math.max(m,Math.hypot(a.x-r.x,a.y-r.y,a.z-r.z));}}catch(_){m=Infinity;}if(m<best){best=m;e0=e;}}
+       const pr=OK.curveParameters(F),a=OK.curvePointAtParam(F,pr.first),b=OK.curvePointAtParam(F,pr.last);out.push({i,best,ft,ends:[a,b].map(p=>Math.min(...[e0].flatMap(e=>{const q=OK.curveParameters(e);return [q.first,q.last].map(t=>{const c=OK.curvePointAtParam(e,t);return Math.hypot(c.x-p.x,c.y-p.y,c.z-p.z);});})))});}});return out;})()`);
+ log('kesişim eğrisi / dosya eğrisi '+JSON.stringify(XC));
+ chk(XC.length===2&&XC.every(x=>x.best<=x.ft),'kurulan kesişim eğrisi dosyadaki eğrinin kendi toleransı içinde (en büyük uzaklık ≤ fitol): '+XC.map(x=>x.best.toExponential(2)+' ≤ '+x.ft.toExponential(2)).join(', '));
+ /* uçlar: dosyadaki eğri kenardan uzun olabilir (kenar eğrinin bir bölümünü kullanır); kenarın uçları yukarıdaki 41 noktanın içinde */
  /* kayıt sayılarından bağımsız: yalnız silindir + 2 düzlem olan katılar, yalnız simit olan katı, eğik silindir */
- const idx=[];A.R.forEach((rs,i)=>idx.push(i));const open=A.R.map(rs=>rs.some(q=>q.n==='intcurve-curve'));const map=[];let j=0;A.R.forEach((rs,i)=>{map[i]=open[i]?null:A.E[j++];});
+ const idx=[];A.R.forEach((rs,i)=>idx.push(i));const map=A.E.slice();
  let nc=0,nt=0,ne=0;
  A.R.forEach((rs,i)=>{const e=map[i];if(!e)return;const S=rs.filter(q=>/-surface$/.test(q.n));
   if(S.length===3&&S.filter(q=>q.n==='plane-surface').length===2&&S.some(q=>q.n==='cone-surface')){const c=S.find(q=>q.n==='cone-surface').d,P=S.filter(q=>q.n==='plane-surface').map(q=>q.d);
