@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1526">
+<meta name="surum" content="20261226-1559">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1526" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1526" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1526">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1526">
+<link rel="icon" href="ikon.svg?v=20261226-1559" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1559" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1559">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1559">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -855,7 +855,7 @@ button.cell svg.i{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1526"></script>
+<script async src="../sayac.js?v=20261226-1559"></script>
 </head>
 <body>
 <div id="app">
@@ -3066,7 +3066,7 @@ function requestOverlay(){if(!rq)rq=requestAnimationFrame(render);}
 function clearPrev(){prevSegs.length=0;const had=prevGroup.children.length>0;if(had)clearGroup(prevGroup);return had;}
 function render(){
   if(EXPL)explodeApply(1);
-  rq=0;if(!renderer||!doc)return;if(ZQ){if(typeof WALK!=='undefined'&&WALK)ZQ=null;else zqApply();}
+  rq=0;if(!renderer||!doc){/* WebGL'siz tarayıcıda da Ağaç ve katman sayıları güncellensin */if(doc&&cntDirty){cntDirty=false;try{uiCounts();}catch(_){}}return;}if(ZQ){if(typeof WALK!=='undefined'&&WALK)ZQ=null;else zqApply();}
   if(REAL()!==REALON)applyQuality();
   {const pk=PLAN()+'|'+lblS().d3+'|'+(typeof WALK!=='undefined'&&!!WALK);if(pk!==PLANK){PLANK=pk;wiresDirty=selDirty=snapDirty=true;}}
   if(needGL||wiresDirty||selDirty){needGL=false;updCam();updGrid();if(wiresDirty)rebuildWires();if(selDirty)rebuildSel();updArrow();updShadow();if(SEC||secWas){if(SEC)secCalc();applyClip();secCaps();secWas=!!SEC;}/* while the view moves (wheel, pan, orbit) the shadow map is reused (scene is unchanged, sun is fixed) and, if frames are slow, the canvas draws at 1x; the full-quality frame follows 230 ms after the last move */
@@ -4043,6 +4043,9 @@ function shellPoly(P,t){let A=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+
 function occShellTop(e,t){if(!okNeed())return null;if(!e.ft)occDress(e);const h=occShape(e),F=OK.getSubShapes(h,'face'),bb=OK.getBoundingBox(h),zt=bb.zmax,tol=occEdgeSize(h)*1e-7+1e-9,top=[];
   F.forEach((f,i)=>{const n=occFaceN(e,i);if(n&&n[2]>1-1e-9&&Math.abs(OK.getBoundingBox(f).zmax-zt)<tol)top.push(f);});if(!top.length)return null;
   let r;try{r=OK.shell(h,top,t,1e-6);}catch(err){log(String(err&&err.message||err),'e');return null;}const en=occEnt(r,e.l,e.col);if(!en)return null;const pre=hfPre(e),fs=top.map(hfFaceRef);pushUndo();removeIds([e.id]);addEnt(en);if(pre&&fs.every(Boolean)){try{hfPost(pre,en,{k:'op',op:'shell',t,fs});}catch(err){log(String(err&&err.message||err),'e');}}return en;}
+/* temel katının kabuğu iç katı çıkarılarak yapılır; geçmişe 'Çıkar' değil 'Kabuk' yazılsın (ölçü değişince et kalınlığı korunur): açık yüzler = en üstteki düz yüzler */
+function hfShellRec(r,h0,t){const C=hfChain(r.id),f=C[C.length-1];if(!f||f.k!=='op'||f.op!=='s')return;const zt=OK.getBoundingBox(h0).zmax,tol=occEdgeSize(h0)*1e-7+1e-9,fs=[];
+  for(const fc of OK.getSubShapes(h0,'face')){const b=OK.getBoundingBox(fc);if(Math.abs(b.zmax-zt)<tol&&Math.abs(b.zmin-zt)<tol){const rf=hfFaceRef(fc);if(rf)fs.push(rf);}}if(!fs.length)return;f.op='shell';f.t=t;f.fs=fs;delete f.B;uiTree();}
 function shellInner(e,t){switch(e.t){
   case 'box':return e.sx>2*t&&e.sy>2*t&&e.sz>t?{t:'box',l:e.l,p:[e.p[0],e.p[1],e.p[2]+t],sx:e.sx-2*t,sy:e.sy-2*t,sz:e.sz,rot:e.rot||0}:null;
   case 'cyl':return e.r>t&&e.h>t?{t:'cyl',l:e.l,c:[e.c[0],e.c[1],e.c[2]+t],r:e.r-t,h:e.h}:null;
@@ -6941,7 +6944,7 @@ function mk(name,arg){
     const shOk=e=>e.t==='box'||e.t==='cyl'||e.t==='extrude'||(e.t==='mesh'&&e.br);
     T.begin=()=>{if(!selEnts().some(shOk)){toast(L('shNone'),5000);setTool(null);}};
     T.number=n=>{if(!(n>0))return false;const src=selEnts().filter(shOk);let ok=0,bad=0;const ids=[];
-      for(const e of src){if(e.br){const r=occShellTop(e,n);if(r){ok++;ids.push(r.id);}else bad++;continue;}const inn=shellInner(e,n);if(!inn){bad++;continue;}const r=boolRun('s',e,[OK?{occ:occShape(inn)}:solTris(inn)]);if(r){ok++;ids.push(r.id);}else bad++;}
+      for(const e of src){if(e.br){const r=occShellTop(e,n);if(r){ok++;ids.push(r.id);}else bad++;continue;}const inn=shellInner(e,n);if(!inn){bad++;continue;}const h0=OK&&HFPRIM[e.t]?occShape(e):null;const r=boolRun('s',e,[OK?{occ:occShape(inn)}:solTris(inn)]);if(r){ok++;ids.push(r.id);if(h0)try{hfShellRec(r,h0,n);}catch(err){log(String(err&&err.message||err),'e');}}else bad++;}
       sel=new Set(ids);selChanged();toast(L('shDone',ok)+(bad?' · '+L('shBad',bad):''),5000);setTool(null);return true;};break;
   case 'bsub':T.needSel=true;T.selPrompt='pSubSel';T.prompt=()=>L('pSubPick');T.last=()=>null;T.enter=()=>setTool(null);
     T.begin=()=>{const ss=selEnts().filter(isSolid);if(!ss.length){log(L('boNoSolid'),'e');toast(L('boNoSolid'));setTool(null);return;}T.baseId=ss[0].id;sel.clear();sel.add(T.baseId);selChanged();};

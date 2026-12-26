@@ -19,6 +19,12 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   q=J(`const f=hfChain(${K})[1];hfApply(f,()=>{f.t=8;});return VOL(${K});`);chk('Et 5 → 8: 120000 − 64·34·22',rel(q,120000-64*34*22),q);
   q=J(`const f=hfChain(${K})[0];hfApply(f,()=>{f.P.sz=40;});return VOL(${K});`);chk('Kutu Z 30 → 40 (kabuk yeni üst yüzü bulur): 160000 − 64·34·32',rel(q,160000-64*34*32),q);
   q=J(`const f=hfChain(${K})[1];hfApply(f,()=>{f.off=true;});const v=VOL(${K});hfApply(f,()=>{f.off=false;});return {v,v2:VOL(${K})};`);chk('Kabuk bastır → dolu kutu, aç → geri',rel(q.v,160000)&&rel(q.v2,160000-64*34*32),JSON.stringify(q));
+  /* 4b) Kabuk aracı (temel katıda iç katı çıkarılarak): geçmişe 'Kabuk' yazılır, ✎ ile et ve kutu ölçüsü değişir */
+  q=J(`const b=addEnt({t:'box',p:[500,30,0],sx:80,sy:50,sz:30,rot:0,l:1});sel=new Set([b.id]);setTool('shell');tool.number(5);const e=byId([...sel][0]);uiTree();const t=[...document.querySelectorAll('#tree .trH')].map(x=>x.textContent.replace(/[✎⏸▶×]/g,'').trim());return {id:e.id,v:VOL(e.id),k:hfChain(e.id).map(f=>f.k+(f.op||'')),t}`);
+  const KS=q.id;chk('Kabuk aracı (kutu): geçmiş Kutu + Kabuk 5, hacim 120000 − 70·40·25',q.k.join()==='prim,opshell'&&rel(q.v,VK)&&q.t.some(x=>/Kabuk 5/.test(x)),JSON.stringify(q));
+  q=J(`const f=hfChain(${KS})[0];hfApply(f,()=>{f.P.sx=100;});return VOL(${KS});`);chk('Kutu X 80 → 100: et 5 korunur, 150000 − 90·40·25',rel(q,150000-90*40*25),q);
+  q=J(`const c=addEnt({t:'cyl',c:[700,0,0],r:20,h:30,l:1});sel=new Set([c.id]);setTool('shell');tool.number(3);const e=byId([...sel][0]);const f=hfChain(e.id)[1];const v=VOL(e.id);hfApply(f,()=>{f.t=4;});return {k:hfChain(e.id).map(f=>f.k+(f.op||'')),v,v2:VOL(e.id)}`);
+  chk('Kabuk aracı (silindir r20 h30, et 3 → 4): π(400·30 − 17²·27) → π(400·30 − 16²·26)',q.k.join()==='prim,opshell'&&rel(q.v,PI*(12000-289*27))&&rel(q.v2,PI*(12000-256*26)),JSON.stringify(q));
   /* 5) desen: silindir r5 h10, doğrusal 4 adet aralık 20, tek katı */
   q=J(`const c=addEnt({t:'cyl',c:[0,200,0],r:5,h:10,l:1});sel=new Set([c.id]);setTool('spat');tool.mode='lin';S.spatV.n=4;S.spatV.s=20;S.spatV.r='uni';tool.pts=[[0,200,0],[1,200,0]];tool.go();const e=LAST();return {id:e.id,v:VOL(e.id),k:hfChain(e.id).map(f=>f.k+(f.op||''))};`);
   const P=q.id;chk('Desen 4 × silindir, tek katı: 2 adım, 4·π·25·10',q.k.join()==='prim,oppat'&&rel(q.v,4*PI*250),JSON.stringify(q));
