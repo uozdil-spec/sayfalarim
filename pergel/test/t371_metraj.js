@@ -44,12 +44,12 @@ async function T(ev,log,W){
    chk(R[2]&&near(R[2].len,a(6)[0])&&near(R[2].area,a(6)[1]),'iç içe blok ×2 içinde ×3: boy 12π+24, alan 36π+36');
    const elL=(a,b)=>{let s=0;const N=200000;for(let i=0;i<N;i++){const t=2*PI*(i+.5)/N;s+=Math.hypot(a*Math.sin(t),b*Math.cos(t))*2*PI/N;}return s;};
    chk(R[3]&&R[4]&&R[3].t==='ellipse'&&near(R[3].area+R[4].area,2*PI+2)&&near(R[3].len+R[4].len,elL(2,1)+6,1e-8)&&!R[3].qa,'blok (2,1): daire elips olur, alan 2π + 2, çevre elips + 6 (kesin)');
-   const P5=R[5];chk(P5&&P5.qa&&Math.abs(P5.area-2*PI)/(2*PI)<1e-4,'blok (2,1) yaylı çoklu çizgi: YAKLAŞIK işaretli, alan 2π (fark '+(P5?((P5.area-2*PI)/(2*PI)).toExponential(1):'-')+')');}
+   const P5=R[5];chk(P5&&!P5.qa&&near(P5.area,2*PI,1e-12)&&near(P5.len,elL(2,1),1e-11),'blok (2,1) yaylı çoklu çizgi: elips yayı, kesin: alan 2π, çevre elips (2;1) (çıkan '+(P5?[P5.area,P5.len].join(', '):'-')+')');}
   /* 5. birim: mm çizim → m metraj; adet; metraj penceresinde YAKLAŞIK yazısı */
-  {const d=HD(4)+H+'0\nLINE\n8\nA\n10\n0\n20\n0\n30\n0\n11\n1000\n21\n0\n31\n0\n'+lw(sq(0,0,1000),1)+'0\nTEXT\n8\nA\n10\n0\n20\n0\n30\n0\n40\n100\n1\nx\n'+'0\nSPLINE\n8\nA\n70\n8\n71\n3\n74\n4\n'+[[0,0],[1000,500],[2000,0],[3000,500]].map(p=>'11\n'+p[0]+'\n21\n'+p[1]+'\n31\n0\n').join('')+E;
+  {const d=HD(4)+H+'0\nLINE\n8\nA\n10\n0\n20\n0\n30\n0\n11\n1000\n21\n0\n31\n0\n'+lw(sq(0,0,1000),1)+'0\nTEXT\n8\nA\n10\n0\n20\n0\n30\n0\n40\n100\n1\nx\n'+'0\nSPLINE\n8\nA\n70\n8\n71\n3\n74\n4\n'+[[0,0],[1000,500],[2000,0],[3000,500]].map(p=>'11\n'+p[0]+'\n21\n'+p[1]+'\n31\n0\n').join('')+'0\nSPLINE\n8\nA\n70\n8\n71\n3\n74\n4\n44\n5\n'+[[0,900],[1000,1400],[2000,900],[3000,1400]].map(p=>'11\n'+p[0]+'\n21\n'+p[1]+'\n31\n0\n').join('')+E;
    const R=await run(d,`const T=takeoffRows(false).rows;showTakeoff&&showTakeoff();await new Promise(r=>setTimeout(r,200));const h=(document.querySelector('#mtBody')||{}).textContent||'';try{closeModal(false);}catch(_){}return {u:doc.units,q:own.map(Q),rows:T.map(r=>[r.layer,r.type,r.n,+(r.len||0).toFixed(6),+(r.area||0).toFixed(6),r.qa||0]),ya:/YAKLAŞIK/.test(h)};`);log('5: '+JSON.stringify(R));
    chk(R.q[0]&&near(R.q[0].len,1),'mm çizim: 1000 mm çizgi metrajda 1 m');chk(R.q[1]&&near(R.q[1].area,1)&&near(R.q[1].len,4),'mm çizim: 1000 mm kare 1 m², çevre 4 m');
-   chk(R.q[3]&&R.q[3].qa,'yalnız noktalı eğri metrajda YAKLAŞIK işaretli');chk(R.ya,'Metraj penceresinde YAKLAŞIK yazısı görünüyor');}
+   chk(R.q[3]&&!R.q[3].qa&&near(R.q[3].len,3.4299858559964354,1e-12),'yalnız noktalı eğri AutoCAD yöntemiyle kesin: 3,4299858559964 m (ezdxf bağımsız hesap; çıkan '+(R.q[3]&&R.q[3].len)+')');chk(R.q[4]&&R.q[4].qa,'uydurma toleransı 5 mm olan eğri metrajda YAKLAŞIK işaretli (AutoCAD yöntemi yayımlanmamış)');chk(R.ya,'Metraj penceresinde YAKLAŞIK yazısı görünüyor');}
   chk(!errs.length,'sayfa hatası yok '+errs.slice(0,3).join(' | '));
   log('SONUÇ '+ok+'/'+(ok+bad));
 }

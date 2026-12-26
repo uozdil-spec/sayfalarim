@@ -3365,6 +3365,9 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       );
       const startTangent = libredwg.dwg_dynapi_entity_data(entity, "beg_tan_vec");
       const endTangent = libredwg.dwg_dynapi_entity_data(entity, "end_tan_vec");
+      /* Pergel: gerçek kapalılık ve yöntem alanları (splineflags kapalılık bitini taşımaz; R2013 öncesinde 8/9 = senaryo) */
+      const pgF = (k) => { try { return libredwg.dwg_dynapi_entity_data(entity, k); } catch (_) { return void 0; } };
+      const pergel = { scenario: pgF("scenario"), knotParam: pgF("knotparam"), closedB: pgF("closed_b"), periodic: pgF("periodic"), dxfFlag: pgF("flag") };
       return {
         type: "SPLINE",
         ...commonAttrs,
@@ -3388,7 +3391,8 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
             z: value.z
           };
         }),
-        fitPoints
+        fitPoints,
+        pergel
       };
     }
     convertTable(entity, commonAttrs) {
