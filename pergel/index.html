@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1725">
+<meta name="surum" content="20261226-1756">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1725" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1725" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1725">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1725">
+<link rel="icon" href="ikon.svg?v=20261226-1756" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1756" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1756">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1756">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -888,7 +888,7 @@ body.pres .tbDock,body.pres .tbar.fl{display:none!important}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1725"></script>
+<script async src="../sayac.js?v=20261226-1756"></script>
 </head>
 <body>
 <div id="app">
@@ -1693,7 +1693,7 @@ let dirtyN=0;function dirty(){dirtyN++;if(SKA!=null&&!skBar.t)skBar.t=setTimeout
 /* son çizimler için hafif kayıt: kesin katısı (br) olan elemanlarda ekran ağı (v/f/nm/fi/ex/ft) atılır, açılınca OCC ile yeniden üretilir (occDress) — büyük binalar 6e7 sınırına sığar */
 const LEANK=['v','f','nm','fi','ex','ft'];
 const leanDoc=()=>{const d=cleanDoc();d.entities=d.entities.map(e=>{if(!(e.br&&e.bo===1&&e.v))return e;const c=Object.assign({},e);for(const k of LEANK)delete c[k];return c;});return d;};
-const cleanDoc=()=>{const d=Object.assign({},doc,{entities:doc.entities.filter(e=>!e.anl).map(e=>{if(e._w==null)return e;const c=Object.assign({},e);delete c._w;delete c._wt;return c;})});delete d.sample;return d;};
+const cleanDoc=()=>{const d=Object.assign({},doc,{entities:doc.entities.filter(e=>!e.anl).map(e=>{if(e._w==null&&e._hp==null)return e;const c=Object.assign({},e);delete c._w;delete c._wt;delete c._hp;delete c._hs;delete c._hk;return c;})});delete d.sample;return d;};
 let idb=null,lastKey=null,booted=false;
 function dbOpen(){return idb||(idb=new Promise((res,rej)=>{try{const r=indexedDB.open('pergel',1);r.onupgradeneeded=()=>r.result.createObjectStore('files',{keyPath:'key'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));}
 function dbTx(mode,fn){return dbOpen().then(d=>new Promise((res,rej)=>{const t=d.transaction('files',mode),q=fn(t.objectStore('files'));t.oncomplete=()=>res(q&&q.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);})).catch(()=>null);}
@@ -4675,7 +4675,7 @@ let FLOAD=null;function fontsLoad(keys){if(!document.fonts)return Promise.resolv
   return Promise.race([Promise.all(ps),new Promise(r=>setTimeout(r,4000))]).then(()=>{for(const k of keys)delete FCAP[k];FONTV++;});}
 if(document.fonts)document.fonts.addEventListener('loadingdone',()=>{for(const k in FCAP)delete FCAP[k];FONTV++;try{lblList=null;requestRender();}catch(_){}});
 /* yol: yazının tüm harfleri (yazı tipi biriminde, sol taban çizgisi 0,0, y aşağı); txt'de her harf kendi adımının ortasına sığdırılır */
-function hsPath(e){const k=e.text+'|'+e.fn;if(e._hp&&e._hk===k)return e._hp;const G=hsParse(HSN[e.fn]),P=new Path2D(),seg=[];let x=0;
+function hsPath(e){const k=e.text+'|'+e.fn;if(e._hp instanceof Path2D&&e._hk===k)return e._hp;/* kopyalanan nesnede (JSON) önbellek boş nesne olarak gelir: yeniden kurulur */const G=hsParse(HSN[e.fn]),P=new Path2D(),seg=[];let x=0;
   for(const c of e.text){const g=G[c]||G['?'];let sx=1,ox;
     if(e.fn==='txt'){const a=txtA(c)*21/6,iw=Math.max(0,(txtA(c)-2)*21/6),gw=g.x1-g.x0;if(gw>iw&&gw>0)sx=Math.max(.35,iw/gw);ox=x+iw/2-((g.x0+g.x1)/2)*sx;x+=a;}
     else{ox=x-g.L;x+=g.R-g.L;}
