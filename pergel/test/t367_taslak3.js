@@ -35,7 +35,7 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   q=J(`skNew(skFrame([0,0,1],[0,0,300]),{t:'xy'});addEnt({t:'circle',c:[0,0,300],r:2,l:1});addEnt({t:'poly',pts:[[10,0,300],[14,0,300],[14,4,300],[10,4,300]],closed:true,l:1});setTool('skext');tool.setOpt('add');const pk=tool.pk.size;tool.number(5);const f=doc.skF[doc.skF.length-1];return {pk,t:tool&&tool.name,m:f.m,d:f.d,n:f.pr.length,v:VOL(f.tg[0].id)};`);
   chk('araç: 2 şekil seçili başlar, 5 yazınca Yükselt (tek katı: π·4·5 + 4·4·5)',q.pk===2&&!q.t&&q.m==='add'&&q.d===5&&q.n===2&&rel(q.v,PI*4*5+80),JSON.stringify(q));
   q=J(`return [...document.querySelectorAll('#tree [data-skf]')].length;`);
-  q=J(`$('#treeSec').open=true;uiTree();return [...document.querySelectorAll('#tree [data-skf]')].length;`);chk('Ağaç’ta taslak altında özellik satırları (9)',q===9,q);
+  q=J(`$('#treeSec').open=true;uiTree();return [...document.querySelectorAll('#tree .trH')].length;`);chk('Ağaç’ta katıların Geçmiş satırları (9)',q===9,q);
   /* H: geri al + kaydet-aç + yükleme sonrası güncelleme */
   q=J(`const n0=doc.skF.length,v0=VOL(${S1});undo();const n1=doc.skF.length;redo();const n2=doc.skF.length;const d=JSON.parse(JSON.stringify(cleanDoc()));loadDoc(d);const p=doc.entities.find(e=>e.sk===1&&e.t==='poly');p.pts[2][1]=40;p.pts[3][1]=40;touch(p);const ok=skRebuild(1,true);return {n0,n1,n2,ok,v:VOL(${S1}),v0};`);
   chk('geri al: son özellik gider, yinele gelir; kaydet-aç sonrası taslak değişince yeniden kurulur (50·40·20 − delikler)',q.n1===q.n0-1&&q.n2===q.n0&&q.ok&&rel(q.v,40000-PI*36*8-PI*9*20),JSON.stringify(q));
