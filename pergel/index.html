@@ -3955,11 +3955,12 @@ function occEdgeOp(e,eis,kind,a,b,tg){if(!okNeed())return null;if(!Array.isArray
     if(extra.length){const T=[];for(const i of eis){const q=occEdgeTool(e,i,kind,a,b,occEndRun(e,i,0),occEndRun(e,i,1));if(!q||q.err){toast(L(q&&q.err?q.err:'meOnlyNo'),8000);return null;}T.push(q.T);}r=OK.cutAll(h,T);}
     else{const all=eds.concat(rds);r=kind==='r'?OK.fillet(h,all,a):OK.chamfer(h,all,Math.abs(b-a)>1e-12?{distance1:a,distance2:b}:a);}}catch(err){toast(L('okEdgeFail'),7000);log(String(err&&err.message||err),'e');return null;}
   const en=occEnt(r,e.l,e.col);if(!en){toast(L('okEdgeFail'),7000);return null;}pushUndo();removeIds([e.id]);addEnt(en);hfMove(e.id,en.id);sel.clear();sel.add(en.id);selChanged();return en;}
-function boolRunExact(op,base,others){const k=OK;let h=occShape(base);if(h==null)return undefined;const used=[];const v0=Math.abs(k.getVolume(h));
-  for(const o of others){const tool=Array.isArray(o)||(o&&o.occ!=null),g=Array.isArray(o)?occFromTris(o):o&&o.occ!=null?o.occ:occShape(o);if(g==null)return undefined;h=op==='u'?k.fuse(h,g):op==='s'?k.cut(h,g):k.common(h,g);if(!tool)used.push(o);}
+function boolRunExact(op,base,others){const k=OK;let h=occShape(base);if(h==null)return undefined;const used=[],gs=[];const v0=Math.abs(k.getVolume(h));const pre=hfPre(base);
+  for(const o of others){const tool=Array.isArray(o)||(o&&o.occ!=null),g=Array.isArray(o)?occFromTris(o):o&&o.occ!=null?o.occ:occShape(o);if(g==null)return undefined;gs.push(g);h=op==='u'?k.fuse(h,g):op==='s'?k.cut(h,g):k.common(h,g);if(!tool)used.push(o);}
   if(op==='s'&&others.length===1&&!Array.isArray(others[0])&&others[0].occ==null&&Math.abs(Math.abs(k.getVolume(h))-v0)<=v0*1e-12){toast(L('boNoTouch'));return null;}
   const en=occEnt(h,base.l,base.col);if(!en){toast(L('boEmpty'),5000);log(L('boEmpty'),'e');return null;}
-  pushUndo();removeIds([base.id].concat(used.map(x=>x.id)));addEnt(en);sel.clear();sel.add(en.id);selChanged();toast(L('boDone',L(op==='u'?'t_bunion':op==='s'?'t_bsub':'t_bint')));return en;}
+  pushUndo();removeIds([base.id].concat(used.map(x=>x.id)));addEnt(en);if(pre&&gs.length&&!BOOLNOH){try{hfPost(pre,en,{k:'op',op:op==='u'?'u':op==='s'?'s':'i',B:brS(gs.length>1?k.fuseAll(gs):gs[0])});}catch(err){log(String(err&&err.message||err),'e');}}sel.clear();sel.add(en.id);selChanged();toast(L('boDone',L(op==='u'?'t_bunion':op==='s'?'t_bsub':'t_bint')));return en;}
+let BOOLNOH=0;
 /* a point loop that is really a circle (all points at one distance from the centre) */
 function loopCircle(q){if(q.length<16)return null;const c=[0,0,0];for(const p of q)for(let k=0;k<3;k++)c[k]+=p[k]/q.length;let r=0;for(const p of q)r+=Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])/q.length;
   for(const p of q)if(Math.abs(Math.hypot(p[0]-c[0],p[1]-c[1],p[2]-c[2])-r)>r*1e-7)return null;return {c,r};}
@@ -3988,7 +3989,7 @@ function shellPoly(P,t){let A=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+
 /* hollow an exact solid, open at its top (its highest flat faces looking up) */
 function occShellTop(e,t){if(!okNeed())return null;if(!e.ft)occDress(e);const h=occShape(e),F=OK.getSubShapes(h,'face'),bb=OK.getBoundingBox(h),zt=bb.zmax,tol=occEdgeSize(h)*1e-7+1e-9,top=[];
   F.forEach((f,i)=>{const n=occFaceN(e,i);if(n&&n[2]>1-1e-9&&Math.abs(OK.getBoundingBox(f).zmax-zt)<tol)top.push(f);});if(!top.length)return null;
-  let r;try{r=OK.shell(h,top,t,1e-6);}catch(err){log(String(err&&err.message||err),'e');return null;}const en=occEnt(r,e.l,e.col);if(!en)return null;pushUndo();removeIds([e.id]);addEnt(en);return en;}
+  let r;try{r=OK.shell(h,top,t,1e-6);}catch(err){log(String(err&&err.message||err),'e');return null;}const en=occEnt(r,e.l,e.col);if(!en)return null;const pre=hfPre(e),fs=top.map(hfFaceRef);pushUndo();removeIds([e.id]);addEnt(en);if(pre&&fs.every(Boolean)){try{hfPost(pre,en,{k:'op',op:'shell',t,fs});}catch(err){log(String(err&&err.message||err),'e');}}return en;}
 function shellInner(e,t){switch(e.t){
   case 'box':return e.sx>2*t&&e.sy>2*t&&e.sz>t?{t:'box',l:e.l,p:[e.p[0],e.p[1],e.p[2]+t],sx:e.sx-2*t,sy:e.sy-2*t,sz:e.sz,rot:e.rot||0}:null;
   case 'cyl':return e.r>t&&e.h>t?{t:'cyl',l:e.l,c:[e.c[0],e.c[1],e.c[2]+t],r:e.r-t,h:e.h}:null;
@@ -5561,6 +5562,31 @@ function mtAct(id,t){const m=(doc.mt||[]).find(x=>x.id===id);if(!m)return;
     [{label:L('cancel'),val:false},{label:L('ok'),pri:true,fn:()=>{const k=$('#mtK').value,v=+String($('#mtV').value).replace(',','.'),fl=$('#mtF').checked;closeModal(false);pushUndo();m.k=k;if(k==='dist'||k==='ang')m.v=isFinite(v)?v:0;else delete m.v;if(k==='ang'&&m.s==null)m.s=1;m.fl=fl;dirty();const r=mtSolve();if(r&&!r.ok){undo();toast(L('mtNoSol'),6000);}uiTree();}}]);}
 function mtFixT(id){pushUndo();const fx=doc.mtFix||(doc.mtFix=[]);const i=fx.indexOf(id);if(i>=0)fx.splice(i,1);else fx.push(id);dirty();uiTree();}
 
+/* ===== GEÇMİŞE GİREN KATI İŞLEMLERİ (26.12.2026; SolidWorks FeatureManager gibi): temel katı (kutu, silindir, koni, küre) ilk adım olur,
+   birleştir / çıkar / kesiştir (araç katısı o anki biçimiyle saklanır), kabuk (açık yüzler nokta + normalle), katının kendi deseni (birleştir) geçmişe yazılır ===== */
+const HFPRIM={box:1,cyl:1,cone:1,sphere:1};
+function m12inv(M){/* katı dönüşüm (dönme/aynalama + öteleme): ters = Rᵀ, −Rᵀt */const R=[M[0],M[1],M[2],M[4],M[5],M[6],M[8],M[9],M[10]],t=[M[3],M[7],M[11]];
+  return [R[0],R[3],R[6],-(R[0]*t[0]+R[3]*t[1]+R[6]*t[2]),R[1],R[4],R[7],-(R[1]*t[0]+R[4]*t[1]+R[7]*t[2]),R[2],R[5],R[8],-(R[2]*t[0]+R[5]*t[1]+R[8]*t[2])];}
+function hfPre(base){if(!OK||!base)return null;if(base.fe&&base.fe.length)return null;const h=occShape(base);if(h==null)return null;let b0;try{b0=brS(h);}catch(_){return null;}
+  const ch=hfChain(base.id).length>0;if(ch&&!hfOk(base.id))return null;const P=!ch&&HFPRIM[base.t]?JSON.parse(JSON.stringify(Object.assign({},base,{id:undefined}))):null;return {id:base.id,b0,ch,P};}
+function hfPost(pre,en,f){if(!pre||!en||!en.br)return null;if(pre.ch){hfMove(pre.id,en.id);}
+  else if(pre.P){const c={id:(doc.skFN||0)+1,k:'prim',P:pre.P,tg:[{id:en.id,b0:null,h1:hsh(pre.b0)}]};doc.skF=(doc.skF||[]).concat([c]);doc.skFN=c.id;}
+  f.id=(doc.skFN||0)+1;f.tg=[{id:en.id,b0:pre.b0,h1:hsh(en.br)}];doc.skF=(doc.skF||[]).concat([f]);doc.skFN=f.id;uiTree();return f;}
+/* kabukta açık yüzlerin kaydı: dışa bakan normal + alan merkezi */
+function hfFaceRef(fc){let n=null;try{const b=OK.uvBounds(fc);n=nrm3(A3(OK.surfaceNormal(fc,(b.uMin+b.uMax)/2,(b.vMin+b.vMax)/2)));}catch(_){}const c=A3(OK.getCenterOfMass(fc));return n?{n,c}:null;}
+function hfFaceFind(h,ref){let best=null,bd=Infinity;for(const fc of OK.getSubShapes(h,'face')){let sd=null;try{sd=OK.surfaceData(fc);}catch(_){}if(!sd||sd.kind!=='plane')continue;const r=hfFaceRef(fc);if(!r||dt3(r.n,ref.n)<1-1e-9)continue;
+    const dpl=Math.abs(dt3([r.c[0]-ref.c[0],r.c[1]-ref.c[1],r.c[2]-ref.c[2]],ref.n));if(dpl>1e-6*(1+occEdgeSize(h)))continue;const d=Math.hypot(r.c[0]-ref.c[0],r.c[1]-ref.c[1],r.c[2]-ref.c[2]);if(d<bd){bd=d;best=fc;}}return best;}
+function hfPatM(f){const o=[];if(f.mode==='lin'){for(let i=1;i<f.n;i++)o.push([1,0,0,f.u[0]*f.s*i,0,1,0,f.u[1]*f.s*i,0,0,1,f.u[2]*f.s*i]);}
+  else for(let i=1;i<f.n;i++){const a=f.st*i,c=Math.cos(a),s2=Math.sin(a),C=f.c;o.push([c,-s2,0,C[0]-c*C[0]+s2*C[1],s2,c,0,C[1]-s2*C[0]-c*C[1],0,0,1,0]);}return o;}
+/* geçmişte bir işlemi şekle uygula; tt.M: işlemden sonra katı taşındıysa araç/desen de aynı dönüşümle */
+function hfOpRun(h,f,tt){const M=tt&&tt.M;
+  if(f.op==='u'||f.op==='s'||f.op==='i'){let B=OK.fromBREPBinary(b64d(f.B));if(M)B=OK.transform(B,M);const r=f.op==='u'?OK.fuse(h,B):f.op==='s'?OK.cut(h,B):OK.common(h,B);return {h:r};}
+  if(f.op==='shell'){const F=[];for(const q of f.fs){const rf=M?{n:nrm3(m12v(M,q.n)),c:m12p(M,q.c)}:q,fc=hfFaceFind(h,rf);if(!fc)return {err:TRE('açık yüz bulunamadı','open face not found')};F.push(fc);}let r;try{r=OK.shell(h,F,f.t,1e-6);}catch(err){return {err:String(err&&err.message||err)};}return {h:r};}
+  if(f.op==='pat'){const Ms=hfPatM(f).map(Q=>M?m12mul(M,m12mul(Q,m12inv(M))):Q),all=[h].concat(Ms.map(Q=>OK.transform(h,Q)));return {h:OK.fuseAll(all)};}
+  return {err:'?'};}
+function hfPrimName(P){const u=' '+uL(),f2=v=>fmt(+(+v).toPrecision(7));if(P.t==='box')return TRE('Kutu','Box')+' '+f2(P.sx)+' × '+f2(P.sy)+' × '+f2(P.sz)+u;if(P.t==='cyl')return TRE('Silindir','Cylinder')+' r '+f2(P.r)+' h '+f2(P.h)+u;if(P.t==='cone')return TRE('Koni','Cone')+' r '+f2(P.r)+(P.r2?' / '+f2(P.r2):'')+' h '+f2(P.h)+u;return TRE('Küre','Sphere')+' r '+f2(P.r)+u;}
+function hfOpName(f){if(f.k==='prim')return hfPrimName(f.P);if(f.op==='u')return TRE('Birleştir','Union');if(f.op==='s')return TRE('Çıkar','Subtract');if(f.op==='i')return TRE('Kesiştir','Intersect');if(f.op==='shell')return TRE('Kabuk','Shell')+' '+fmt(f.t)+' '+uL();
+  if(f.op==='pat')return TRE('Desen','Pattern')+' ×'+f.n+(f.mode==='lin'?' · '+fmt(+f.s.toPrecision(7))+' '+uL():' · '+fmt(+(f.st*(f.n-1)/RAD).toPrecision(6))+'°');return '?';}
 const hfChain=tid=>(doc.skF||[]).filter(f=>f.tg.some(t=>t.id===tid)).sort((a,b)=>a.id-b.id);
 /* katının geçmişini baştan sırayla yeniden kurar (SolidWorks 'Rebuild'); geçmişe girmeyen sonraki bir değişiklik (taşıma, birleştirme…) varsa kurmaz, onu silmemek için */
 function hfOk(tid){const e=byId(tid);if(!e)return false;const C=hfChain(tid);if(!C.length)return true;const last=C[C.length-1].tg.find(t=>t.id===tid),cur=hfBaseS(e);return !(last&&last.h1&&cur&&hsh(cur)!==last.h1);}
@@ -5568,7 +5594,9 @@ function hfReplay(tid,noChk){const e=byId(tid);if(!e||!OK)return {ok:false,why:'
   if(!noChk&&!hfOk(tid))return {ok:false,why:'later'};
   const t0=C[0].tg.find(t=>t.id===tid);let h=t0.b0?OK.fromBREPBinary(b64d(t0.b0)):null,ok=true;
   for(let i=0;i<C.length;i++){const f=C[i],tt=f.tg.find(t=>t.id===tid);if(i>0)tt.b0=h?brS(h):null;delete f.err;
-    if(!f.off){if(f.k==='hole'){if(h)f.p=hfHoleP(h,f.p,f.n);const r=h?holeCutH(h,f.p,f.n,f.V):{ok:false,msg:'—'};if(r.ok)h=r.h;else{f.err=r.msg||'!';ok=false;}}
+    if(!f.off&&f.k==='prim'){try{h=occShape(Object.assign({},f.P));if(h&&tt.M)h=OK.transform(h,tt.M);}catch(err){f.err=String(err&&err.message||err);ok=false;}}
+    else if(!f.off&&f.k==='op'){if(!h){f.err='—';ok=false;}else{let r;try{r=hfOpRun(h,f,tt);}catch(err){r={err:String(err&&err.message||err)};}if(r.err){f.err=r.err;ok=false;}else{const v=Math.abs(OK.getVolume(r.h));if(!(v>1e-12)){f.err=TRE('sonuç boş','empty result');ok=false;}else h=r.h;}}}
+    else if(!f.off){if(f.k==='hole'){if(h)f.p=hfHoleP(h,f.p,f.n);const r=h?holeCutH(h,f.p,f.n,f.V):{ok:false,msg:'—'};if(r.ok)h=r.h;else{f.err=r.msg||'!';ok=false;}}
       else{let T=null;try{T=skTool(f);if(T&&tt.M)T=OK.transform(T,tt.M);}catch(err){log(String(err&&err.message||err),'e');}if(!T){f.err=L('skxNone');ok=false;}
         else{const h2=h==null?(f.m==='add'?T:null):f.m==='add'?OK.fuse(h,T):OK.cut(h,T);if(h2&&h&&f.m==='cut'&&Math.abs(Math.abs(OK.getVolume(h2))-Math.abs(OK.getVolume(h)))<=1e-12*Math.max(1,Math.abs(OK.getVolume(h)))){f.err=L('skxMiss');ok=false;}if(h2)h=h2;}f.sig=skSig(f);}}
     tt.h1=h?hsh(brS(h)):null;}
@@ -5585,7 +5613,7 @@ Object.assign(I18N.en,{t_skext:'Extrude sketch',h_skext:'Extrudes the closed sha
   skxNone:'No closed shape picked in the sketch (rectangle, closed polyline, circle or ellipse).',skxMiss:'No solid to cut was found, or the shape does not reach it.',skxAdd:'Extruded from the sketch: {0}',skxCut:'Cut from the sketch: {0}',skxRe:'The solid now follows the sketch.',skxReBad:'Part of the solid could not be updated; are the sketch shapes closed?',
   skxUpd:'Update solid',hfFeLost:'A fillet/chamfer no longer fits the new shape and was removed.',hfLater:'This solid has a later change outside the history (union, push/pull, scale…). Updating would erase it, so the solid was left as it is.',hfT:'History',hfHole:'Hole Ø{0}',hfEd:'Edit',hfOff:'Suppress',hfOn:'Unsuppress',hfDel:'Delete',hfFirst:'This feature makes the solid; delete the solid to remove it.',hfErr:'error',hfSup:'suppressed',hfMode:'Operation',hfDir:'Direction',hfEnd:'End',hfDia:'Diameter',hfDep:'Depth (0: through all)',skxStale:'sketch changed',skxF:'{0} · {1}',skxFadd:'Extrude',skxFcut:'Cut',skxThru:'through all',skxD:'Depth'});
 /* ===== GEÇMİŞ AĞACI (26.12.2026; SolidWorks FeatureManager gibi): katının altındaki işlemler sırayla; değiştir, bastır, sil → katı baştan kurulur ===== */
-function hfName(f){if(f.k==='hole')return L('hfHole',fmt(f.V.d))+' · '+(f.V.dp>0?fmt(f.V.dp)+' '+uL():L('skxThru'));return L(f.m==='add'?'skxFadd':'skxFcut')+' · '+(f.thru?L('skxThru'):fmt(Math.abs(f.d))+' '+uL())+(f.two?' ↕':f.rev?' ↓':'');}
+function hfName(f){if(f.k==='prim'||f.k==='op')return hfOpName(f);if(f.k==='hole')return L('hfHole',fmt(f.V.d))+' · '+(f.V.dp>0?fmt(f.V.dp)+' '+uL():L('skxThru'));return L(f.m==='add'?'skxFadd':'skxFcut')+' · '+(f.thru?L('skxThru'):fmt(Math.abs(f.d))+' '+uL())+(f.two?' ↕':f.rev?' ↓':'');}
 function hfRows(e){if(!e||e.t!=='mesh'||!doc.skF||!doc.skF.length)return '';const C=hfChain(e.id);if(!C.length)return '';
   return `<div class="trR trF trHT" data-hft="${e.id}"><span class="nm muted">${esc(L('hfT'))}</span></div>`+C.map((f,i)=>{const sk=f.sk!=null?skGet(f.sk):null;
     return `<div class="trR trF trH${f.off?' off':''}" data-hf="${f.id}" data-tid="${e.id}"><span class="nm" title="${esc(hfName(f)+(sk?' ('+sk.nm+')':'')+(f.err?' · '+f.err:''))}">${i+1}. ${esc(hfName(f))}${sk?' <span class="muted">('+esc(sk.nm)+')</span>':''}${f.off?' <span class="muted">· '+esc(L('hfSup'))+'</span>':''}${f.err?' <span class="hfErr" title="'+esc(f.err)+'">⚠ '+esc(L('hfErr'))+'</span>':''}${f.sk!=null&&f.sig!==skSig(f)?' <span class="muted">· '+esc(L('skxStale'))+'</span>':''}</span><button type="button" data-t="hfe" title="${esc(L('hfEd'))}">✎</button><button type="button" data-t="hfo" title="${esc(L(f.off?'hfOn':'hfOff'))}">${f.off?'▶':'⏸'}</button><button type="button" data-t="hfd" title="${esc(L('hfDel'))}">×</button></div>`;}).join('');}
@@ -5597,6 +5625,16 @@ function hfAct(f,t,tid){if(t==='hfd'||t==='hfo'){if(f.tg.some(x=>hfCreator(f,x.i
     if(t==='hfo'){hfApply(f,()=>{f.off=!f.off;});return;}const tids=f.tg.map(x=>x.id);hfApply(f,()=>{doc.skF=doc.skF.filter(x=>x!==f);},tids);return;}
   /* değiştir */
   const sel=(id,v,o)=>`<select id="${id}">${o.map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${esc(l)}</option>`).join('')}</select>`;let h;
+  if(f.k==='prim'||f.k==='op'){const KEYS={box:[['sx','X'],['sy','Y'],['sz','Z']],cyl:[['r','r'],['h','h']],cone:[['r','r'],['r2','r2'],['h','h']],sphere:[['r','r']]},row=(id,l,v)=>`<div class="row"><label for="${id}">${esc(l)} (${esc(uL())})</label><input id="${id}" type="text" inputmode="decimal" value="${esc(fmt(+(+v).toPrecision(9)))}"></div>`;let ks=[];
+    if(f.k==='prim'){ks=(KEYS[f.P.t]||[]).filter(([k])=>f.P[k]!=null);h=ks.map(([k,l])=>row('hfK'+k,l,f.P[k])).join('');}
+    else if(f.op==='u'||f.op==='s'||f.op==='i')h=`<div class="row"><label for="hfO">${esc(L('hfMode'))}</label>${sel('hfO',f.op,[['u',TRE('Birleştir','Union')],['s',TRE('Çıkar','Subtract')],['i',TRE('Kesiştir','Intersect')]])}</div><p class="muted">${esc(TRE('Araç katısı işlem yapıldığı andaki biçimiyle saklanır.','The tool body is kept as it was when the operation was made.'))}</p>`;
+    else if(f.op==='shell')h=row('hfT',TRE('Et kalınlığı','Wall thickness'),f.t);
+    else h=`<div class="row"><label for="hfN">${esc(TRE('Adet (asıl dahil)','Count (incl. original)'))}</label><input id="hfN" type="text" inputmode="numeric" value="${f.n}"></div>`+(f.mode==='lin'?row('hfS',TRE('Aralık','Spacing'),f.s):`<div class="row"><label for="hfA">${esc(TRE('Adımlar arası açı °','Angle between copies °'))}</label><input id="hfA" type="text" inputmode="decimal" value="${esc(fmt(+(f.st/RAD).toPrecision(9)))}"></div>`);
+    openModal(hfName(f),h,[{label:L('cancel'),val:false},{label:L('ok'),pri:true,fn:()=>{const num=id=>+String(($('#'+id)||{}).value||'').replace(',','.');
+      if(f.k==='prim'){const v={};for(const [k] of ks){const x=num('hfK'+k);if(!(x>0)&&!(k==='r2'&&x>=0)){toast(TRE('Ölçüler sıfırdan büyük olmalı','Sizes must be greater than zero'),4000);return;}v[k]=x;}closeModal(false);hfApply(f,()=>{Object.assign(f.P,v);});return;}
+      if(f.op==='u'||f.op==='s'||f.op==='i'){const o=$('#hfO').value;closeModal(false);hfApply(f,()=>{f.op=o;});return;}
+      if(f.op==='shell'){const t2=num('hfT');if(!(t2>0))return;closeModal(false);hfApply(f,()=>{f.t=t2;});return;}
+      const n2=Math.round(num('hfN'));if(!(n2>=2&&n2<=500))return;if(f.mode==='lin'){const s2=num('hfS');if(!(s2>0))return;closeModal(false);hfApply(f,()=>{f.n=n2;f.s=s2;});}else{const a2=num('hfA');if(!(Math.abs(a2)>0))return;closeModal(false);hfApply(f,()=>{f.n=n2;f.st=a2*RAD;});}}}]);return;}
   if(f.k==='hole')h=`<div class="row"><label for="hfD">${esc(L('hfDia'))} (${esc(uL())})</label><input id="hfD" type="text" inputmode="decimal" value="${esc(fmt(f.V.d))}"></div><div class="row"><label for="hfP">${esc(L('hfDep'))} (${esc(uL())})</label><input id="hfP" type="text" inputmode="decimal" value="${esc(fmt(f.V.dp||0))}"></div>`;
   else h=`<div class="row"><label for="hfM">${esc(L('hfMode'))}</label>${sel('hfM',f.m,[['add',L('skxFadd')],['cut',L('skxFcut')]])}</div><div class="row"><label for="hfD">${esc(L('skxD'))} (${esc(uL())})</label><input id="hfD" type="text" inputmode="decimal" value="${esc(fmt(Math.abs(f.d||0)))}"></div>
     <div class="row"><label for="hfR">${esc(L('hfDir'))}</label>${sel('hfR',f.two?'two':f.rev?'rev':'one',[['one',TRE('Tek yön','One way')],['two',TRE('İki yöne (simetrik)','Both ways (mid-plane)')],['rev',TRE('Ters yön','Reversed')]])}</div><div class="row"><label for="hfE">${esc(L('hfEnd'))}</label>${sel('hfE',f.thru?'1':'0',[['0',TRE('Derinliğe kadar','To depth')],['1',TRE('Boydan boya (Kes)','Through all (Cut)')]])}</div>`;
@@ -7214,8 +7252,9 @@ function mk(name,arg){
       else{const c=T.pts[0],full=Math.abs(Math.abs(V.a)-360)<1e-9,st=(full?V.a/V.n:V.a/(V.n-1))*RAD;for(const e of es){const h=occShape(e);for(let i=1;i<V.n;i++)out.push({e,h:OK.rotate(h,{point:V3(c),direction:V3([0,0,1])},st*i)});}}return {es,out};};
     T.go=tgt=>{const {es,out}=T.copies();if(!es.length){toast(TRE('Katı seç','Select solids'));setTool(null);return;}pushUndo();let made=[];
       try{if(V.r==='sep'){for(const q of out){const m=occEnt(q.h,q.e.l,q.e.col);if(m){if(q.e.mat)m.mat=q.e.mat;made.push(addEnt(m));}}}
-      else if(V.r==='uni'){const all=es.map(occShape).concat(out.map(q=>q.h));const m=occEnt(OK.fuseAll(all),es[0].l,es[0].col);if(m){if(es[0].mat)m.mat=es[0].mat;removeIds(es.map(e=>e.id));made.push(addEnt(m));}}
-      else{const tools=es.map(occShape).concat(out.map(q=>q.h));const h=OK.cutAll(occShape(tgt),tools);removeIds(es.map(e=>e.id));made.push(solReplace(tgt,h));}}catch(err){log(String(err&&err.message||err),'e');}
+      else if(V.r==='uni'){const pre=es.length===1?hfPre(es[0]):null,all=es.map(occShape).concat(out.map(q=>q.h));const m=occEnt(OK.fuseAll(all),es[0].l,es[0].col);if(m){if(es[0].mat)m.mat=es[0].mat;removeIds(es.map(e=>e.id));made.push(addEnt(m));
+          if(pre){const P=T.pts,f=T.mode==='lin'?(()=>{const d=[P[1][0]-P[0][0],P[1][1]-P[0][1],(P[1][2]||0)-(P[0][2]||0)],l=Math.hypot(...d);return {mode:'lin',u:d.map(x=>x/l),s:V.s>0?V.s:l};})():{mode:'cir',c:[P[0][0],P[0][1],P[0][2]||0],st:(Math.abs(Math.abs(V.a)-360)<1e-9?V.a/V.n:V.a/(V.n-1))*RAD};hfPost(pre,m,Object.assign({k:'op',op:'pat',n:V.n},f));}}}
+      else{const pre=hfPre(tgt),tools=es.map(occShape).concat(out.map(q=>q.h));const h=OK.cutAll(occShape(tgt),tools);removeIds(es.map(e=>e.id));const m=solReplace(tgt,h);made.push(m);if(pre&&m)hfPost(pre,m,{k:'op',op:'s',B:brS(OK.fuseAll(tools))});}}catch(err){log(String(err&&err.message||err),'e');}
       if(made.length){sel=new Set(made.filter(Boolean).map(m=>m.id));selChanged();toast(TRE('Desen yapıldı','Pattern made'),3000);}setTool(null);};
     T.point=p=>{if(T.tgt){const e=byId(pickAt(cur.sx,cur.sy));if(!e||!isSolid(e)||selEnts().includes(e)){log(TRE('Seçili olmayan bir katıya tıkla','Click a solid that is not selected'),'e');return;}T.go(e);return;}
       if(T.mode==='lin'){if(!T.pts.length){T.pts.push(p);return;}if(d3(T.pts[0],p)<1e-9)return;T.pts.push(p);}else T.pts=[p];if(V.r==='cut'){T.tgt=1;return;}T.go();};
