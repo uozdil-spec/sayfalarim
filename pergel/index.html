@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1226">
+<meta name="surum" content="20261226-1236">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1226" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1226" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1226">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1226">
+<link rel="icon" href="ikon.svg?v=20261226-1236" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1236" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1236">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1236">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -855,7 +855,7 @@ button.cell svg.i{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1226"></script>
+<script async src="../sayac.js?v=20261226-1236"></script>
 </head>
 <body>
 <div id="app">
@@ -1666,7 +1666,7 @@ async function putRecent(){
   const all=await listRecent();if(all.length>12)await dbTx('readwrite',st=>{for(const r of all.slice(12))st.delete(r.key);});
 }
 function listRecent(){return dbTx('readonly',st=>st.getAll()).then(a=>(a||[]).filter(r=>r.key!=='§set'&&r.key!=='§poz').map(r=>({key:r.key,name:r.name,time:r.time,n:r.n,units:r.units})).sort((x,y)=>y.time-x.time));}
-async function openRecent(key){await busy(L('loading'));try{const r=await dbTx('readonly',st=>st.get(key));if(!r)return;const d=JSON.parse(r.json);loadDoc(d);lastKey=key;log(L('recOpened',d.name||L('untitled')),'k');smpCheck();}catch(err){toast(L('errFile',err&&err.message||err),6000);}finally{busy('');}}
+async function openRecent(key){await busy(L('loading'));try{const r=await dbTx('readonly',st=>st.get(key));if(!r)return;const d=JSON.parse(r.json);loadDoc(d);lastKey=key;log(L('recOpened',d.name||L('untitled')),'k');smpCheck();try{uiTree();}catch(_){}}catch(err){toast(L('errFile',err&&err.message||err),6000);}finally{busy('');}}
 /* newer copy on the site: offer to load it (old copies can stick in the browser's memory) */
 let verShown='';
 function verCheck(){const me=document.querySelector('meta[name=surum]');if(!me||!/(github\.io$|^localhost$|^127\.)/.test(location.hostname)||!window.fetch)return;
@@ -7822,7 +7822,7 @@ function tcCss(){const lt=[],dk=[],seen=new Set();const add=(sel,c)=>{lt.push(`$
 /* sağ panel: iğnelenmediyse ince şerit; bir şey seçilince çizimin üstünde açılır (çizim kaymaz), seçim kalkınca kapanır */
 const STICO={lay:'layers',tree:'tree',props:'sliders',lib:'book'};let SIDECL=null;
 function sideOpenNow(){return !!S.sidePin||(!!STSEL&&STSEL!==SIDECL);}
-function sideMinSync(){const b=document.body;if(!b)return;const pin=!!S.sidePin,fly=!pin&&!!STSEL&&STSEL!==SIDECL;b.classList.toggle('sideMin',!pin);b.classList.toggle('sideFly',fly);
+function sideMinSync(){const b=document.body;if(!b)return;const pin=!!S.sidePin,fly=!pin&&!!STSEL&&STSEL!==SIDECL;const was=b.classList.contains('sideFly');b.classList.toggle('sideMin',!pin);b.classList.toggle('sideFly',fly);if(was!==fly){const c=$('#howC');if(c&&c.isConnected&&c.style.display!=='none')requestAnimationFrame(()=>howPlace(c));}
   const sd=$('#side');if(sd){if(fly){const v=$('#view')||document.querySelector('main');const r=v?v.getBoundingClientRect():null;if(r){sd.style.top=Math.round(r.top)+'px';sd.style.bottom=Math.round(innerHeight-r.bottom)+'px';}}else{sd.style.top='';sd.style.bottom='';}}
   const c=$('#sideTabs .stc');if(c){const op=pin||fly;c.innerHTML=ico(op?'sideIn':'sideOut');const t=op?TRE('Paneli daralt','Collapse panel'):TRE('Paneli aç ve sabitle','Open and pin panel');c.title=t;c.setAttribute('aria-label',t);}try{requestAnimationFrame(()=>howPlace());}catch(_){}}
 function sideToggle(){if(S.sidePin||(STSEL&&STSEL!==SIDECL)){S.sidePin=false;SIDECL=STSEL||null;}else{S.sidePin=true;SIDECL=null;}saveSet();sideMinSync();}

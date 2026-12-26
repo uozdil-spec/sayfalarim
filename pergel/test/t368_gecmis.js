@@ -32,7 +32,7 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   q=J(`const d=JSON.parse(JSON.stringify(cleanDoc()));loadDoc(d);const id=doc.skF.find(f=>f.k==='hole'&&f.V.d===2).tg[0].id;const f=hfChain(id)[0];hfApply(f,()=>{f.V=Object.assign({},f.V,{d:4});});return {v:VOL(id),n:doc.skF.length};`);
   chk('kaydet-aç sonrası geçmiş düzenlenir',rel(q.v,1000-PI*4*8,1e-7)&&q.n===4,JSON.stringify(q));
   q=J(`S.lang='en';$('#treeSec').open=true;uiTree();const t=[...document.querySelectorAll('#tree .trHT,#tree .trH')].map(x=>x.textContent.trim()).join('|');S.lang='tr';uiTree();return t;`);chk('İngilizce: History / Hole',/History/.test(q)&&/Hole Ø4/.test(q),q);
-  ev(`(()=>{S.howHide=false;S.howOpen=true;S.sidePin=false;delete S.howOff;setTool('skext');sel.clear();sel.add(doc.entities.find(e=>e.t==='mesh').id);selChanged();try{sideMinSync();}catch(_){}})()`);await wait(900);
+  ev(`(()=>{S.howHide=false;S.howOpen=true;S.sidePin=false;delete S.howOff;sel.clear();selChanged();try{sideMinSync();}catch(_){}setTool('skext');})()`);await wait(500);ev(`(()=>{sel.add(doc.entities.find(e=>e.t==='mesh').id);selChanged();try{sideMinSync();}catch(_){}})()`);await wait(900);
   q=J(`const c=$('#howC'),sd=$('#side'),a=c&&c.getBoundingClientRect(),R=sd.getBoundingClientRect();setTool(null);S.howHide=true;return {fly:document.body.classList.contains('sideFly'),vis:!!(a&&a.width),a:a&&[a.left,a.right,a.top,a.bottom].map(Math.round),R:[R.left,R.right,R.top,R.bottom].map(Math.round),ov:!!(a&&a.width&&a.right>R.left&&a.left<R.right&&a.bottom>R.top&&a.top<R.bottom)};`);
   chk('Nasıl kullanılır kartı açılan Özellikler paneline binmez',q.fly&&q.vis&&!q.ov,JSON.stringify(q));
   log(`SONUÇ ${ok}/${n}`);return ok===n;}
