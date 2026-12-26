@@ -55,7 +55,13 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
  /* Detay tabanı (0,0), Plan içinde (0,0)'da: Plan içi koordinat = q (cm) → aynı xr ile */
  let dm=0;for(const f of pl){const a=f(xr([0,0])),b=f(xr([5,5]));if(C.d.some(l=>near(l[0],a)&&near(l[1],b)||near(l[0],b)&&near(l[1],a)))dm++;}
  chk(C.k===3&&C.left===0&&dm===5,'iç içe Detay 5 yerde de doğru, yer tutucu kalmadı: '+dm+'/5');
- if(/shot=1/.test(location.search)){const sv=await ev(`(sheetSVG({paper:'A3',land:true})||{}).svg||''`);const im=document.createElement('img');im.src='data:image/svg+xml,'+encodeURIComponent(sv);im.style.cssText='position:fixed;left:0;top:0;width:54%;background:#fff;z-index:20';document.body.appendChild(im);log('pafta SVG '+sv.length+' karakter');}
+ if(/shot=1/.test(location.search)){/* görsel denetim: Pergel'in açtığı dünya nesneleri (blok yerleşimleri açılmış) katman rengiyle çizilir */
+  const G=await ev(`(()=>{${FLAT}return flat().map(e=>({t:e.t,p1:e.p1,p2:e.p2,c:e.c,r:e.r,rx:e.rx,ry:e.ry,u:e.u,pts:e.pts,p:e.p,text:e.text,col:e.col||((doc.layers.find(q=>q.id===e.l)||{}).color)||'#fff',ly:lyN(e.l)}));})()`);
+  const cv=document.createElement('canvas');cv.width=1000;cv.height=780;cv.style.cssText='position:fixed;left:0;top:0;width:54%;background:#111;z-index:20';document.body.appendChild(cv);const g=cv.getContext('2d');
+  let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;const P=q=>{if(!q)return;x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);};for(const e of G){P(e.p1);P(e.p2);if(e.c){P([e.c[0]-(e.r||e.rx||0),e.c[1]-(e.r||e.rx||0)]);P([e.c[0]+(e.r||e.rx||0),e.c[1]+(e.r||e.rx||0)]);}(e.pts||[]).forEach(P);}
+  const k=Math.min(940/(x1-x0),720/(y1-y0)),X=x=>30+(x-x0)*k,Y=y=>750-(y-y0)*k;g.lineWidth=2;g.font='14px monospace';
+  for(const e of G){g.strokeStyle=g.fillStyle=e.col==='#ffffff'?'#ddd':e.col;g.beginPath();if(e.t==='line'){g.moveTo(X(e.p1[0]),Y(e.p1[1]));g.lineTo(X(e.p2[0]),Y(e.p2[1]));}else if(e.t==='circle')g.arc(X(e.c[0]),Y(e.c[1]),e.r*k,0,7);else if(e.t==='ellipse'){const a=Math.atan2(e.u[1],e.u[0]);g.ellipse(X(e.c[0]),Y(e.c[1]),e.rx*k,e.ry*k,-a,0,7);}else if(e.pts){e.pts.forEach((q,i)=>i?g.lineTo(X(q[0]),Y(q[1])):g.moveTo(X(q[0]),Y(q[1])));}else if(e.t==='text'&&e.p)g.fillText(e.text,X(e.p[0]),Y(e.p[1]));g.stroke();}
+  log('görüntü: '+G.length+' nesne çizildi');}
  const U=await ev(`(()=>{undo();const a=xrMarks().length;redo();return {a,b:xrMarks().length};})()`);
  chk(U.a===3&&U.b===0,'geri al: Detay yer tutucuları geri gelir, yinele: gider');
  const S=await ev(`(()=>{const d=JSON.parse(JSON.stringify(cleanDoc?cleanDoc(doc):doc));${FLAT}const n0=flat().length;loadDoc(d,true);return {n0,n1:flat().length};})()`);
