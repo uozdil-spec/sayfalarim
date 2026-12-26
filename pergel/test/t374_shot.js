@@ -1,0 +1,7 @@
+/* 3B izleme görüntüsü: kutunun ön yüzünde çizgi, ilk noktanın üstünde iki kılavuz kesişimi */
+async function T(ev,log,W){const q=new URLSearchParams(location.search),w=+(q.get('w')||1360),h=+(q.get('h')||820);const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  W.frameElement.style.width=w+'px';W.frameElement.style.height=h+'px';W.parent.document.getElementById('out').style.display='none';
+  ev(`(()=>{try{tourEnd();}catch(e){}S.tourDone=1;S.howHide=true;loadDoc(newDoc());closeModal(false);wsSet('gen');S.osnap=true;S.trk=true;S.otrack=true;S.gridSnap=false;})()`);await wait(600);
+  ev(`(()=>{addEnt(occEnt(OK.makeBox(100,100,100),1));S.persp=false;setView('iso');zoomFit(false);render();})()`);await wait(600);
+  log(ev(`(()=>{const at=(x,y,z,dx,dy)=>{const o={x:0,y:0};toScr(x,y,z,o);return [o.x+dx,o.y+dy];};setTool('line');let s=at(20,0,30,0,0),r=getPoint(s[0],s[1]);cur.p=r.p;cur.snap=r.snap;cur.has=true;toolPoint();s=at(80,0,30,2,0);r=getPoint(s[0],s[1]);cur.p=r.p;cur.snap=r.snap;toolPoint();tool.pts[0]=[20,0,30];tool.pts[1]=[80,0,30];
+    cur.p=[80,0,70];cur.snap=9;toolPoint();render();s=at(20,0,70,-3,3);r=getPoint(s[0],s[1]);cur.p=r.p;cur.snap=r.snap;cur.has=true;cur.sx=s[0];cur.sy=s[1];render();return JSON.stringify(r.p)+" "+r.snap+" last="+JSON.stringify(tool.last())+" pts="+JSON.stringify(tool.pts)+" wp="+!!tool.wp+" ot="+otTrack()+" trk="+S.trk+" ortho="+S.ortho;})()`));await wait(500);return true;}
