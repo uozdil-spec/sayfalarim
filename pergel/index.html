@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-2045">
+<meta name="surum" content="20261226-2052">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-2045" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-2045" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-2045">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-2045">
+<link rel="icon" href="ikon.svg?v=20261226-2052" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-2052" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-2052">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-2052">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -888,7 +888,7 @@ body.pres .tbDock,body.pres .tbar.fl{display:none!important}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-2045"></script>
+<script async src="../sayac.js?v=20261226-2052"></script>
 </head>
 <body>
 <div id="app">
@@ -23541,6 +23541,12 @@ function acisShape(A){const R=A.recs,ver=A.ver,miss={};const bt=n=>{const i=n.la
         /* OCC'nin kendi simidi (Geom_ToroidalSurface; hacim tümlevi tam): dış ekvator dikişi; kenarlar dış ekvatorda değilse bu kullanılır */
         eq:P=>{const q=ax(o,n,P),T=1e-9*(Ma+r);return Math.abs(q.t)<T&&Math.abs(q.rr-Ma-r)<T;},
         nat0:()=>{const f=pick(OK.makeTorus(Ma,r),'torus');return f?acXf(f,F):null;},full:()=>{const sh=OK.getSubShapes(OK.makeTorus(Ma,r),'shell')[0];return sh?acXf(sh,F):null;},seam0:P=>{const q=ax(o,n,P),T=1e-9*(Ma+r);return (q.rr>0&&dt(nz(q.rv),Xs)>1-1e-9)||(Math.abs(q.t)<T&&Math.abs(q.rr-Ma-r)<T);}};}
+    if(sn==='sphere'){const o=c.v(),Rs=c.n(),U=c.v(),Pl=c.v();const r=Math.abs(Rs);if(!(r>0))return null;const sg=Rs<0?-1:1;
+      /* küre: OCC küresinin kutupları ve dikiş yarım çemberi kenarlara denk gelmesin diye eksen ACIS kutbundan sıradan bir yöne eğilir */
+      const Pn=nz(Pl),Un=nz(sub(U,[Pn[0]*dt(U,Pn),Pn[1]*dt(U,Pn),Pn[2]*dt(U,Pn)])),Vn=cr(Pn,Un),Zg=nz([0,1,2].map(j=>Pn[j]+.4137*Un[j]+.2291*Vn[j])),F=frame(o,Zg,Un),Xs=[F[0],F[4],F[8]],Zs=[F[2],F[6],F[10]];
+      return {L:4*r+1,d:P=>Math.abs(ln(sub(P,o))-r),nr:P=>nz(sub(P,o)).map(x=>x*sg),tr:null,
+        nat:()=>{const f=pick(OK.makeSphere(r),'sphere');return f?acXf(f,F):null;},
+        seam:P=>{const w=nz(sub(P,o)),z=dt(w,Zs),q=[w[0]-Zs[0]*z,w[1]-Zs[1]*z,w[2]-Zs[2]*z],qr=ln(q);if(qr<1e-9)return true;return dt(nz(q),Xs)>1-1e-9;}};}
   }catch(_){return null;}return null;};
   /* eğri yüz: dayanak yüzeyin doğal yüzü ilmek kenarlarıyla bölünür (BOPAlgo_Splitter); sınır kenarlarının tümü ilmeklerin üstünde olan parça seçilir. İki parça uyarsa (ör. simit dirseği ve tümleyeni) ACIS kuralıyla: yüz, kenar yönünde yürürken solda (N × T yönünde) */
   const curvedFace=(sup,W,frev,XP)=>{const L=sup.L;
@@ -23563,6 +23569,8 @@ function acisShape(A){const R=A.recs,ver=A.ver,miss={};const bt=n=>{const i=n.la
     if(cand.length===1)return cand[0].map(i=>Fs[i]);if(!cand.length)return null;
     /* belirsiz (ör. simit dirseği ve tümleyeni): ilk ilmeğin ilk kenarından içe doğru deneme noktası; yüz, kenar yönünde yürürken solda (N × T) */const I=LW.find(x=>x.w===W[0]);if(!I||!I.i)return null;const e0=I.i.h,pr=OK.curveParameters(e0),tm=(pr.first+pr.last)/2,P=OK.curvePointAtParam(e0,tm),T0=OK.curveTangent(e0,tm),q=[P.x,P.y,P.z];
     const T=nz([T0.x*I.i.s,T0.y*I.i.s,T0.z*I.i.s]),N=sup.nr(q).map(x=>frev?-x:x),D=nz(cr(N,T)),Q=[0,1,2].map(j=>q[j]+D[j]*L*1e-3);
+    /* deneme noktası hangi parçanın sınırları içinde (parametre düzleminde sınıflandırma; yüzeye izdüşüm uzaklığı kapalı yüzeyde iki parçada da aynıdır) */
+    for(const ix of cand)for(const i of ix){try{const uv=OK.uvFromPoint(Fs[i],V3(Q));if(OK.classifyPointOnFace(Fs[i],uv.u,uv.v)==='in')return ix.map(j=>Fs[j]);}catch(_){}}
     let best=null,bd=Infinity;for(const ix of cand)for(const i of ix){try{const r=OK.projectPointOnFace(Fs[i],V3(Q)),dd=ln(sub([r.x,r.y,r.z],Q));if(dd<bd){bd=dd;best=ix;}}catch(_){}}return best?best.map(i=>Fs[i]):null;};
   /* kesişim eğrili kenar (int_int_cur): AutoCAD kenarı ve köşelerini toleranslı saklar (fitol, ör. 4,5e-4); köşe dosyadaki yerinden çevresindeki yüzeylerin kesişimine taşınır (Gauss–Newton), kenar iki yüzeyin kesişimi üstünde yürünerek kurulur. Sapmalar ölçülür, açılış iletisinde yazılır */
   const VS=new Map(),ES=new Map(),IV=new Set(),XF={n:0,dv:0,de:0};
