@@ -1,0 +1,10 @@
+/* Taslak görüntüsü: eğik yüzde taslak + dikdörtgen + daire; q: w,h,th,v=dik|iso */
+async function T(ev,log,W){const q=new URLSearchParams(location.search),w=+(q.get('w')||1360),h=+(q.get('h')||820);const wait=ms=>new Promise(r=>setTimeout(r,ms));
+  W.frameElement.style.width=w+'px';W.frameElement.style.height=h+'px';W.parent.document.getElementById('out').style.display='none';
+  ev(`(()=>{try{tourEnd();}catch(e){}S.tourDone=1;S.howHide=true;loadDoc(newDoc());closeModal(false);wsSet('gen');S.snOnly=false;})()`);await wait(600);
+  if(q.get('th'))ev(`document.documentElement.dataset.theme='${q.get('th')}'`);
+  log(ev(`(()=>{const w=primSolid('wedge',{a:[0,0,0],b:[100,40,0],h:60});const e=addEnt(w);rebuildAll();setView('iso');zoomFit(false);return e.id;})()`));await wait(800);
+  log(ev(`(()=>{const e=doc.entities[0];let F=null;for(let i=0;i<12&&!F;i++){try{const I=faceInfo(e,i);if(I&&I.n&&(I.p||I.c)&&Math.abs(I.n[0])>.1&&Math.abs(I.n[2])>.1)F=I;}catch(_){}}skNew(skFrame(F.n,F.p||F.c),{t:'face',e:e.id});return JSON.stringify(F.n);})()`));await wait(700);
+  log(ev(`(()=>{const k=skGet();const A=(a,b)=>[k.o[0]+k.u[0]*a+k.v[0]*b,k.o[1]+k.u[1]*a+k.v[1]*b,k.o[2]+k.u[2]*a+k.v[2]*b];setTool('rect');tool.wp=skWp(k);tool.point(A(8,-15));tool.point(A(30,15));setTool('circle');tool.wp=skWp(k);tool.point(A(-15,0));tool.point(A(-5,0));setTool('line');return doc.entities.length;})()`));
+  if(q.get('v')==='iso'){ev(`tweenView({az:-1.15,el:.62},false)`);}
+  await wait(1500);log(ev(`(()=>{const o={};for(const s of ["#skBar","#hint","#viewbar","#ptBox","#hud","#selBar"]){const e=document.querySelector(s);if(e&&e.offsetParent){const r=e.getBoundingClientRect();o[s]=[r.left,r.top,r.width,r.height].map(Math.round);}}const fb=[...document.querySelectorAll("button")].filter(b=>/Bitir/.test(b.textContent)&&b.offsetParent);if(fb[0]){const r=fb[0].parentElement.getBoundingClientRect();o.fin=[r.left,r.top,r.width,r.height].map(Math.round);o.finId=fb[0].parentElement.id;}return JSON.stringify(o);})()`));return true;}
