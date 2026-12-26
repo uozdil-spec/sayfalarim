@@ -1490,7 +1490,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
             try { const d = this.getDimensionCommonAttrs(entity_tio); if (d && d.name) return { ...commonAttrs, ...d }; } catch (_) {}
           }
           this.unknownEntityCount++;
-          const un = String(dxfname || originalDxfName || "");
+          const un = String((dxfname && dxfname !== "UNKNOWN_ENT" ? dxfname : "") || originalDxfName || dxfname || "");
           if (un && !/^(BLOCK|ENDBLK|SEQEND|VERTEX.*|ATTRIB|ATTDEF)$/.test(un)) return { type: un, ...commonAttrs, pergelUnknown: true, graphicsData: (() => { try { const g = libredwg.dwg_entity_get_preview(object_ptr); return g && g.length ? uint8ArrayToHexString(g) : void 0; } catch (_) { return void 0; } })() };
         } else {
           /* Pergel: sınıf numaralı (değişken) türler buraya düşer: yay ölçüsü ve büyük yarıçap ölçüsü kendi bloğuyla, kalanlar adıyla bildirilir */
@@ -4146,6 +4146,8 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       const num_owned = libredwg.dwg_dynapi_entity_data(item, "num_owned");
       const flags = libredwg.dwg_dynapi_entity_data(item, "flag");
       const description = libredwg.dwg_dynapi_entity_data(item, "description");
+      let xrefPath = "";
+      try { xrefPath = (flags & 4) ? (libredwg.dwg_dynapi_entity_data(item, "xref_pname") || "") : ""; } catch (_) {}
       const basePoint = libredwg.dwg_dynapi_entity_data(item, "base_pt");
       const insertionUnits = libredwg.dwg_dynapi_entity_data(item, "insert_units");
       const explodability = libredwg.dwg_dynapi_entity_data(item, "explodable");
@@ -4203,6 +4205,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         ...commonAttrs,
         flags,
         description,
+        xrefPath,
         basePoint,
         layout,
         insertionUnits,
