@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1725">
+<meta name="surum" content="20261226-2220">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1725" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1725" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1725">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1725">
+<link rel="icon" href="ikon.svg?v=20261226-2220" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-2220" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-2220">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-2220">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -531,6 +531,8 @@ button.cell{font:600 12px var(--f-ui);letter-spacing:0;text-transform:none}
 #stpBar button.ok i{color:#2f9a57}
 #stpBar button.warn i{color:#e67e22}
 #stpBar em{font-style:normal;color:var(--rule);padding:0 1px}
+#stpBar.cmp{gap:0;padding:2px 3px}#stpBar.cmp em{display:none}#stpBar.cmp button{padding:0 5px;gap:2px}#stpBar.cmp button:not(.cur) span{display:none}#stpBar.cmp button i{font-size:10.5px}
+#stpBar.inCmd{position:static!important;flex:none;margin-left:2px;max-width:none;box-shadow:none;padding:1px 3px}#cmd #stpBar.inCmd button{height:24px;width:auto;min-width:0;background:none;color:var(--ink-2);border:1px solid transparent;border-radius:999px;justify-content:flex-start}#cmd #stpBar.inCmd button.cur{border-color:var(--accent);color:var(--ink)}#cmd #stpBar.inCmd button.ok{color:var(--ink)}#cmd #stpBar.inCmd button:hover{background:var(--accent-soft)}
 .tool.stpHi{outline:3px solid #f59f00;outline-offset:-2px}
 #insHud.dock{position:static;transform:none!important;width:auto;box-shadow:none;margin:0 0 10px;z-index:auto}
 #insHud.dock .hd{cursor:default}
@@ -888,7 +890,7 @@ body.pres .tbDock,body.pres .tbar.fl{display:none!important}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1725"></script>
+<script async src="../sayac.js?v=20261226-2220"></script>
 </head>
 <body>
 <div id="app">
@@ -6429,7 +6431,15 @@ function stpBar(){let b=$('#stpBar');const on=S.ws==='ins'&&!!doc&&!(typeof WALK
     b.onclick=ev=>{const x=ev.target.closest('[data-stp]');if(!x)return;const w=STPS[+x.dataset.stp];if(S.ws!=='ins')return;if(document.body.classList.contains('railMin')){railTab(w[3]);railFly(true);}else railTab(w[3]);const t=document.querySelector(`#rail [data-tool="${w[4]}"]`);if(t){t.scrollIntoView({block:'nearest'});t.classList.add('stpHi');setTimeout(()=>t.classList.remove('stpHi'),1400);}};}
   b.hidden=!on;if(!on)return;stpPlace(b);const {st,tip}=stpState(),cur=st.findIndex(x=>x!=='ok'),k=st.join(',')+'|'+cur+'|'+S.lang+'|'+tip.join('|');if(k===stpK)return;stpK=k;
   b.innerHTML=STPS.map((w,i)=>`<button type="button" data-stp="${i}" class="${st[i]}${i===cur?' cur':''}" title="${esc(TRE(w[1],w[2])+(tip[i]?' · '+tip[i]:''))}"><b>${w[0]}</b><span>${esc(TRE(w[1],w[2]))}</span>${st[i]==='ok'?'<i>✓</i>':st[i]==='warn'?'<i>⚠</i>':''}</button>`).join('<em>›</em>');stpPlace(b);}
-function stpPlace(b){const kb=$('#katBar');if(!kb||kb.hidden)return;const r=kb.getBoundingClientRect();if(!r.height)return;b.style.left='';b.style.top=Math.round(r.bottom+6)+'px';if(innerWidth<821)return;const vb=$('#viewbar'),lim=vb?vb.getBoundingClientRect().left-8:innerWidth-8,w=b.getBoundingClientRect().width||b.scrollWidth;if(w&&r.right+8+w<=lim){b.style.left=Math.round(r.right+8)+'px';b.style.top=Math.round(r.top+(r.height-(b.getBoundingClientRect().height||34))/2)+'px';}if(typeof tbLayout==='function')requestAnimationFrame(tbLayout);}
+/* adım çubuğu kendi satırını tutmaz (Uğur 26.12: '1…6 numaralı satır boş alan işgal ediyor'): önce kat çubuğunun sağındaki boşluğa, sığmazsa kısa biçimde (yalnız geçerli adımın adı), o da sığmazsa komut satırının sağ ucuna; telefonda eski yerinde */
+function stpPlace(b){const kb=$('#katBar');if(!kb||kb.hidden)return;const B=document.body,home=()=>{if(b.parentElement!==B)B.appendChild(b);b.classList.remove('inCmd');};
+  if(innerWidth<821){home();b.classList.remove('cmp');const vb=$('#viewbar'),vr=vb&&vb.getBoundingClientRect();kb.style.top='';let r=kb.getBoundingClientRect();if(vr&&vr.height&&vr.bottom+6>r.top&&vr.top<r.bottom){kb.style.top=Math.round(vr.bottom+6)+'px';r=kb.getBoundingClientRect();}b.style.left='';b.style.top=Math.round(r.bottom+6)+'px';return;}
+  const r=kb.getBoundingClientRect();if(!r.height)return;const vb=$('#viewbar'),vr=vb&&vb.getBoundingClientRect(),lim=vr&&vr.width&&vr.top<r.bottom&&vr.bottom>r.top?vr.left-8:innerWidth-8;
+  const fit=()=>{const w=b.getBoundingClientRect().width||b.scrollWidth;return w&&r.right+8+w<=lim;};
+  home();b.style.left='';b.style.top='';b.classList.remove('cmp');let ok=fit();if(!ok){b.classList.add('cmp');ok=fit();}
+  if(ok){b.style.left=Math.round(r.right+8)+'px';b.style.top=Math.round(r.top+(r.height-(b.getBoundingClientRect().height||34))/2)+'px';}
+  else{const C=$('#cmd');if(C){b.classList.add('inCmd');b.style.left='';b.style.top='';C.appendChild(b);}else{b.style.top=Math.round(r.bottom+6)+'px';}}
+  if(typeof tbLayout==='function')requestAnimationFrame(tbLayout);}
 /* Donatı adımı: Donatı penceresinde hesaplanan sekmeler (kiriş, kolon, perde, döşeme, temel) kaydedilir; modelde betonarme taşıyıcı olan her sekme, her katta, son değişiklikten sonra hesaplanmışsa ✓, KALDI/EKSİK ya da model değiştiyse ⚠ */
 let DONST={};const DONT=[['kiris','Kirişler','Beams'],['kolon','Kolonlar','Columns'],['perde','Perdeler','Walls'],['doseme','Döşemeler','Slabs'],['temel','Temeller','Foundations']];
 function donRec(t,stl,kat,res){if(!DONT.some(x=>x[0]===t))return;const k=kat==null?'*':String(kat);let r=DONST[t];if(!r||r.doc!==doc||r.dn!==dirtyN)r=DONST[t]={doc,dn:dirtyN,k:{}};const nmI=w=>stl.map((x,i)=>x===w?String((res&&res[i]&&res[i].ad)||''):null).filter(x=>x!==null);r.k[k]={n:stl.length,kaldi:stl.filter(x=>x==='kaldi').length,eksik:stl.filter(x=>x==='eksik').length,bad:[...nmI('kaldi'),...nmI('eksik')]};if(k==='*')for(const q in r.k)if(q!=='*')delete r.k[q];stpLater();}
@@ -16712,7 +16722,14 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
   if(c.zd&&c.tem!=='radye'){const t=strNums(c.zdk)[0];if(t>0)for(const P of axFaces(G)){const e=strEnt('doseme',{t:'mesh'},low.id,{b:t,h:t,bc:c.bc,sc:c.sc,tip:'zemin'});e.l=strLayer('zd');e.st.P=P.map(q=>[q[0],q[1]]);e.st.zt=zt;fo.push(e);}}
   if(fo.length){WLITE=true;try{for(const e of fo)memRebuild(e);}finally{WLITE=false;}commit(fo);let ib=0,iz=0;for(const e of fo)e.ad=isLM(e)?'BK'+String(++ib).padStart(2,'0'):'ZD'+String(++iz).padStart(2,'0');strRefresh(low.id);}
   /* merdiven (İmar md. 31 + Yangın md. 41/48), asansör kuyusu (İmar md. 5/27, 34), çatıya çıkış merdiven evi (md. 31/1-b) */
-  const msg=SP?SP.msg.slice():[];let doorI=xs.length>2?1:0;const IM=YON.imar,UG=YON.uyg,YG=YON.yangin,k1=stCm(1),dosT=strNums(c.dos)[0]||15;
+  const msg=SP?SP.msg.slice():[];let doorI=xs.length>2?1:0,doorY=Y0,doorM=0,doorS=null;
+  /* bina giriş kapısı perdeli açıklığa düşerse (perdeli sistemde dış aks orta açıklığı perde) kapı perdesiz en yakın açıklığa alınır; taşıyıcı değişmez (Uğur 26.12: 'perdeli bina eklerken bina kapısı kayboluyor') */
+  const perBay=(K,x0,x1,y)=>doc.entities.some(e=>e.kat===K.id&&e.st&&e.st.k==='perde'&&isLM(e)&&Math.abs(e.st.A[1]-y)<1e-6&&Math.abs(e.st.B[1]-y)<1e-6&&Math.min(e.st.A[0],e.st.B[0])<(x0+x1)/2&&Math.max(e.st.A[0],e.st.B[0])>(x0+x1)/2);
+  const doorFix=()=>{if(doorM)return;doorM=1;const K0=ks.find(K=>K.kot===0);if(!K0||!c.duv)return;const free=(i,y)=>!perBay(K0,xs[i],xs[i+1],y);if(free(doorI,doorY))return;const i0=doorI;
+    for(const y of [Y0,Y1]){const C=[...Array(xs.length-1).keys()].sort((a,q)=>Math.abs(a-i0)-Math.abs(q-i0)||a-q);const i=C.find(j=>free(j,y));if(i!=null){doorI=i;doorY=y;msg.push(TRE(`Bina giriş kapısı ${i0+1}. açıklıktaki perde nedeniyle perdesiz ${i+1}. açıklığa${y===Y1?' (arka cephe)':''} kondu; perdeler yerinde.`,`The entrance door was moved from bay ${i0+1} (shear wall) to the wall-free bay ${i+1}${y===Y1?' (rear facade)':''}; shear walls unchanged.`));return;}}
+    const perX=(K,y0,y1,x)=>doc.entities.some(e=>e.kat===K.id&&e.st&&e.st.k==='perde'&&isLM(e)&&Math.abs(e.st.A[0]-x)<1e-6&&Math.abs(e.st.B[0]-x)<1e-6&&Math.min(e.st.A[1],e.st.B[1])<(y0+y1)/2&&Math.max(e.st.A[1],e.st.B[1])>(y0+y1)/2);
+    for(const x of [X0,X1])for(let j=0;j+1<ys.length;j++)if(!perX(K0,ys[j],ys[j+1],x)){doorI=-2;doorS=[x,(ys[j]+ys[j+1])/2];msg.push(TRE(`Ön ve arka cephe tamamen perde: bina giriş kapısı ${x===X0?'sol':'sağ'} yan cephede perdesiz açıklığa kondu; perdeler yerinde.`,`Front and rear facades are fully shear walls: the entrance door was placed in a wall-free bay on the ${x===X0?'left':'right'} side facade; shear walls unchanged.`));return;}
+    doorI=-1;msg.push(TRE('Hiçbir cephede perdesiz açıklık yok: bina giriş kapısı konmadı. Bir perdeyi kaydırmak ya da perdeye kapı boşluğu açmak hesabı değiştirir; elle karar verin.','No wall-free bay on any facade: no entrance door was placed. Moving a shear wall or opening it changes the analysis; decide by hand.'));};const IM=YON.imar,UG=YON.uyg,YG=YON.yangin,k1=stCm(1),dosT=strNums(c.dos)[0]||15;
   const bay=(fs,i)=>{const isY=fs[0]==='Y',ua=isY?xs:ys,va=isY?ys:xs,vAx=fs==='Y1'?Y1:fs==='Y0'?Y0:fs==='X0'?X0:X1,vSg=(fs==='Y1'||fs==='X1')?-1:1,iv=va.indexOf(vAx)+vSg;
     return {fs,i,isY,ua,va,vAx,vSg,u0:ua[i],u1:ua[i+1],vAx2:va[iv],vAx3:va[iv+vSg],W2:(u,v)=>isY?[u,v]:[v,u],U2:p=>isY?p[0]:p[1],V2:p=>isY?p[1]:p[0]};};
   const faces=(K,G)=>{const on=doc.entities.filter(e=>e.kat===K.id&&e.st&&e.st.zt==null),fp=e=>planFoot(e)||[],{W2,U2,V2,u0,u1,vAx,vAx2,vSg}=G;
@@ -16757,7 +16774,7 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
       const h=stShell(P,t,zr,zr+stCm(UG.kovaH+UG.kovaTs),stCm(UG.kovaTs),[G.W2(ua0-sg*t/2,(v0+v1)/2),G.isY?[-sg,0]:[0,-sg],stCm(90),stCm(210)]);
       const e=arBox('kova',top,P,h,'ME'+String(p.bi+1).padStart(2,'0'),{z:[zr,zr+stCm(UG.kovaH+UG.kovaTs)]});if(e){commit([e]);}const kr=stairRail(top,p.S0,p.du,p.dv,p.d,{hole:true,roof:true,z:zr});if(kr.length)commit(kr);}
     /* zemin katta merdivenden dış kapıya uzaklık (Yangın md. 41/2 ≤ 10 m) */
-    const g0=put.find(q=>q.bi===0&&q.K.kot===0);if(g0&&c.duv){const d0=g0.d,ft=[g0.S0[0]+g0.du[0]*stCm((d0.Lf||0)+d0.Lr-d0.run1)+g0.dv[0]*stCm(d0.w+d0.goz+d0.w/2),g0.S0[1]+g0.du[1]*stCm((d0.Lf||0)+d0.Lr-d0.run1)+g0.dv[1]*stCm(d0.w+d0.goz+d0.w/2)],dp=[(xs[doorI]+xs[doorI+1])/2,Y0],dd=(Math.abs(ft[0]-dp[0])+Math.abs(ft[1]-dp[1]))*um();
+    doorFix();const g0=put.find(q=>q.bi===0&&q.K.kot===0);if(g0&&c.duv&&(doorI>=0||doorS)){const d0=g0.d,ft=[g0.S0[0]+g0.du[0]*stCm((d0.Lf||0)+d0.Lr-d0.run1)+g0.dv[0]*stCm(d0.w+d0.goz+d0.w/2),g0.S0[1]+g0.du[1]*stCm((d0.Lf||0)+d0.Lr-d0.run1)+g0.dv[1]*stCm(d0.w+d0.goz+d0.w/2)],dp=doorS?doorS.slice():[(xs[doorI]+xs[doorI+1])/2,doorY],dd=(Math.abs(ft[0]-dp[0])+Math.abs(ft[1]-dp[1]))*um();
       const ex48=(c.kul||'konut')==='konut'&&(c.nb||0)+(c.nk||1)<=YG.k48;
       if(dd>YG.disC&&!ex48)msg.push(TRE(`Merdivenden dış kapıya yürüme uzaklığı ≈ ${fmt(+dd.toFixed(1))} m > ${YG.disC} m (Yangın Yön. md. 41/2; yağmurlamalı binada ${YG.disCs} m).`,`Stair to exit ≈ ${fmt(+dd.toFixed(1))} m > ${YG.disC} m (Fire Reg. art. 41/2).`));
       else msg.push(TRE(`Merdivenden dış kapıya ≈ ${fmt(+dd.toFixed(1))} m${ex48?` (bodrum dahil ${YG.k48} katı geçmeyen konut: kaçış mesafesi aranmaz, md. 48/1)`:` ≤ ${YG.disC} m (Yangın Yön. md. 41/2)`}. Yapı yüksekliği ${fmt(SP.HY)} m${SP.HY>YG.hy1?` > ${YG.hy1} m: en az 2 merdiven, biri korunumlu (duvar ≥ 120 dk, kapı ≥ 90 dk duman sızdırmaz)${SP.HY>YG.hy2?`; > ${YG.hy2} m: ikisi de korunumlu, en az birinde yangın güvenlik holü ya da basınçlandırma`:''}${SP.HY>YG.hy3?`; > ${YG.hy3} m: yangın güvenlik holü + basınçlandırma`:''} (md. 48/5)`:` < ${YG.hy1} m: tek normal merdiven yeterli (md. 48/5)`}. Çatı merdiven evi analize yük olarak girmez.`,`Stair to exit ≈ ${fmt(+dd.toFixed(1))} m ≤ ${YG.disC} m; building height ${fmt(SP.HY)} m.`));}}
@@ -16765,9 +16782,9 @@ function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yükl
       msg.push(TRE(`Kaçış kapasitesi (Yangın Yön. md. 32–33): kat brüt alanı ${fmt(Math.round(E.A))} m², kullanıcı yükü ${E.N} kişi (${fmt(E.f)} m²/kişi — ${E.src}); merdivende birim genişlikten (50 cm) ${E.kM} kişi → gereken toplam ${fmt(Math.ceil(E.wTot))} cm, kaçış yolu başına en az ${E.wMin} cm; var: ${nM} × ${wAct} cm${ok?' — uygun':' — YETERSİZ'}. Kat içi uzaklıklar (daire içi ≤ ${YG.daire} m, md. 48/2) mimari planda denetlenmelidir.`,`Egress capacity (Fire Reg. art. 32–33): ${E.N} persons, required total stair width ${Math.ceil(E.wTot)} cm, min ${E.wMin} cm per exit; provided ${nM} × ${wAct} cm${ok?' — OK':' — INSUFFICIENT'}.`));}
   /* outer walls (above ground), door and windows */
   if(c.duv){S.ar=Object.assign(S.ar||{},{duvar:{tip:'tugla',t:19},kapi:{w:100,h:210,p:0},pencere:{w:150,h:140,p:90}});const C=[[X0,Y0],[X1,Y0],[X1,Y1],[X0,Y1]];
-    const perBay=(K,x0,x1,y)=>doc.entities.some(e=>e.kat===K.id&&e.st&&e.st.k==='perde'&&isLM(e)&&Math.abs(e.st.A[1]-y)<1e-6&&Math.abs(e.st.B[1]-y)<1e-6&&Math.min(e.st.A[0],e.st.B[0])<(x0+x1)/2&&Math.max(e.st.A[0],e.st.B[0])>(x0+x1)/2);
+    doorFix();
     for(const K of ks){if(K.kot<0)continue;katSet(K.id);const ws=[];for(let i=0;i<4;i++){const e=wallMake(C[i],C[(i+1)%4],arSet('duvar'));if(e)ws.push(e);}commit(ws);wallsRefresh(K.id);
-      for(let i=0;i+1<xs.length;i++){const m=(xs[i]+xs[i+1])/2;for(const y of [Y0,Y1]){if(perBay(K,xs[i],xs[i+1],y))continue;openingAdd([m,y,0],K.kot===0&&y===Y0&&i===doorI?'kapi':'pencere');}}yield {s:TRE(K.ad+': dış duvarlar, kapı ve pencereler',K.ad+': outer walls, doors and windows')};}}
+      for(let i=0;i+1<xs.length;i++){const m=(xs[i]+xs[i+1])/2;for(const y of [Y0,Y1]){if(perBay(K,xs[i],xs[i+1],y))continue;openingAdd([m,y,0],K.kot===0&&y===doorY&&i===doorI?'kapi':'pencere');}}if(K.kot===0&&doorS)openingAdd([doorS[0],doorS[1],0],'kapi');yield {s:TRE(K.ad+': dış duvarlar, kapı ve pencereler',K.ad+': outer walls, doors and windows')};}}
   /* korunumlu kaçış merdiveni (Yangın Yön. md. 38/3, 48/5; konut dışı binada md. 38/3): merdiven + kat sahanlığı çevresine ≥ 120 dk duvar, kat holüne ≥ 60/90 dk duman sızdırmaz kendiliğinden kapanan kapı;
      cephe tarafı dış duvar; kat holü kenarındaki döşeme boşluğu korkuluğu kalkar (duvar korur) */
   if(c.mer&&SP&&SP.ok&&put.length){const kon=(c.kul||'konut')==='konut',korB=new Set();if(!kon||SP.HY>YG.hy2)put.forEach(q=>korB.add(q.bi));else if(SP.HY>YG.hy1)korB.add(0);
