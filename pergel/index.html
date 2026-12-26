@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1250">
+<meta name="surum" content="20261226-1256">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1250" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1250" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1250">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1250">
+<link rel="icon" href="ikon.svg?v=20261226-1256" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1256" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1256">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1256">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -855,7 +855,7 @@ button.cell svg.i{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1250"></script>
+<script async src="../sayac.js?v=20261226-1256"></script>
 </head>
 <body>
 <div id="app">
@@ -22291,7 +22291,7 @@ function importRaw(R,name){
       case 'CIRCLE':if(!(r.r>0))break;if(uni)push({t:'circle',c:tp(...r.c),r:r.r*sc});else{const p=[];for(let i=0;i<72;i++)p.push(tp(r.c[0]+r.r*Math.cos(i*5*RAD),r.c[1]+r.r*Math.sin(i*5*RAD),r.c[2]));poly(p,true);}break;
       case 'ARC':if(!(r.r>0))break;if(uni)push({t:'arc',c:tp(...r.c),r:r.r*sc,a1:r.a1+rz,a2:r.a2+rz});else{const sp=arcSpan(r),n=Math.max(2,Math.ceil(sp/5)),p=[];for(let i=0;i<=n;i++){const t=(r.a1+sp*i/n)*RAD;p.push(tp(r.c[0]+r.r*Math.cos(t),r.c[1]+r.r*Math.sin(t),r.c[2]));}poly(p,false);}break;
       /* arcs in polylines stay exact arcs (bulges) when the placement keeps circles circles */
-      case 'POLY':if(uni&&r.pts.length>1&&r.pts.some(q=>q[3])){const V=r.pts.map(q=>tp(q[0],q[1],q[2])),G=r.pts.map(q=>q[3]||0),cl=!!r.closed&&V.length>2;if(!cl)G.length=V.length-1;const o={t:'poly',closed:cl};bgSet(o,V,G);if(r.cw>0)o.pw=r.cw*sc;if(o.pts.length>1)push(o);}
+      case 'POLY':if(uni&&r.pts.length>1&&r.pts.some(q=>q[3])){const V=r.pts.map(q=>tp(q[0],q[1],q[2])),G=r.pts.map(q=>q[3]||0),cl=!!r.closed&&(V.length>2||G.some(g=>Math.abs(g)>1e-12));if(!cl)G.length=V.length-1;const o={t:'poly',closed:cl};bgSet(o,V,G);if(r.cw>0)o.pw=r.cw*sc;if(o.pts.length>1)push(o);}
         else if(r.cw>0||(r.vw&&!r.pts.some(q=>q[3]))){const o={t:'poly',pts:r.pts.map(q=>tp(q[0],q[1],q[2])),closed:!!r.closed&&r.pts.length>2};if(r.cw>0)o.pw=r.cw*sc;else o.pwv=r.vw.map(q=>[q[0]*sc,q[1]*sc]);if(o.pts.length>1)push(o);}
         else poly(bulgePts(r.pts,r.closed).map(q=>tp(q[0],q[1],q[2])),r.closed);break;
       case 'TEXT':if(r.text&&r.text.trim()){const S2=rawStyle(R,r),o={t:'text',p:tp(...r.p),h:Math.abs(r.h*(M?Math.hypot(M.elements[4],M.elements[5],M.elements[6]):1))||1,rot:r.rot+rz,al:r.al||'l',text:r.text,fn:S2.fn,fo:S2.fo};if(S2.ap)o.fa=1;
