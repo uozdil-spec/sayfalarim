@@ -13,7 +13,7 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
     const L=doc.lyts[0],clips=L.vps.map(v=>v.clip&&v.clip.length>2?v.clip:[[v.c[0]-v.w/2,v.c[1]-v.h/2],[v.c[0]+v.w/2,v.c[1]-v.h/2],[v.c[0]+v.w/2,v.c[1]+v.h/2],[v.c[0]-v.w/2,v.c[1]+v.h/2]]);
     const onSeg=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],l=Math.hypot(dx,dy)||1;const t=((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(l*l);if(t<-1e-6||t>1+1e-6)return false;return Math.abs((p[0]-a[0])*dy-(p[1]-a[1])*dx)/l<1e-3;};
     const onPoly=(p,P)=>P.some((a,i)=>onSeg(p,a,P[(i+1)%P.length]));const inP=(p,P)=>ptInPoly(p,P)||onPoly(p,P);
-    const paper=[];for(const e of doc.entities)if(!e.lyv){const w=wirePts(e).a;for(let i=0;i+2<w.length;i+=3)paper.push([w[i],w[i+1]]);}
+    const paper=[];for(const e of doc.entities)if(!e.lyv){const w=wirePts(e).a;for(let i=0;i+2<w.length;i+=3)paper.push([w[i],w[i+1]]);if(e.t==='hatch'&&e.lyk)for(const q of e.pts)paper.push([q[0],q[1]]);}
     const isPaper=p=>paper.some(q=>Math.abs(q[0]-p[0])<1e-3&&Math.abs(q[1]-p[1])<1e-3);
     const bad=V2.filter(p=>!clips.some(P=>inP(p,P))&&!isPaper(p)&&!doc.entities.some(e=>!e.lyv&&(e.t==='poly'||e.t==='line')&&onPoly(p,(e.pts||[e.p1,e.p2]).map(q=>[q[0],q[1]]))));
     out.nv=V2.length;out.bad=bad.slice(0,5).map(p=>p.map(x=>+x.toFixed(3)));
@@ -43,6 +43,14 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(A.saveModel,'paftada açıkken kayıt modeli yazar (pafta görünümü kaydedilmez)');
   chk(A.k2===1&&A.kinds2.split('').sort().join('')==='bbkpv','Pafta 2: kâğıt, iki pencere kenarı (biri kapalı pencere), 1 pencere, kâğıt nesneleri: '+A.kinds2);
   chk(A.back&&A.cam&&A.tabsM==='Model*|Layout1|Pafta 2','Model sekmesi modeli, katmanları ve eski görünümü geri getirdi: '+A.tabsM);
+  /* AutoCAD gibi beyaz kâğıt + gölge; renk 7 siyah, diğer renkler aynı; tema değişse de; Model'e dönünce eski renkler */
+  const P=await ev(`(async()=>{lytEnter(0);await new Promise(r=>setTimeout(r,100));const H=LYBG.children;const cc=new THREE.Color();renderer.getClearColor(cc);
+    const o={pap:H.length===2&&H[1].material.color.getHexString()==='ffffff'&&H[1].position.z<0,sh:H[0].material.color.getHexString()!=='ffffff',bg:TH.bg,w:disp('#ffffff'),y:disp('#ffff00'),c:disp('#00ffff'),g:disp('#808080'),out:'#'+cc.getHexString(),grid:gridGroup.visible};
+    const dk=document.documentElement.dataset.theme;document.documentElement.dataset.theme=dk==='light'?'dark':'light';applyTheme();o.bg2=TH.bg;o.w2=disp('#ffffff');document.documentElement.dataset.theme=dk||'';if(!dk)delete document.documentElement.dataset.theme;applyTheme();
+    lytExit();await new Promise(r=>setTimeout(r,100));renderer.getClearColor(cc);o.bg3=TH.bg;o.w3=disp('#ffffff');o.out3='#'+cc.getHexString();o.sheet=cssv('--sheet');o.grid3=gridGroup.visible;o.nb=LYBG.children.length;return o;})()`);
+  chk(P.pap&&P.sh&&P.bg==='#ffffff'&&P.w==='#000000'&&P.y==='#ffff00'&&P.c==='#00ffff'&&P.g==='#808080'&&P.out!=='#ffffff'&&!P.grid,'paftada kâğıt beyaz ve gölgeli, renk 7 siyah, sarı/camgöbeği/gri aynı, kâğıt dışı gri ('+P.out+'), ızgara yok');
+  chk(P.bg2==='#ffffff'&&P.w2==='#000000','tema değişince paftanın renkleri aynı kalır');
+  chk(P.bg3===P.sheet&&P.out3===P.sheet.toLowerCase()&&P.grid3&&!P.nb,'Model sekmesinde çizim zemini ve renkler temaya döner ('+P.bg3+', renk 7 → '+P.w3+'), ızgara '+P.grid3);
   /* metraj değişmez; paftadayken kaydet-aç modeli yazar ve açar; paftalı DWG (cfg.dwg, varsayılan GitHub'daki LibreDWG 2018 Dynblocks) */
   const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}');
   const Q=`(()=>{let n=0,l=0,a=0;for(const e of doc.entities){const q=entQty(e)||{};n++;l+=q.len||0;a+=q.area||0;}return [n,+l.toFixed(9),+a.toFixed(9)];})()`;
