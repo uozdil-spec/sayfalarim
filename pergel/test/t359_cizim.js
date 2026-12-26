@@ -25,11 +25,11 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   run(['arc','dv'],`tool.point([5,15,0]);`);e=last();{const s=Math.hypot(10-e.c[0],10-e.c[1]),t=Math.hypot(5-e.c[0],15-e.c[1]);chk('ikinci devam: önceki yayın ucundan teğet (merkez x = 10, iki uç üstünde)',near(e.c[0],10,1e-9)&&near(s,e.r,1e-9)&&near(t,e.r,1e-9),JSON.stringify(e));}
   run(['arc','3p'],`tool.point([0,0,0]);tool.point([5,5,0]);tool.point([10,0,0]);`);e=last();chk('yay 3 nokta yine çalışır',near(e.c[0],5)&&near(e.r,5));
   /* seçenek düğmesi ve yazarak */
-  ev(`setTool('circle')`);await wait(150);const ch=J(`return [...document.querySelectorAll('#hint .topt button')].map(b=>[b.dataset.topt,b.getAttribute('aria-pressed')])`);chk('ipucu kutusunda 5 yol düğmesi, son seçilen basılı',ch.length===5&&ch.find(q=>q[1]==='true')[0]==='ttr',JSON.stringify(ch));
+  ev(`setTool('circle')`);await wait(150);const ch=J(`return [...document.querySelectorAll('#hint .topt button')].map(b=>[b.dataset.topt,b.getAttribute('aria-pressed')])`);chk('ipucu kutusunda 6 yol düğmesi (teğet-teğet-teğet dahil), son seçilen basılı',ch.length===6&&ch.find(q=>q[1]==='true')[0]==='ttr',JSON.stringify(ch));
   ev(`document.querySelector('#hint .topt [data-topt="3p"]').click()`);await wait(100);chk('düğmeye basınca yol değişir',ev(`tool.mode`)==='3p'&&/3 nokta/.test(ev(`document.getElementById('prompt').textContent`)));
   ev(`submitCmd('2p')`);await wait(100);chk('alttaki satıra "2p" yazınca 2 nokta',ev(`tool.mode`)==='2p');
   ev(`submitCmd('teğet')`);await wait(100);chk('"teğet" yazınca teğet-teğet-yarıçap',ev(`tool.mode`)==='ttr');
-  ev(`(()=>{S.hints=false;uiHint();})()`);await wait(50);chk('ipuçları kapalıyken de yol düğmeleri görünür',J(`return document.getElementById('hint').classList.contains('on')&&document.querySelectorAll('#hint .topt button').length===5`));ev(`(()=>{S.hints=true;setTool(null);})()`);
+  ev(`(()=>{S.hints=false;uiHint();})()`);await wait(50);chk('ipuçları kapalıyken de yol düğmeleri görünür',J(`return document.getElementById('hint').classList.contains('on')&&document.querySelectorAll('#hint .topt button').length===6`));ev(`(()=>{S.hints=true;setTool(null);})()`);
   ev(`(()=>{undo();})()`);await wait(100);chk('geri al çalışır',ev(`doc.entities.length`)>0);
   /* boy değiştir */
   const mk=o=>J(`const e=addEnt(${JSON.stringify(o)});return e.id`);
