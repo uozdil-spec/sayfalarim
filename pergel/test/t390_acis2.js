@@ -26,7 +26,7 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
  chk(A.E.length>=57,'58 katıdan en az 57 açıldı ('+A.E.length+')');
  chk(A.E.every(e=>e.sol===1&&e.valid&&e.v>0),'açılan her katı kapalı, geçerli ve hacmi pozitif');
  const dm=A.E.map(e=>Math.abs(e.mv-e.v)/e.v),dmax=Math.max(...dm);chk(dmax<.02,'üçgen ağından (hızlı ağ) hacim kesin hacimle %2 içinde (yalnız kaba denetim): en büyük fark %'+(dmax*100).toFixed(4));
- chk(A.sk.length===1&&/intcurve/.test(A.sk[0]),'açılamayan tek katı kesişim eğrili olan (EKSİK olarak yazılıyor): '+JSON.stringify(A.sk));
+ chk(A.sk.length===1&&/kesişim eğrisi/.test(A.sk[0]),'açılamayan tek katı kesişim eğrili olan (EKSİK olarak yazılıyor): '+JSON.stringify(A.sk));
  /* kayıt sayılarından bağımsız: yalnız silindir + 2 düzlem olan katılar, yalnız simit olan katı, eğik silindir */
  const idx=[];A.R.forEach((rs,i)=>idx.push(i));const open=A.R.map(rs=>rs.some(q=>q.n==='intcurve-curve'));const map=[];let j=0;A.R.forEach((rs,i)=>{map[i]=open[i]?null:A.E[j++];});
  let nc=0,nt=0,ne=0;

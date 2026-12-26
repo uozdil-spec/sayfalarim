@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-2005">
+<meta name="surum" content="20261226-2009">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-2005" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-2005" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-2005">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-2005">
+<link rel="icon" href="ikon.svg?v=20261226-2009" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-2009" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-2009">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-2009">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -888,7 +888,7 @@ body.pres .tbDock,body.pres .tbar.fl{display:none!important}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-2005"></script>
+<script async src="../sayac.js?v=20261226-2009"></script>
 </head>
 <body>
 <div id="app">
@@ -23559,7 +23559,6 @@ function acisShape(A){const R=A.recs,ver=A.ver,miss={};const bt=n=>{const i=n.la
     for(let i=0;i<Fs.length;i++)for(let j=i+1;j<Fs.length;j++)if(FI[i].some(a=>!a.on&&FI[j].some(b=>OK.isSame(a.e,b.e))))par[fd(i)]=fd(j);
     const G=new Map();Fs.forEach((_,i)=>{const r=fd(i);if(!G.has(r))G.set(r,[]);G.get(r).push(i);});
     const cand=[...G.values()].filter(ix=>ix.every(i=>FI[i].every(a=>{if(a.on||a.sm)return true;return ix.some(j=>j!==i&&FI[j].some(b=>OK.isSame(a.e,b.e)));})));
-    if(window.ACDBG)window.ACDBG.push({nE:E.length,nF:Fs.length,G:[...G.values()],nc:cand.length});
     if(cand.length===1)return cand[0].map(i=>Fs[i]);if(!cand.length)return null;
     /* belirsiz (ör. simit dirseği ve tümleyeni): ilk ilmeğin ilk kenarından içe doğru deneme noktası; yüz, kenar yönünde yürürken solda (N × T) */const I=LW.find(x=>x.w===W[0]);if(!I||!I.i)return null;const e0=I.i.h,pr=OK.curveParameters(e0),tm=(pr.first+pr.last)/2,P=OK.curvePointAtParam(e0,tm),T0=OK.curveTangent(e0,tm),q=[P.x,P.y,P.z];
     const T=nz([T0.x*I.i.s,T0.y*I.i.s,T0.z*I.i.s]),N=sup.nr(q).map(x=>frev?-x:x),D=nz(cr(N,T)),Q=[0,1,2].map(j=>q[j]+D[j]*L*1e-3);
@@ -23586,6 +23585,9 @@ function acisShape(A){const R=A.recs,ver=A.ver,miss={};const bt=n=>{const i=n.la
   /* gövdenin dönüşümü */const T=at(ti);if(T){const r=rd(T);const nums=[];for(const t of r.d){if(typeof t==='number')nums.push(t);else if(t&&t.s)for(const w of t.s.split(/\s+/))if(w!==''&&!isNaN(+w))nums.push(+w);}
     if(nums.length>=12){const [a,b,c,dd,e,f,gg,hh,ii,tx,ty,tz]=nums,sc=nums.length>12&&nums[12]>0?nums[12]:1;const M=[a*sc,dd*sc,gg*sc,tx,b*sc,e*sc,hh*sc,ty,c*sc,f*sc,ii*sc,tz];const id=Math.abs(a-1)+Math.abs(e-1)+Math.abs(ii-1)+Math.abs(b)+Math.abs(c)+Math.abs(dd)+Math.abs(f)+Math.abs(gg)+Math.abs(hh)+Math.abs(tx)+Math.abs(ty)+Math.abs(tz)+Math.abs(sc-1);if(id>1e-12)h=acXf(h,M);}}
   return {h,solid,nf:faces.length,miss:{}};}
+/* açılamayan ACIS nesnesinin nedeni, sade sözcüklerle */
+function acisWhy(k){const m=/^(yüzey|eğri) ([a-z_]+)/.exec(k),W={sphere:['küre yüzü','sphere face'],spline:['serbest (spline) yüzey','free-form (spline) surface'],torus:['simit yüzü','torus face'],cone:['koni/silindir yüzü','cone/cylinder face'],plane:['düz yüz','flat face'],intcurve:['iki yüzeyin kesişim eğrisi olan kenar','edge on the intersection curve of two surfaces'],ellipse:['elips kenar','ellipse edge']};
+  if(m&&W[m[2]])return W[m[2]][S.lang==='en'?1:0];if(k==='kenar')return TRE('eğrisi olmayan kenar','edge without a curve');if(k==='gövde')return TRE('boş','empty');return k;}
 function acisNm(k){const T={'3DSOLID':['3B katı','3D solid'],REGION:['bölge','region'],BODY:['gövde','body']};const t=T[k]||[TRE('yüzey','surface')+' ('+k+')',k];return S.lang==='en'?t[1]:t[0];}
 /* 3×4 dönüşüm: dik eksenli ve eşit ölçekliyse OCC benzerlik dönüşümü (silindir/koni/simit yüzeyleri kesin kalır); değilse genel dönüşüm (yüzeyler B-spline olur, yine kesin) */
 function acXf(h,M){const c=[[M[0],M[4],M[8]],[M[1],M[5],M[9]],[M[2],M[6],M[10]]],L=c.map(v=>Math.hypot(v[0],v[1],v[2])),sc=L[0],d=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
@@ -23643,7 +23645,7 @@ function importRaw(R,name){
         if(S&&S.h){let h=S.h;if(M){const m=M.elements;h=acXf(h,[m[0],m[4],m[8],m[12],m[1],m[5],m[9],m[13],m[2],m[6],m[10],m[14]]);}
           let e=null;try{if(S.solid){if(OK.getVolume(h)<0){/* içi dışına dönük kabuk: ShapeFix yüz yönlerini düzeltir (yalnız katıyı ters çevirmek yüzlerin yönünü tutarsız bırakır) */let f=null;try{f=OK.fixShape(h);}catch(_){}h=f&&OK.getVolume(f)>0?f:OK.reverseShape(h);}e=occEnt(h,l,col);}else e=occEntS(h,l,col);}catch(x){why=String(x&&x.message||x).slice(0,60);}
           if(e){e.acis=r.k;push(e);nacis[r.k]=(nacis[r.k]||0)+1;break;}}
-        if(S&&S.miss&&S.miss.gövde&&!S.h){nacisE++;break;}if(S&&S.miss)why=Object.keys(S.miss).join(', ');nskip++;const kk=r.k+(why?' ('+why+')':'');skipped[kk]=(skipped[kk]||0)+1;break;}
+        if(S&&S.miss&&S.miss.gövde&&!S.h){nacisE++;break;}if(S&&S.miss)why=Object.keys(S.miss).map(acisWhy).filter((x,i,a)=>a.indexOf(x)===i).join(', ');nskip++;const kk=acisNm(r.k)+(why?' ('+why+')':'');skipped[kk]=(skipped[kk]||0)+1;break;}
       case 'OLE':{const pic=r.ole?olePic(r.ole):{why:'nodata'},xs=r.pts.map(q=>q[0]),ys=r.pts.map(q=>q[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
         if(pic.src&&uni&&x1>x0&&y1>y0){push({t:'img',p:tp(x0,y0,r.pts[0][2]||0),w:(x1-x0)*sc,h:(y1-y0)*sc,rot:rz,op:1,src:pic.src,nm:'OLE'});nolep++;}
         else{poly(r.pts.map(q=>tp(q[0],q[1],q[2])),true);nole++;oleWhy[pic.src?'skew':pic.why]=1;}break;}
