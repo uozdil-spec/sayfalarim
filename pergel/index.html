@@ -1232,7 +1232,7 @@ const insc=new Map();let insLM={},inscN=0;const INSCMAX=150000;
 function insXf(c,e){const s=e.s||1;if(s!==1)xfEnt(c,{k:'s',b:[0,0,0],f:s});if(e.mx)xfEnt(c,{k:'f',a:[0,0],b:[1,0]});if(e.rot)xfEnt(c,{k:'r',b:[0,0],a:e.rot});xfEnt(c,{k:'m',d:e.p});return c;}
 function insUnXf(c,e){xfEnt(c,{k:'m',d:[-e.p[0],-e.p[1],-e.p[2]]});if(e.rot)xfEnt(c,{k:'r',b:[0,0],a:-e.rot});if(e.mx)xfEnt(c,{k:'f',a:[0,0],b:[1,0]});const s=e.s||1;if(s!==1)xfEnt(c,{k:'s',b:[0,0,0],f:1/s});return c;}
 /* the block's objects placed where this insert puts them (world coordinates, cached) */
-function insEnts(e,depth,nc){const B=doc.blocks&&doc.blocks[e.b];if(!B||(depth||0)>6)return [];const key=JSON.stringify([e.p,e.rot,e.s,e.mx,e.l,e.col,B.v]),c0=insc.get(e);if(c0&&c0.key===key&&c0.B===B)return c0.list;
+function insEnts(e,depth,nc){const B=doc.blocks&&doc.blocks[e.b];if(!B||(depth||0)>6)return [];const key=JSON.stringify([e.p,e.rot,e.s,e.mx,e.l,e.col,e.lw,B.v]),c0=insc.get(e);if(c0&&c0.key===key&&c0.B===B)return c0.list;
   const list=[];for(const q of B.ents){const c=insChild(insXf(cloneEnt(q),e),q,e,B);c.id=e.id;if(c.t==='ins')for(const cc of insEnts(c,(depth||0)+1))list.push(cc);else list.push(c);}
   if(nc)return list;if(c0){inscN-=c0.list.length;insc.delete(e);}if(list.length<=INSCMAX){insc.set(e,{key,B,list});inscN+=list.length;while(inscN>INSCMAX&&insc.size>1){const [k0,v0]=insc.entries().next().value;insc.delete(k0);inscN-=v0.list.length;}}return list;}
 /* ready-made objects are blocks too: one block per kind, holding the built-in model, so all copies can be edited together */
@@ -1266,12 +1266,14 @@ const BKC=new WeakMap();const bkc=B=>{let c=BKC.get(B);if(!c||c.v!==B.v)BKC.set(
 function blkTypes(B,d){const K=bkc(B);if(K.ty)return K.ty;const T=new Set();K.ty=T;for(const q of B.ents){T.add(q.t);if(q.t==='ins'&&(d||0)<6){const C=doc.blocks&&doc.blocks[q.b];if(C)for(const t of blkTypes(C,(d||0)+1))T.add(t);}}return T;}
 const flatInsT=(list,ty)=>{const o=[];for(const e of list){if(e.t==='ins'){const B=doc.blocks&&doc.blocks[e.b],T=B?blkTypes(B):null;if(T&&ty.some(t=>T.has(t)))for(const c of insEnts(e))if(ty.includes(c.t))o.push(c);const lb=insLabel(e);if(lb)o.push(lb);}else o.push(e);}return o;};
 /* blok örnekleme: bloğun çizgileri bir kez bloğun kendi koordinatında hazırlanır (katman ve renk grubu başına), her yerleşim yalnız dönüşümle çizilir — nesne kopyalanmaz */
-function insLocal(e){const B=doc.blocks&&doc.blocks[e.b];if(!B)return null;const k=(e.l||0)+'|'+(e.col||''),C=bkc(B).lw;let r=C.get(k);if(r)return r;
-  const f={t:'ins',b:e.b,p:[0,0,0],rot:0,s:1,l:e.l,col:e.col,id:-1},G=new Map(),bb=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];let solid=false;
-  for(const c of insEnts(f,0,1)){if(!isWire(c)){if(c.t!=='text'&&c.t!=='point'&&!FLAT[c.t])solid=true;continue;}if(c.t==='point')continue;const w=wirePts(c),a=w.a,n=a.length/3,gk=c.l+'|'+(c.col||'');let g=G.get(gk);if(!g)G.set(gk,g={l:c.l,col:c.col||'',a:[]});const A=g.a;
+function insLocal(e){const B=doc.blocks&&doc.blocks[e.b];if(!B)return null;const k=(e.l||0)+'|'+(e.col||'')+'|'+(e.lw!=null?e.lw:'')+'|'+(S.lts||1)+'|'+(doc.ltsc||1),C=bkc(B).lw;let r=C.get(k);if(r)return r;
+  const f={t:'ins',b:e.b,p:[0,0,0],rot:0,s:1,l:e.l,col:e.col,lw:e.lw,id:-1},G=new Map(),bb=[Infinity,Infinity,Infinity,-Infinity,-Infinity,-Infinity];let solid=false;const LY=new Map(doc.layers.map(x=>[x.id,x])),TG=new Map();
+  for(const c of insEnts(f,0,1)){if(!isWire(c)){if(c.t!=='text'&&c.t!=='point'&&!FLAT[c.t])solid=true;continue;}if(c.t==='point')continue;const ly=LY.get(c.l)||{},lt=PLAIN[c.t]?(c.lt||ly.lt||''):'',gk=c.l+'|'+(c.col||'')+'|'+(c.lw!=null?c.lw:'');let g=G.get(gk);if(!g)G.set(gk,g={l:c.l,col:c.col||'',lw:c.lw,a:[]});const A=g.a;
+    if(lt&&ltPat(lt,c)){const tmp=[];pushSegs(tmp,c,lt,[0,0,0]);for(let q=0;q+2<tmp.length;q+=3){const x=tmp[q],y=tmp[q+1],z=tmp[q+2];A.push(x,y,z);if(x<bb[0])bb[0]=x;if(y<bb[1])bb[1]=y;if(z<bb[2])bb[2]=z;if(x>bb[3])bb[3]=x;if(y>bb[4])bb[4]=y;if(z>bb[5])bb[5]=z;}continue;}
+    const w=wirePts(c),a=w.a,n=a.length/3;if(w.tri&&w.tri.length){const tk=c.l+'|'+(c.col||'');let t=TG.get(tk);if(!t)TG.set(tk,t={l:c.l,col:c.col||'',a:[]});for(const x of w.tri)t.a.push(x);}
     const P=k2=>{A.push(a[k2],a[k2+1],a[k2+2]);if(a[k2]<bb[0])bb[0]=a[k2];if(a[k2+1]<bb[1])bb[1]=a[k2+1];if(a[k2+2]<bb[2])bb[2]=a[k2+2];if(a[k2]>bb[3])bb[3]=a[k2];if(a[k2+1]>bb[4])bb[4]=a[k2+1];if(a[k2+2]>bb[5])bb[5]=a[k2+2];};
     if(w.pairs)for(let q=0;q+5<a.length;q+=6){P(q);P(q+3);}else for(let i=0;i+1<n||(w.closed&&i<n&&n>2);i++){P(i*3);P(((i+1)%n)*3);}}
-  r={g:[...G.values()].map(g=>({l:g.l,col:g.col,a:new Float64Array(g.a)})),bb,solid};C.set(k,r);return r;}
+  r={g:[...G.values()].map(g=>({l:g.l,col:g.col,lw:g.lw,a:new Float64Array(g.a)})),t:[...TG.values()].map(t=>({l:t.l,col:t.col,a:new Float64Array(t.a)})),bb,solid};C.set(k,r);return r;}
 /* yerleşimin dönüşümü (ölçek, x eksenine göre ayna, dönme, öteleme) — insXf ile aynı sıra */
 function insM(e){const s=e.s||1,t=(e.rot||0)*RAD,c=Math.cos(t),n=Math.sin(t),my=e.mx?-1:1;return [c*s,-n*s*my,n*s,c*s*my,s,e.p[0],e.p[1],e.p[2]||0];}
 /* yerleşimin katı/dolgu/tarama parçaları (çizgiler insLocal ile ayrı çizilir) */
@@ -1289,7 +1291,7 @@ function defineBlock(name,ents,base,bid){
 function blockByName(n){for(const k in doc.blocks||{})if(doc.blocks[k].name.toLocaleLowerCase(S.lang)===n.toLocaleLowerCase(S.lang))return k;return null;}
 function nextBlockName(){let i=1;while(blockByName(L('e_ins')+' '+i))i++;return L('e_ins')+' '+i;}
 /* DWG/DXF bloğunun içindeki nesne: kendi katmanında kalır (0 katmanındaki yerleşimin katmanını alır), BLOĞA GÖRE rengi yerleşimin rengini alır — AutoCAD gibi */
-function insChild(c,q,e,B){if(B.dx&&q.l&&q.l!==B.l0)c.l=q.l;else c.l=e.l;if(q.bb){delete c.bb;if(e.col)c.col=e.col;}return c;}
+function insChild(c,q,e,B){if(B.dx&&q.l&&q.l!==B.l0)c.l=q.l;else c.l=e.l;if(q.bb){delete c.bb;if(e.col)c.col=e.col;}if(q.lwb){delete c.lwb;if(e.lw!=null)c.lw=e.lw;}if(B.dx&&PLAIN[c.t]){const k=(q.lts||1)*Math.abs(e.s||1);if(Math.abs(k-1)>1e-9)c.lts=k;else delete c.lts;}return c;}
 function explodeIns(list){const out=[];for(const e of list){const B=doc.blocks&&doc.blocks[e.b];if(!B)continue;for(const q of B.ents){const c=insChild(insXf(cloneEnt(q),e),q,e,B);delete c.id;out.push(c);}}return out;}
 /* block edit in place: the insert is replaced by its objects until Save or Cancel */
 let bedit=null;
@@ -2046,8 +2048,18 @@ function wirePts(e){
   else if(e.t==='ctrl'){const p=e.p,z=p[2]||0,k=spkSym()*2,L2=(A,B)=>a.push(A[0],A[1],z,B[0],B[1],z),Q=(x,y)=>[p[0]+x*k,p[1]+y*k];
     const R=[Q(-1.4,-1),Q(1.4,-1),Q(1.4,1),Q(-1.4,1)];for(let i=0;i<4;i++)L2(R[i],R[(i+1)%4]);for(let i=0;i<16;i++){const t0=i/16*2*Math.PI,t1=(i+1)/16*2*Math.PI;L2(Q(.65*Math.cos(t0),.65*Math.sin(t0)),Q(.65*Math.cos(t1),.65*Math.sin(t1)));}L2(Q(0,0),Q(0,.45));L2(Q(0,0),Q(.35,0));
     const h=(S.textH||25)*.6;c={a,closed:false,pairs:true,txt:[{p:[p[0]+k*1.8,p[1]-h*.35,z],h,rot:0,al:'l',text:L('ctLbl',e.n||4)}]};wcache.set(e,c);return c;}
-  c={a,closed};wcache.set(e,c);return c;
+  c={a,closed};if(e.t==='poly'&&(e.pw>0||e.pwv))c.tri=plWide(e,a,closed);wcache.set(e,c);return c;
 }
+/* wide polyline (AutoCAD width): a filled band along the polyline. Constant width: offsets are mitred at the vertices (limit 4 × width, beyond it a bevel); start / end widths per segment: each segment its own trapezoid */
+function plWide(e,a,closed){const n=a.length/3,tri=[];if(n<2)return tri;const P=i=>[a[i*3],a[i*3+1],a[i*3+2]],m=closed&&n>2?n:n-1;
+  const nrm=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy);return l>1e-15?[-dy/l,dx/l]:null;},quad=(A,B,C,D)=>tri.push(...A,...B,...C,...A,...C,...D);
+  if(e.pwv&&e.pwv.length>=m){for(let i=0;i<m;i++){const p=P(i),q=P((i+1)%n),u=nrm(p,q);if(!u)continue;const w0=(e.pwv[i][0]||0)/2,w1=(e.pwv[i][1]||0)/2;if(w0<=0&&w1<=0)continue;
+      quad([p[0]+u[0]*w0,p[1]+u[1]*w0,p[2]],[q[0]+u[0]*w1,q[1]+u[1]*w1,q[2]],[q[0]-u[0]*w1,q[1]-u[1]*w1,q[2]],[p[0]-u[0]*w0,p[1]-u[1]*w0,p[2]]);}return tri;}
+  const w=e.pw/2,U=[];for(let i=0;i<m;i++)U.push(nrm(P(i),P((i+1)%n)));
+  const off=(i,sg)=>{const p=P(i);let u0=closed||i>0?U[(i-1+m)%m]:null,u1=i<m?U[i%m]:null;if(!closed&&i===n-1){u1=null;u0=U[m-1];}if(!u0)u0=u1;if(!u1)u1=u0;if(!u0)return [p,p];
+    let mx=u0[0]+u1[0],my=u0[1]+u1[1];const ml=Math.hypot(mx,my);if(ml<1e-9){mx=u1[0];my=u1[1];}else{mx/=ml;my/=ml;}const c=mx*u1[0]+my*u1[1],k=c>.25?w/c:w;return [p[0]+mx*k*sg,p[1]+my*k*sg,p[2]];};
+  const L=[],R=[];for(let i=0;i<n;i++){L.push(off(i,1));R.push(off(i,-1));}
+  for(let i=0;i<m;i++){const j=(i+1)%n;if(!U[i])continue;quad(L[i],L[j],R[j],R[i]);}return tri;}
 /* area object: closed boundary with its area (and perimeter) written at the centroid */
 function polyCentroid(pts){let A=0,cx=0,cy=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length],k=p[0]*q[1]-q[0]*p[1];A+=k;cx+=(p[0]+q[0])*k;cy+=(p[1]+q[1])*k;}
   if(Math.abs(A)<1e-12){let x=0,y=0;for(const p of pts){x+=p[0];y+=p[1];}return [x/pts.length,y/pts.length];}return [cx/(3*A),cy/(3*A)];}
@@ -2430,7 +2442,7 @@ function xfEnt(e,op){
   if(e.st&&e.st.P)e.st.P=e.st.P.map(q=>{const r=[q[0],q[1],0];tp(r);return [r[0],r[1]];});
   switch(e.t){
     case 'line':tp(e.p1);tp(e.p2);break;
-    case 'poly':{const ok=bgOk(e),zo=bzOk(e),ho=hxOk(e);if(ho){const hx=e.hx,C=hx.c.slice(),R=hxAt(hx,0);tp(C);tp(R);if(mir){hx.lh=!hx.lh;}const k=op.k==='s'?Math.abs(f):1;hx.r1*=k;hx.r2*=k;hx.h*=k;hx.c=C;hx.a0=Math.atan2(R[1]-C[1],R[0]-C[0])/RAD;e.pts=hxPts(hx);break;}if(zo){e.bz.forEach(tp);e.pts=bzPts(e.bz);break;}e.pts.forEach(tp);if(Array.isArray(e.fit))e.fit.forEach(tp);if(ok){e.bv.forEach(tp);if(mir)e.bg=e.bg.map(b=>-b);e.pts=bgPts(e.bv,e.bg,!!e.closed);}break;}
+    case 'poly':{const ok=bgOk(e),zo=bzOk(e),ho=hxOk(e);if(ho){const hx=e.hx,C=hx.c.slice(),R=hxAt(hx,0);tp(C);tp(R);if(mir){hx.lh=!hx.lh;}const k=op.k==='s'?Math.abs(f):1;hx.r1*=k;hx.r2*=k;hx.h*=k;hx.c=C;hx.a0=Math.atan2(R[1]-C[1],R[0]-C[0])/RAD;e.pts=hxPts(hx);break;}if(zo){e.bz.forEach(tp);e.pts=bzPts(e.bz);break;}e.pts.forEach(tp);if(Array.isArray(e.fit))e.fit.forEach(tp);if(e.nb&&e.nb.cp)e.nb.cp.forEach(tp);if(ok){e.bv.forEach(tp);if(mir)e.bg=e.bg.map(b=>-b);e.pts=bgPts(e.bv,e.bg,!!e.closed);}break;}
     case 'rpl':e.pts.forEach(tp);break;
     case 'axl':tp(e.a);tp(e.b);if(op.k==='s')e.r*=Math.abs(f);break;
     case 'axg':tp(e.o);if(op.k==='s'){e.dx=e.dx.map(v=>v*Math.abs(f));e.dy=e.dy.map(v=>v*Math.abs(f));e.ex*=Math.abs(f);e.r*=Math.abs(f);}break;
@@ -2708,14 +2720,21 @@ function updGrid(){
   if(Math.abs(cx)<=half)mk([-O[0],cy-half-O[1],z,-O[0],cy+half-O[1],z],gY);
 }
 const LTP={d:[14,7],x:[14,5,1.5,5],o:[1.5,6]};   // dashed, dash-dot, dotted: lengths in cm, times the line type scale
-function pushSegs(arr,e,lt){const w=wirePts(e),a=w.a,n=a.length/3,pat=lt&&LTP[lt];
-  const seg=(k,j)=>arr.push(a[k]-O[0],a[k+1]-O[1],a[k+2]-O[2],a[j]-O[0],a[j+1]-O[1],a[j+2]-O[2]);
+/* file linetypes (doc.ltd, AutoCAD convention: + dash, − gap, 0 dot, in drawing units × LTSCALE × the object's scale) → alternating on/off lengths starting with on */
+const LTDC=new Map();
+function ltdOnOff(q){const k=q.join(',');let r=LTDC.get(k);if(r)return r;const tot=q.reduce((a,b)=>a+Math.abs(b),0)||1,o=[];for(const x of q){const on=x>=0,L=x===0?tot*.005:Math.abs(x);if(o.length&&((o.length%2===1)===on))o[o.length-1]+=L;else{if(!o.length&&!on)o.push(0);o.push(L);}}if(o.length%2)o.push(0);r=o;LTDC.set(k,r);return r;}
+function ltPat(lt,e){if(!lt)return null;if(lt.startsWith('L:')){const q=doc.ltd&&doc.ltd[lt.slice(2)];if(!q||!q.length)return null;return {pat:ltdOnOff(q),sc:(doc.ltsc||1)*(e&&e.lts||1)};}const p=LTP[lt];return p?{pat:p,sc:(S.lts||1)*ucm()*(e&&e.lts||1)}:null;}
+/* lineweight (mm) → screen pixels. Pergel's own drawings always show weights; a drawing opened from DWG/DXF follows its LWDISPLAY (AutoCAD's LWT button), and weights up to 0.25 mm are one pixel as in AutoCAD */
+function lwOn(){return !doc||doc.lwd!==0;}
+function lwPx(lw){if(!(lw>0)||!lwOn())return 1;if(doc&&doc.lwd!=null)return lw<=.2501?1:Math.max(1.6,lw*4);return Math.max(1.6,lw*4.5);}
+function pushSegs(arr,e,lt,org){const w=wirePts(e),a=w.a,n=a.length/3,LP=ltPat(lt,e),pat=LP&&LP.pat,Z=org||O;
+  const seg=(k,j)=>arr.push(a[k]-Z[0],a[k+1]-Z[1],a[k+2]-Z[2],a[j]-Z[0],a[j+1]-Z[1],a[j+2]-Z[2]);
   if(w.pairs){for(let k=0;k+3<a.length;k+=6)seg(k,k+3);return;}
   if(!pat){for(let i=0;i<n-1;i++)seg(i*3,i*3+3);if(w.closed&&n>2)seg((n-1)*3,0);return;}
-  const sc=(S.lts||1)*ucm(),m=w.closed&&n>2?n:n-1;let pi=0,rem=pat[0]*sc,on=true;
+  const sc=LP.sc,m=w.closed&&n>2?n:n-1,PT=pat.reduce((x,y)=>x+y,0)*sc;let pi=0,rem=pat[0]*sc,on=true;
   for(let i=0;i<m;i++){const k=i*3,j=((i+1)%n)*3,dx=a[j]-a[k],dy=a[j+1]-a[k+1],dz=a[j+2]-a[k+2],len=Math.hypot(dx,dy,dz);if(len<1e-9)continue;
-    if(len/((pat[0]+pat[1])*sc)>4000){seg(k,j);continue;}
-    let t=0;while(t<len-1e-9){const st=Math.min(rem,len-t);if(on){const f0=t/len,f1=(t+st)/len;arr.push(a[k]+dx*f0-O[0],a[k+1]+dy*f0-O[1],a[k+2]+dz*f0-O[2],a[k]+dx*f1-O[0],a[k+1]+dy*f1-O[1],a[k+2]+dz*f1-O[2]);}
+    if(!(PT>0)||len/PT>4000){seg(k,j);continue;}
+    let t=0;while(t<len-1e-9){const st=Math.min(rem,len-t);if(on){const f0=t/len,f1=(t+st)/len;arr.push(a[k]+dx*f0-Z[0],a[k+1]+dy*f0-Z[1],a[k+2]+dz*f0-Z[2],a[k]+dx*f1-Z[0],a[k+1]+dy*f1-Z[1],a[k+2]+dz*f1-Z[2]);}
       t+=st;rem-=st;if(rem<=1e-9){pi=(pi+1)%pat.length;rem=pat[pi]*sc;on=pi%2===0;}}}
 }
 /* lines hidden behind or inside a solid: drawn again faint, so they never disappear */
@@ -2773,7 +2792,7 @@ function rebuildWires(){
         const b=o.userData.bb&&!o.userData.bb.isEmpty()?o.userData.bb.clone().applyMatrix4(o.matrixWorld):null;add({k:'F',e,o,ms,bt,key:bt?ms[0].material.uuid:'u'+e.id},b?[b.min.x,b.min.y,b.max.x,b.max.y]:null);}
       else if(e.t==='ins'){const o=objMap.get(e.id);if(o&&o.userData.bat)it.push({k:'I',e,o});}continue;}
     const w=wirePts(e);if(!w.bb2)w.bb2=bbA(w.a,0);const b=[w.bb2[0]-O[0],w.bb2[1]-O[1],w.bb2[2]-O[0],w.bb2[3]-O[1]];
-    const col=disp(irrCol(e)||e.col||ly.color),lw=e.lw!=null?e.lw:(ly.lw||0),px=fat&&lw>0?Math.max(1.6,lw*4.5):1,top=w.op||1;
+    const col=disp(irrCol(e)||e.col||ly.color),lw=e.lw!=null?e.lw:(ly.lw||0),px=fat?lwPx(lw):1,top=w.op||1;
     if(w.tri&&w.tri.length)add({k:'T',e,w,col,top,key:'f'+col+'|'+top},b);
     add({k:'L',e,col,px,lt:PLAIN[e.t]?(e.lt||ly.lt):null},b.slice());}
   const N=96,sx=X1>X0?N/(X1-X0)*(1-1e-9):0,sy=Y1>Y0?N/(Y1-Y0)*(1-1e-9):0,LS=new Int32Array(N*N).fill(-1),FS=new Int32Array(N*N).fill(-2),FK=new Array(N*N).fill(null);
@@ -2783,8 +2802,10 @@ function rebuildWires(){
   for(const q of it){
     if(q.k==='I'){const o=q.o;o.updateMatrixWorld(true);o.traverse(m=>{if(m.isMesh&&m.userData.hb){const k2='B|'+m.material.uuid;let a=hb.get(k2);if(!a)hb.set(k2,a={m:m.material,r:ORD0-100,ms:[],n:0});tris(m,a);}});
       const lo=insLocal(q.e);if(!lo)continue;const m=insM(q.e),ox=m[5]-O[0],oy=m[6]-O[1],oz=m[7]-O[2];
-      for(const g of lo.g){const cl=LM.get(g.l);if(cl&&!cl.on)continue;const col=disp(g.col||(cl&&cl.color)||'#888888'),k2='I|'+col;let a=by.get(k2);if(!a)by.set(k2,a={ins:col,arr:[]});const A=a.arr,s=g.a;
-        for(let k=0;k<s.length;k+=3){const x=s[k],y=s[k+1];A.push(m[0]*x+m[1]*y+ox,m[2]*x+m[3]*y+oy,m[4]*s[k+2]+oz);}}continue;}
+      for(const g of lo.g){const cl=LM.get(g.l);if(cl&&!cl.on)continue;const col=disp(g.col||(cl&&cl.color)||'#888888'),px=fat?lwPx(g.lw!=null?g.lw:(cl&&cl.lw)||0):1,k2='I|'+col+'|'+px;let a=by.get(k2);if(!a)by.set(k2,a={ins:col,px,arr:[]});const A=a.arr,s=g.a;
+        for(let k=0;k<s.length;k+=3){const x=s[k],y=s[k+1];A.push(m[0]*x+m[1]*y+ox,m[2]*x+m[3]*y+oy,m[4]*s[k+2]+oz);}}
+      for(const g of lo.t||[]){const cl=LM.get(g.l);if(cl&&!cl.on)continue;const col=disp(g.col||(cl&&cl.color)||'#888888'),k2='0|'+col+'|1';let ta=fb.get(k2);if(!ta)fb.set(k2,ta=[]);const s=g.a;
+        for(let k=0;k<s.length;k+=3){const x=s[k],y=s[k+1];ta.push(m[0]*x+m[1]*y+ox,m[2]*x+m[3]*y+oy,m[4]*s[k+2]+oz);}}continue;}
     if(q.k==='L'){let need=-1;cells(q.b,c=>{const a=FS[c]+1,l=LS[c];if(a>need)need=a;if(l>need)need=l;});const st=need%2===0?need+1:need;cells(q.b,c=>{if(st>LS[c])LS[c]=st;});
       const key=st+'|'+q.col+'|'+q.px;let a=by.get(key);if(!a)by.set(key,a={st,col:q.col,px:q.px,arr:[]});pushSegs(a.arr,q.e,q.lt);continue;}
     let need=0;cells(q.b,c=>{const a=LS[c]+1,f=FK[c]===q.key?FS[c]:FS[c]+2;if(a>need)need=a;if(f>need)need=f;});const st=need%2===0?need:need+1;
@@ -2798,6 +2819,7 @@ function rebuildWires(){
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(F,3));if(LP)g.setAttribute('aP',new THREE.BufferAttribute(LP,2));const m=new THREE.Mesh(g,a.m);m.renderOrder=a.r;m.userData.hbat=1;wireGroup.add(m);}
   const anySol=doc.entities.some(e=>SOLT[e.t]&&LM.get(e.l)&&LM.get(e.l).on);
   for(const a of by.values()){const arr=a.arr;if(!arr.length)continue;let o;
+    if(a.ins&&a.px>1){const g=new THREE.LineSegmentsGeometry();g.setPositions(arr);const o2=new THREE.LineSegments2(g,fatMat(a.ins,a.px));wireGroup.add(o2);continue;}
     if(a.ins){const lg=new THREE.BufferGeometry();lg.setAttribute('position',new THREE.Float32BufferAttribute(arr,3));wireGroup.add(new THREE.LineSegments(lg,insLM[a.ins]||(insLM[a.ins]=new THREE.LineBasicMaterial({color:a.ins}))));continue;}
     const px=a.px,col=a.col;
     if(px>1){const g=new THREE.LineSegmentsGeometry();g.setPositions(arr);o=new THREE.LineSegments2(g,fatMat(col,px));}
@@ -5359,14 +5381,21 @@ function pickAt(sx,sy){
   let best=64,hit=null;
   for(const e of doc.entities){if(!usable(e))continue;
     if(e.t==='point'){if(toScr(e.p[0],e.p[1],e.p[2],sA)){const d=(sA.x-sx)*(sA.x-sx)+(sA.y-sy)*(sA.y-sy);if(d<100&&d*.4<best){best=d*.4;hit=e.id;}}continue;}
+    if(e.t==='line'&&!e.lt){const a=e.p1,b=e.p2;if(toScr(a[0],a[1],a[2]||0,sA)&&toScr(b[0],b[1],b[2]||0,sB)){const d=segDist2(sx,sy,sA.x,sA.y,sB.x,sB.y);if(d<best){best=d;hit=e.id;}}continue;}
     if(isWire(e)){const w=wirePts(e),a=w.a,n=a.length/3;if(!n)continue;
       if(w.pairs){for(let k=0;k+3<a.length;k+=6)if(toScr(a[k],a[k+1],a[k+2],sA)&&toScr(a[k+3],a[k+4],a[k+5],sB)){const d=segDist2(sx,sy,sA.x,sA.y,sB.x,sB.y);if(d<best){best=d;hit=e.id;}}continue;}
       let ok=toScr(a[0],a[1],a[2],sA);
       for(let i=1;i<=n;i++){if(i===n&&!w.closed)break;const k=(i%n)*3,ok2=toScr(a[k],a[k+1],a[k+2],sB);
         if(ok&&ok2){const d=segDist2(sx,sy,sA.x,sA.y,sB.x,sB.y);if(d<best){best=d;hit=e.id;}}sA.x=sB.x;sA.y=sB.y;ok=ok2;}}
     else if(e.t==='text'){const q=textQuad(e).map(p=>{const o={x:0,y:0};return toScr(p[0],p[1],p[2],o)?o:null;});if(q.every(Boolean)&&inQuad(q,sx,sy)&&best>20){best=20;hit=e.id;}}}
-  for(const e of doc.entities){if(e.t!=='ins'||!usable(e))continue;for(const c of insEnts(e)){if(!isWire(c))continue;const a=wirePts(c).a,w=wirePts(c);const n=a.length/3;
-      for(let i=0;i+1<n||(w.closed&&i<n&&n>2);i++){if(w.pairs&&i%2)continue;const k=i*3,j=w.pairs?k+3:((i+1)%n)*3;if(toScr(a[k],a[k+1],a[k+2],sA)&&toScr(a[j],a[j+1],a[j+2],sB)){const d=segDist2(sx,sy,sA.x,sA.y,sB.x,sB.y);if(d<best){best=d;hit=e.id;}}}}}
+  /* block inserts: the block's own segment list (prepared once per block) moved by the insert's transform; inserts whose screen box is away from the click are skipped */
+  {const LM=new Map(doc.layers.map(x=>[x.id,x]));
+  for(const e of doc.entities){if(e.t!=='ins'||!usable(e))continue;const lo=insLocal(e);if(!lo||!lo.g.length)continue;const m=insM(e),b=lo.bb;if(!(b[0]<=b[3]))continue;
+    let mx=Infinity,my=Infinity,Mx=-Infinity,My=-Infinity,bad=false;
+    for(let q=0;q<8;q++){const x=q&1?b[3]:b[0],y=q&2?b[4]:b[1],z=q&4?b[5]:b[2];if(!toScr(m[0]*x+m[1]*y+m[5],m[2]*x+m[3]*y+m[6],m[4]*z+m[7],sA)){bad=true;break;}if(sA.x<mx)mx=sA.x;if(sA.x>Mx)Mx=sA.x;if(sA.y<my)my=sA.y;if(sA.y>My)My=sA.y;}
+    if(!bad&&(sx<mx-8||sx>Mx+8||sy<my-8||sy>My+8))continue;
+    for(const g of lo.g){const cl=LM.get(g.l);if(cl&&!cl.on)continue;const a=g.a;
+      for(let k=0;k+5<a.length;k+=6){if(toScr(m[0]*a[k]+m[1]*a[k+1]+m[5],m[2]*a[k]+m[3]*a[k+1]+m[6],m[4]*a[k+2]+m[7],sA)&&toScr(m[0]*a[k+3]+m[1]*a[k+4]+m[5],m[2]*a[k+3]+m[3]*a[k+4]+m[6],m[4]*a[k+5]+m[7],sB)){const d=segDist2(sx,sy,sA.x,sA.y,sB.x,sB.y);if(d<best){best=d;hit=e.id;}}}}}}
   if(hit!=null)return hit;
   {const le=labelHit(sx,sy);if(le)return le.id;}
   rayAt(sx,sy);const hits=rc.intersectObjects(objGroup.children,true);
@@ -5380,7 +5409,8 @@ function boxSelect(x0,y0,x1,y1,crossing,add){
     return ix(ax,ay,bx,by,xa,ya,xb,ya)||ix(ax,ay,bx,by,xb,ya,xb,yb)||ix(ax,ay,bx,by,xb,yb,xa,yb)||ix(ax,ay,bx,by,xa,yb,xa,ya);};
   if(!add)sel.clear();
   for(const e of doc.entities){if(!usable(e))continue;let pts,closed=false;
-    if(isWire(e)){const w=wirePts(e);pts=[];for(let i=0;i<w.a.length;i+=3)pts.push([w.a[i],w.a[i+1],w.a[i+2]]);closed=w.closed;}
+    if(e.t==='line'){pts=[e.p1,e.p2];}
+    else if(isWire(e)){const w=wirePts(e);pts=[];for(let i=0;i<w.a.length;i+=3)pts.push([w.a[i],w.a[i+1],w.a[i+2]]);closed=w.closed;}
     else if(e.t==='point'){pts=[e.p];}
     else if(e.t==='text'){pts=textQuad(e);closed=true;}
     else{const o=objMap.get(e.id);if(!o)continue;o.updateMatrixWorld(true);const b=o.userData.bb,v=new THREE.Vector3();pts=[];for(const x of [b.min.x,b.max.x])for(const y of [b.min.y,b.max.y])for(const z of [b.min.z,b.max.z]){v.set(x,y,z).applyMatrix4(o.matrixWorld);pts.push([v.x+O[0],v.y+O[1],v.z+O[2]]);}}
@@ -7858,7 +7888,7 @@ if(typeof ResizeObserver!=='undefined')setTimeout(()=>{const v=$('#view');if(v)n
 window.addEventListener('resize',()=>{const m=tbMob();if(m!==tbBuild.m){tbBuild.m=m;tbBuild();}else tbLayout();});
 /* ---- arayüz 2 (Aralık 2026): Dosya menüsü, açılır listeler, büyük/küçük düğme + Daha fazla, sağ panel sekmeleri, katman klasörleri, kütüphane, favori araçlar, zengin ipucu, sonuç kartları ---- */
 if(!IC.link)IC.link='<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7L11.5 6.8"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1.5-1.5"/>';
-Object.assign(IC,{sideL:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/>',railHide:'<path d="M5 4.5v15"/><path d="M19 12H9"/><path d="M13 8l-4 4 4 4"/>',polar:'<path d="M4 19h16"/><path d="M4 19L17 7"/><path d="M11 19a7 7 0 0 0-2-5"/>',otrack:'<path d="M7 4v16" stroke-dasharray="2 2.5"/><path d="M3 15h18" stroke-dasharray="2 2.5"/><path d="M4 4h6M7 1v6"/><circle cx="7" cy="15" r="2.2"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>',pin:'<path d="M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3z"/><path d="M12 14v6.5"/>',chev:'<path d="M6 9l6 6 6-6"/>',folder:'<path d="M3 6.5h6.5l2 2H21V19H3z"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4M5.5 5.5l2.4 2.4M16.1 16.1l2.4 2.4M5.5 18.5l2.4-2.4M16.1 7.9l2.4-2.4"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',snap:'<rect x="8" y="8" width="8" height="8"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',ortho:'<path d="M5 4v15h15"/><path d="M9 15l7-7"/>'});
+Object.assign(IC,{sideL:'<rect x="3.5" y="4.5" width="17" height="15" rx="2"/><path d="M9 4.5v15"/><path d="M5.5 8h1.5M5.5 11h1.5M5.5 14h1.5"/>',railHide:'<path d="M5 4.5v15"/><path d="M19 12H9"/><path d="M13 8l-4 4 4 4"/>',polar:'<path d="M4 19h16"/><path d="M4 19L17 7"/><path d="M11 19a7 7 0 0 0-2-5"/>',lw:'<path d="M4 6h16" stroke-width="1"/><path d="M4 12h16" stroke-width="2.2"/><path d="M4 18h16" stroke-width="3.6"/>',otrack:'<path d="M7 4v16" stroke-dasharray="2 2.5"/><path d="M3 15h18" stroke-dasharray="2 2.5"/><path d="M4 4h6M7 1v6"/><circle cx="7" cy="15" r="2.2"/>',star:'<path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/>',pin:'<path d="M9 3.5h6l-1 5.5 3 3v2H7v-2l3-3z"/><path d="M12 14v6.5"/>',chev:'<path d="M6 9l6 6 6-6"/>',folder:'<path d="M3 6.5h6.5l2 2H21V19H3z"/>',gear:'<circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.4M12 17.8v3.4M2.8 12h3.4M17.8 12h3.4M5.5 5.5l2.4 2.4M16.1 16.1l2.4 2.4M5.5 18.5l2.4-2.4M16.1 7.9l2.4-2.4"/>',menu:'<path d="M4 7h16M4 12h16M4 17h16"/>',snap:'<rect x="8" y="8" width="8" height="8"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/>',ortho:'<path d="M5 4v15h15"/><path d="M9 15l7-7"/>'});
 /* açılır liste: Dosya menüsü, yakalama türleri */
 let POPM=null;
 function popClose(){const m=$('#popm');if(m)m.remove();if(POPM&&POPM.a)POPM.a.setAttribute('aria-expanded','false');POPM=null;}
@@ -8056,6 +8086,7 @@ function uiStatus(){
    <button type="button" class="cell" data-tg="ortho" aria-pressed="${S.ortho}">${ico('ortho')}${L('sOrtho')} <kbd>F8</kbd></button>
    <button type="button" class="cell" data-tg="trk" aria-pressed="${S.trk!==false}" title="${esc(L('sPolarT'))}">${ico('polar')}${L('sPolar')} <kbd>F10</kbd></button>
    <button type="button" class="cell" data-tg="otrack" aria-pressed="${S.otrack!==false}" title="${esc(L('sOtrackT'))}">${ico('otrack')}${L('sOtrack')} <kbd>F11</kbd></button>
+   <button type="button" class="cell" data-act="lwt" aria-pressed="${lwOn()}" title="${esc(TRE('Çizgi kalınlığını göster (AutoCAD LWT gibi). Çizimin kendi ayarıdır; yazdırma ve paftada kalınlık her zaman kullanılır.','Show lineweights (like AutoCAD LWT). Saved with the drawing; printing and sheets always use the weights.'))}">${ico('lw')}${esc(TRE('Kalınlık','Lineweight'))}</button>
    <div class="cell"><b><label for="stStep">${L('sStep')}</label></b><input id="stStep" type="number" step="any" value="${S.gridStep}"></div>
    <div class="cell"><b><label for="stElev">${L('sElev')}</label></b><input id="stElev" type="number" step="any" value="${S.elev}"></div>
    <button type="button" class="cell" data-act="units" title="${L('uTitle')}"><b>${L('sUnit')}</b><span style="color:var(--accent);text-transform:none;letter-spacing:0">${uL()}${doc.dimUnit&&doc.dimUnit!==doc.units?' → '+ul(doc.dimUnit):''}</span></button>
@@ -21571,6 +21602,7 @@ document.addEventListener('click',e=>{
   else if(b.dataset.lang){S.lang=b.dataset.lang;saveSet();for(const e of doc.entities)wcache.delete(e);wiresDirty=true;buildStatic();requestRender();}
   else if(b.dataset.act){const a=b.dataset.act;
     if(a==='tbars'){tbMenu(b);return;}
+    if(a==='lwt'){doc.lwd=lwOn()?0:1;b.setAttribute('aria-pressed',lwOn());wiresDirty=true;requestRender();return;}
     if(a==='undo')undo();else if(a==='redo')redo();else if(a==='pal')showPal();else if(a==='plant'){$('#side').classList.remove('open');showPlantPick();}else if(a==='install')doInstall();
     else if(a==='new'){(doc.entities.length&&!doc.sample?ask(L('askNew')):Promise.resolve(true)).then(ok=>{if(ok){pushUndo();const d=newDoc();loadDoc(d,true);}});}
     else if(a==='close')closeFile();
@@ -21688,7 +21720,9 @@ function nearestAci(hex){if(aciCache[hex])return aciCache[hex];const n=parseInt(
   let best=1e9,bi=7;for(const a of ACI){if(a[0]===7||a[0]===255)continue;const d=(a[1]-r)**2+(a[2]-g)**2+(a[3]-b)**2;if(d<best){best=d;bi=a[0];}}return aciCache[hex]=bi;}
 
 const LTN={d:'DASHED',x:'DASHDOT',o:'DOT'};
-function ltMap(n){n=String(n||'').toUpperCase();if(!n||n==='BYLAYER'||n==='BYBLOCK'||n==='CONTINUOUS')return null;if(/DASHDOT|CENTER|DIVIDE|PHANTOM|BORDER/.test(n))return 'x';if(/DOT/.test(n))return 'o';if(/DASH|HIDDEN/.test(n))return 'd';return null;}
+/* linetype name → Pergel linetype: while importing, a name whose pattern the file defines becomes 'L:NAME' (drawn with the file's own dashes, doc.ltd); others fall back to the three built-in patterns */
+let LTDI=null;
+function ltMap(n){n=String(n||'').toUpperCase();if(!n||n==='BYLAYER'||n==='BYBLOCK'||n==='CONTINUOUS')return null;if(LTDI){const q=LTDI[n];if(q&&q.length&&q.some(x=>Math.abs(x)>1e-12))return 'L:'+n;}if(/DASHDOT|CENTER|DIVIDE|PHANTOM|BORDER/.test(n))return 'x';if(/DOT/.test(n))return 'o';if(/DASH|HIDDEN/.test(n))return 'd';return null;}
 /* --- DXF writer (ASCII, R12 layout: opens in every CAD program) --- */
 function dxfString(){
   const out=[],w=(c,v)=>{out.push(c,v);},nf=v=>{const s=(+v).toFixed(6).replace(/\.?0+$/,'');return s===''||s==='-0'?'0':s;};
@@ -21840,12 +21874,12 @@ function parseDXF(txt){
     const s=(c,d)=>{for(const q of g)if(q[0]===c)return q[1].trim();return d;};
     const all=c=>g.filter(q=>q[0]===c).map(q=>parseFloat(q[1]));
     const pt=k=>[f(10+k,0),f(20+k,0),f(30+k,0)];
-    const r={type,lt:s(6,''),lw:f(370,-1),layer:ustr(s(8,'0')),aci:f(62,256),rgb:f(420,-1),paper:f(67,0)===1,ext:[f(210,0),f(220,0),f(230,1)]};
+    const r={type,lt:s(6,''),lw:f(370,-1),lts:f(48,1),tr:(()=>{const v=parseInt(s(440,''),10);return isFinite(v)&&(v>>>24)===2?(v&255)/255:-1;})(),layer:ustr(s(8,'0')),aci:f(62,256),rgb:f(420,-1),paper:f(67,0)===1,ext:[f(210,0),f(220,0),f(230,1)]};
     switch(type){
       case 'LINE':r.p1=pt(0);r.p2=pt(1);r.ext=null;break;
       case 'CIRCLE':r.c=pt(0);r.r=f(40,0);break;
       case 'ARC':r.c=pt(0);r.r=f(40,0);r.a1=f(50,0);r.a2=f(51,0);break;
-      case 'LWPOLYLINE':{r.type='POLY';r.pts=[];const el=f(38,0);let cur=null;for(const q of g){if(q[0]===10){cur=[parseFloat(q[1]),0,el,0];r.pts.push(cur);}else if(cur&&q[0]===20)cur[1]=parseFloat(q[1]);else if(cur&&q[0]===42)cur[3]=parseFloat(q[1]);}r.closed=(f(70,0)&1)===1;break;}
+      case 'LWPOLYLINE':{r.type='POLY';r.pts=[];const el=f(38,0),vw=[];let cur=null,cw=null;for(const q of g){if(q[0]===10){cur=[parseFloat(q[1]),0,el,0];r.pts.push(cur);cw=[0,0];vw.push(cw);}else if(cur&&q[0]===20)cur[1]=parseFloat(q[1]);else if(cur&&q[0]===42)cur[3]=parseFloat(q[1]);else if(cw&&q[0]===40)cw[0]=parseFloat(q[1])||0;else if(cw&&q[0]===41)cw[1]=parseFloat(q[1])||0;}r.closed=(f(70,0)&1)===1;if(f(43,0)>0)r.cw=f(43,0);else if(vw.some(q=>q[0]>0||q[1]>0))r.vw=vw;break;}
       case 'TEXT':case 'ATTRIB':case 'ATTDEF':{r.type='TEXT';const ha=f(72,0),va=f(type==='TEXT'?73:74,0);r.p=(ha===1||ha===2||ha===4||va)&&ha!==3&&ha!==5&&g.some(q=>q[0]===11)?pt(1):pt(0);r.h=f(40,1);r.rot=f(50,0);r.text=ustr(s(1,''));r.al=ha===1||ha===4?'c':ha===2?'r':'l';r.st=ustr(s(7,''));r.wf=f(41,NaN);r.ob=f(51,NaN);if((ha===3||ha===5)&&g.some(q=>q[0]===11)){r.p2=pt(1);r.fit=ha;}if(type==='ATTDEF'){r.text=ustr(s(2,r.text));r.attdef=true;}break;}
       case 'MTEXT':{r.p=pt(0);r.h=f(40,1);r.text=ustr(g.filter(q=>q[0]===3).map(q=>q[1]).join('')+s(1,''));r.rot=f(50,0)/RAD;if(g.some(q=>q[0]===11))r.rot=Math.atan2(f(21,0),f(11,1))/RAD;r.att=f(71,1);r.w=f(41,0);r.ls=f(44,1);r.st=ustr(s(7,''));r.ext=null;break;}
       case 'ACAD_TABLE':{const nm=ustr(s(2,''));if(!nm){r.skip=true;break;}r.type='INSERT';r.name=nm;r.p=pt(0);r.sx=r.sy=r.sz=1;r.rot=g.some(q=>q[0]===11)?Math.atan2(f(21,0),f(11,1))/RAD:0;break;}
@@ -21871,9 +21905,20 @@ function parseDXF(txt){
               else break;}}
           if(is(97)){const ns=nx();for(let j=0;j<ns&&is(330);j++)k++;}
           if(loop.length>2)r.loops.push(loop);}
+        if(f(450,0)===1){const cs=[];for(let j=0;j<g.length;j++){if(g[j][0]===421)cs.push('#'+((parseInt(g[j][1],10)>>>0)&0xffffff).toString(16).padStart(6,'0'));else if(g[j][0]===63&&!(g[j+1]&&g[j+1][0]===421))cs.push(aciHex(Math.abs(parseInt(g[j][1],10))||7));}
+          r.grad={name:s(470,'LINEAR'),rot:f(460,0)/RAD,sh:f(461,0),tint:f(462,1),one:f(452,0)===1,cols:cs};}
         r.lines=[];for(let i=0;i<g.length;i++)if(g[i][0]===53){let bx=0,by=0,ox=0,oy=0;const ds=[];for(let j=i+1;j<g.length&&g[j][0]!==53;j++){const c=g[j][0],v=parseFloat(g[j][1]);if(c===47||c===98)break;if(c===43)bx=v;else if(c===44)by=v;else if(c===45)ox=v;else if(c===46)oy=v;else if(c===49)ds.push(v);}r.lines.push([parseFloat(g[i][1]),Math.hypot(ox,oy),bx,by,ox,oy,ds]);}
         break;}
       case 'ELLIPSE':r.c=pt(0);r.m=pt(1);r.ratio=f(40,1);r.t1=f(41,0);r.t2=f(42,Math.PI*2);break;
+      case 'XLINE':case 'RAY':{r.ray=type==='RAY';r.type='XL';r.p=pt(0);r.d=pt(1);r.ext=null;break;}
+      case 'LEADER':{const V=[];let c=null;for(const q of g){if(q[0]===10){c=[parseFloat(q[1]),0,0];V.push(c);}else if(q[0]===20&&c)c[1]=parseFloat(q[1]);else if(q[0]===30&&c)c[2]=parseFloat(q[1]);}if(V.length<2){r.skip=true;break;}
+        const it=[Object.assign({},r,{type:'POLY',pts:V.map(q=>[q[0],q[1],q[2],0]),closed:false,ext:null})],al=f(40,0)>0?f(40,0):f(41,0);if(f(71,1)!==0&&al>0){const a=V[0],b=V[1],dx=b[0]-a[0],dy=b[1]-a[1],dd=Math.hypot(dx,dy);if(dd>1e-12){const ux=dx/dd,uy=dy/dd,hw=al/6,cc=[a[0]+ux*al,a[1]+uy*al,a[2]];it.push(Object.assign({},r,{type:'FILL',pts:[a,[cc[0]-uy*hw,cc[1]+ux*hw,a[2]],[cc[0]+uy*hw,cc[1]-ux*hw,a[2]]],ext:null}));}}r.type='GROUP';r.items=it;break;}
+      case 'MLINE':{const nl=f(73,0),V=[];let cur=null,k=0,mode='';for(let j=0;j<g.length;j++){const c=g[j][0],v=parseFloat(g[j][1]);
+          if(c===11){cur={p:[v,0,0],m:[0,0,0],o:[]};V.push(cur);mode='p';}else if(c===21&&cur&&mode==='p')cur.p[1]=v;else if(c===31&&cur&&mode==='p')cur.p[2]=v;
+          else if(c===13&&cur){cur.m[0]=v;mode='m';}else if(c===23&&cur&&mode==='m')cur.m[1]=v;else if(c===33&&cur&&mode==='m')cur.m[2]=v;
+          else if(c===74&&cur){k=v;cur.o.push(null);}else if(c===41&&cur&&cur.o.length&&cur.o[cur.o.length-1]==null)cur.o[cur.o.length-1]=v;}
+        const it=[];for(let j=0;j<nl;j++){const pts=V.map(q=>{const o=q.o[j]||0;return [q.p[0]+q.m[0]*o,q.p[1]+q.m[1]*o,q.p[2]+q.m[2]*o,0];});if(pts.length>1)it.push(Object.assign({},r,{type:'POLY',pts,closed:(f(71,0)&2)===2,ext:null}));}
+        if(!it.length){r.skip=true;break;}r.type='GROUP';r.items=it;break;}
       case 'SPLINE':{r.deg=f(71,3);r.knots=all(40);r.closed=(f(70,0)&1)===1;r.ctrl=[];r.fit=[];let c=null,d=null;for(const q of g){const v=parseFloat(q[1]);if(q[0]===10){c=[v,0,0];r.ctrl.push(c);}else if(q[0]===20&&c)c[1]=v;else if(q[0]===30&&c)c[2]=v;else if(q[0]===11){d=[v,0,0];r.fit.push(d);}else if(q[0]===21&&d)d[1]=v;else if(q[0]===31&&d)d[2]=v;}r.ext=null;break;}
       case 'POLYLINE':r.flag=f(70,0);r.elev=f(30,0);r.m=f(71,0);r.n=f(72,0);break;
       case 'VERTEX':r.p=pt(0);r.bulge=f(42,0);r.flag=f(70,0);r.idx=[f(71,0),f(72,0),f(73,0),f(74,0)];break;
@@ -21899,6 +21944,8 @@ function parseDXF(txt){
     if(c===0&&v==='ENDSEC'){sec=null;i++;continue;}
     if(c===999){const m=v.match(/^PERGEL-UNITS=(\w+)/);if(m&&UNITS[m[1]])R.units=m[1];i++;continue;}
     if(sec==='HEADER'&&c===9&&(v==='$PDMODE'||v==='$PDSIZE')){const q=parseFloat((P[i+1]||[0,''])[1]);if(!R.pd)R.pd=[0,0];if(isFinite(q))R.pd[v==='$PDMODE'?0:1]=q;i+=2;continue;}
+    if(sec==='HEADER'&&c===9&&(v==='$LWDISPLAY'||v==='$LTSCALE')){const q=parseFloat((P[i+1]||[0,''])[1]);if(isFinite(q)){if(v==='$LWDISPLAY')R.lwd=q?1:0;else if(q>0)R.ltsc=q;}i+=2;continue;}
+    if(sec==='TABLES'&&c===0&&v==='LTYPE'){const g=grab();let nm='';const pt=[];for(const q of g){if(q[0]===2)nm=ustr(q[1].trim());else if(q[0]===49)pt.push(parseFloat(q[1])||0);}if(nm){if(!R.ltd)R.ltd={};R.ltd[nm.toUpperCase()]=pt;}continue;}
     if(sec==='HEADER'&&c===9&&v==='$INSUNITS'){const n=parseInt((P[i+1]||[0,''])[1],10);if(!R.units&&IU[n])R.units=IU[n];i+=2;continue;}
     if(c===0&&v==='EOF')break;
     if(sec==='TABLES'&&c===0&&v==='STYLE'){const g=grab(),s=k=>{for(const q of g)if(q[0]===k)return q[1].trim();return '';};let fam='';for(let j=0;j<g.length;j++)if(g[j][0]===1001&&g[j][1].trim()==='ACAD'&&g[j+1]&&g[j+1][0]===1000){fam=g[j+1][1].trim();break;}
@@ -21913,18 +21960,21 @@ function parseDXF(txt){
   return R;
 }
 /* --- DWG database (libredwg-web) -> neutral records --- */
+/* DWG lineweight: libredwg gives the index into AutoCAD's lineweight list; 29 ByLayer, 30 ByBlock, 31 Default → DXF values in 1/100 mm (-1, -2, -3) */
+const LWI=[0,5,9,13,15,18,20,25,30,35,40,50,53,60,70,80,90,100,106,120,140,158,200,211];
+function lwIdx(i){if(i==null||!isFinite(i))return -1;i=+i;if(i>=0&&i<LWI.length)return LWI[i];return i===30?-2:i===31?-3:-1;}
 function dwgToRaw(db){
   const R={layers:[],blocks:{},ents:[]},P=p=>p?[p.x||0,p.y||0,p.z||0]:[0,0,0],dg=r=>(r||0)/RAD,E=p=>p?[p.x||0,p.y||0,p.z==null?1:p.z]:null;
   const trueCol=e=>(e.color!=null&&e.color>0&&e.color<=0xffffff&&(e.colorIndex==null||e.colorIndex===0||e.colorIndex>255))?e.color:-1;
   const cv=e=>{
-    const r={type:e.type,lt:e.lineType||'',lw:-1,layer:e.layer||'0',aci:e.colorIndex==null?256:e.colorIndex,rgb:trueCol(e),paper:!!e.isInPaperSpace,ext:E(e.extrusionDirection)};
+    const r={type:e.type,lt:e.lineType||'',lw:lwIdx(e.lineweight),lts:e.lineTypeScale>0?e.lineTypeScale:1,tr:e.transparencyType===3&&e.transparency!=null?(e.transparency&255)/255:-1,layer:e.layer||'0',aci:e.colorIndex==null?256:e.colorIndex,rgb:trueCol(e),paper:!!e.isInPaperSpace,ext:E(e.extrusionDirection)};
     if(e.isVisible===false)return null;
     switch(e.type){
       case 'LINE':r.p1=P(e.startPoint);r.p2=P(e.endPoint);r.ext=null;break;
       case 'CIRCLE':r.c=P(e.center);r.r=e.radius;break;
       case 'ARC':r.c=P(e.center);r.r=e.radius;r.a1=dg(e.startAngle);r.a2=dg(e.endAngle);break;
-      case 'LWPOLYLINE':r.type='POLY';r.closed=!!(e.flag&0x200)||!!(e.flag&1);r.pts=(e.vertices||[]).map(v=>[v.x,v.y,e.elevation||0,v.bulge||0]);break;
-      case 'POLYLINE2D':r.type='POLY';r.closed=!!(e.flag&1);r.pts=(e.vertices||[]).filter(v=>!(v.flag&16)).map(v=>[v.x,v.y,e.elevation||0,v.bulge||0]);break;
+      case 'LWPOLYLINE':r.type='POLY';r.closed=!!(e.flag&0x200)||!!(e.flag&1);r.pts=(e.vertices||[]).map(v=>[v.x,v.y,e.elevation||0,v.bulge||0]);if(e.constantWidth>0)r.cw=+e.constantWidth;else if((e.vertices||[]).some(v=>v.startWidth>0||v.endWidth>0))r.vw=e.vertices.map(v=>[+v.startWidth||0,+v.endWidth||0]);break;
+      case 'POLYLINE2D':{r.type='POLY';r.closed=!!(e.flag&1);const VV=(e.vertices||[]).filter(v=>!(v.flag&16));r.pts=VV.map(v=>[v.x,v.y,e.elevation||0,v.bulge||0]);if(e.startWidth>0&&e.startWidth===e.endWidth&&!VV.some(v=>v.startWidth>0||v.endWidth>0))r.cw=+e.startWidth;else if(VV.some(v=>v.startWidth>0||v.endWidth>0))r.vw=VV.map(v=>[+v.startWidth||0,+v.endWidth||0]);break;}
       case 'POLYLINE3D':r.type='POLY';r.closed=!!(e.flag&1);r.pts=(e.vertices||[]).filter(v=>!(v.flag&16)).map(v=>[v.x,v.y,v.z||0,0]);r.ext=null;break;
       case 'TEXT':case 'ATTRIB':case 'ATTDEF':{const t=e.text&&typeof e.text==='object'?e.text:e;r.type='TEXT';const al=(t.halign===1||t.halign===2||t.halign===4||t.valign)&&t.halign!==3&&t.halign!==5&&t.endPoint;if(e.type==='ATTDEF')r.attdef=true;const p=al?t.endPoint:t.startPoint;if(!p)return null;r.p=[p.x||0,p.y||0,t.elevation||0];r.h=t.textHeight||1;r.rot=dg(t.rotation);r.text=String(e.type==='ATTDEF'&&e.tag?e.tag:(t.text==null?'':t.text));r.al=t.halign===1||t.halign===4?'c':t.halign===2?'r':'l';r.st=t.styleName||e.styleName||'';r.wf=t.xScale>0?t.xScale:NaN;r.ob=t.obliqueAngle!=null?dg(t.obliqueAngle):NaN;if((t.halign===3||t.halign===5)&&t.endPoint&&t.startPoint&&Math.hypot(t.endPoint.x-t.startPoint.x,t.endPoint.y-t.startPoint.y)>0){r.p2=[t.endPoint.x||0,t.endPoint.y||0,t.elevation||0];r.fit=t.halign;}r.ext=E(t.extrusionDirection||e.extrusionDirection);break;}
       case 'MTEXT':r.p=P(e.insertionPoint);r.h=e.textHeight||1;r.text=String(e.text||'');r.rot=e.direction&&(e.direction.x||e.direction.y)?Math.atan2(e.direction.y,e.direction.x)/RAD:dg(e.rotation);r.att=e.attachmentPoint||1;r.w=e.rectWidth>0?e.rectWidth:0;r.ls=e.lineSpacing>0?e.lineSpacing:1;r.st=e.styleName||'';if(e.extentsWidth>0)r.aw=e.extentsWidth;r.ext=null;break;
@@ -21956,6 +22006,8 @@ function dwgToRaw(db){
       case '3DFACE':r.type='FACE';r.pts=[P(e.corner1),P(e.corner2),P(e.corner3),P(e.corner4||e.corner3)];r.ext=null;break;
       case 'SOLID':case 'TRACE':{r.type='FILL';const a=P(e.corner1),b=P(e.corner2),c=P(e.corner3),d=e.corner4?P(e.corner4):c;r.pts=Math.hypot(c[0]-d[0],c[1]-d[1],c[2]-d[2])<1e-12?[a,b,c]:[a,b,d,c];break;}
       case 'HATCH':{r.solid=e.solidFill===1;r.elev=(e.elevationPoint&&e.elevationPoint.z)||0;r.loops=[];
+        /* gradient fill: two colours (or one colour and its tint); a colour word is 0xC2rrggbb for a true colour, otherwise the colour index */
+        if(e.gradientFlag){const cs=(e.gradientColors||[]).map(c=>{const v=(c.rgb>>>0),fl=v>>>24;return fl===0xC2?'#'+(v&0xffffff).toString(16).padStart(6,'0'):aciHex(c.colorIndex>=1&&c.colorIndex<=255?c.colorIndex:7);});r.grad={name:e.gradientName||'LINEAR',rot:dg(e.gradientRotation||0),sh:+e.gradientDefinition||0,tint:e.colorTint==null?1:+e.colorTint,one:e.gradientColorFlag===1,cols:cs};}
         for(const bp of e.boundaryPaths||[]){const loop=[];
           if(bp.vertices){for(const q of bulgePts(bp.vertices.map(v=>[v.x,v.y,0,v.bulge||0]),true))loop.push([q[0],q[1]]);}
           else for(const ed of bp.edges||[]){
@@ -21969,12 +22021,22 @@ function dwgToRaw(db){
       case 'SPLINE':r.deg=e.degree||3;r.knots=e.knots||[];r.closed=!!(e.flag&1);r.ctrl=(e.controlPoints||[]).map(P);r.fit=(e.fitPoints||[]).map(P);r.ext=null;break;
       case 'POINT':if(!e.position)return null;r.p=P(e.position);r.ext=null;break;
       case 'VIEWPORT':return null;
+      /* construction line / ray: a point and a unit direction; drawn as a long guide line */
+      case 'XLINE':case 'RAY':if(!e.firstPoint||!e.unitDirection)return null;r.type='XL';r.ray=e.type==='RAY';r.p=P(e.firstPoint);r.d=P(e.unitDirection);r.ext=null;break;
+      /* multiline: every element is a polyline through the vertices, moved along each vertex's miter by the element's offset */
+      case 'MLINE':{const V=e.vertices||[],nl=e.numberOfLines||((V[0]&&V[0].lines)||[]).length,it=[];for(let j=0;j<nl;j++){const pts=[];for(const v of V){const q=v.vertex||{},m=v.miterDirection||{x:0,y:0,z:0},L=(v.lines||[])[j],o=L&&L.segmentParams&&L.segmentParams.length?+L.segmentParams[0]||0:0;pts.push([(q.x||0)+(m.x||0)*o,(q.y||0)+(m.y||0)*o,(q.z||0)+(m.z||0)*o,0]);}
+          if(pts.length>1)it.push(Object.assign({},r,{type:'POLY',pts,closed:!!(e.flags&2),ext:null}));}if(!it.length){r.skip=true;break;}r.type='GROUP';r.items=it;break;}
+      /* old-style leader: the line through its vertices and, when on, an arrowhead at the first vertex (arrow size = the text height: the dimension style's DIMASZ is not read) */
+      case 'LEADER':{const V=(e.vertices||[]).map(P);if(V.length<2){r.skip=true;break;}const it=[Object.assign({},r,{type:'POLY',pts:V.map(q=>[q[0],q[1],q[2],0]),closed:false,ext:null})];
+        if(e.isArrowheadEnabled!==false){const a=V[0],b=V[1],dx=b[0]-a[0],dy=b[1]-a[1],dd=Math.hypot(dx,dy),al=e.textHeight>0?e.textHeight:0;if(al>0&&dd>1e-12){const ux=dx/dd,uy=dy/dd,hw=al/6,c=[a[0]+ux*al,a[1]+uy*al,a[2]];it.push(Object.assign({},r,{type:'FILL',pts:[a,[c[0]-uy*hw,c[1]+ux*hw,a[2]],[c[0]+uy*hw,c[1]-ux*hw,a[2]]],ext:null}));}}
+        r.type='GROUP';r.items=it;break;}
       default:r.skip=true;
     }
     return r;
   };
-  const T=db.tables||{},BH=new Map(((T.BLOCK_RECORD||{}).entries||[]).map(b=>[b.handle,b.name]));R.units=IU[(db.header||{}).INSUNITS]||null;{const H=db.header||{};R.pd=[+H.PDMODE||0,+H.PDSIZE||0];}
-  for(const l of ((T.LAYER||{}).entries||[]))R.layers.push({name:l.name,aci:Math.abs(l.colorIndex||7),rgb:trueCol(l),off:!!(l.off||l.frozen)||l.colorIndex<0,lock:!!l.locked,lt:l.lineType||'',lw:-1});
+  const T=db.tables||{},BH=new Map(((T.BLOCK_RECORD||{}).entries||[]).map(b=>[b.handle,b.name]));R.units=IU[(db.header||{}).INSUNITS]||null;{const H=db.header||{};R.pd=[+H.PDMODE||0,+H.PDSIZE||0];if(H.LWDISPLAY!=null)R.lwd=H.LWDISPLAY?1:0;if(H.LTSCALE>0)R.ltsc=+H.LTSCALE;}
+  R.ltd={};for(const q of ((T.LTYPE||{}).entries||[]))if(q&&q.name)R.ltd[String(q.name).toUpperCase()]=(q.pattern||[]).map(x=>+x.elementLength||0);
+  for(const l of ((T.LAYER||{}).entries||[]))R.layers.push({name:l.name,aci:Math.abs(l.colorIndex||7),rgb:trueCol(l),off:!!(l.off||l.frozen)||l.colorIndex<0,lock:!!l.locked,lt:l.lineType||'',lw:lwIdx(l.lineweight)});
   const model=[];
   for(const b of ((T.BLOCK_RECORD||{}).entries||[])){const ents=(b.entities||[]).map(cv).filter(Boolean);
     if(/^\*model_space$/i.test(b.name)){model.push(...ents);continue;}if(/^\*paper_space/i.test(b.name))continue;
@@ -22204,7 +22266,7 @@ function rawFonts(R){const ks=new Set(['arimo']);for(const k in R.styles||{}){co
 /* içe aktarmada en çok nesne: tarayıcı belleğine göre (nesne başına ~1 KB, bellek sınırının yarısı); aşılırsa sayılır ve söylenir */
 let OUTMAX=(()=>{try{const L=performance.memory&&performance.memory.jsHeapSizeLimit;if(L>0)return Math.max(400000,Math.min(4e6,Math.floor(L*.5/1100)));}catch(_){}return 1500000;})();
 function importRaw(R,name){
-  const d=newDoc();d.layers=[];d.name=name||'';d.units=R.units||null;if(R.pd)d.pdm=R.pd.slice();const lid=new Map();
+  const d=newDoc();d.layers=[];d.name=name||'';d.units=R.units||null;if(R.pd)d.pdm=R.pd.slice();const lid=new Map();LTDI=R.ltd||null;if(R.lwd!=null)d.lwd=R.lwd;if(R.ltsc>0&&Math.abs(R.ltsc-1)>1e-12)d.ltsc=R.ltsc;
   const colOf=r=>r.rgb>=0?'#'+(r.rgb&0xffffff).toString(16).padStart(6,'0'):(r.aci>=1&&r.aci<=255?aciHex(r.aci):null);
   const layer=nm=>{let id=lid.get(nm);if(id)return id;id=d.layers.length+1;d.layers.push({id,name:nm,color:'#ffffff',on:true,lock:false});lid.set(nm,id);return id;};
   for(const l of R.layers){if(!l.name||lid.has(l.name))continue;const id=layer(l.name),ly=d.layers[id-1];ly.color=colOf(l)||'#ffffff';ly.on=!l.off;ly.lock=!!l.lock;const t=ltMap(l.lt);if(t)ly.lt=t;if(l.lw>0)ly.lw=l.lw/100;}
@@ -22221,13 +22283,17 @@ function importRaw(R,name){
     let uni=true,sc=1,rz=0;
     if(M){const e=M.elements,sx=Math.hypot(e[0],e[1],e[2]),sy=Math.hypot(e[4],e[5],e[6]);sc=sx;rz=Math.atan2(e[1],e[0])/RAD;
       uni=Math.abs(sx-sy)<1e-6*Math.max(1,sx)&&Math.abs(e[2])<1e-9*sx&&Math.abs(e[6])<1e-9*sx&&Math.abs(e[8])<1e-9&&Math.abs(e[9])<1e-9&&(e[0]*e[5]-e[1]*e[4])>0&&e[10]>0;}
-    const push=o=>{o.l=l;if(col)o.col=col;else if(DEFM&&r.aci===0&&!inh)o.bb=1;if(PLAIN[o.t]){const t=ltMap(r.lt);if(t)o.lt=t;if(r.lw>0)o.lw=r.lw/100;}o.id=d.nextId++;out.push(o);};
+    const push=o=>{o.l=l;if(col)o.col=col;else if(DEFM&&r.aci===0&&!inh)o.bb=1;
+      if(PLAIN[o.t]||o.t==='ins'){const t=ltMap(r.lt);if(t&&o.t!=='ins')o.lt=t;const k=(r.lts>0?r.lts:1)*sc;if(Math.abs(k-1)>1e-9)o.lts=k;if(r.lw>=0)o.lw=r.lw/100;else if(r.lw===-2&&DEFM&&!inh)o.lwb=1;}o.id=d.nextId++;out.push(o);};
     const poly=(pts,closed)=>{if(pts.length>1)push({t:'poly',pts,closed:!!closed&&pts.length>2});};
     switch(r.type){
       case 'LINE':push({t:'line',p1:tp(...r.p1),p2:tp(...r.p2)});break;
       case 'CIRCLE':if(!(r.r>0))break;if(uni)push({t:'circle',c:tp(...r.c),r:r.r*sc});else{const p=[];for(let i=0;i<72;i++)p.push(tp(r.c[0]+r.r*Math.cos(i*5*RAD),r.c[1]+r.r*Math.sin(i*5*RAD),r.c[2]));poly(p,true);}break;
       case 'ARC':if(!(r.r>0))break;if(uni)push({t:'arc',c:tp(...r.c),r:r.r*sc,a1:r.a1+rz,a2:r.a2+rz});else{const sp=arcSpan(r),n=Math.max(2,Math.ceil(sp/5)),p=[];for(let i=0;i<=n;i++){const t=(r.a1+sp*i/n)*RAD;p.push(tp(r.c[0]+r.r*Math.cos(t),r.c[1]+r.r*Math.sin(t),r.c[2]));}poly(p,false);}break;
-      case 'POLY':poly(bulgePts(r.pts,r.closed).map(q=>tp(q[0],q[1],q[2])),r.closed);break;
+      /* arcs in polylines stay exact arcs (bulges) when the placement keeps circles circles */
+      case 'POLY':if(uni&&r.pts.length>1&&r.pts.some(q=>q[3])){const V=r.pts.map(q=>tp(q[0],q[1],q[2])),G=r.pts.map(q=>q[3]||0),cl=!!r.closed&&V.length>2;if(!cl)G.length=V.length-1;const o={t:'poly',closed:cl};bgSet(o,V,G);if(r.cw>0)o.pw=r.cw*sc;if(o.pts.length>1)push(o);}
+        else if(r.cw>0||(r.vw&&!r.pts.some(q=>q[3]))){const o={t:'poly',pts:r.pts.map(q=>tp(q[0],q[1],q[2])),closed:!!r.closed&&r.pts.length>2};if(r.cw>0)o.pw=r.cw*sc;else o.pwv=r.vw.map(q=>[q[0]*sc,q[1]*sc]);if(o.pts.length>1)push(o);}
+        else poly(bulgePts(r.pts,r.closed).map(q=>tp(q[0],q[1],q[2])),r.closed);break;
       case 'TEXT':if(r.text&&r.text.trim()){const S2=rawStyle(R,r),o={t:'text',p:tp(...r.p),h:Math.abs(r.h*(M?Math.hypot(M.elements[4],M.elements[5],M.elements[6]):1))||1,rot:r.rot+rz,al:r.al||'l',text:r.text,fn:S2.fn,fo:S2.fo};if(S2.ap)o.fa=1;
         if(Math.abs(S2.wf-1)>1e-9)o.wf=S2.wf;if(Math.abs(S2.ob)>1e-9)o.ob=S2.ob;if(S2.ap)fap[S2.fo]=1;
         /* hizalı (3) ve sığdır (5): yazı başlangıç–bitiş arasına sığar; hizalıda yükseklik, sığdırda genişlik değişir */
@@ -22257,22 +22323,35 @@ function importRaw(R,name){
         // ellipse is given in world coordinates: undo the OCS step applied above
         if(r.ext){const m=ocs(r.ext);if(m&&M0){M0=M0.clone().multiply(m.clone().invert());}}
         const tq=(x,y,z)=>{if(!M0)return [x,y,z];v3.set(x,y,z).applyMatrix4(M0);return [v3.x,v3.y,v3.z];};
+        /* a true ellipse (exact, editable) when the placement is a similarity: centre, major axis, ratio, normal and the start / end parameters as AutoCAD stores them */
+        {const L0=M0?(()=>{const e=M0.elements,sx=Math.hypot(e[0],e[1],e[2]),sy=Math.hypot(e[4],e[5],e[6]),sz=Math.hypot(e[8],e[9],e[10]),det=new THREE.Matrix3().setFromMatrix4(M0).determinant();return Math.abs(sx-sy)<1e-6*Math.max(1,sx)&&Math.abs(sx-sz)<1e-6*Math.max(1,sx)&&det>0;})():true;
+         const rx=mj.length();if(L0&&rx>0&&r.ratio>0&&r.ratio<=1+1e-9){const c=tq(...r.c),a=tq(r.c[0]+mj.x,r.c[1]+mj.y,r.c[2]+mj.z),q=tq(r.c[0]+N.x,r.c[1]+N.y,r.c[2]+N.z),u=[a[0]-c[0],a[1]-c[1],a[2]-c[2]],R=Math.hypot(...u),nn=[q[0]-c[0],q[1]-c[1],q[2]-c[2]],nl=Math.hypot(...nn);
+           const o={t:'ellipse',c,rx:R,ry:R*r.ratio,u:u.map(x=>x/R)};if(Math.abs(nn[2]/nl-1)>1e-12)o.n=nn.map(x=>x/nl);if(!full){o.t1=r.t1;o.t2=t2;}push(o);break;}}
         for(let i=0;i<(full?n:n+1);i++){const t=r.t1+(t2-r.t1)*i/n,c=Math.cos(t),s=Math.sin(t);p.push(tq(r.c[0]+mj.x*c+mn.x*s,r.c[1]+mj.y*c+mn.y*s,r.c[2]+mj.z*c+mn.z*s));}poly(p,full);break;}
       case 'SPLINE':{let p=[];const n=r.ctrl.length;
         if(n>r.deg&&r.knots.length>=n+r.deg+1){const u0=r.knots[r.deg],u1=r.knots[n],m=Math.min(600,Math.max(16,n*8));for(let i=0;i<=m;i++){const u=i===m?u1-1e-9*(u1-u0):u0+(u1-u0)*i/m;p.push(tp(...bspline(r.deg,r.knots,r.ctrl,u)));}}
         else if(r.fit.length>2){const F=r.fit,m=F.length;for(let i=0;i<m-1;i++){const a=F[Math.max(0,i-1)],b=F[i],c=F[i+1],e2=F[Math.min(m-1,i+2)];for(let k=0;k<10;k++){const t=k/10,t2=t*t,t3=t2*t,q=[0,0,0];for(let j=0;j<3;j++)q[j]=.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-e2[j])*t2+(3*b[j]-a[j]-3*c[j]+e2[j])*t3);p.push(tp(...q));}}p.push(tp(...F[m-1]));}
-        else if(r.fit.length>1)p=r.fit.map(q=>tp(...q));else p=r.ctrl.map(q=>tp(...q));poly(p,false);break;}
+        else if(r.fit.length>1)p=r.fit.map(q=>tp(...q));else p=r.ctrl.map(q=>tp(...q));
+        if(p.length>1){const o={t:'poly',pts:p,closed:false};if(n>r.deg&&r.knots.length>=n+r.deg+1)o.nb={deg:r.deg,kn:r.knots.slice(),cp:r.ctrl.map(q=>tp(...q)),w:r.w&&r.w.length===n?r.w.slice():undefined,cl:r.closed?1:undefined};push(o);}break;}
       case 'POINT':push({t:'point',p:tp(...r.p),name:''});break;
+      case 'XL':{const a=tp(...r.p),b=tp(r.p[0]+r.d[0],r.p[1]+r.d[1],r.p[2]+r.d[2]),d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],l=Math.hypot(...d);if(!(l>0))break;const u=d.map(x=>x/l);const o={t:'line',cg:1,p1:a.slice(),p2:[a[0]+u[0],a[1]+u[1],a[2]+u[2]],xu:u};if(r.ray)o.ray=1;else o.xl=1;push(o);break;}
       case 'FILL':push({t:'fill',pts:r.pts.map(q=>tp(q[0],q[1],q[2]))});break;
       case 'HATCH':{if(!r.loops||!r.loops.length){nskip++;skipped.HATCH=1;break;}let zz=r.elev||0;
         const lp=r.loops.map(loop=>{const o=[];for(const q of loop){const w=tp(q[0],q[1],r.elev||0);if(!isFinite(w[0])||!isFinite(w[1]))continue;zz=w[2];if(!o.length||Math.hypot(o[o.length-1][0]-w[0],o[o.length-1][1]-w[1])>1e-9)o.push([w[0],w[1]]);}return o;}).filter(o=>o.length>2).sort((u,v)=>polyArea(v)-polyArea(u));
         if(!lp.length){nskip++;skipped.HATCH=1;break;}
         const o={t:'hatch',pts:lp[0],z:zz};if(lp.length>1)o.holes=lp.slice(1);
-        if(r.solid){o.pat='solid';o.op=.85;o.gap=1;o.ang=0;}
+        if(r.grad&&r.grad.cols.length){const G=r.grad,nm=String(G.name||'').toUpperCase().replace(/^GR_/,''),inv=/^INV/.test(nm),base=nm.replace(/^INV/,'');let c1=G.cols[0],c2=G.cols[1];
+            /* one-colour gradient: the second colour is the first shaded toward white (tint 1) or black (tint 0) */
+            if(G.one||!c2){const A=new THREE.Color(c1),t=Math.max(0,Math.min(1,G.tint)),B=t>=.5?new THREE.Color('#ffffff'):new THREE.Color('#000000');c2='#'+A.clone().lerp(B,Math.abs(t-.5)*2).getHexString();}
+            /* AutoCAD: linear c1 → c2; cylinder c1 at the edges, c2 along the middle; spherical c2 at the centre; INV swaps the colours. Hemispherical / curved are drawn as spherical / cylinder */
+            const k=base==='LINEAR'?'lin':/CYLINDER|CURVED/.test(base)?'cyl':'sph';let a=c1,b=c2;if(k==='sph'){a=c2;b=c1;}if(inv){const t=a;a=b;b=t;}
+            o.pat='grad';o.gr={k,c1:a,c2:b,a:(G.rot||0)+rz};if(!/^(LINEAR|CYLINDER|SPHERICAL)$/.test(base)||G.sh)o.grX=nm+(G.sh?' '+G.sh:'');o.gap=1;o.ang=0;}
+        else if(r.solid){o.pat='solid';o.op=1;o.gap=1;o.ang=0;}
         else{const ln=r.lines||[],a0=ln.length?ln[0][0]:45;let g0=ln.length?ln[0][1]:0;if(!(g0>0)){let x0=Infinity,x1=-Infinity,y0=Infinity,y1=-Infinity;for(const q of lp[0]){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);}g0=Math.hypot(x1-x0,y1-y0)/40/sc;}
           o.pat=ln.length>1&&Math.abs(Math.abs(((ln[1][0]-a0)%180+180)%180)-90)<1?'cross':'lines';o.ang=a0+rz;o.gap=g0*sc;
           const pl=[];for(const L of ln){if(L.length<7)continue;const t=L[0]*RAD,B=tp(L[2],L[3],r.elev||0),U=tp(L[2]+Math.cos(t),L[3]+Math.sin(t),r.elev||0),Q=tp(L[2]+L[4],L[3]+L[5],r.elev||0),su=Math.hypot(U[0]-B[0],U[1]-B[1]);
             if(su>0&&[...B,...U,...Q].every(isFinite))pl.push([Math.atan2(U[1]-B[1],U[0]-B[0])/RAD,B[0],B[1],Q[0]-B[0],Q[1]-B[1],L[6].map(d=>d*su)]);}if(pl.length)o.pl=pl;}
+        if(r.tr>=0&&r.tr<1)o.op=Math.max(.05,r.tr);
         push(o);break;}
       case 'INSERT':{const b=R.blocks[r.name];if(!b||depth>8)break;
         /* a plain top-level insert stays a block in Pergel (uniform scale, flat, maybe mirrored) */
@@ -22287,6 +22366,13 @@ function importRaw(R,name){
   for(const r of R.ents)emit(r,null,0,null);
   for(const m of meshes.values()){m.id=d.nextId++;out.push(m);}
   d.entities=out;d.active=1;
+  {const U=new Set();const see=L=>{for(const e of L)if(e.lt&&e.lt.startsWith('L:'))U.add(e.lt.slice(2));};see(d.entities);for(const B of Object.values(d.blocks||{}))see(B.ents||[]);for(const ly of d.layers)if(ly.lt&&ly.lt.startsWith('L:'))U.add(ly.lt.slice(2));
+   if(U.size){d.ltd={};for(const k of U)d.ltd[k]=R.ltd[k].slice();}}LTDI=null;
+  /* construction lines and rays reach 8 × the drawing's size each way (Pergel's guide length); the drawing's size leaves them out, as AutoCAD's zoom extents does */
+  {const X=[];const see=L=>{for(const e of L)if(e.xu)X.push(e);};see(d.entities);for(const B of Object.values(d.blocks||{}))see(B.ents||[]);
+   if(X.length){let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;const pt=q=>{if(q&&isFinite(q[0])&&isFinite(q[1])){if(q[0]<x0)x0=q[0];if(q[0]>x1)x1=q[0];if(q[1]<y0)y0=q[1];if(q[1]>y1)y1=q[1];}};
+     for(const e of d.entities){if(e.xu||e.cg)continue;pt(e.p1);pt(e.p2);pt(e.c);pt(e.p);if(e.pts)for(const q of e.pts)pt(q);}
+     const L=Math.max(isFinite(x1-x0)?Math.hypot(x1-x0,y1-y0)*8:0,1000);for(const e of X){const a=e.p1,u=e.xu;if(e.xl)e.p1=[a[0]-u[0]*L,a[1]-u[1]*L,a[2]-u[2]*L];e.p2=[a[0]+u[0]*L,a[1]+u[1]*L,a[2]+u[2]*L];delete e.xu;}}}
   return {doc:d,nskip,skipped:Object.keys(skipped),nole,nolep,oleWhy:Object.keys(oleWhy),nimg,imgF:Object.keys(imgF),fap:Object.keys(fap),ndrop};
 }
 function decodeText(buf){const u8=new Uint8Array(buf);try{return new TextDecoder('utf-8',{fatal:true}).decode(u8);}catch(_){try{return new TextDecoder('windows-1254').decode(u8);}catch(__){return new TextDecoder('latin1').decode(u8);}}}
