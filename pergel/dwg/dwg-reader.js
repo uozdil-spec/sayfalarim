@@ -1483,7 +1483,21 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           if (this.isAcisSurfaceDxfName(dxfname) || this.isAcisSurfaceDxfName(originalDxfName)) {
             return this.convertSurface(entity_tio, commonAttrs, object_ptr);
           }
+          /* Pergel: yay ölçüsü ve büyük yarıçap ölçüsü sıradan ölçü gibi kendi bloklarıyla çizilir; tanınmayan nesne sessizce atılmaz, adıyla bildirilir */
+          if (dxfname === "ARC_DIMENSION" || dxfname === "LARGE_RADIAL_DIMENSION" || originalDxfName === "ARC_DIMENSION" || originalDxfName === "LARGE_RADIAL_DIMENSION") {
+            try { const d = this.getDimensionCommonAttrs(entity_tio); if (d && d.name) return { ...commonAttrs, ...d }; } catch (_) {}
+          }
           this.unknownEntityCount++;
+          const un = String(dxfname || originalDxfName || "");
+          if (un && !/^(BLOCK|ENDBLK|SEQEND|VERTEX.*|ATTRIB|ATTDEF)$/.test(un)) return { type: un, ...commonAttrs, pergelUnknown: true, graphicsData: (() => { try { const g = libredwg.dwg_entity_get_preview(object_ptr); return g && g.length ? uint8ArrayToHexString(g) : void 0; } catch (_) { return void 0; } })() };
+        } else {
+          /* Pergel: sınıf numaralı (değişken) türler buraya düşer: yay ölçüsü ve büyük yarıçap ölçüsü kendi bloğuyla, kalanlar adıyla bildirilir */
+          let dn = "";
+          try { dn = libredwg.dwg_object_get_dxfname(object_ptr) || ""; } catch (_) {}
+          if (dn === "ARC_DIMENSION" || dn === "LARGE_RADIAL_DIMENSION") {
+            try { const d = this.getDimensionCommonAttrs(entity_tio); if (d && d.name) return { ...commonAttrs, ...d }; } catch (_) {}
+          }
+          if (dn && !/^(BLOCK|ENDBLK|SEQEND|VERTEX.*|ATTRIB|ATTDEF)$/.test(dn)) return { type: dn, ...commonAttrs, pergelUnknown: true, graphicsData: (() => { try { const g = libredwg.dwg_entity_get_preview(object_ptr); return g && g.length ? uint8ArrayToHexString(g) : void 0; } catch (_) { return void 0; } })() };
         }
       }
       return void 0;
