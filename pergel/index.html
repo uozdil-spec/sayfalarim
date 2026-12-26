@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1338">
+<meta name="surum" content="20261226-1339">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1338" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1338" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1338">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1338">
+<link rel="icon" href="ikon.svg?v=20261226-1339" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1339" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1339">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1339">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -855,7 +855,7 @@ button.cell svg.i{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1338"></script>
+<script async src="../sayac.js?v=20261226-1339"></script>
 </head>
 <body>
 <div id="app">
@@ -8315,7 +8315,7 @@ function uiProps(){try{railCtx();stpLater();sideAuto();toolDimLater();const ih=$
         pick(TRE('Dönüş','Twist'),[['0',TRE('Saat yönü tersine','Counter-clockwise')],['1',TRE('Saat yönünde','Clockwise')]],hx.lh?'1':'0',v=>{pushUndo();hx.lh=v==='1';e.pts=hxPts(hx);touch(e);uiProps();});ro(L('len'),fmt(hxLen(hx)*um())+' m');
         if(!hxExact(hx))row('',el('output',{className:'muted'},esc(TRE('YAKLAŞIK (yalnız katı işlemlerinde): konik ya da düz sarmal helis, yükseltme/süpürmede sık noktalardan geçen eğriyle kullanılır. Boy kesin (integral).','APPROXIMATE (solid operations only): a tapered or flat spiral is used in sweeps through a curve fitted to dense points. The length is exact (integral).'))));break;}
       if(bzOk(e)){ro(TRE('Tür','Type'),TRE('Geçiş eğrisi ('+(e.bz.length-1===3?'teğet':'düzgün')+', '+(e.bz.length-1)+'. derece Bezier)','Blend curve ('+(e.bz.length-1===3?'tangent':'smooth')+', degree '+(e.bz.length-1)+' Bezier)'));ro(L('len'),fmt(bzLen(e.bz)*um())+' m');break;}
-      {const Q=bgOk(e)?bgQty(e):null;ro(L('len'),fmt(Q?Q.len:polyLen(e))+' '+uL());if(!isPipe(e)){const c=el('input',{type:'checkbox',checked:!!e.closed});c.onchange=()=>{pushUndo();if(bgOk(e)){const n=e.bv.length;e.closed=c.checked;e.bg=e.closed?e.bg.slice(0,n-1).concat([e.bg[n-1]||0]):e.bg.slice(0,n-1);e.pts=bgPts(e.bv,e.bg,e.closed);}else e.closed=c.checked;touch(e);uiProps();};const w=el('div',{className:'chk'});w.appendChild(c);row(L('closed'),w);}
+      {const Q=bgOk(e)?bgQty(e):nbOk(e)?nbQty(e.nb):null;ro(L('len'),fmt(Q?Q.len:polyLen(e))+' '+uL()+(e.qa?' · '+TRE('YAKLAŞIK','APPROXIMATE'):''));if(!isPipe(e)){const c=el('input',{type:'checkbox',checked:!!e.closed});c.onchange=()=>{pushUndo();if(bgOk(e)){const n=e.bv.length;e.closed=c.checked;e.bg=e.closed?e.bg.slice(0,n-1).concat([e.bg[n-1]||0]):e.bg.slice(0,n-1);e.pts=bgPts(e.bv,e.bg,e.closed);}else e.closed=c.checked;touch(e);uiProps();};const w=el('div',{className:'chk'});w.appendChild(c);row(L('closed'),w);}
       if(e.closed)ro(L('area'),fmt((Q?Q.area:polyArea(e.pts))*um()*um())+' m²');if(Q)ro(TRE('Yay parçası','Arc segments'),String(e.bg.filter(b=>Math.abs(b)>1e-12).length));if(!isPipe(e)&&!e.st&&!e.ar){const b=el('button',{type:'button',className:'btn sm'});b.textContent=L('t_pedit');b.onclick=()=>{sel=new Set([e.id]);selChanged();setTool('pedit');};const w=el('div',{className:'chk'});w.appendChild(b);row('',w);}}break;
     case 'img':num(L('width'),()=>e.w,v=>{const k=v/e.w;e.w=v;e.h*=k;},.001);ro(L('height'),fmt(e.h)+' '+uL());num(L('angle'),()=>e.rot||0,v=>e.rot=v);
       num(L('imgOp'),()=>Math.round((e.op!=null?e.op:1)*100),v=>{e.op=Math.max(5,Math.min(100,v))/100;},1);
