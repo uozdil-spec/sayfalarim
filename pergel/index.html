@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-1205">
+<meta name="surum" content="20261226-1208">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16307a">
@@ -10,10 +10,10 @@
 <meta name="apple-mobile-web-app-title" content="Pergel">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Pergel: tarayıcıda çalışan 3B çizim programı. Çizgi, katı, katman, ölçü; DXF ve DWG açar, DXF kaydeder. Kurulumsuz, reklamsız. by uozdil">
-<link rel="icon" href="ikon.svg?v=20261226-1205" type="image/svg+xml">
-<link rel="icon" href="ikon-32.png?v=20261226-1205" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1205">
-<link rel="manifest" href="manifest.webmanifest?v=20261226-1205">
+<link rel="icon" href="ikon.svg?v=20261226-1208" type="image/svg+xml">
+<link rel="icon" href="ikon-32.png?v=20261226-1208" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="ikon-180.png?v=20261226-1208">
+<link rel="manifest" href="manifest.webmanifest?v=20261226-1208">
 <title>Pergel 3B Çizim · by uozdil</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&family=IBM+Plex+Sans+Condensed:wght@500;600&display=swap" rel="stylesheet">
@@ -855,7 +855,7 @@ button.cell svg.i{width:15px;height:15px;margin-right:4px;vertical-align:-3px}
   body.tbMobOn #ptBox{top:max(132px,var(--tbTb,0px))}
 }
 </style>
-<script async src="../sayac.js?v=20261226-1205"></script>
+<script async src="../sayac.js?v=20261226-1208"></script>
 </head>
 <body>
 <div id="app">
@@ -1594,7 +1594,7 @@ function cnAddCore(k,R,v,quiet){let m=null;
   doc.cnN=c.id;
   if(k==='dim'){const r0=R[0],h=dimHNow(),F0=cnFr(byId(r0.e));let d;if(r0.t==='l'&&F0){const e=byId(r0.e),W=cnLw(r0),a=W[0],b=W[1],dl=Math.hypot(b[0]-a[0],b[1]-a[1],(b[2]||0)-(a[2]||0))||1,dr=[(b[0]-a[0])/dl,(b[1]-a[1])/dl,((b[2]||0)-(a[2]||0))/dl],pp0=cross3(F0.n,dr),o=h*2.2,cg=e.t==='poly'&&e.closed?e.pts.reduce((m,q)=>[m[0]+q[0]/e.pts.length,m[1]+q[1]/e.pts.length,m[2]+(q[2]||0)/e.pts.length],[0,0,0]):null,mid=[(a[0]+b[0])/2,(a[1]+b[1])/2,((a[2]||0)+(b[2]||0))/2],pp=cg&&dt3(pp0,[cg[0]-mid[0],cg[1]-mid[1],cg[2]-mid[2]])>0?pp0.map(x=>-x):pp0,ka=e.t==='line'?'p1':'v'+r0.s,kb=e.t==='line'?'p2':'v'+((r0.s+1)%e.pts.length);
       d={t:'dim',k:'l3',a:[a[0],a[1],a[2]||0],b:[b[0],b[1],b[2]||0],d:[(a[0]+b[0])/2+pp[0]*o,(a[1]+b[1])/2+pp[1]*o,((a[2]||0)+(b[2]||0))/2+pp[2]*o],la:[e.id,ka],lb:[e.id,kb],h,cid:c.id,l:e.l,sk:e.sk};}
-    else if(F0){d=null;}else if(r0.t==='l'){const e=byId(r0.e),Lq=cnL(r0),u=cnD(Lq),n=cnN(u),cg=e.t==='poly'&&e.closed?e.pts.reduce((m,q)=>[m[0]+q[0]/e.pts.length,m[1]+q[1]/e.pts.length],[0,0]):null,o=h*2.2*(cg&&(-u[1])*(cg[0]-(Lq[0][0]+Lq[1][0])/2)+u[0]*(cg[1]-(Lq[0][1]+Lq[1][1])/2)>0?-1:1),ka=e.t==='line'?'p1':'v'+r0.s,kb=e.t==='line'?'p2':'v'+((r0.s+1)%e.pts.length);
+    else if(F0){const e=byId(r0.e);d={t:'dim',k:'rad',lc:e.id,c:e.c.slice(),r:e.r,ang:45,h,cid:c.id,l:e.l,sk:e.sk};}else if(r0.t==='l'){const e=byId(r0.e),Lq=cnL(r0),u=cnD(Lq),n=cnN(u),cg=e.t==='poly'&&e.closed?e.pts.reduce((m,q)=>[m[0]+q[0]/e.pts.length,m[1]+q[1]/e.pts.length],[0,0]):null,o=h*2.2*(cg&&(-u[1])*(cg[0]-(Lq[0][0]+Lq[1][0])/2)+u[0]*(cg[1]-(Lq[0][1]+Lq[1][1])/2)>0?-1:1),ka=e.t==='line'?'p1':'v'+r0.s,kb=e.t==='line'?'p2':'v'+((r0.s+1)%e.pts.length);
       d={t:'dim',k:'lin',ax:'a',a:Lq[0].slice(),b:Lq[1].slice(),d:[(Lq[0][0]+Lq[1][0])/2-u[1]/n*o,(Lq[0][1]+Lq[1][1])/2+u[0]/n*o,Lq[0][2]||0],la:[e.id,ka],lb:[e.id,kb],h,cid:c.id,l:e.l};}
     else{const e=cnC(r0);d={t:'dim',k:'rad',lc:e.id,c:e.c.slice(),r:e.r,ang:45,h,cid:c.id,l:e.l};}
     if(d){for(const [kk,vv] of Object.entries(d))if(Array.isArray(vv)&&kk!=='la'&&kk!=='lb')d[kk]=vv.map(Number);addEnt(d);c.dim=d.id;}}
@@ -2078,14 +2078,16 @@ function dim3Frame(e){let a=e.a,b=e.b;const d=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],L=
   if(X[2]<-1e-9||(Math.abs(X[2])<=1e-9&&(X[0]<-1e-9||(Math.abs(X[0])<=1e-9&&X[1]<0)))){X=X.map(v=>-v);const t=a;a=b;b=t;}
   const w=[e.d[0]-a[0],e.d[1]-a[1],(e.d[2]||0)-a[2]],k=dt3(w,X);let Y=[w[0]-X[0]*k,w[1]-X[1]*k,w[2]-X[2]*k];let off=Math.hypot(...Y);
   if(off<1e-9){Y=Math.abs(X[2])<.9?cross3([0,0,1],X):cross3([1,0,0],X);const l=Math.hypot(...Y)||1;Y=Y.map(v=>v/l);off=0;}else Y=Y.map(v=>v/off);return {a,b,X,Y,off,L};}
-function dim3Geom(e){const SF=typeof cnFr==='function'&&cnFr(e);if(SF){/* eğik taslaktaki ölçü: taslağın kendi düzleminde 2B hizalı ölçü gibi (yazı taslağa göre okunur, AutoCAD gibi) */
-    const lc=p=>cnLoc(SF,p),g=dimGeom(Object.assign({},e,{k:'lin',ax:'a',a:lc(e.a),b:lc(e.b),d:lc(e.d)})),W=q=>cnWld(SF,q[0],q[1]);
+function dim3Geom(e){const SF=typeof cnFr==='function'&&cnFr(e);if(SF)return skDimGeom(e,SF,{k:'lin',ax:'a',a:cnLoc(SF,e.a),b:cnLoc(SF,e.b),d:cnLoc(SF,e.d)});
+  return dim3Geom0(e);}
+/* eğik taslaktaki ölçü: taslağın kendi düzleminde 2B ölçü gibi kurulur, sonra düzleme taşınır (yazı taslağa göre okunur, AutoCAD gibi) */
+function skDimGeom(e,SF,lo){const g=dimGeom(Object.assign({},e,lo,{sk:null})),W=q=>cnWld(SF,q[0],q[1]);
     const txt=g.txt?[].concat(g.txt).map(t=>{const c=Math.cos((t.rot||0)*RAD),s2=Math.sin((t.rot||0)*RAD);return Object.assign({},t,{p:W(t.p),rot:0,u:[SF.u[0]*c+SF.v[0]*s2,SF.u[1]*c+SF.v[1]*s2,SF.u[2]*c+SF.v[2]*s2],v:[-SF.u[0]*s2+SF.v[0]*c,-SF.u[1]*s2+SF.v[1]*c,-SF.u[2]*s2+SF.v[2]*c]});}):null;
     return {segs:g.segs.map(q=>[W(q[0]),W(q[1])]),fills:g.fills.map(pl=>pl.map(W)),txt,n:SF.n.slice()};}
-  const F=dim3Frame(e),tmp=Object.assign({},e,{k:'lin',ax:'a',a:[0,0,0],b:[F.L,0,0],d:[F.L/2,F.off,0]}),g=dimGeom(tmp),W=q=>[F.a[0]+F.X[0]*q[0]+F.Y[0]*q[1],F.a[1]+F.X[1]*q[0]+F.Y[1]*q[1],F.a[2]+F.X[2]*q[0]+F.Y[2]*q[1]];
+function dim3Geom0(e){const F=dim3Frame(e),tmp=Object.assign({},e,{k:'lin',ax:'a',a:[0,0,0],b:[F.L,0,0],d:[F.L/2,F.off,0]}),g=dimGeom(tmp),W=q=>[F.a[0]+F.X[0]*q[0]+F.Y[0]*q[1],F.a[1]+F.X[1]*q[0]+F.Y[1]*q[1],F.a[2]+F.X[2]*q[0]+F.Y[2]*q[1]];
   const txt=g.txt?[].concat(g.txt).map(t=>{const c=Math.cos((t.rot||0)*RAD),s2=Math.sin((t.rot||0)*RAD);return Object.assign({},t,{p:W(t.p),rot:0,u:[F.X[0]*c+F.Y[0]*s2,F.X[1]*c+F.Y[1]*s2,F.X[2]*c+F.Y[2]*s2],v:[-F.X[0]*s2+F.Y[0]*c,-F.X[1]*s2+F.Y[1]*c,-F.X[2]*s2+F.Y[2]*c]});}):null;
   return {segs:g.segs.map(q=>[W(q[0]),W(q[1])]),fills:g.fills.map(pl=>pl.map(W)),txt,n:cross3(F.X,F.Y)};}
-function dimGeom(e){if(e.k==='l3')return dim3Geom(e);
+function dimGeom(e){if(e.k==='l3')return dim3Geom(e);if((e.k==='rad'||e.k==='dia')&&e.sk!=null&&e.c){const SF=cnFr(e);if(SF)return skDimGeom(e,SF,{c:cnLoc(SF,e.c)});}
   const h=e.h||18*ucm(),D=dsOf(e),segs=[],fills=[],z=(e.a||e.c)[2]||0,P=(x,y)=>[x,y,z];let txt=null;
   const arrow=(x,y,dx,dy)=>{const q=D.asz;                       // head at x,y pointing along dx,dy
     if(D.arrow==='tick'){const k=Math.SQRT1_2*q*.6,tx=(dx-dy)*k,ty=(dy+dx)*k;segs.push([P(x-tx,y-ty),P(x+tx,y+ty)]);}
