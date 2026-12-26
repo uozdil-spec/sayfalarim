@@ -32,4 +32,15 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(A.twIn,'döndürülmüş pencerede köşe elle hesapla aynı yerde '+A.twp);
   chk(A.title&&A.oda&&A.g2,'pafta başlığı, modeldeki yazı ve kırpılmış pencere çizildi');
   chk(A.dlg&&/420 × 297 mm · 3 görünüm penceresi \(ölçek 1:50, 1:100, 1:50\)/.test(A.info),'pafta penceresi: '+A.info);
+  const RB=ev(`[0,1].map(k=>(((sheetSVG({lyt:k})||{}).svg||'').match(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" fill="none"/g)||[]).length)`),VO=ev(`doc.lyts.map(l=>l.vps.map(v=>(v.on?1:0)+(v.clip?'k':'')).join(''))`);
+  chk(RB[0]===2&&RB[1]===2,'pencere kenarı: kırpma sınırı olmayan pencerelerde, kapalı pencerede de çizildi '+RB+' '+VO);
+  /* kaydet-aç, geri al: paftalar ve pafta blokları korunur, sekmeler yeniden kurulur */
+  const S0=ev(`(()=>{const sig=()=>JSON.stringify((doc.lyts||[]).map(l=>[l.nm,l.vps.length,(doc.blocks[l.b]||{ents:[]}).ents.length]));const s0=sig();
+    const J=JSON.stringify(cleanDoc(doc));loadDoc(JSON.parse(J));const s1=sig();const tabs=[...document.querySelectorAll('#lytBar button')].map(b=>b.textContent).join('|');
+    const svg=(sheetSVG({lyt:0})||{}).svg||'';pushUndo();const n0=doc.entities.length;doc.entities.splice(0,1);undo();const s2=sig();
+    return {s0,s1,s2,tabs,svg:svg.length,n:doc.entities.length===n0};})()`);
+  chk(S0.s0===S0.s1&&/Model\|Layout1\|Pafta 2/.test(S0.tabs)&&S0.svg>1000,'kaydet-aç: paftalar, bloklar ve sekmeler aynı '+S0.s1+' '+S0.tabs);
+  chk(S0.s2===S0.s0&&S0.n,'geri al sonrası paftalar yerinde '+S0.s2);
+  const S1=await ev(`(async()=>{const d=JSON.parse(JSON.stringify(cleanDoc(doc)));delete d.lyts;for(const k in d.blocks)if(/^ps_/.test(k))delete d.blocks[k];loadDoc(d);await new Promise(r=>setTimeout(r,60));return {bar:!!document.getElementById('lytBar'),ly:!!doc.lyts};})()`);
+  chk(!S1.bar&&!S1.ly,'paftasız çizim açılınca sekme çubuğu kalkar');
   log('SONUÇ '+ok+'/'+(ok+bad));}
