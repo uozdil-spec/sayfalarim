@@ -5,7 +5,7 @@ async function T(ev,log,W){
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   /* her araç şeritte bir kez, her sekme kendi araçlarını gösteriyor */
   const a=JSON.parse(ev(`(()=>{const all=TOOLS.flatMap(q=>q[1]);const dom=[...document.querySelectorAll('#rail .rg .tool')].map(b=>b.dataset.tool);const miss=all.filter(t=>!dom.includes(t)),dup=dom.filter((t,i)=>dom.indexOf(t)!==i);return JSON.stringify({n:all.length,d:dom.length,miss,dup,groups:TOOLS.map(q=>q[0]+':'+q[1].length)});})()`));
-  log('araçlar: '+a.n+' şeritte '+a.d+' · '+a.groups.join(' '));chk('eksik araç yok',!a.miss.length,a.miss);chk('çift araç yok',!a.dup.length,a.dup);chk('175 araç (25.12: 8 çizim/ölçü + 11 katı + 11 çizim 2. grup + 8 çizim 3. grup; 26.12 Taslak)',a.n===175);
+  log('araçlar: '+a.n+' şeritte '+a.d+' · '+a.groups.join(' '));chk('eksik araç yok',!a.miss.length,a.miss);chk('çift araç yok',!a.dup.length,a.dup);chk('176 araç (25.12: 8 çizim/ölçü + 11 katı + 11 çizim 2. grup + 8 çizim 3. grup; 26.12 Taslak, Taslaktan katı)',a.n===176);
   const ins=JSON.parse(ev(`(()=>{wsSet('ins');closeModal(false);const v=[...document.querySelectorAll('#rail [data-rt]')].filter(b=>!b.hidden).map(b=>b.dataset.rt);return JSON.stringify({v,rt:S.rtab});})()`));
   log('İnşaat sekmeleri: '+ins.v.join(',')+' açık '+ins.rt);chk('İnşaat 5 sekme önce',ins.v.slice(0,5).join()==='gMod,gTas,gMim,gSis,gHes');chk('Model açık',ins.rt==='gMod');
   /* kısayolla başlatılan araç kendi sekmesini açar */
