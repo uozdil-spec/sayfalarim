@@ -1449,6 +1449,8 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
           return this.convertPolyline3d(entity_tio, commonAttrs, object_ptr);
         } else if (fixedtype == Dwg_Object_Type.DWG_TYPE_POLYLINE_PFACE) {
           return this.convertPolylinePface(commonAttrs, object_ptr);
+        } else if (fixedtype == Dwg_Object_Type.DWG_TYPE_POLYLINE_MESH) {
+          return this.convertPolylineMesh(entity_tio, commonAttrs, object_ptr);
         } else if (fixedtype == Dwg_Object_Type.DWG_TYPE_PROXY_ENTITY) {
           return this.convertProxyEntity(entity_tio, commonAttrs, object_ptr);
         } else if (fixedtype == Dwg_Object_Type.DWG_TYPE_RAY) {
@@ -1488,7 +1490,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
             try { const d = this.getDimensionCommonAttrs(entity_tio); if (d && d.name) return { ...commonAttrs, ...d }; } catch (_) {}
           }
           this.unknownEntityCount++;
-          const un = String(dxfname || originalDxfName || "");
+          const un = String((dxfname && dxfname !== "UNKNOWN_ENT" ? dxfname : "") || originalDxfName || dxfname || "");
           if (un && !/^(BLOCK|ENDBLK|SEQEND|VERTEX.*|ATTRIB|ATTDEF)$/.test(un)) return { type: un, ...commonAttrs, pergelUnknown: true, graphicsData: (() => { try { const g = libredwg.dwg_entity_get_preview(object_ptr); return g && g.length ? uint8ArrayToHexString(g) : void 0; } catch (_) { return void 0; } })() };
         } else {
           /* Pergel: sınıf numaralı (değişken) türler buraya düşer: yay ölçüsü ve büyük yarıçap ölçüsü kendi bloğuyla, kalanlar adıyla bildirilir */
@@ -3184,6 +3186,23 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         surfaceNDensity: 0
       };
     }
+    /** Pergel: an M×N polygon mesh (POLYLINE_MESH): its vertices row by row, m and n counts and the closed flags (1: M closed, 32: N closed). */
+    convertPolylineMesh(entity, commonAttrs, object) {
+      const libredwg = this.libredwg, g = (k) => { try { return libredwg.dwg_dynapi_entity_data(entity, k); } catch (_) { return void 0; } };
+      let vertices = [];
+      try { vertices = libredwg.dwg_entity_polyline_3d_get_vertices(object) ?? []; } catch (_) { vertices = []; }
+      /* the polyline-3d reader does not walk mesh vertices: take the VERTEX_MESH objects owned by this mesh, in file order */
+      if (!vertices.length && this.dataPtr) {
+        if (!this._vmesh) { this._vmesh = new Map(); const data = this.dataPtr, nobj = libredwg.dwg_get_num_objects(data);
+          for (let i = 0; i < nobj; i++) { const o = libredwg.dwg_get_object(data, i); if (!o || libredwg.dwg_object_get_fixedtype(o) != Dwg_Object_Type.DWG_TYPE_VERTEX_MESH) continue;
+            const en = libredwg.dwg_object_to_entity(o), et = libredwg.dwg_object_to_entity_tio(o); if (!en || !et) continue; const oh = libredwg.dwg_object_entity_get_ownerhandle_object(en), ow = oh ? String(oh.absolute_ref) : ""; if (!ow) continue;
+            const pt = libredwg.dwg_dynapi_entity_data(et, "point"), fl = libredwg.dwg_dynapi_entity_data(et, "flag"); let L = this._vmesh.get(ow); if (!L) this._vmesh.set(ow, L = []); if (pt) L.push({ point: pt, flag: fl }); } }
+        const me = libredwg.dwg_object_to_entity(object), mh = me ? libredwg.dwg_object_entity_get_handle_object(me) : null;
+        vertices = (mh && this._vmesh.get(String(mh.value))) || [];
+      }
+      return { type: "POLYMESH", ...commonAttrs, flag: g("flag") || 0, m: g("num_m_verts") || 0, n: g("num_n_verts") || 0, smooth: g("curve_type") || 0,
+        vertices: vertices.map((v) => ({ x: v.point.x, y: v.point.y, z: v.point.z, flag: v.flag })) };
+    }
     convertProxyEntity(entity, commonAttrs, objectPtr) {
       const libredwg = this.libredwg;
       const proxyEntityClassId = libredwg.dwg_dynapi_entity_data(entity, "proxy_id");
@@ -3869,6 +3888,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       this.orphanEntitiesByBlock = null;
       this.ownerlessOrphanIndices = null;
       this.orphanIndexDataPtr = data;
+      this.entityConverter.dataPtr = data; this.entityConverter._vmesh = null;
       this.layerPlotFlagSupported = true;
       const db = {
         tables: {
@@ -4126,6 +4146,8 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
       const num_owned = libredwg.dwg_dynapi_entity_data(item, "num_owned");
       const flags = libredwg.dwg_dynapi_entity_data(item, "flag");
       const description = libredwg.dwg_dynapi_entity_data(item, "description");
+      let xrefPath = "";
+      try { xrefPath = (flags & 4) ? (libredwg.dwg_dynapi_entity_data(item, "xref_pname") || "") : ""; } catch (_) {}
       const basePoint = libredwg.dwg_dynapi_entity_data(item, "base_pt");
       const insertionUnits = libredwg.dwg_dynapi_entity_data(item, "insert_units");
       const explodability = libredwg.dwg_dynapi_entity_data(item, "explodable");
@@ -4183,6 +4205,7 @@ var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "sy
         ...commonAttrs,
         flags,
         description,
+        xrefPath,
         basePoint,
         layout,
         insertionUnits,

@@ -5,7 +5,7 @@ const S=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 function fn(n){const i=S.indexOf('function '+n+'(');if(i<0)throw n;let d=0,k=S.indexOf('{',i);for(;;k++){if(S[k]==='{')d++;else if(S[k]==='}'&&--d===0)break;}return S.slice(i,k+1);}
 const ln=p=>{const i=S.indexOf(p);return S.slice(i,S.indexOf('\n',i));};
 const src=[ln('const RAD=Math.PI/180;'),ln('const UNITS={mm'),ln('const arcSpan='),ln('const ustr='),'const PLAIN={line:1,poly:1,circle:1,arc:1};',
- ...['newDoc','aciHex','ltMap','polyArea','dwgToRaw','parseDXF','bulgePts','hatchArc','hatchSpline','bspline','importRaw','hatchLines','hatchPat','hatchNest','lwIdx'].map(fn),ln('const HPMAX='),ln('let OUTMAX='),ln('const LWI='),ln('let LTDI='),
+ ...['newDoc','aciHex','ltMap','polyArea','dwgToRaw','parseDXF','bulgePts','hatchArc','hzArc','hatchSpline','bspline','importRaw','hatchLines','hatchPat','hatchNest','lwIdx'].map(fn),ln('const HPMAX='),ln('let OUTMAX='),ln('const LWI='),ln('let LTDI='),
  'return {dwgToRaw,parseDXF,importRaw,hatchLines,hatchNest,hatchPat};'].join('\n');
 const THREE=require(process.env.THREE||'three');const P=new Function('THREE',src)(THREE);
 let bad=0;const ok=(c,m)=>{console.log((c?'  ok ':'HATA ')+m);if(!c)bad++;};
