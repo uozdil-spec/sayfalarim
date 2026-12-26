@@ -10,7 +10,7 @@ async function T(ev,log,W){
   W.__sum=`(res)=>{const d=res.doc;const m={};let n=0;const put=(e,lay)=>{let q={len:0,area:0};try{q=entQty(e);}catch(_){}const k=lay+'|'+e.t+(e.closed?'·k':'');const r=m[k]||(m[k]={n:0,len:0,area:0});r.n++;r.len+=q.len||0;r.area+=q.area||0;n++;};
     const lname=id=>{const l=d.layers.find(x=>x.id===id);return l?l.name:'?';};
     const walk=(e,lay,dep)=>{if(e.t==='ins'&&dep<8){for(const c of insEnts(e,dep))walk(c,c.l!=null&&c.l!==e.l?lname(c.l):lay,dep+1);return;}put(e,lay);};
-    for(const e of d.entities)walk(e,lname(e.l),0);return {n,m,npap:res.npap||0,sk:Object.entries(res.skc||{}).map(([k,v])=>k+'×'+v),apx:Object.keys(res.apx||{}),pxy:res.pxy||{},msg:res.msg||''};}`;
+    for(const e of d.entities)walk(e,lname(e.l),0);return {n,m,npap:res.npap||0,sk:Object.entries(res.skc||{}).map(([k,v])=>k+'×'+v),apx:Object.keys(res.apx||{}),pxy:res.pxy||{},msg:res.msg||'',ly:(d.lyts||[]).map(l=>l.nm+':'+l.vps.length+'p:'+(l.n||0)).join(',')};}`;
   const names=(cfg.l||L18).split(',');const SK={},AP={},PX={},ER=[];
   for(const f of names){
     let bd=null,tx=null;try{const r=await fetch(url(f+'.dwg'));if(r.ok)bd=await r.arrayBuffer();}catch(_){}try{const r=await fetch(url(f+'.dxf'));if(r.ok)tx=await r.text();}catch(_){}
@@ -25,7 +25,8 @@ async function T(ev,log,W){
       const diff=keys.filter(k=>{const a=A.m[k]||{n:0,len:0,area:0},b=B.m[k]||{n:0,len:0,area:0};return a.n!==b.n||!rl(a.len,b.len)||!rl(a.area,b.area);});
       dd=diff.length?' DWG–DXF farkı: '+JSON.stringify(diff.map(k=>[k,A.m[k]&&A.m[k].n||0,B.m[k]&&B.m[k].n||0,+(A.m[k]&&A.m[k].len||0).toPrecision(8),+(B.m[k]&&B.m[k].len||0).toPrecision(8)])):' DWG ve DXF aynı';
       if(cfg.k)chk(!diff.length,f+':'+dd);}
-    log(f+': DWG '+A.n+' nesne'+(B&&!B.err?', DXF '+B.n+(B.sk.length?' (DXF atlanan '+JSON.stringify(B.sk)+')':''):'')+(A.npap?" · pafta "+A.npap:"")+(A.sk.length?' · atlanan '+JSON.stringify(A.sk):'')+(A.apx.length?' · YAKLAŞIK '+JSON.stringify(A.apx):'')+(Object.keys(A.pxy).length?' · vekil '+JSON.stringify(A.pxy):'')+dd);
+    log(f+': DWG '+A.n+' nesne'+(B&&!B.err?', DXF '+B.n+(B.sk.length?' (DXF atlanan '+JSON.stringify(B.sk)+')':''):'')+(A.npap?" · pafta "+A.npap:"")+(A.sk.length?' · atlanan '+JSON.stringify(A.sk):'')+(A.apx.length?' · YAKLAŞIK '+JSON.stringify(A.apx):'')+(Object.keys(A.pxy).length?' · vekil '+JSON.stringify(A.pxy):'')+dd+(A.ly||(B&&B.ly)?' · paftalar DWG ['+A.ly+']'+(B&&!B.err?' DXF ['+B.ly+']':''):''));
+    if(B&&!B.err&&(A.ly||B.ly))chk(A.ly===B.ly,f+' paftaları DWG ve DXF aynı');
     chk(true,f+' açıldı');
   }
   log('ATLANAN '+JSON.stringify(SK));log('YAKLAŞIK '+JSON.stringify(AP));log('VEKİL '+JSON.stringify(PX));log('HATA '+JSON.stringify(ER));
