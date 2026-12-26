@@ -2,7 +2,7 @@
 async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));const Q=new URLSearchParams(location.search);const w=+(Q.get('w')||1920),h=+(Q.get('h')||1080),ws=Q.get('ws')||'gen';
   W.frameElement.style.width=w+'px';W.frameElement.style.height=h+'px';await wait(400);let ok=0,n=0;
   const J=c=>JSON.parse(ev(`JSON.stringify((()=>{${c}})())`));
-  ev(`(()=>{try{tourEnd();}catch(e){}S.tourDone=1;S.howHide=false;loadDoc(newDoc());closeModal(false);wsSet('${ws}');})()`);await wait(500);ev(`closeModal(false)`);
+  ev(`(()=>{try{tourEnd();}catch(e){}S.tourDone=1;S.howHide=false;loadDoc(newDoc());closeModal(false);${Q.get('dark')?"document.documentElement.dataset.theme='dark';try{applyTheme();}catch(e){}":''}${Q.get('rail')==='min'?'railOffSet(false,true);railMinSet(true,true);':Q.get('rail')==='off'?'railMinSet(false,true);railOffSet(true,true);':'railMinSet(false,true);railOffSet(false,true);'}wsSet('${ws}');})()`);await wait(500);ev(`closeModal(false)`);
   ev(`(()=>{addEnt({t:'box',p:[0,0,0],sx:100,sy:60,sz:40,rot:0,l:1});zoomFit();})()`);await wait(300);
   const names=J(`const s=new Set();for(const [g,ts] of TOOLS)for(const t of ts)s.add(t);return [...s];`);const bad=[];
   for(const t of names){if(t==='present')continue;ev(`(()=>{try{closeModal(false);}catch(e){}try{setTool(null);}catch(e){}try{setTool('${t}');}catch(e){}})()`);await wait(80);

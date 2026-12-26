@@ -725,6 +725,7 @@ body.pres .tbDock,body.pres .tbar.fl{display:none!important}
   body.pmCard #toolPM{display:flex;flex-direction:column;flex:none;max-height:46%;overflow-y:auto;margin-bottom:6px}
   #toolPM>#visHud,#toolPM>#sunHud,#toolPM>#secHud{display:none}#toolPM>#visHud.on,#toolPM>#sunHud.on,#toolPM>#secHud.on{display:flex}
   #toolPM .hd{cursor:default!important}
+  #toolPM.fly{position:absolute;left:6px;bottom:6px;width:240px;display:flex;flex-direction:column;gap:7px;overflow-y:auto;overflow-x:hidden;padding:6px;background:var(--panel);border:1px solid var(--rule);border-radius:9px;z-index:42;scrollbar-width:thin}
 }
 </style>
 <style id="ui8">
@@ -3116,10 +3117,13 @@ function render(){
   if(V3W.on){const q=v3Rect();if(q){octx.save();octx.setTransform(1,0,0,1,0,0);octx.clearRect(q.x*dpr-1,q.y*dpr-1,q.w*dpr+2,q.h*dpr+2);octx.restore();}}
 }
 function resize(){
-  const r=viewEl.getBoundingClientRect();vw=Math.max(50,r.width);vh=Math.max(50,r.height);dpr=GQ()==='fast'?1:Math.min(window.devicePixelRatio||1,2);
+  const r=viewEl.getBoundingClientRect(),r0=resize.r;resize.r={x:r.left+r.width/2,y:r.top+r.height/2,w:r.width,h:r.height};vw=Math.max(50,r.width);vh=Math.max(50,r.height);dpr=GQ()==='fast'?1:Math.min(window.devicePixelRatio||1,2);
   if(renderer){renderer.setPixelRatio(dpr);renderer.setSize(vw,vh,false);}
   for(const k in fatMats)fatMats[k].resolution.set(vw,vh);
-  ov.width=Math.round(vw*dpr);ov.height=Math.round(vh*dpr);requestRender();
+  ov.width=Math.round(vw*dpr);ov.height=Math.round(vh*dpr);
+  /* çizim alanı kenarlardan daralıp genişleyince (araç bölmesi, çubuklar) çizim ekranda yerinde kalır: ortası kaydığı kadar görünüm kaydırılır */
+  try{if(r0&&cam&&r0.h===resize.r.h&&(Math.abs(resize.r.x-r0.x)>.5||Math.abs(resize.r.y-r0.y)>.5)&&!WALK){updCam();cam.updateMatrixWorld();panBy(-(resize.r.x-r0.x),-(resize.r.y-r0.y));updCam();}}catch(_){}
+  requestRender();
 }
 function updGrid(){
   const w=wpp();let step=Math.pow(10,Math.ceil(Math.log10(Math.max(w*12,1e-9))));
@@ -8597,9 +8601,13 @@ function pmOk(){const b=document.body;return !tbMob()&&!b.classList.contains('ra
 function paneDock(){const R=$('#rail');if(!R||!viewEl)return;let P=$('#toolPM');if(!P){P=el('div',{id:'toolPM'});P.setAttribute('role','region');P.setAttribute('aria-label',TRE('Etkin araç','Active tool'));}if(P.parentElement!==R)R.appendChild(P);
   const ok=pmOk(),m=$('#modal'),mo=m&&m.classList.contains('on'),on2=id=>{const e=$('#'+id);return !!e&&e.classList.contains('on');};
   /* araç kutuları: etkin araç ya da açık bir görünüm/güneş/kesit paleti varsa araç listesinin yerine; yalnız Nasıl kullanılır kartı varsa listenin üstüne */
-  const pal=['visHud','sunHud','secHud'].some(on2),act=ok&&(!!tool||pal),hc=$('#howC'),hcOn=!!hc&&hc.isConnected&&!!hc.innerHTML&&hc.style.display!=='none'&&!mo;
-  for(const id of ['hud','hint','ptBox','visHud','sunHud','secHud','howC']){const e=$('#'+id);if(!e)continue;const dock=ok&&(id==='howC'?hcOn&&(act||!tool):act);const want=dock?P:viewEl;if(e.parentElement!==want){want.appendChild(e);if(id==='howC'){if(want===P){e.style.left='';e.style.top='';e.style.right='';e.style.zIndex='';}else try{howPlace(e);}catch(_){}}}}
-  document.body.classList.toggle('pmOn',act);document.body.classList.toggle('pmCard',ok&&!act&&hcOn);}
+  const B=document.body,pal=['visHud','sunHud','secHud'].some(on2),hc=$('#howC'),hcOn=!!hc&&hc.isConnected&&!!hc.innerHTML&&hc.style.display!=='none'&&!mo;
+  /* sol panel daraltılmış ya da kapalıyken: araç açılınca aynı yerde geçici bir bölme açılır, çizim onun bittiği yerden başlar; araç bitince bölme kapanır (çizim yerinden oynamaz) */
+  const flyOk=!ok&&!tbMob()&&!B.classList.contains('pres')&&B.classList.contains('tbOn')&&(B.classList.contains('railOff')||!!S.railMin),fly=flyOk&&(!!tool||pal||hcOn);
+  if(fly){if(P.parentElement!==$('#view'))$('#view').appendChild(P);}else if(P.parentElement!==R)R.appendChild(P);P.classList.toggle('fly',fly);
+  const act=(ok||fly)&&(!!tool||pal);
+  for(const id of ['hud','hint','ptBox','visHud','sunHud','secHud','howC']){const e=$('#'+id);if(!e)continue;const dock=(ok||fly)&&(id==='howC'?hcOn&&(act||!tool):act);const want=dock?P:viewEl;if(e.parentElement!==want){want.appendChild(e);if(id==='howC'){if(want===P){e.style.left='';e.style.top='';e.style.right='';e.style.zIndex='';}else try{howPlace(e);}catch(_){}}}}
+  B.classList.toggle('pmOn',act&&ok);B.classList.toggle('pmCard',ok&&!act&&hcOn);if(B.classList.contains('pmFly')!==fly){B.classList.toggle('pmFly',fly);try{tbLayout();}catch(_){}}}
 /* kutular kendi kendine açılıp kapanınca (sınıf/stil değişince) yeniden yerleştir */
 let PMW=0;function pmWatch(){if(PMW||typeof MutationObserver==='undefined')return;PMW=1;let q=0;const go=()=>{if(q)return;q=1;requestAnimationFrame(()=>{q=0;try{paneDock();}catch(_){}});};
   const mo=new MutationObserver(go);for(const id of ['hud','hint','ptBox','visHud','sunHud','secHud','modal'])if($('#'+id))mo.observe($('#'+id),{attributes:true,attributeFilter:['class']});
@@ -8613,11 +8621,12 @@ function tbLayout(){const V=$('#view');if(!V)return;const R=V.getBoundingClientR
   let y=6;if(!mob){for(const r of [kb,sb])if(r&&r.bottom>R.top&&r.top<R.top+90)y=Math.max(y,r.bottom-R.top+6);}else{for(const r of [kb,vb])if(r&&r.top<R.top+130&&r.bottom>R.top)y=Math.max(y,r.bottom-R.top+6);}
   T.style.top=px(y);T.style.left='6px';const tr=mob?6:(vb&&vb.bottom-R.top>y+2?R.right-vb.left+8:6);T.style.right=px(tr);
   const tH=T.children.length?T.getBoundingClientRect().height:0,yB=tH?y+tH+6:y;
+  const pmW=!mob&&document.body.classList.contains('pmFly')?240:0,PM=$('#toolPM');if(pmW&&PM){PM.style.top=px(Math.max(yB,6));}Lc.style.left=px(pmW?pmW+12:6);
   Lc.style.top=px(Math.max(yB,6));const bB=B.children.length?B.getBoundingClientRect().height+6:0;Lc.style.bottom=px(bB?bB+6:6);
   const vbB=vb?vb.bottom-R.top+8:6;Rc.style.top=px(Math.max(yB,vbB));Rc.style.bottom=px(bB?bB+6:6);
   /* uzun dikey çubuk bölünür (iki sütun) */
   for(const c of [Lc,Rc]){const h=c.getBoundingClientRect().height;c.querySelectorAll('.tbar').forEach(b=>{const m=Math.max(120,h);b.style.maxHeight=px(m);const bb=b.querySelector('.tbB');if(bb)bb.style.maxHeight=px(m-17);});}
-  const lw=Lc.children.length?Lc.getBoundingClientRect().width+6:0,rw=Rc.children.length?Rc.getBoundingClientRect().width+6:0;
+  const lw=(Lc.children.length?Lc.getBoundingClientRect().width+6:0)+(pmW?pmW+6:0),rw=Rc.children.length?Rc.getBoundingClientRect().width+6:0;
   st.setProperty('--tbL',px(lw));st.setProperty('--tbR',px(rw));st.setProperty('--tbTb',px(tH?yB:0));st.setProperty('--tbBh',px(bB));st.setProperty('--v3T',px(Math.max(yB,vbB)));st.setProperty('--vbB',px(vb?vb.bottom-R.top:0));
   /* çizim alanı çubukların bittiği yerden başlar: üst şerit (çubuk, kat/adım çubuğu, görünüm düğmeleri), sol/sağ/alt çubuklar */
   {const fr=document.body.classList.contains('tbOn')&&!document.body.classList.contains('pres');let cT=0,cL=0,cR=0,cB=0;
