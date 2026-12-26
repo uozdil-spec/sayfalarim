@@ -21,4 +21,5 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));const
   chk('Tuval ölçüsü = çizim ölçüsü (vw,vh)',q.gl&&Math.abs(q.gl[0]-q.vw)<1.5&&Math.abs(q.gl[1]-q.vh)<1.5,JSON.stringify([q.gl,q.vw,q.vh]));
   chk('Araç açılınca çizim ekranda yerinde kalır (nokta 100,50)',Math.hypot(P1[0]-P0[0],P1[1]-P0[1])<1,JSON.stringify([P0,P1]));
   ev(`setTool(null)`);await wait(300);const P2=sp();chk('Araç bitince de yerinde',Math.hypot(P2[0]-P0[0],P2[1]-P0[1])<1,JSON.stringify(P2));
+  if(Q.get('keep')&&t!=='none'){ev(`setTool('${t}')`);await wait(400);}
   log('SONUÇ '+ok+'/'+n);}
