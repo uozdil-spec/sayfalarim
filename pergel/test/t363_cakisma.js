@@ -25,7 +25,7 @@ async function T(ev,log,W){const q=new URLSearchParams(location.search);const wa
   chk('tam ekran 3B: görünüm düğmeleri saklı',ev(`getComputedStyle(document.getElementById('viewbar')).display`)==='none');
   ev(`v3Open(false)`);await wait(400);chk('3B kapanınca görünüm düğmeleri geri',ev(`getComputedStyle(document.getElementById('viewbar')).display`)!=='none');
   /* sol panel: kapat / aç, menüde, Varsayılana dön, kayıt */
-  ev(`document.getElementById('railOffB').click()`);await wait(300);chk('panel içindeki düğme paneli kapatır',ev(`getComputedStyle(document.getElementById('rail')).display`)==='none'&&ev(`S.railOff===true`));
+  ev(`document.getElementById('railOffB').click()`);await wait(300);chk('panel içindeki düğme paneli kapatır, yerinde ince açma şeridi kalır',ev(`document.getElementById('rail').getBoundingClientRect().width<=30&&getComputedStyle(document.getElementById('railBackB')).display!=='none'`)&&ev(`S.railOff===true`));
   ev(`document.getElementById('railTogB').click()`);await wait(300);chk('üst çubuktaki düğme geri açar',ev(`getComputedStyle(document.getElementById('rail')).display`)!=='none'&&ev(`S.railOff===false`));
   chk('çizim alanı panel kapalıyken genişler',J(`railOffSet(true);const a=document.getElementById('view').getBoundingClientRect().width;railOffSet(false);return a;`)>0);
   {const r=J(`return [...document.querySelectorAll('#rail .rpanes')].map(p=>[p.scrollWidth,p.clientWidth,getComputedStyle(p).overflowX])`);chk('yatay kaydırma çubuğu yok',r.every(x=>x[2]==='hidden'||x[0]<=x[1]+1),JSON.stringify(r));}
