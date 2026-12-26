@@ -3,12 +3,12 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   const J=c=>{try{return JSON.parse(ev(`JSON.stringify((()=>{${c}})())`));}catch(er){log('✗ HATA '+String(er.message||er).slice(0,240));n++;return {ok:false,m:'hata'};}};const rel=(a,b,t=1e-9)=>Math.abs(a-b)<=t*Math.max(1,Math.abs(b));const PI=Math.PI;
   ev(`(()=>{try{tourEnd();}catch(e){}S.tourDone=1;S.howHide=true;loadDoc(newDoc());closeModal(false);wsSet('gen');S.snOnly=false;window.VOL=id=>Math.abs(OK.getVolume(occShape(byId(id))));})()`);await wait(500);
   /* 1 SAC: L, t 2, r 3, w 40 */
-  let q=J(`const P=[[0,0,0],[100,0,0],[100,0,50]],N=k3Plane(P),R=smBuild(P,N,2,3,40,false);if(!R.ok)return {ok:false,m:R.msg};const e=addEnt(occEnt(R.h,1));e.sm={pts:P,N,t:2,r:3,w:40,mid:false};
+  let q=J(`const P=[[0,0,0],[100,0,0],[100,0,50]],N=k3Plane(P),R=smBuild(P,N,2,3,40,false);if(!R.ok)return {ok:false,m:R.msg};const e=addEnt(occEnt(R.h,1));e.shm={pts:P,N,t:2,r:3,w:40,mid:false};
     const rad=OK.getSubShapes(R.h,'face').map(f=>{const d=OK.surfaceData(f);return d.kind==='cylinder'?+d.radius.toFixed(9):null;}).filter(x=>x!=null).sort();const B=OK.getBoundingBox(R.h);return {ok:true,id:e.id,V:R.V,N,rad,B:[B.xmin,B.xmax,B.ymin,B.ymax,B.zmin,B.zmax].map(x=>+x.toFixed(6)),nb:R.bends.length}`);
   chk('L sac kuruldu, 1 büküm',q.ok&&q.nb===1,q.m||JSON.stringify(q.N));
   if(q.ok){const Vx=2*40*(96+46+PI/2*4);chk('sac hacmi t·w·(düz + θ·(r+t/2)) = 2·40·(142+2π) = '+Vx.toFixed(6),rel(q.V,Vx,1e-9),q.V);chk('büküm yüzleri iç 3, dış 5',JSON.stringify(q.rad)==='[3,5]',JSON.stringify(q.rad));chk('dış ölçü: x −1..101, z −1..50',JSON.stringify([q.B[0],q.B[1],q.B[4],q.B[5]])==='[0,101,-1,50]',JSON.stringify(q.B));}
   const SM=q.id;
-  q=J(`const e=byId(${SM}),a=smFlat(e.sm,'din'),m=smFlat(e.sm,'mid');return {a:a.L,k:a.kD,m:m.L,bands:a.bands}`);
+  q=J(`const e=byId(${SM}),a=smFlat(e.shm,'din'),m=smFlat(e.shm,'mid');return {a:a.L,k:a.kD,m:m.L,bands:a.bands}`);
   {const k=.65+.5*Math.log10(1.5),La=142+PI/2*(3+k/2*2),Lm=142+PI/2*4;chk('DIN 6935 k = 0,65 + 0,5·log(r/s) = '+k.toFixed(6),rel(q.k*2,k,1e-12),q.k*2);chk('açınım DIN: 142 + π/2·(3 + k·2/2) = '+La.toFixed(6),rel(q.a,La,1e-12),q.a);chk('açınım orta çizgi (yerli kuralsız): 142 + 2π = '+Lm.toFixed(6),rel(q.m,Lm,1e-12),q.m);chk('büküm bandı 96 … 96 + BA',q.bands&&rel(q.bands[0][0],96,1e-12)&&rel(q.bands[0][1]-q.bands[0][0],La-142,1e-12),JSON.stringify(q.bands));}
   q=J(`const R=smFlatEnts(byId(${SM}),'din',[0,200,0]);const r=R.ents[0];return {L:r.pts[1][0]-r.pts[0][0],W:r.pts[2][1]-r.pts[1][1],n:R.ents.length}`);chk('açınım levhası L × 40, büküm çizgileri + yazı',q.W===40&&q.n===5,JSON.stringify(q));
   q=J(`const e=byId(${SM});showSmFlat(e);const t=document.querySelector('#modal.on .body').textContent;closeModal(false);return t`);chk('açınım penceresinde YABANCI STANDART + YERLİ satır + fark',/YABANCI STANDART/.test(q)&&/YERLİ/.test(q)&&/Fark/.test(q));
