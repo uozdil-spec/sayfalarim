@@ -23439,6 +23439,37 @@ function mtLead(t,o,h){let m,u=String(t||'');const lead=u.match(/^\{?((?:\\[fFWQ
 function rawFonts(R){const ks=new Set(['arimo']);for(const k in R.styles||{}){const st=R.styles[k];ks.add(fontKey(st.f,st.fam).k);}const chk=L=>{for(const r of L||[]){if(r&&typeof r.text==='string'&&/\\f/.test(r.text))for(const k in FTTF)ks.add(k);if(r&&r.items)chk(r.items);}};chk(R.ents);for(const b of Object.values(R.blocks||{}))chk(b.ents);return [...ks];}
 /* içe aktarmada en çok nesne: tarayıcı belleğine göre (nesne başına ~1 KB, bellek sınırının yarısı); aşılırsa sayılır ve söylenir */
 let OUTMAX=(()=>{try{const L=performance.memory&&performance.memory.jsHeapSizeLimit;if(L>0)return Math.max(400000,Math.min(4e6,Math.floor(L*.5/1100)));}catch(_){}return 1500000;})();
+/* ACIS okuyucu: AutoCAD bölge (REGION), 3B katı (3DSOLID), BODY ve yüzeyleri (SURFACE) ACIS biçiminde saklar: R2000–R2010 SAT metni, R2013+ SAB ikili.
+   Kayıt {n:ad, a:öznitelik işaretçisi, id, d:[jetonlar]}; jeton: {p:i} işaretçi, sayı, {s:'…'} yazı, {b:true|false} SAB evet/hayır, {e:n} SAB sıralama, '{' '}' alt tür sınırı, sözcük (SAT: forward, reversed, I, F …).
+   Biçim: ezdxf (MIT) acis modülündeki çözümlemeden öğrenildi; geometri kendi okuyucumuz. */
+const ACEND=/^(End-of-ACIS-data|Begin-of-ACIS-History-data|End-of-ASM-data)$/;
+function acisSAT(txt){const L=String(txt).replace(/\r/g,'').split('\n');const h0=L[0].trim().split(/\s+/).map(Number),ver=h0[0]||0;
+  const cs=s=>{const o=[];let i=0;while(i<s.length){const m=/^\s*@?(\d+) /.exec(s.slice(i));if(!m)break;i+=m[0].length;o.push(s.substr(i,+m[1]));i+=+m[1];}return o;};
+  const h1=cs(L[1]||''),h2=(L[2]||'').trim().split(/\s+/).map(Number);const body=L.slice(3).join('\n'),R=[];let cur=[],i=0;const n=body.length;
+  const push=()=>{if(!cur.length)return;if(typeof cur[0]==='number'&&cur[0]<=0&&typeof cur[1]==='string')cur.shift();R.push(cur);cur=[];};
+  while(i<n){const c=body[i];if(c===' '||c==='\n'||c==='\t'){i++;continue;}
+    if(c==='#'){push();i++;continue;}
+    if(c==='@'){const m=/^@(\d+) /.exec(body.slice(i,i+16));if(m){i+=m[0].length;cur.push({s:body.substr(i,+m[1])});i+=+m[1];continue;}}
+    let j=i;while(j<n&&!' \n\t#'.includes(body[j]))j++;const w=body.slice(i,j);i=j;
+    if(w.length>1&&w[0]==='$'&&/^\$-?\d+$/.test(w))cur.push({p:+w.slice(1)});else if(/^[-+]?(\d+\.?\d*|\.\d+)([eE][-+]?\d+)?$/.test(w))cur.push(+w);else cur.push(w);
+    if(cur.length===1&&ACEND.test(w))break;}
+  push();const recs=[];for(const r of R){const nm=String(r[0]);if(ACEND.test(nm))break;const a=r[1]&&r[1].p!=null?r[1].p:-1;let k=2,id=-1;if(ver>=700&&typeof r[2]==='number'){id=r[2];k=3;}recs.push({n:nm,a,id,d:r.slice(k)});}
+  return {fmt:'sat',ver,prod:h1[0]||'',acis:h1[1]||'',mm:h2[0]||1,recs};}
+function acisSAB(u8){const a=u8 instanceof Uint8Array?u8:new Uint8Array(u8),dv=new DataView(a.buffer,a.byteOffset,a.byteLength);let i=0;const td=new TextDecoder();
+  const sig=td.decode(a.subarray(0,15));if(sig!=='ACIS BinaryFile'&&sig!=='ASM BinaryFile4')throw new Error('SAB değil');i=15;
+  const i32=()=>{const v=dv.getInt32(i,true);i+=4;return v;},f64=()=>{const v=dv.getFloat64(i,true);i+=8;return v;},str=n=>{const v=td.decode(a.subarray(i,i+n));i+=n;return v;};
+  const ver=i32();i32();i32();i32();const tstr=()=>{if(a[i++]!==7)throw new Error('SAB başlık');return str(a[i++]);},tdbl=()=>{if(a[i++]!==6)throw new Error('SAB başlık');return f64();};
+  const prod=tstr(),acis=tstr();tstr();const mm=tdbl();tdbl();tdbl();const recs=[];
+  while(i<a.length){const v=[];let nm=[],name=null,done=false;
+    while(!done){if(i>=a.length)break;const t=a[i++];
+      switch(t){case 4:v.push(i32());break;case 6:case 0x17:v.push(f64());break;case 7:v.push({s:str(a[i++])});break;case 0x12:{const n=dv.getUint32(i,true);i+=4;v.push({s:str(n)});break;}
+        case 0x0C:v.push({p:i32()});break;case 0x0A:v.push({b:true});break;case 0x0B:v.push({b:false});break;
+        case 0x0E:nm.push(str(a[i++]));break;case 0x0D:{nm.push(str(a[i++]));const w=nm.join('-');nm=[];if(name==null)name=w;else v.push(w);break;}
+        case 0x13:case 0x14:v.push(f64(),f64(),f64());break;case 0x15:v.push({e:i32()});break;case 0x0F:v.push('{');break;case 0x10:v.push('}');break;case 0x11:done=true;break;
+        default:throw new Error('SAB jeton 0x'+t.toString(16));}}
+    if(name==null||ACEND.test(name))break;const at=v[0]&&v[0].p!=null?v[0].p:-1;let k=1,id=-1;if(ver>=700&&typeof v[1]==='number'){id=v[1];k=2;}recs.push({n:name,a:at,id,d:v.slice(k)});}
+  return {fmt:'sab',ver,prod,acis,mm,recs};}
+function acisRead(x){return typeof x==='string'?acisSAT(x):acisSAB(x);}
 function importRaw(R,name){
   const d=newDoc();d.layers=[];d.name=name||'';d.units=R.units||null;if(R.pd)d.pdm=R.pd.slice();const lid=new Map();LTDI=R.ltd||null;if(R.lwd!=null)d.lwd=R.lwd;if(R.ltsc>0&&Math.abs(R.ltsc-1)>1e-12)d.ltsc=R.ltsc;
   const colOf=r=>r.rgb>=0?'#'+(r.rgb&0xffffff).toString(16).padStart(6,'0'):(r.aci>=1&&r.aci<=255?aciHex(r.aci):null);
