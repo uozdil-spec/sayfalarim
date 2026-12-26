@@ -56,7 +56,7 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   chk('Özellikler: açınım boyu DIN 6935 (YABANCI STANDART) ve orta çizgi satırı',q.a&&q.b&&q.c&&q.d,JSON.stringify(q));
   /* araç */
   chk('araç menüde, kartta, adlı',J(`return !!document.querySelector('[data-tool="smflange"]')&&!!HOWTO.smflange&&L('t_smflange')==='Kenar flanşı'`));
-  q=J(`setTool('smflange');const p=tool.panel().map(x=>x.k);setTool(null);return p`);chk('yan kutu: uzunluk, açı, ölçü yeri',JSON.stringify(q)==='["L","a","ref"]',JSON.stringify(q));
+  q=J(`setTool('smflange');const p=tool.panel().map(x=>x.k);setTool(null);return p`);chk('yan kutu: uzunluk, açı, ölçü yeri, genişlik',JSON.stringify(q)==='["L","a","ref","gn"]',JSON.stringify(q));
   ev(`S.lang='en';buildStatic();`);await wait(200);chk('EN ad',J(`return L('t_smflange')==='Edge flange'`));ev(`S.lang='tr';buildStatic();`);await wait(200);
   chk('hata kaydı boş',J(`return (window.__errs||[]).length===0`),J(`return (window.__errs||[]).slice(0,3)`));
   log(`SONUÇ: ${ok}/${n}`);}
