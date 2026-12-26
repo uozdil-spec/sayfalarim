@@ -42,21 +42,21 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
  const near=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1])<1e-9*Math.max(1,Math.hypot(b[0],b[1]));
  let mt=0;const want=[];for(const f of pl){const a=f(xr([10,20])),b=f(xr([110,20]));want.push([a,b]);if(B.dl.some(l=>near(l[0],a)&&near(l[1],b)||near(l[0],b)&&near(l[1],a)))mt++;}
  chk(mt===5,'duvar çizgisi 5 yerin beşinde de kendi hesabımla aynı yerde (taban noktası, birim oranı ×10, döndürme, aynalama, eşit olmayan ölçek): '+mt+'/5');
- let kd=0;for(const f of pl){const a=f(xr([30,20])),b=f(xr([30,29]));if(B.dl.some(l=>near(l[0],a)&&near(l[1],b)||near(l[0],b)&&near(l[1],a)))kd++;}
+ let kd=0;for(const f of pl){const a=f(xr([30,20])),b=f(xr([21,20]));if(B.dl.some(l=>near(l[0],a)&&near(l[1],b)||near(l[0],b)&&near(l[1],a)))kd++;}
  chk(kd===5,'başvurunun içindeki blok (KAPI, 90°) 5 yerde de doğru: '+kd+'/5');
  const c0=pl[0](xr([60,70])),cc=B.ci.find(c=>c.t==='c'&&near(c.c,c0));chk(cc&&Math.abs(cc.r-25*20)<1e-9,'daire 30° ×2 yerleşimde yarıçap 25 cm → 500 mm (×2) doğru');
  const e0=pl[2](xr([60,70])),ee=B.ci.find(c=>c.t==='e'&&near(c.c,e0));chk(ee&&Math.abs(Math.max(ee.rx,ee.ry)-750)<1e-9&&Math.abs(Math.min(ee.rx,ee.ry)-250)<1e-9,'eşit olmayan ölçekte daire elips olur: 250 × 750 mm (kesin)');
- chk(B.left.length===5&&B.left.every(nm=>/Detay$/.test(nm)),'iç içe Detay başvurusu 5 yer tutucu olarak kaldı, overlay (Ovl) gösterilmedi: '+B.left.join(','));
- chk(/5 dış başvuru yerine kondu/.test(B.log)&&/birim farkı ölçeklendi \(mm>cm\)/.test(B.log),'ileti: yerine kondu + birim farkı');
- chk(/overlay/.test(B.log),'ileti iç içe overlay başvurunun çizilmediğini söylüyor');
+ chk(B.left.length===3&&B.left.every(nm=>/Detay$/.test(nm)),'iç içe Detay başvurusu yer tutucu olarak kaldı (PLAN bloğunda 1 — 3 benzer yerleşim bunu paylaşır — ve açılan 2 yerleşimde birer), overlay (Ovl) gösterilmedi: '+B.left.join(','));
+ chk(/(5 dış başvuru yerine kondu|Placed 5 external)/.test(B.log)&&/(birim farkı ölçeklendi|unit difference scaled) \(mm>cm\)/.test(B.log),'ileti: yerine kondu + birim farkı');
+ chk(/overlay[^·]*: Ovl/.test(B.log)&&(B.log.match(/PLAN: /g)||[]).length===1,'ileti iç içe overlay başvurunun (Ovl) çizilmediğini bir kez söylüyor');
  /* iç içe başvuru */
  const C=await ev(`(async()=>{const k=await xrefLinkFiles([new File([__dt],'Detay.dxf')]);${FLAT}const L=flat();return {k,left:xrMarks().length,d:L.filter(e=>e.t==='line'&&lyN(e.l)==='Detay|L1').map(e=>[e.p1,e.p2])};})()`);
  log(JSON.stringify(C).slice(0,600));
  /* Detay tabanı (0,0), Plan içinde (0,0)'da: Plan içi koordinat = q (cm) → aynı xr ile */
  let dm=0;for(const f of pl){const a=f(xr([0,0])),b=f(xr([5,5]));if(C.d.some(l=>near(l[0],a)&&near(l[1],b)||near(l[0],b)&&near(l[1],a)))dm++;}
- chk(C.k===5&&C.left===0&&dm===5,'iç içe Detay 5 yerde de doğru, yer tutucu kalmadı: '+dm+'/5');
+ chk(C.k===3&&C.left===0&&dm===5,'iç içe Detay 5 yerde de doğru, yer tutucu kalmadı: '+dm+'/5');
  const U=await ev(`(()=>{undo();const a=xrMarks().length;redo();return {a,b:xrMarks().length};})()`);
- chk(U.a===5&&U.b===0,'geri al: Detay yer tutucuları geri gelir, yinele: gider');
+ chk(U.a===3&&U.b===0,'geri al: Detay yer tutucuları geri gelir, yinele: gider');
  const S=await ev(`(()=>{const d=JSON.parse(JSON.stringify(cleanDoc?cleanDoc(doc):doc));${FLAT}const n0=flat().length;loadDoc(d,true);return {n0,n1:flat().length};})()`);
  chk(S.n0===S.n1&&S.n0>0,'kaydet-aç: nesne sayısı aynı ('+S.n0+')');
  /* birim yoksa ölçek yok */
