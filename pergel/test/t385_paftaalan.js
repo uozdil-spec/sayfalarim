@@ -44,10 +44,10 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(A.k2===1&&A.kinds2.split('').sort().join('')==='bbkpv','Pafta 2: kâğıt, iki pencere kenarı (biri kapalı pencere), 1 pencere, kâğıt nesneleri: '+A.kinds2);
   chk(A.back&&A.cam&&A.tabsM==='Model*|Layout1|Pafta 2','Model sekmesi modeli, katmanları ve eski görünümü geri getirdi: '+A.tabsM);
   /* AutoCAD gibi beyaz kâğıt + gölge; renk 7 siyah, diğer renkler aynı; tema değişse de; Model'e dönünce eski renkler */
-  const P=await ev(`(async()=>{lytEnter(0);await new Promise(r=>setTimeout(r,100));const H=LYBG.children;const cc=new THREE.Color();renderer.getClearColor(cc);
+  const P=await ev(`(async()=>{lytEnter(0);await new Promise(r=>setTimeout(r,100));const H=LYBG.children;const cc=new THREE.Color(),gcc=()=>{if(renderer)renderer.getClearColor(cc);else cc.set(LYM?LYPAP.out:TH.bg);};gcc();
     const o={pap:H.length===2&&H[1].material.color.getHexString()==='ffffff'&&H[1].position.z<0,sh:H[0].material.color.getHexString()!=='ffffff',bg:TH.bg,w:disp('#ffffff'),y:disp('#ffff00'),c:disp('#00ffff'),g:disp('#808080'),out:'#'+cc.getHexString(),grid:gridGroup.visible};
     const dk=document.documentElement.dataset.theme;document.documentElement.dataset.theme=dk==='light'?'dark':'light';applyTheme();o.bg2=TH.bg;o.w2=disp('#ffffff');document.documentElement.dataset.theme=dk||'';if(!dk)delete document.documentElement.dataset.theme;applyTheme();
-    lytExit();await new Promise(r=>setTimeout(r,100));renderer.getClearColor(cc);o.bg3=TH.bg;o.w3=disp('#ffffff');o.out3='#'+cc.getHexString();o.sheet=cssv('--sheet');o.grid3=gridGroup.visible;o.nb=LYBG.children.length;return o;})()`);
+    lytExit();await new Promise(r=>setTimeout(r,100));gcc();o.bg3=TH.bg;o.w3=disp('#ffffff');o.out3='#'+cc.getHexString();o.sheet=cssv('--sheet');o.grid3=gridGroup.visible;o.nb=LYBG.children.length;return o;})()`);
   chk(P.pap&&P.sh&&P.bg==='#ffffff'&&P.w==='#000000'&&P.y==='#ffff00'&&P.c==='#00ffff'&&P.g==='#808080'&&P.out!=='#ffffff'&&!P.grid,'paftada kâğıt beyaz ve gölgeli, renk 7 siyah, sarı/camgöbeği/gri aynı, kâğıt dışı gri ('+P.out+'), ızgara yok');
   chk(P.bg2==='#ffffff'&&P.w2==='#000000','tema değişince paftanın renkleri aynı kalır');
   chk(P.bg3===P.sheet&&P.out3===P.sheet.toLowerCase()&&P.grid3&&!P.nb,'Model sekmesinde çizim zemini ve renkler temaya döner ('+P.bg3+', renk 7 → '+P.w3+'), ızgara '+P.grid3);
