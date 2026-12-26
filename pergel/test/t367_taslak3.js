@@ -41,4 +41,5 @@ async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));W.fra
   chk('geri al: son özellik gider, yinele gelir; kaydet-aç sonrası taslak değişince yeniden kurulur (50·40·20 − delikler)',q.n1===q.n0-1&&q.n2===q.n0&&q.ok&&rel(q.v,40000-PI*36*8-PI*9*20),JSON.stringify(q));
   q=J(`const f=doc.skF.find(f=>f.sk===2&&f.m==='cut'&&!f.thru);pushUndo();f.d=12;skRebuild(2,true,true);const v=VOL(${S1});undo();return {v,v2:VOL(${S1}),d:doc.skF.find(f=>f.sk===2&&f.m==='cut'&&!f.thru).d};`);
   chk('derinlik 8 → 12 (Ağaç’taki ✎ gibi) ve geri al',rel(q.v,40000-PI*36*12-PI*9*20)&&rel(q.v2,40000-PI*36*8-PI*9*20)&&q.d===8,JSON.stringify(q));
+  q=J(`setTool(null);submitCmd('yukselt');const a=tool&&tool.name;setTool(null);submitCmd('taslaktankati');const b=tool&&tool.name;setTool(null);return [a,b];`);chk('komut: yukselt → eski Yükselt, taslaktankati → Taslaktan katı',q[0]==='extrude'&&q[1]==='skext',JSON.stringify(q));
   log(`SONUÇ ${ok}/${n}`);return ok===n;}
