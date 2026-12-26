@@ -55,6 +55,7 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
  /* Detay tabanı (0,0), Plan içinde (0,0)'da: Plan içi koordinat = q (cm) → aynı xr ile */
  let dm=0;for(const f of pl){const a=f(xr([0,0])),b=f(xr([5,5]));if(C.d.some(l=>near(l[0],a)&&near(l[1],b)||near(l[0],b)&&near(l[1],a)))dm++;}
  chk(C.k===3&&C.left===0&&dm===5,'iç içe Detay 5 yerde de doğru, yer tutucu kalmadı: '+dm+'/5');
+ if(/shot=1/.test(location.search)){const sv=await ev(`(sheetSVG({paper:'A3',land:true})||{}).svg||''`);const im=document.createElement('img');im.src='data:image/svg+xml,'+encodeURIComponent(sv);im.style.cssText='position:fixed;left:0;top:0;width:54%;background:#fff;z-index:20';document.body.appendChild(im);log('pafta SVG '+sv.length+' karakter');}
  const U=await ev(`(()=>{undo();const a=xrMarks().length;redo();return {a,b:xrMarks().length};})()`);
  chk(U.a===3&&U.b===0,'geri al: Detay yer tutucuları geri gelir, yinele: gider');
  const S=await ev(`(()=>{const d=JSON.parse(JSON.stringify(cleanDoc?cleanDoc(doc):doc));${FLAT}const n0=flat().length;loadDoc(d,true);return {n0,n1:flat().length};})()`);
