@@ -1,0 +1,7 @@
+/* Adım satırı sol panel açılıp kapanınca sağ panele binmesin (canlıda 1307 px, panel daraltılmış → genişletildi) */
+async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));const Q=new URLSearchParams(location.search);W.frameElement.style.width=(Q.get('w')||1307)+'px';W.frameElement.style.height='700px';await wait(400);let ok=0,n=0;const chk=(a,c,x)=>{n++;if(c)ok++;log((c?'✓ ':'✗ ')+a+(x!==undefined?' '+x:''));};
+ ev(`(()=>{try{tourEnd();}catch(e){}S.tourDone=1;S.howHide=false;loadDoc(newDoc());closeModal(false);railOffSet(false,true);railMinSet(true,true);S.sidePin=!!+(new URLSearchParams(location.search).get('pin')||1);sideMinSync();wsSet('ins');const c=Object.assign({},BINA0,{sys:'A15',nk:3,nb:0,duv:true,mer:true,pf:false});binaBuild(c);try{closeModal(false);}catch(_){}katBar();stpBar();})()`);await wait(1500);ev(`try{closeModal(false);}catch(_){};setTool('insmetraj');`);await wait(800);ev(`try{closeModal(false);}catch(_){}`);await wait(300);
+ for(const st of ['min','open','min','open']){ev(`railMinSet(${st==='min'},true)`);await wait(700);
+  const r=JSON.parse(ev(`JSON.stringify((()=>{const b=$('#stpBar').getBoundingClientRect(),sd=$('#side').getBoundingClientRect(),vw=$('#view').getBoundingClientRect(),vb=$('#viewbar').getBoundingClientRect();return {b:[b.left,b.right,b.top],sd:sd.left,vw:vw.right,vb:[vb.left,vb.top],cls:$('#stpBar').className};})())`));
+  log(st+' '+JSON.stringify(r));chk(st+': adım satırı sağ panele binmiyor',r.cls.includes('inCmd')||r.b[1]<=r.sd+.5);}
+ log('SONUÇ '+ok+'/'+n);}
