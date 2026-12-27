@@ -14,7 +14,7 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(reg.active&&reg.active.state==='activated','internetsiz açılış kuruldu ve etkin ('+st+', '+(reg.active&&reg.active.scriptURL)+')');
   await wait(1500);const ks=await caches.keys();log('önbellekler '+JSON.stringify(ks));
   chk(ks.includes('pg-'+ver),'yeni sürümün önbelleği var');chk(!ks.includes(old),'eski sürümün önbelleği silindi (eski kopya yeni sürüme geçti)');
-  const c=await caches.open('pg-'+ver);const ix=await c.match('index.html',{ignoreSearch:true});const tx=ix?await ix.text():'';
+  const c=await caches.open('pg-'+ver);const ix=await c.match(new URL('../index.html',location.href).href,{ignoreSearch:true});const tx=ix?await ix.text():'';
   chk(tx.indexOf('content="'+ver+'"')>=0,'önbellekteki sayfa yeni sürüm ('+tx.length+' karakter)');
   const lib=await caches.open('pg-lib');const lk=await lib.keys();const c2=await c.keys();log('kitaplık önbelleği '+lk.length+', sayfa önbelleği '+c2.length+' dosya');
   chk(c2.length>=5,'sayfa dosyaları önbellekte ('+c2.length+')');
