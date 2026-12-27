@@ -72,14 +72,14 @@ def carea(items):
     const e4=ins('L4');o.L4n=e4?insEnts(e4).filter(c=>c._xp).map(c=>c._xp.length):[];o.L4w=e4?(insEnts(e4).find(c=>c._xp)||{_xp:[{w:null}]})._xp[0].w:null;
     return o;})()`);
   chk(R.nxc===3&&R.nxcx===1,'kırpılmış yerleşim: 3 kırpıldı (düz, ters, iç içe), eşit olmayan ölçekli 1 EKSİK sayıldı: '+R.nxc+', '+R.nxcx);
-  chk(/kırpılmış gösteriliyor/.test(R.msg)&&/EKSİK: 1 kırpılmış blok/.test(R.msg),'açılış iletisi kırpmayı ve metrajın etkilenmediğini yazıyor');
+  chk(/kırpılmış gösteriliyor|shown clipped/.test(R.msg)&&/EKSİK: 1 kırpılmış blok|INCOMPLETE: 1 clipped block/.test(R.msg)&&/metraj kırpmadan etkilenmez|quantities are not affected/.test(R.msg),'açılış iletisi kırpmayı ve metrajın etkilenmediğini yazıyor');
   chk(R.L1.has&&near(R.L1.w,D.P.L1,1e-9),'düz kırpma: sınır dünyada ezdxf ile aynı (L biçimli, dışbükey değil; dönük, ölçekli yerleşim)');
   chk(R.L2.inv&&near(R.L2.w,D.P.L2.in,1e-9)&&near(R.L2.ow,D.P.L2.out,1e-9),'ters kırpma: iç ve dış sınır ezdxf ile aynı');
   chk(R.L4n.length>0&&R.L4n.every(n=>n===1)&&near(R.L4w,D.P.L4,1e-9),'iç içe kırpma (bloğun içindeki kırpılmış blok): sınır dünyada ezdxf ile aynı');
   /* ekranda çizilen boy ve alan: çizgi grubu yerleşimin katman rengine göre toplanır; beklenen shapely ile kırpılmamış parçalardan */
   const M=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,out={};
     const segLen=(o,acc)=>{const g=o.geometry;if(g.attributes.instanceStart){const a=g.attributes.instanceStart,b=g.attributes.instanceEnd;for(let i=0;i<a.count;i++)acc.s+=Math.hypot(a.getX(i)-b.getX(i),a.getY(i)-b.getY(i));}else{const p=g.attributes.position;for(let i=0;i+1<p.count;i+=2)acc.s+=Math.hypot(p.getX(i)-p.getX(i+1),p.getY(i)-p.getY(i+1));}};
-    const v=new THREE.Vector3(),triA=(o,acc)=>{o.updateMatrixWorld(true);const p=o.geometry.attributes.position,ix=o.geometry.index,n=ix?ix.count:p.count,W=i=>v.fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(o.matrixWorld).clone();for(let i=0;i+2<n;i+=3){const a=W(i),b=W(i+1),c=W(i+2);acc.a+=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2;}};
+    const v=new THREE.Vector3(),triA=(o,acc)=>{if(!o.visible)return;o.updateMatrixWorld(true);const p=o.geometry.attributes.position,ix=o.geometry.index,n=ix?ix.count:p.count,W=i=>v.fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(o.matrixWorld).clone();for(let i=0;i+2<n;i+=3){const a=W(i),b=W(i+1),c=W(i+2);acc.a+=Math.abs((b.x-a.x)*(c.y-a.y)-(b.y-a.y)*(c.x-a.x))/2;}};
     for(const n of ['L1','L2','L4']){const ly=LM.get(lyId(n)),col=new THREE.Color(disp(ly.color)).getHex(),acc={s:0,a:0},e=doc.entities.find(q=>q.t==='ins'&&q.l===lyId(n));
       wireGroup.traverse(o=>{if(!o.material||!o.material.color||o.material.color.getHex()!==col)return;if(o.isLineSegments||o.isLineSegments2)segLen(o,acc);else if(o.isMesh)triA(o,acc);});
       const oi=objMap.get(e.id);if(oi)oi.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()===col)triA(o,acc);});
@@ -104,7 +104,7 @@ def carea(items):
   chk(Y.tx,'yazı yerleşimin sınırını taşıyor (ekranda ve paftada sınırla kırpılır)');
   chk(Y.pts.length===2&&Y.pts.includes(true)&&Y.pts.includes(false),'noktalardan biri sınır içinde, biri dışında (dışındaki çizilmez, yakalanmaz): '+JSON.stringify(Y.pts));
   /* pafta (SVG): dolgu ve yazı kırpma yoluyla */
-  const S=ev(`(()=>{const s=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});return s?{n:(s.match(/<clipPath id="pgX/g)||[]).length,inv:(s.match(/clip-rule="evenodd"/g)||[]).length}:null;})()`);
+  const S=ev(`(()=>{const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false}),s=r&&r.svg;window.__svg=s;return s?{n:(s.match(/<clipPath id="pgX/g)||[]).length,inv:(s.match(/clip-rule="evenodd"/g)||[]).length}:null;})()`);
   chk(S&&S.n>=4&&S.inv>=1,'paftada kırpılmış dolgu ve yazı kırpma yoluyla çiziliyor (ters kırpmada çift-tek kuralı): '+JSON.stringify(S));
   /* DXF kaydı: ezdxf geri okur, sınır aynı */
   const dx=ev(`dxf2013(1)`);py.globals.set('T',dx);const back=JSON.parse(py.runPython(`
