@@ -3,7 +3,7 @@
    yazı ve nokta yalnız görünen kısımda, paftada kırpma yolu, DXF (ezdxf geri okur) ve DWG (LibreDWG) kaydında sınır aynı, dış başvuru bağlanınca kırpılır,
    taşı/kapat/kaydet-aç, metraj bloğun tamamını sayar ve bunu yazar, eşit olmayan ölçekli kırpılmış blok EKSİK sayılır. */
 async function T(ev,log,W){
-  let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++;log((c?'✓ ':'✗ ')+m);};
+  window.__dbg=1;let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++;log((c?'✓ ':'✗ ')+m);};
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   if(!window.loadPyodide)await new Promise((r,j)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc);});
   const py=await loadPyodide();await py.loadPackage(['micropip','shapely']);await py.pyimport('micropip').install(['ezdxf']);log('ezdxf '+py.runPython('import ezdxf; ezdxf.__version__'));
@@ -124,9 +124,10 @@ json.dumps(o)`));
   chk(back.L2&&back.L2.inv&&near(back.L2.w,D.P.L2.in,1e-9)&&near(back.L2.out,D.P.L2.out,1e-9),'DXF kaydı: ters kırpma ezdxf ile geri okununca aynı');
   /* DWG kaydı: LibreDWG ile geri açılır, Pergel aynı sınırı okur */
   const DW=await ev(`(async()=>{window.__o18b=dxf2013(1);const r=await dwg2018();const {lib,inst}=await loadDwgLib();const g=inst.dwg_read_data(r.b,lib.Dwg_File_Type?lib.Dwg_File_Type.DWG:0);const db=inst.convert(g);
-    const n=((db.objects||{}).SPATIAL_FILTER||[]).length,res=importRaw(dwgToRaw(db),'b');const lyId=k=>(res.doc.layers.find(l=>l.name===k)||{}).id,o={n,nxc:res.nxc};
+    const n=((db.objects||{}).SPATIAL_FILTER||[]).length,res=importRaw(dwgToRaw(db),'b');const lyId=k=>(res.doc.layers.find(l=>l.name===k)||{}).id,o={n,nxc:res.nxc,sf:((db.objects||{}).SPATIAL_FILTER||[]).map(q=>({v:q.vertices,m:q.invertBlockMatrix,t:q.matrix}))};
     for(const k of ['L1','L2','L4']){const e=res.doc.entities.find(q=>q.t==='ins'&&q.l===lyId(k));if(!e)continue;if(k==='L4'){const d0=doc;doc=res.doc;try{o.L4=(insEnts(e).find(c=>c._xp)||{_xp:[{}]})._xp[0].w;}finally{doc=d0;}continue;}const P=xcPoly(e);o[k]={w:P.w,ow:P.ow,inv:P.inv};}return o;})()`);
   chk(DW.n>=3&&DW.nxc===3,'DWG kaydı: kırpma nesneleri yazıldı ve geri okundu: '+DW.n+' SPATIAL_FILTER, '+DW.nxc+' kırpılmış yerleşim');
+  if(window.__dbg)log('DWG L1 '+JSON.stringify(DW.L1)+' / '+JSON.stringify(D.P.L1)+' SF '+JSON.stringify(DW.sf));
   chk(DW.L1&&near(DW.L1.w,D.P.L1,1e-9),'DWG kaydı: düz kırpmanın sınırı aynı');
   chk(DW.L2&&DW.L2.inv&&near(DW.L2.w,D.P.L2.in,1e-9)&&near(DW.L2.ow,D.P.L2.out,1e-9),'DWG kaydı: ters kırpma aynı');
   chk(near(DW.L4,D.P.L4,1e-9),'DWG kaydı: iç içe kırpma aynı');
@@ -136,12 +137,13 @@ json.dumps(o)`));
     const rows=()=>takeoffRows().rows.filter(r=>!r.sum&&r.layer==='L1').map(r=>[r.type,r.n,+(+r.len||0).toFixed(9)]);const q1=JSON.stringify(rows());e.xc.off=1;const q2=JSON.stringify(rows());const off=!xcTop(e);delete e.xc.off;
     const j=JSON.stringify(cleanDoc());loadDoc(JSON.parse(j),true);const e2=doc.entities.find(q=>q.t==='ins'&&q.l===lyId('L1'));
     let full=0;for(const c of insEnts(e2)){if(!isWire(c)||c.t==='point')continue;full+=entQty(c).len||0;}
-    showTakeoff();const mt=$('#modal').textContent;closeModal(false);
+    showTakeoff();const mt=$('#modal').textContent;window.__mt=mt;closeModal(false);
     return {mv,off,same:q1===q2,keep:!!(e2&&xcTop(e2)),q1,full,note:/kırpmadan etkilenmez/.test(mt)};})()`);
   chk(Q.mv,'yerleşim taşınınca sınır da taşınıyor');
   chk(Q.off,'kırpma kapatılınca (Özellikler › Kırpma) kırpılmıyor');
   chk(Q.same,'metraj kırpma açıkken ve kapalıyken aynı (bloğun tamamı): '+Q.q1);
   chk(Q.keep,'kaydet-aç sonrası kırpma duruyor');
+  if(!Q.note)log('metraj penceresi: '+ev('String(window.__mt).slice(-600)'));
   chk(Q.note,'Metraj penceresi kırpmanın metrajı etkilemediğini yazıyor');
   /* dış başvuru: ana çizimde yer tutucu, dosya bağlanınca kırpılmış olarak çizilir */
   W.__ht=D.ht;W.__xt=D.xt;const X=await ev(`(async()=>{const res=importRaw(parseDXF(__ht),'host');finishImport(res,'host');closeModal(false);const n=await xrefLinkFiles([new File([__xt],'xr.dxf')],true);
