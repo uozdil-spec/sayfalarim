@@ -22965,7 +22965,7 @@ function acsWork(m,tick){const job=()=>new Promise((res,rej)=>{
     const src="let X=null;self.onmessage=async e=>{const d=e.data;try{if(!X){self.postMessage({s:'load'});const m=await import(d.js);const rt=await m.dotnet.create();X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;}"+
       "self.postMessage({s:'write'});const b=d.cd!=null?X.DxfToDwgFast(d.dxf,d.cd,d.nv,d.st,d.seq,d.ver):X.DxfToDwg(d.dxf,d.ver);self.postMessage({b,notes:X.Notes(),t:X.Times()},[b.buffer]);}catch(err){self.postMessage({err:String(err&&err.message||err),st:!!X});}};";
     try{ACSW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})),{type:'module'});}catch(er){const e=new Error('noworker');e.noW=1;rej(e);return;}}
-  const W=ACSW,a=document.createElement('a');a.href='acs/_framework/dotnet.js';const js=a.href;if(!/^(https?|file):/.test(js)){rej(new Error('nourl'));return;}
+  const W=ACSW,a=document.createElement('a');a.href='acs/fw/dotnet.js';const js=a.href;if(!/^(https?|file):/.test(js)){rej(new Error('nourl'));return;}
   W.onerror=ev=>{ev.preventDefault&&ev.preventDefault();try{W.terminate();}catch(_){}if(ACSW===W)ACSW=null;rej(new Error('worker'));};
   W.onmessage=ev=>{const d=ev.data||{};if(d.s){if(tick)tick(d.s);return;}W.onmessage=W.onerror=null;if(d.err){if(!d.st){try{W.terminate();}catch(_){}if(ACSW===W)ACSW=null;}rej(new Error(d.err));return;}res(d);};
   W.postMessage(Object.assign({js},m),[m.dxf.buffer].concat(m.cd?[m.cd.buffer,m.nv.buffer]:[]));});

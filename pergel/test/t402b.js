@@ -1,7 +1,7 @@
 /* t402b: büyük çizimde ACadSharp DWG yazma süresi (tarayıcı, WebAssembly yorumlayıcı). c={"n":100000} çizgi sayısı */
 async function T(ev,log,W){ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}'),N=cfg.n||100000;
-  const {dotnet}=await import(new URL('../acs/_framework/dotnet.js',location.href).href);const rt=await dotnet.create();const X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;
+  const {dotnet}=await import(new URL('../acs/fw/dotnet.js',location.href).href);const rt=await dotnet.create();const X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;
   let q=performance.now();const L=ev(`(()=>{loadDoc(newDoc());const l=doc.layers[0].id;for(let i=0;i<${N};i++)doc.entities.push({id:'g'+i,t:'line',p1:[i,0,0],p2:[i,500,0],l});const s=dxf2013(1);window.__o18=s;return s.length;})()`);
   log('Pergel DXF 2018: '+N+' çizgi, '+L+' karakter, '+((performance.now()-q)/1000).toFixed(1)+' s');
   q=performance.now();const by=X.DxfToDwg(new TextEncoder().encode(ev('window.__o18')),'AC1032');const t=(performance.now()-q)/1000;
