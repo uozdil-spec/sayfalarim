@@ -4724,14 +4724,16 @@ function textQuad(e){if(isML(e)){const B=mlBox(e),c=Math.cos((e.rot||0)*RAD),s=M
 function extents(onlySel,each){
   const b=new THREE.Box3(),v=new THREE.Vector3(),b1=new THREE.Box3();
   for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||HID.has(e.id))continue;if(onlySel&&!sel.has(e.id))continue;if(e.cg&&!onlySel)continue;b1.makeEmpty();
-    if(isWire(e)){const a=wirePts(e).a;if(a.length>=3){let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;for(let i=0;i<a.length;i+=3){const x=a[i],y=a[i+1],z=a[i+2];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z;}b1.min.set(x0,y0,z0);b1.max.set(x1,y1,z1);}}
+    if(isWire(e)){const q=wireBB(wirePts(e));if(q){b1.min.set(q[0],q[1],q[2]);b1.max.set(q[3],q[4],q[5]);}}
     else if(e.t==='point')b1.expandByPoint(v.set(e.p[0],e.p[1],e.p[2]));
     else if(e.t==='text'){for(const q of textQuad(e))b1.expandByPoint(v.set(q[0],q[1],q[2]));}
     else if(e.lyv&&LYVC.get(e.id)){for(const q of LYVC.get(e.id).w)b1.expandByPoint(v.set(q[0],q[1],0));}/* pafta penceresi: görünen kısım pencere sınırı */
     else{const o=objMap.get(e.id);if(o){o.updateMatrixWorld(true);b1.copy(o.userData.bb).applyMatrix4(o.matrixWorld);b1.min.x+=O[0];b1.min.y+=O[1];b1.min.z+=O[2];b1.max.x+=O[0];b1.max.y+=O[1];b1.max.z+=O[2];}}
-    if(b1.isEmpty()||![b1.min.x,b1.min.y,b1.min.z,b1.max.x,b1.max.y,b1.max.z].every(isFinite))continue;b.union(b1);if(each)each(b1);}
+    if(b1.isEmpty()||!(isFinite(b1.min.x)&&isFinite(b1.min.y)&&isFinite(b1.min.z)&&isFinite(b1.max.x)&&isFinite(b1.max.y)&&isFinite(b1.max.z)))continue;b.union(b1);if(each)each(b1);}
   return b;
 }
+/* çizgi noktalarının kutusu, nokta önbelleğinin (wcache) kendisinde: nesne değişince önbellekle birlikte yenilenir */
+function wireBB(w){let q=w._bb;if(q!==undefined)return q;const a=w.a;q=null;if(a.length>=3){let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;for(let i=0;i<a.length;i+=3){const x=a[i],y=a[i+1],z=a[i+2];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z;}q=[x0,y0,z0,x1,y1,z1];}w._bb=q;return q;}
 /* the drawing's main body for Fit and for the first view of an opened file: a few stray objects far away (a lost point, a construction line,
    a block inserted at a survey origin) or one absurdly large object would otherwise shrink the drawing to a dot. On each plan axis the
    object centres are walked outwards from the middle half; a jump wider than three times the spread so far ends the body (two sheets side by
@@ -22618,7 +22620,7 @@ function* loadDocG(d,keepUndo){if(LYM){LYM=null;LYVC.clear();}LYBC.clear();setTi
   if(!doc.sid)doc.sid=Date.now().toString(36);lastKey=null;WF.h=null;wfBar(false);if(booted)$('#startBox').classList.remove('on');
   indexLayers();syncUnits();sel.clear();if(!keepUndo){undoStack=[];redoStack=[];}measure=null;
   {let k=0;for(const e of doc.entities)if(e.br&&!e.v){e.v=[];e.f=[];e.nm=[];e.fi=[];if(OK)try{occDress(e);}catch(_){}if((++k&15)===0)yield {};}}
-  setTool(null);O[0]=O[1]=O[2]=0;{let k=0;const E=doc.entities,N=Math.max(1,E.length);for(const e of E){if(isWire(e))wirePts(e);if((++k&4095)===0)yield {p:k/N};}}preOrigin();const o0=O.slice();rebuildAll();setOrigin();if(Math.hypot(O[0]-o0[0],O[1]-o0[1],O[2]-o0[2])<2e4){O[0]=o0[0];O[1]=o0[1];O[2]=o0[2];}else rebuildAll();
+  setTool(null);O[0]=O[1]=O[2]=0;{let k=0;const E=doc.entities,N=Math.max(1,E.length);for(const e of E){if(isWire(e))wireBB(wirePts(e));if((++k&4095)===0)yield {p:k/N};}}preOrigin();const o0=O.slice();rebuildAll();setOrigin();if(Math.hypot(O[0]-o0[0],O[1]-o0[1],O[2]-o0[2])<2e4){O[0]=o0[0];O[1]=o0[1];O[2]=o0[2];}else rebuildAll();
   uiLayers();uiProps();uiStatus();uiHist();uiName();zoomFit(false);dirty();
   if(doc.bld)insFix(0);
 }
