@@ -22795,8 +22795,8 @@ function exportDXF(){return saveFile(baseName()+'.dxf',dxfString());}
    Patlatılarak yazılanlar (DXF2X listesi, açılışta söylenir): ölçü, alan, tablo, tolerans, örtü vb. çizgi + yazı; katılar 3DFACE yüzleri. */
 const LWS=[0,5,9,13,15,18,20,25,30,35,40,50,53,60,70,80,90,100,106,120,140,158,200,211];
 function dxf2013(v18,F){return runS(dxf2013G(v18,F));}
-/* F verilirse (DWG kaydı): model alanındaki yalın LINE/CIRCLE/ARC/POINT/LWPOLYLINE kayıtları DXF metnine konmaz, aynı kod/değer çiftleriyle F.s'ye
-   yazılır; F.q her üst düzey nesne için sırayı tutar ('D' DXF'te, 'F' F.s'de). ACadSharp bunları DXF okuyucusundan geçirmeden kurar (aynı veri, hızlı). */
+/* F verilirse (DWG kaydı): model alanındaki yalın LINE/CIRCLE/ARC/POINT/LWPOLYLINE kayıtları DXF metnine konmaz, kod F.c, değer F.v (sayı; tür kodu DFTY, tutamaç onaltılıktan, katman/çizgi tipi F.t sırası) olarak
+   yazılır; F.q her üst düzey nesne için sırayı tutar ('D' DXF'te, 'F' F.c/F.v'de). ACadSharp bunları DXF okuyucusundan geçirmeden kurar (aynı veri, hızlı). */
 const DFTY={LINE:1,CIRCLE:2,ARC:3,POINT:4,LWPOLYLINE:5},dfStr=(F,v)=>{let i=F.m.get(v);if(i==null){i=F.t.length;F.t.push(v);F.m.set(v,i);}return i;};const DFT=new Set(['LINE','CIRCLE','ARC','POINT','LWPOLYLINE']),DFC=new Set([0,5,330,100,8,6,62,420,370,48,440,10,20,30,11,21,31,40,41,42,50,51,90,70,43,38]),DSUB=new Set(['VERTEX','SEQEND','ATTRIB']);
 function dxfFastCut(out,k0,F){/* out[k0..]: bir nesnenin yazdığı çiftler; uygun olanları F'ye taşır */const n=out.length;if(n<=k0)return;const keep=[];let i=k0;
   while(i<n){let j=i+2;while(j<n&&out[j]!==0)j+=2;const t=out[i+1];let ok=DFT.has(t);if(ok)for(let k=i;k<j;k+=2)if(!DFC.has(out[k])){ok=false;break;}
