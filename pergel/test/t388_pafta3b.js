@@ -25,7 +25,7 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(hi.length===1&&ht.every((q,j)=>Math.hypot(hi[0][j+1][0]-q[0],hi[0][j+1][1]-q[1])<1e-5),'üst yüzdeki tarama izometrikte paralelkenar, köşeler bağımsız hesapla aynı; önden kenarından (alanı 0): '+JSON.stringify(hi.map(h=>h.slice(1,3))));
   const ho=A.hat.filter(h=>h[0]==='on');chk(ho.every(h=>Math.abs(h.slice(1).reduce((s,p,j,P)=>{const q=P[(j+1)%P.length];return s+p[0]*q[1]-q[0]*p[1];},0))<1e-6),'önden pencerede tarama alanı 0 ('+ho.length+')');
   chk(ti.length===1&&Math.hypot(ti[0][1]-297.272078,ti[0][2]-145.101021)<1e-5,'izometrikte yazının yeri bağımsız hesapla aynı: '+JSON.stringify(ti[0]));
-  chk(A.nv>0&&/üstten bakmıyor/.test(A.msg)&&/YAKLAŞIK/.test(A.msg),'açılış iletisi: '+A.msg.slice(0,120));
+  chk(A.nv>0&&/üstten bakmıyor|not looking from the top/.test(A.msg)&&/YAKLAŞIK|APPROXIMATE/.test(A.msg),'açılış iletisi: '+A.msg.slice(0,120));
   chk(A.svgT===2&&A.svgP>2,'pafta penceresinde (SVG) iki pencere de çiziliyor: '+A.svgT+' pencere, '+A.svgP+' çizgi grubu');
   chk(A.hop.length&&A.hop.every(o=>o===1),'dosyada saydamlık yok: pencere içi dolu tarama tam örtücü (op 1, önce en çok .6 idi): '+JSON.stringify(A.hop));
   {const ih=A.ord.indexOf('hatch'),lp=A.ord.lastIndexOf('poly');chk(ih>lp&&ih>=0,'izometrik pencerede çizim sırası dosyadaki gibi: 12 çizgiden sonra tarama (kutu çizgilerini örter): tarama '+ih+', son çizgi '+lp);}
