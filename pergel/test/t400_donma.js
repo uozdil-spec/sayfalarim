@@ -32,6 +32,8 @@ async function T(ev,log,W){
       P('0','ENDSEC','0','EOF');file=new File([L.join('\\n')],'t400.dxf');}
     /* evre süreleri (c.ph): genel işlevler sarılır */const PH={},TL=[];let T0=performance.now();const WR=f=>k=>function(...a){const t=performance.now(),r=f.apply(this,a);const done=()=>{const d=performance.now()-t;PH[k]=(PH[k]||0)+d;if(d>40)TL.push(k+'@'+Math.round(t-T0)+'+'+Math.round(d));};if(r&&typeof r.then==='function')r.then(done,done);else done();return r;};
     ${cfg.ph?['runS','parseDXF','importRaw','finishImport','loadDoc','rebuildAll','rebuildWires','fitExtents','dwgToRaw','fontsLoad','putRecent','autoSave','render','uiLayers','uiProps','uiTree','lytTabs','pushUndo','preOrigin','extents','setOrigin','zoomFit','indexLayers','pfSplit','prefabsToBlocks','uiStatus','uiHist','uiName','insFix','d2Flat','showUnits','impNotes'].map(k=>`if(typeof ${k}==='function')${k}=WR(${k})('${k}');`).join(''):''}
+    /* uzun adım: üreteç adımları 80 ms'yi geçerse hangi üreteç (sıra) ve son ilerleme */
+    ${cfg.ph?`{const RG=runG;let gi=0;runG=(g,t)=>{const id=++gi;let last='',k=0;const it={next(v){const a=performance.now(),r=g.next(v);const d=performance.now()-a;k++;if(d>80)TL.push('g'+id+'#'+k+'('+last+')@'+Math.round(a-T0)+'+'+Math.round(d));if(r&&r.value&&r.value.p!=null)last=r.value.p.toFixed(2);return r;}};return RG(it,t);};}`:''}
     /* kalp atışı: MessageChannel ile sürekli; iki atış arası boşluklar */
     const ch=new MessageChannel();let last=performance.now(),run=true,gmax=0,g200=0,gsum=0;const G=[];
     ch.port1.onmessage=()=>{const t=performance.now(),g=t-last;last=t;if(g>gmax)gmax=g;if(g>200){g200++;gsum+=g;G.push(Math.round(g)+'@'+Math.round(t-g-T0));}if(run)setTimeout(()=>ch.port2.postMessage(0),8);};ch.port2.postMessage(0);
