@@ -104,7 +104,7 @@ def carea(items):
   chk(Y.tx,'yazı yerleşimin sınırını taşıyor (ekranda ve paftada sınırla kırpılır)');
   chk(Y.pts.length===2&&Y.pts.includes(true)&&Y.pts.includes(false),'noktalardan biri sınır içinde, biri dışında (dışındaki çizilmez, yakalanmaz): '+JSON.stringify(Y.pts));
   /* pafta (SVG): dolgu ve yazı kırpma yoluyla */
-  const S=ev(`(()=>{const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false}),s=r&&r.svg;window.__svg=s;return s?{n:(s.match(/<clipPath id="pgX/g)||[]).length,inv:(s.match(/clip-rule="evenodd"/g)||[]).length}:null;})()`);
+  const S=ev(`(()=>{const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false}),s=r&&r.svg;window.__svg=s;{const xs=doc.entities.filter(e=>e.xc);for(const e of xs)e.xc.off=1;XCC.clear();const r0=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});window.__svg0=r0&&r0.svg;for(const e of xs)delete e.xc.off;XCC.clear();}return s?{n:(s.match(/<clipPath id="pgX/g)||[]).length,inv:(s.match(/clip-rule="evenodd"/g)||[]).length}:null;})()`);
   chk(S&&S.n>=4&&S.inv>=1,'paftada kırpılmış dolgu ve yazı kırpma yoluyla çiziliyor (ters kırpmada çift-tek kuralı): '+JSON.stringify(S));
   /* DXF kaydı: ezdxf geri okur, sınır aynı */
   const dx=ev(`dxf2013(1)`);py.globals.set('T',dx);const back=JSON.parse(py.runPython(`
@@ -150,7 +150,7 @@ json.dumps(o)`));
     const e=doc.entities.find(q=>q.t==='ins');return {n,has:!!(e&&e.xc),w:e&&xcTop(e)?xcTop(e).w:null};})()`);
   chk(X.has&&near(X.w,D.xp,1e-9),'kırpılmış dış başvuru bağlanınca sınır ezdxf ile aynı: '+JSON.stringify(X.w));
   /* ?img=1 görsel denetim: aynı paftanın kırpmalı (solda, AutoCAD gibi) ve kırpma kapalı (sağda) çizimi */
-  if(new URLSearchParams(location.search).get('img')){const two=ev(`(()=>{const a=window.__svg;const xs=doc.entities.filter(e=>e.xc);for(const e of xs)e.xc.off=1;XCC.clear();const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});for(const e of xs)delete e.xc.off;XCC.clear();return [a,r&&r.svg];})()`);
+  if(new URLSearchParams(location.search).get('img')){const two=ev('[window.__svg,window.__svg0]');
     const box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;background:#fff;z-index:9;display:flex;flex-direction:column;gap:6px';for(const [i,sv] of two.entries()){const d=document.createElement('div');d.style.cssText='border:1px solid #999;height:390px';d.innerHTML='<div style="font:12px sans-serif">'+(i?'kırpma kapalı':'kırpma açık (AutoCAD gibi)')+'</div>'+String(sv||'').replace('<svg','<svg style="width:100%;height:370px"');box.appendChild(d);}document.body.appendChild(box);}
   log('SONUÇ '+ok+'/'+(ok+bad)+(bad?' HATALI':' TAMAM'));
 }
