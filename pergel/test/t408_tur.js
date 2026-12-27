@@ -4,7 +4,7 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   W.__tx=await (await fetch('veri/t376_kaynak.dxf')).text();
   /* ek deneme: ortada-ortalı (5) ve altta-sağda (9), 30° dönük, genişlikli çok satırlı yazılar */
-  const MT=(att,x,y,txt)=>['0','MTEXT','8','M','10',x,'20',y,'30','0','40','2','41','30','71',att,'72','1','50','30','1',txt].join('\r\n');
+  const MT=(att,x,y,txt)=>['0','MTEXT','8','M','10',x,'20',y,'30','0','40','2','41','30','71',att,'72','1','50',String(Math.PI/6),'1',txt].join('\r\n');
   W.__mt=['0','SECTION','2','ENTITIES',MT(5,'100','100','Üst satır\\Pikinci çok uzun satır burada kayar\\P{\\C1;renkli} son'),MT(9,'200','50','Tek\\Piki'),'0','ENDSEC','0','EOF'].join('\r\n');
   const A=await ev(`(async()=>{const grp=s=>{const ln=s.split(/\\r?\\n/),pr=[];for(let i=0;i+1<ln.length;i+=2)pr.push([ln[i].trim(),ln[i+1]]);const E=[];let on=false,cur=null;
       for(const q of pr){if(q[0]==='2'&&q[1]==='ENTITIES')on=true;else if(on&&q[0]==='0'){if(q[1]==='ENDSEC'){if(cur)E.push(cur);break;}if(cur)E.push(cur);cur={t:q[1],g:[]};}else if(on&&cur)cur.g.push(q);}return E;};
@@ -31,13 +31,13 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(!A.err,'DXF 2018 hatasız');
   chk(A.nmt===1,'kaynaktaki çok satırlı yazı Pergel\\u0027de tek nesne: '+A.nmt);
   chk(JSON.stringify(A.it)===JSON.stringify([['Birinci satır',0,18.5],['İkinci satır',0,16],['şğüöçı',0,13.5]]),'satırlar önceki gibi aynı yerde (y 18,5 / 16 / 13,5): '+JSON.stringify(A.it));
-  chk(A.m&&A.m.x===0&&A.m.y===20&&A.m.att===1&&A.m.w===20&&A.m.t==='Birinci satır\\\\Pİkinci satır şğüöçı','kayıtta tek MTEXT, yerleşim (0,20), hizalama 1, genişlik 20, içerik aynen: '+JSON.stringify(A.m));
+  chk(A.m&&A.m.x===0&&A.m.y===20&&A.m.att===1&&A.m.w===20&&A.m.t==='Birinci satır\\Pİkinci satır şğüöçı','kayıtta tek MTEXT, yerleşim (0,20), hizalama 1, genişlik 20, içerik aynen: '+JSON.stringify(A.m));
   const c=A.ci[0]||[],r2=Math.SQRT1_2;
   chk(A.ci.length===1&&Math.abs(c[0]-90)<1e-9&&Math.abs(c[1]-60)<1e-9&&Math.abs(c[2])<1e-9&&c[3]===3&&Math.abs(c[4])<1e-12&&Math.abs(c[5]-r2)<1e-12&&Math.abs(c[6]-r2)<1e-12,'eğik daire CIRCLE kalır, düzlem (0,1,1), merkez OCS (90,60,0), r 3: '+JSON.stringify(A.ci));
   /* ters yüzlü yay (0,0,−1): OCS x = −X → dünya uçları (110 − 4cos20°, 60 + 4sin20°) ve (110 − 4cos250°, 60 + 4sin250°) */
   const R=Math.PI/180,ends=a=>[[a[0]+a[2]*Math.cos(a[3]*R),a[1]+a[2]*Math.sin(a[3]*R)],[a[0]+a[2]*Math.cos(a[4]*R),a[1]+a[2]*Math.sin(a[4]*R)]],ex=[[110-4*Math.cos(20*R),60+4*Math.sin(20*R)],[110-4*Math.cos(250*R),60+4*Math.sin(250*R)]];
   const a2=A.ar.find(a=>Math.abs(a[0]-110)<1e-9);const ee=a2?ends(a2):[];const same=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-9;
-  chk(A.ar.length===2&&a2&&a2[1]===60&&(same(ee[0],ex[0])&&same(ee[1],ex[1])||same(ee[0],ex[1])&&same(ee[1],ex[0])),'ters yüzlü yay ARC kalır, uçlar dünyada aynı: '+JSON.stringify(a2));
+  chk(A.ar.length===2&&a2&&a2[1]===60&&(same(ee[0],ex[0])&&same(ee[1],ex[1])||same(ee[0],ex[1])&&same(ee[1],ex[0])),'ters yüzlü yay ARC kalır, uçlar dünyada aynı: '+JSON.stringify(A.ar));
   chk(A.fc.length===1&&JSON.stringify(A.fc[0])===JSON.stringify([10,80,0,15,80,1,15,85,2,10,85,0]),'3B yüz 3DFACE, köşeler aynı: '+JSON.stringify(A.fc));
   const an=A.ha.find(h=>h[0]==='ANSI31');chk(an&&an[1]==='1'&&+an[2]===15&&+an[3]===.5,'desenli tarama adı ANSI31, hazır desen, açı 15, ölçek 0,5: '+JSON.stringify(an));
   const hb=A.ha.find(h=>h[4]==='5');chk(hb&&hb[5]===undefined,'renk 5 tarama yalnız numarayla (gerçek renk yok): '+JSON.stringify(A.ha.map(h=>[h[0],h[4],h[5]])));
@@ -52,6 +52,6 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
     const got=rows;const okk=got.every(p=>exp.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-9));okp=okp&&okk&&o.ml&&o.mat===att;det.push([o.al,o.mat,n,got.length]);}
   chk(okp,'ortada-ortalı ve altta-sağda, 30° dönük yazıda satırlar AutoCAD dizilişiyle aynı yerde: '+JSON.stringify(det));
   const e2=A.E2;chk(e2.length===2&&Math.abs(e2[0].x-100)<1e-9&&Math.abs(e2[0].y-100)<1e-9&&e2[0].att===5&&Math.abs(e2[1].x-200)<1e-9&&Math.abs(e2[1].y-50)<1e-9&&e2[1].att===9,'kayıtta yerleşim noktası ve hizalama aynı (100,100 / 5; 200,50 / 9): '+JSON.stringify(e2.map(e=>[e.x,e.y,e.att])));
-  chk(e2[0]&&/\\\\C1;renkli/.test(e2[0].t),'renk kodlu içerik aynen yazılır: '+(e2[0]&&e2[0].t));
-  const e3=A.E3;chk(e3.length===2&&e3[0].t==='Değişti\\\\Pikinci'&&e3[0].att===5,'yazı değişince yeni içerik yazılır, hizalama korunur: '+JSON.stringify(e3[0]));
+  chk(e2[0]&&/\\C1;renkli/.test(e2[0].t),'renk kodlu içerik aynen yazılır: '+(e2[0]&&e2[0].t));
+  const e3=A.E3;chk(e3.length===2&&e3[0].t==='Değişti\\Pikinci'&&e3[0].att===5,'yazı değişince yeni içerik yazılır, hizalama korunur: '+JSON.stringify(e3[0]));
   log('SONUÇ '+ok+'/'+(ok+bad));}
