@@ -102,7 +102,7 @@ async function T(ev,log,W){
         W.__a=e.src;W.__b2=R.bmp;const d=await ev(`(async()=>{const g=async s=>{const im=new Image();im.src=s;await im.decode();const c=document.createElement('canvas');c.width=60;c.height=40;const x=c.getContext('2d');x.drawImage(im,0,0,60,40);return {d:x.getImageData(0,0,60,40).data,w:im.naturalWidth,h:im.naturalHeight};};
           const A=await g(__a),Bm=await g(__b2);let s=0,m=0;for(let i=0;i<A.d.length;i+=4)for(let k=0;k<3;k++){const v=Math.abs(A.d[i+k]-Bm.d[i+k]);s+=v;if(v>m)m=v;}return {avg:s/(A.d.length*.75),m,aw:A.w,ah:A.h,bw:Bm.w,bh:Bm.h};})()`);
         chk(d.avg<4,'TS1: çizilen önizleme Paintbrush BMP ile aynı (ortalama fark '+d.avg.toFixed(2)+'/255, BMP '+d.bw+'×'+d.bh+', çizim '+d.aw+'×'+d.ah+')');}
-      chk(/önizleme resmiyle çizildi/.test(R.msg)&&!/yalnız çerçevesi/.test(R.msg),'TS1: açılış iletisi: '+R.msg.slice(0,140));
+      chk(/önizleme resmiyle çizildi|drawn from their own preview picture/.test(R.msg)&&!/yalnız çerçevesi|embedded object\(s\)[^·]*frame/.test(R.msg),'TS1: açılış iletisi: '+R.msg.slice(0,140));
       const sv=await ev(`(()=>{const j=JSON.parse(JSON.stringify(cleanDoc(doc)));const n=j.entities.filter(e=>e.t==='img'&&/^data:image\\/png/.test(e.src)).length;loadDoc(j,true);return [n,doc.entities.filter(e=>e.t==='img').length];})()`);
       chk(sv[0]===1&&sv[1]===1,'TS1: kaydet-aç sonrası resim duruyor');}}
   /* 8. DXF: OLE2FRAME 310 ikili satırları, IMAGE + IMAGEDEF */
@@ -117,7 +117,7 @@ async function T(ev,log,W){
     chk(r.nimg===2&&r.fr.length===2&&r.tx.length===2&&r.imgF.join()==='Harita.PNG,yok.jpg','DXF: 2 dış resim çerçeve + dosya adı ('+r.imgF.join(', ')+')');
     const f0=r.fr.find(q=>q[0]==='Harita.PNG');chk(f0&&JSON.stringify(f0[1].map(q=>q.slice(0,2)))===JSON.stringify([[10,20],[30,20],[30,30],[10,30]]),'DXF: çerçeve = u×40, v×20 ('+JSON.stringify(f0&&f0[1].map(q=>q.slice(0,2)))+')');
     const f1=r.fr.find(q=>q[0]==='yok.jpg');chk(f1&&Math.hypot(f1[1][1][0]-100,f1[1][1][1]-30)<1e-9&&Math.hypot(f1[1][3][0]-95,f1[1][3][1]-20)<1e-9,'DXF: döndürülmüş resim çerçevesi (90°)');
-    chk(/Harita\.PNG/.test(r.md)&&/Resim dosyalarını seç/.test(r.md),'açılışta (birim sorusundan sonra) dış resim penceresi soruyor (önce: '+r.m0+')');
+    chk(/Harita\.PNG/.test(r.md)&&/Resim dosyalarını seç|Choose picture files/.test(r.md),'açılışta (birim sorusundan sonra) dış resim penceresi soruyor (önce: '+r.m0+')');
     /* dosya seçilince: adı eşleşen (büyük/küçük harf fark etmez) resim yerine konur; eşleşmeyen çerçeve kalır; geri al */
     const lk=await ev(`(async()=>{const c=document.createElement('canvas');c.width=8;c.height=4;const x=c.getContext('2d');x.fillStyle='#00aa00';x.fillRect(0,0,8,4);const bl=await new Promise(r=>c.toBlob(r,'image/png'));
       const n0=doc.entities.length,n=await imgLinkFiles([new File([bl],'harita.png',{type:'image/png'}),new File([bl],'baska.png',{type:'image/png'})]);
