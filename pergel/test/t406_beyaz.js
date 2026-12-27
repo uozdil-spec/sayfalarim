@@ -21,7 +21,7 @@ silindir çap 0.8 yükseklik 3 konum 1.5,1 ad d
     chk(!o.err,n+': yazılırken hata yok');
     chk(Math.abs(+o.l0[0])===7&&o.l0[1]===undefined,n+': beyaz katman 0 → renk 7, gerçek renk yok: '+JSON.stringify(o.l0));
     chk(o.w[0]==='7'&&o.w[1]===undefined,n+': beyaz çizgi → renk 7, gerçek renk yok: '+JSON.stringify(o.w));
-    chk(Math.abs(+o.lk[0])===1&&+o.lk[1]===16711680,n+': kırmızı katman 1 + gerçek renk 16711680 (değişmedi): '+JSON.stringify(o.lk));
+    chk(Math.abs(+o.lk[0])===1&&o.lk[1]===undefined,n+': kırmızı (#ff0000, AutoCAD 1 ile aynı) katman yalnız 1 numarayla: '+JSON.stringify(o.lk));
     chk(o.g[1]!==undefined&&+o.g[1]===0x33aa55,n+': yeşil çizgi gerçek renkle (değişmedi): '+JSON.stringify(o.g));
     chk(o.nv>o.np&&o.np>0,n+': delikli kutu ağında keskin kenarlarda köşe ayrı (köşe kaydı '+o.nv+' > farklı konum '+o.np+')');}
   log('SONUÇ '+ok+'/'+(ok+bad));}
