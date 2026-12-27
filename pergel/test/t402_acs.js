@@ -40,7 +40,7 @@ yay merkez 0,0 yarıçap 2 0 90`;
     const C=ev(`(()=>{const S=(${W.__sum});return S(importRaw(parseDXF(window.__o18),'c'));})()`);
     let bytes,ms;try{const b=new TextEncoder().encode(s);const q=performance.now();bytes=X.DxfToDwg(b,'AC1032');ms=performance.now()-q;}catch(e){chk(false,f+': ACadSharp DWG yazamadı '+String(e).slice(0,200));continue;}
     const notes=X.Notes().split('\n').filter(Boolean);const nk={};for(const n of notes){const k=n.replace(/[0-9]+/g,'#').slice(0,90);nk[k]=(nk[k]||0)+1;}
-    log(f+': DXF '+s.length+' karakter → DWG '+bytes.length+' bayt, '+(ms/1000).toFixed(2)+' s; uyarılar '+JSON.stringify(nk).slice(0,700));
+    if(notes.some(n=>/^Fix: ACAD_PLOTSTYLENAME/.test(n)))log('   düzeltme: çizim stili sözlüğüne Normal geri kondu (ACadSharp hata 1544)');log(f+': DXF '+s.length+' karakter → DWG '+bytes.length+' bayt, '+(ms/1000).toFixed(2)+' s; uyarılar '+JSON.stringify(nk).slice(0,700));
     const hd=String.fromCharCode(...bytes.slice(0,6));chk(hd==='AC1032',f+': dosya başı '+hd+' (AutoCAD 2018 biçimi AC1032)');
     W.__buf=bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength);let B;
     try{B=await ev(`(async()=>{const {lib,inst}=await loadDwgLib();const dwg=inst.dwg_read_data(__buf,lib.Dwg_File_Type?lib.Dwg_File_Type.DWG:0);if(!dwg)throw new Error('okunamadı');const db=inst.convert(dwg);try{inst.dwg_free(dwg);}catch(_){}const S=(${W.__sum});return S(importRaw(dwgToRaw(db),'b'));})()`);}catch(e){chk(false,f+': yazılan DWG LibreDWG ile açılamadı '+e);continue;}

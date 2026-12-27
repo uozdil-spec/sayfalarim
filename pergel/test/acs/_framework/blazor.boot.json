@@ -1,7 +1,7 @@
 {
   "mainAssemblyName": "acsdwg",
   "resources": {
-    "hash": "sha256-4o93yBP2zv3VDtR4A48kv8YovO9qGeO7fizKq/woKcg=",
+    "hash": "sha256-opWUp4jXy9jSoy4HF98pyzmytmLAKq9mBatrBx4Kpqc=",
     "jsModuleNative": {
       "dotnet.native.8.0.34.cism9v9sh3.js": "sha256-Uc+HxggmSGuU1CkPjbVFhBiqRQ6cUsH1lnQ1keONjkE="
     },
@@ -13,7 +13,7 @@
     },
     "assembly": {
       "ACadSharp.wasm": "sha256-zyHuLY3yeAUr6+T/f5S3KQm+f36ySfzlLYocK/MZReQ=",
-      "acsdwg.wasm": "sha256-9a3pRl4GYD4GqqC8EIcP5D4JjVf9dJny0+m6aIJQMWo=",
+      "acsdwg.wasm": "sha256-DsGiRbgyfvCt+OiSPYOQQxv6BYMe/1xQ9/EFwRn/P/E=",
       "System.Collections.Concurrent.wasm": "sha256-2oioqKT6KmX4hl/0H+Zw29wvJGrs7npp8pEOLAHyinU=",
       "System.Collections.NonGeneric.wasm": "sha256-yY7iiT6nNpstzFMAbFQ1FHgASlRf6kCWKvLQ7fWR1b8=",
       "System.Collections.Specialized.wasm": "sha256-LllPjzxAg9HJDpQvV50vtIuDhwa4gJD9zrvkXQcYWFA=",
