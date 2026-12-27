@@ -1238,7 +1238,7 @@ let DEF=null;
 const drainG=g=>{let r;while(!(r=g.next()).done);return r.value;};
 function yieldUI(){return new Promise(r=>{const c=new MessageChannel();c.port1.onmessage=()=>r();c.port2.postMessage(0);});}
 const pause=ms=>new Promise(r=>setTimeout(r,ms||0));
-async function runG(g,tick){let t0=performance.now(),tp=t0;for(;;){const r=g.next();if(r.done)return r.value;if(tick)tick(r.value||{});const t=performance.now();if(t-t0>40){if(t-tp>250){await pause(0);tp=performance.now();}else await yieldUI();t0=performance.now();}}}
+async function runG(g,tick){let t0=performance.now(),tp=t0;for(;;){const r=g.next();if(r.done)return r.value;if(tick)tick(r.value||{});const t=performance.now();if(t-t0>40){if(t-tp>120){await pause(0);tp=performance.now();}else await yieldUI();t0=performance.now();}}}
 function defStart(){DEF={m:new Set(),w:new Set(),go:false};}
 function* defFlushG(){const D=DEF;if(!D)return 0;D.go=true;const has=new Set(doc.entities),pr=e=>{const k=e.st&&e.st.k;return k==='kolon'||k==='temel'?0:k==='perde'?1:k==='kiris'?2:k==='doseme'?3:k==='tabla'?4:5;};
   const M=[...D.m].filter(e=>has.has(e)).sort((a,b)=>pr(a)-pr(b)),W=[...D.w].filter(e=>has.has(e)),N=M.length+W.length||1;let i=0;

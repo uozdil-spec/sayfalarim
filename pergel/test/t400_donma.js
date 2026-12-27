@@ -37,6 +37,8 @@ async function T(ev,log,W){
     /* kalp atışı: MessageChannel ile sürekli; iki atış arası boşluklar */
     const ch=new MessageChannel();let last=performance.now(),run=true,gmax=0,g200=0,gsum=0;const G=[];
     ch.port1.onmessage=()=>{const t=performance.now(),g=t-last;last=t;if(g>gmax)gmax=g;if(g>200){g200++;gsum+=g;G.push(Math.round(g)+'@'+Math.round(t-g-T0));}if(run)setTimeout(()=>ch.port2.postMessage(0),8);};ch.port2.postMessage(0);
+    /* kare boşluğu: ekranın yenilenebildiği anlar arası en uzun süre */
+    let fl=performance.now(),fmax=0;const fr=()=>{const t=performance.now();if(t-fl>fmax)fmax=t-fl;fl=t;if(run)requestAnimationFrame(fr);};requestAnimationFrame(fr);
     /* uzun görevler (tarayıcının kendi ölçüsü) */
     const LT=[];let po=null;try{po=new PerformanceObserver(l=>{for(const e of l.getEntries())LT.push(Math.round(e.duration));});po.observe({entryTypes:['longtask']});}catch(_){}
     const t0=performance.now();T0=t0;await openFile(file);const t1=performance.now();
@@ -44,11 +46,11 @@ async function T(ev,log,W){
     await new Promise(r=>setTimeout(r,400));run=false;try{po&&po.disconnect();}catch(_){}
     const msg=($('#toast')&&$('#toast').textContent)||'',lg=[...document.querySelectorAll('#log div,#log span')].map(x=>x.textContent).filter(s=>/açıldı|opened/.test(s)).slice(-1)[0]||'';
     let ex=0;for(const e of doc.entities)if(e.t==='ins')ex+=insEnts(e).length;
-    return {n:doc.entities.length,ex,open:Math.round(t1-t0),first:Math.round(t2-t0),gmax:Math.round(gmax),g200,gsum:Math.round(gsum),G:G.slice(0,30).join(' '),lt:LT.sort((a,b)=>b-a).slice(0,8).join(' '),tl:TL.slice(0,60).join(' '),ph:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,Math.round(v)])),msg:msg.slice(0,200),lg:lg.slice(0,300)};})()`);
+    return {fmax:Math.round(fmax),n:doc.entities.length,ex,open:Math.round(t1-t0),first:Math.round(t2-t0),gmax:Math.round(gmax),g200,gsum:Math.round(gsum),G:G.slice(0,30).join(' '),lt:LT.sort((a,b)=>b-a).slice(0,8).join(' '),tl:TL.slice(0,60).join(' '),ph:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,Math.round(v)])),msg:msg.slice(0,200),lg:lg.slice(0,300)};})()`);
   log(JSON.stringify(r));
   if(!cfg.url&&!cfg.dwg){chk(r.n===N+M+(M/10|0),'nesne sayısı tam: '+r.n+' / '+(N+M+(M/10|0)));chk(r.ex===N*151,'blokların içi tam: '+r.ex);}
   const lim=cfg.lim||300;
-  chk(r.gmax<=lim,'en uzun donma '+r.gmax+' ms ≤ '+lim+' ms (açılış '+r.open+' ms, ilk görüntü '+r.first+' ms; 200 ms üstü boşluk '+r.g200+' kez, toplam '+r.gsum+' ms)');
+  chk(r.gmax<=lim,'en uzun donma '+r.gmax+' ms ≤ '+lim+' ms (en uzun kare boşluğu '+r.fmax+' ms; açılış '+r.open+' ms, ilk görüntü '+r.first+' ms; 200 ms üstü boşluk '+r.g200+' kez, toplam '+r.gsum+' ms)');
   chk(errs.length===0,'sayfa hatası yok'+(errs.length?': '+errs.slice(0,3).join(' | '):''));
   log(`SONUÇ ${ok}/${ok+bad}`);
 }
