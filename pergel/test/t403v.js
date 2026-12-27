@@ -31,6 +31,11 @@ yay merkez 6,5 yarıçap 1 0 180`;
     else loadDoc(importRaw(parseDXF(__tx),'a').doc,true);
     window.__dumpF=dump;window.__o18=dxf2013(1);loadDoc(importRaw(parseDXF(window.__o18),'c').doc,true);return dump(doc);})()`);
   const nb=await ev(`(async()=>{const r=await dwg2018();window.__buf=r.b.buffer.slice(r.b.byteOffset,r.b.byteOffset+r.b.byteLength);return r.b.length;})()`);log('DWG '+nb+' bayt');
+  /* ?img=1: DWG baytları ekranda renk kareleri olarak (2×2 piksel, bayt başına R 3 bit, G 3 bit, B 2 bit), ekran görüntüsünden geri okunur; özet SHA-256 */
+  if(new URLSearchParams(location.search).get('img')){const u=new Uint8Array(ev('window.__buf'));const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',u))).map(x=>x.toString(16).padStart(2,'0')).join('');
+    const d=new Uint8Array(4+u.length);new DataView(d.buffer).setUint32(0,u.length);d.set(u,4);const W2=700,H2=Math.ceil(d.length/W2);const c=document.createElement('canvas');c.width=W2*2;c.height=H2*2;c.style.cssText='position:fixed;left:0;top:0;width:'+W2*2+'px;height:'+H2*2+'px;z-index:99;image-rendering:pixelated';const x=c.getContext('2d');x.fillStyle='#000';x.fillRect(0,0,c.width,c.height);
+    for(let i=0;i<d.length;i++){const b=d[i],r=(b>>5)&7,g=(b>>2)&7,bl=b&3;x.fillStyle='rgb('+(r*36+2)+','+(g*36+2)+','+(bl*85)+')';x.fillRect((i%W2)*2,Math.floor(i/W2)*2,2,2);}
+    document.body.appendChild(c);log('img '+u.length+' bayt sha256 '+h+' satır '+H2);}
   if(new URLSearchParams(location.search).get('b64')){const b64=ev(`(()=>{const u=new Uint8Array(window.__buf);let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s);})()`);const el=document.createElement('pre');el.id='b64';el.textContent='B64:'+b64+':B64';document.body.appendChild(el);log('b64 '+b64.length);}
   const B=await ev(`(async()=>{const {lib,inst}=await loadDwgLib();const dwg=inst.dwg_read_data(__buf,lib.Dwg_File_Type?lib.Dwg_File_Type.DWG:0);const db=inst.convert(dwg);try{inst.dwg_free(dwg);}catch(_){}loadDoc(importRaw(dwgToRaw(db),'b').doc,true);return __dumpF(doc);})()`);
   const G={A,B};
