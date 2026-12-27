@@ -24004,7 +24004,7 @@ async function dwgInstance(){  // a fresh engine after any failure: a crashed on
 }
 /* büyük dosya açılırken donmama: açma sürerken başka tuş ve tıklama alınmaz (yarım çizimde işlem yapılmasın); yüzde #busy'de */
 let OPENING=false;document.addEventListener('keydown',e=>{if(OPENING){e.stopPropagation();e.preventDefault();}},true);
-function opTick(lab,a,b){let t=0;return v=>{const n=performance.now();if(n-t<120)return;t=n;const B=$('#busy');if(!B)return;const p=v&&v.p!=null?a+(b-a)*v.p:null;B.textContent=lab+(p!=null?' · %'+Math.round(p*100):'…');B.classList.add('on');};}
+function opTick(lab,a,b){let t=0;return v=>{const n=performance.now();if(n-t<120)return;t=n;const B=$('#busy');if(!B)return;const p=v&&v.p!=null?a+(b-a)*v.p:null;B.textContent=lab+(p!=null?' · '+TRE('%'+Math.round(p*100),Math.round(p*100)+'%'):'…');B.classList.add('on');};}
 /* DWG okuma ayrı bir çalışanda (Web Worker): libredwg'nin okuma ve dönüştürme işi (100 bin nesnede saniyeler) sayfayı dondurmaz.
    Sonuç parça parça gelir (her parça kısa sürede açılır); hiçbir şey kısaltılmaz, eşzamanlı yolla aynı veri */
 let DWGW=null,DWGWQ=null;
