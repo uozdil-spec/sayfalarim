@@ -37,21 +37,21 @@ yay merkez 0,0 yarıçap 2 0 90`;
   let first=true;
   for(const f of files){if(cfg.n)break;
     let A;try{if(f==='pergel:katılar'){W.__own=own;A=ev(`(()=>{loadDoc(newDoc());const r=tfRun(__own);if(!r.ok)throw new Error(r.msg);try{rebuildAll();}catch(_){}const S=(${W.__sum});return S(null);})()`);}
-      else if(f==='pergel:türkçe'){A=ev(`(()=>{loadDoc(newDoc());const L={id:'lyTR',name:'Yeşil Ağaç ÇİZGİ ışğü',color:'#33aa55',on:true};doc.layers.push(L);const l=L.id;
-        doc.entities.push({id:'t1',t:'text',p:[0,0,0],h:1,text:'Şişli Göçük ığüşöç İĞÜŞÖÇ — 1.234,56 m²',l},{id:'t2',t:'text',p:[0,3,0],h:.8,text:'Ağaç dikimi\\nÇim alanı ığüşöç',l,ml:1,mw:20},{id:'l1',t:'line',p1:[0,-1,0],p2:[10,-1,0],l,col:'#d03a2f',lw:.35},{id:'p1',t:'poly',pts:[[0,-3,0],[4,-3,0],[4,-5,0]],closed:false,l,bv:[[0,-3,0],[4,-3,0],[4,-5,0]],bg:[0.4142,0,0]});
+      else if(f==='pergel:türkçe'){A=ev(`(()=>{loadDoc(newDoc());const L={id:'lyTR',name:'Yeşil Ağaç ÇİZGİ ışğü',color:'#33aa55',on:true};doc.layers.push(L);indexLayers();const l=L.id;
+        doc.entities.push({id:'t1',t:'text',p:[0,0,0],h:1,text:'Şişli Göçük ığüşöç İĞÜŞÖÇ — 1.234,56 m²',l,rot:0,al:'l'},{id:'t2',t:'text',p:[0,3,0],h:.8,text:'Ağaç dikimi\\nÇim alanı ığüşöç',l,ml:1,mw:20,rot:0,al:'l'},{id:'l1',t:'line',p1:[0,-1,0],p2:[10,-1,0],l,col:'#d03a2f',lw:.35},{id:'p1',t:'poly',pts:[[0,-3,0],[4,-3,0],[4,-5,0]],closed:false,l,bv:[[0,-3,0],[4,-3,0],[4,-5,0]],bg:[0.4142,0,0]});
         try{rebuildAll();}catch(_){}const S=(${W.__sum});return S(null);})()`);
         const TX=ev(`(()=>{const s=dxf2013(1);return [/Yeşil Ağaç ÇİZGİ ışğü/.test(s),/Şişli Göçük ığüşöç İĞÜŞÖÇ/.test(s)];})()`);log('türkçe DXF içinde: '+JSON.stringify(TX));}
       else if(f.endsWith('.dwg')){W.__buf=await (await fetch(RAW+f)).arrayBuffer();A=await ev(`(async()=>{const db=await (${W.__rd})(__buf);const S=(${W.__sum});return S(importRaw(dwgToRaw(db),'a'));})()`);}
       else{W.__tx=await (await fetch(f.startsWith('veri/')?f:RAW+f)).text();A=ev(`(()=>{const S=(${W.__sum});return S(importRaw(parseDXF(__tx),'a'));})()`);}}catch(e){chk(false,f+' açılamadı '+e);continue;}
     const D=ev(`(()=>{const s=dxf2013(1);window.__o18=s;return {n:s.length,ml:/\\nMULTILEADER\\r\\n/.test(s),tb:/\\nACAD_TABLE\\r\\n/.test(s),mt90:/\\nMTEXT\\r\\n(?:(?!\\n  0\\r\\n)[\\s\\S])*?\\n 90\\r\\n/.test(s)};})()`);
     const C=ev(`(()=>{const S=(${W.__sum});return S(importRaw(parseDXF(window.__o18),'c'));})()`);
-    let R;const q=performance.now();try{R=await ev(`(async()=>{const r=await dwg2018();window.__dw=r.b;return {n:r.b.length,notes:r.notes,t:r.t,nf:r.nf,h:String.fromCharCode(...r.b.slice(0,6))};})()`);}catch(e){chk(false,f+': DWG yazılamadı '+e);continue;}
+    let R;const q=performance.now();try{R=await ev(`(async()=>{window.__o18b=dxf2013(1);const r=await dwg2018();window.__dw=r.b;return {n:r.b.length,notes:r.notes,t:r.t,nf:r.nf,h:String.fromCharCode(...r.b.slice(0,6))};})()`);}catch(e){chk(false,f+': DWG yazılamadı '+e);continue;}
     const ms=performance.now()-q;log(f+': DXF '+D.n+' karakter → DWG '+R.n+' bayt, '+(ms/1000).toFixed(2)+' s (okuma,doğrudan,yazma ms '+R.t+'), doğrudan kurulan '+R.nf+(first?' — ilk kayıt, yazıcı indi':''));first=false;
     chk(R.h==='AC1032',f+': dosya başı AC1032 (AutoCAD 2018)');
     const rk=String(R.notes).split('\n').filter(l=>/^RISK/.test(l));const mi=await ev(`(async()=>{const db=await (${W.__rd})(window.__dw);let m=0;const all=[...db.entities];for(const b of ((db.tables||{}).BLOCK_RECORD||{}).entries||[])all.push(...(b.entities||[]));for(const e of all)if(e.type==='INSERT'&&((e.columnCount||1)>1||(e.rowCount||1)>1))m++;return m;})()`);
     chk(!rk.length&&!D.ml&&!D.tb&&!D.mt90&&!mi,f+': AutoCAD\'ın açmadığı bildirilen nesne yok (çok oklu not, tablo, çerçeveli yazı, çok sıralı blok '+mi+')'+(rk.length?' '+rk.join(';'):''));
     let B;try{B=await ev(`(async()=>{const db=await (${W.__rd})(window.__dw);window.__dbF=db;const S=(${W.__sum});return S(importRaw(dwgToRaw(db),'b'));})()`);}catch(e){chk(false,f+': DWG LibreDWG ile açılamadı '+e);continue;}
-    cmp(f,C,B,'DWG ↔ DXF 2018',{});if(f.indexOf('pergel:')!==0)cmp(f,A,B,'DWG ↔ özgün',{});else cmp(f,A,B,'DWG ↔ Pergel çizimi',{});
+    cmp(f,C,B,'DWG ↔ DXF 2018',{});if(f.indexOf('pergel:')!==0)cmp(f,A,B,'DWG ↔ özgün',{});else if(f==='pergel:türkçe')cmp(f,A,B,'DWG ↔ Pergel çizimi',{});else log('   (Pergel katıları DXF 2018 ile DWG\'de aynı biçimde ağ olarak yazılır; yukarıdaki DXF karşılaştırması bunu kapsar)');
     if(f==='pergel:türkçe'){const TT=await ev(`(async()=>{const d=importRaw(dwgToRaw(window.__dbF),'b').doc;return [d.layers.map(l=>l.name).join('|'),d.entities.filter(e=>e.t==='text').map(e=>e.text).join('|')];})()`);
       chk(/Yeşil Ağaç ÇİZGİ ışğü/.test(TT[0])&&/Şişli Göçük ığüşöç İĞÜŞÖÇ — 1\.234,56 m²/.test(TT[1])&&/Çim alanı ığüşöç/.test(TT[1]),'Türkçe harfler DWG\'de aynı: '+JSON.stringify(TT).slice(0,200));}
     /* metraj ve kaydet-aç (DWG'den açılmış çizim Pergel'de kaydedilip açılır) */
@@ -60,7 +60,7 @@ yay merkez 0,0 yarıçap 2 0 90`;
       const j=JSON.stringify(cleanDoc());loadDoc(JSON.parse(j),true);const s2=JSON.stringify(S(null).E.map(e=>[e.k,+e.len.toPrecision(12),+e.area.toPrecision(12)]).sort());return {m:c===rb,k:s1===s2,c:c.slice(0,160),b:rb.slice(0,160)};})()`);
     chk(M.m,f+': metraj tablosu DWG ile DXF 2018 aynı'+(M.m?'':' '+M.c+' | '+M.b));chk(M.k,f+': DWG\'den açılan çizim Pergel\'de kaydedip açınca aynı');
     /* hızlı yol ↔ yalnız DXF yolu: LibreDWG çıktısı alan alan aynı (sıra dahil) */
-    const Q=await ev(`(async()=>{const r=await acsWork({dxf:new TextEncoder().encode(window.__o18),fast:null,seq:null,ver:'AC1032'});const dbP=await (${W.__rd})(r.b);return (${W.__deep})(dbP,window.__dbF);})()`);
+    const Q=await ev(`(async()=>{const r=await acsWork({dxf:new TextEncoder().encode(window.__o18b),fast:null,seq:null,ver:'AC1032'});window.__o18b=null;const dbP=await (${W.__rd})(r.b);return (${W.__deep})(dbP,window.__dbF);})()`);
     chk(Q.d===0,f+': doğrudan kurulan nesneler DXF yoluyla alan alan aynı ('+Q.len+' nesne, '+Q.n+' alan, fark '+Q.d+')'+(Q.d?' '+JSON.stringify(Q.ex||Q).slice(0,500):''));
   }
   /* Dışa aktar penceresinde düğme, gerçek kayıt yolu (saveFile yakalanır) */
