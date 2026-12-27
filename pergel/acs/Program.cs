@@ -42,6 +42,9 @@ public static partial class Acs {
     if(mi>0)sb.Append("RISK: MINSERT "+mi+"\n");if(mt>0)sb.Append("RISK: MTEXTFRAME "+mt+"\n");if(ml>0)sb.Append("RISK: MULTILEADER "+ml+"\n");if(tb>0)sb.Append("RISK: TABLE "+tb+"\n");
   }
   static double D(string s)=>double.Parse(s,NumberStyles.Float,CultureInfo.InvariantCulture);
+  static System.Reflection.MethodInfo HS=typeof(CadObject).GetProperty("Handle").GetSetMethod(true);
+  // keep the handle Pergel wrote, so the file is the same as the one made through the DXF reader
+  static void SetH(CadObject o,ulong h){HS.Invoke(o,new object[]{h});}
   static void AddFast(CadDocument doc,string fast,string seq,StringBuilder sb){
     var lines=fast.Split('\n');var made=new List<Entity>();
     var LY=new Dictionary<string,Layer>(StringComparer.OrdinalIgnoreCase);foreach(var l in doc.Layers)LY[l.Name]=l;
@@ -50,12 +53,12 @@ public static partial class Acs {
     while(k+1<lines.Length){
       if(lines[k]!="0"){k++;continue;}
       string type=lines[k+1];k+=2;
-      string lay="0",lt=null;short aci=-1;long tc=-1;short lw=-999;double lts=double.NaN;int tra=-1;
+      string lay="0",lt=null;short aci=-1;long tc=-1;short lw=-999;double lts=double.NaN;int tra=-1;ulong hd=0;
       var p=new double[6];double r=0,a1=0,a2=0,cw=double.NaN,el=0;int fl=0;var V=new List<LwPolyline.Vertex>();LwPolyline.Vertex cur=null;
       while(k+1<lines.Length&&lines[k]!="0"){
         int c=int.Parse(lines[k],CultureInfo.InvariantCulture);string v=lines[k+1];k+=2;
         switch(c){
-          case 5:case 330:case 100:break;
+          case 5:hd=Convert.ToUInt64(v,16);break; case 330:case 100:break;
           case 8:lay=v;break; case 6:lt=v;break; case 62:aci=short.Parse(v,CultureInfo.InvariantCulture);break; case 420:tc=long.Parse(v,CultureInfo.InvariantCulture);break;
           case 370:lw=short.Parse(v,CultureInfo.InvariantCulture);break; case 48:lts=D(v);break; case 440:tra=int.Parse(v,CultureInfo.InvariantCulture);break;
           case 10:if(type=="LWPOLYLINE"){cur=new LwPolyline.Vertex(new XY(D(v),0));V.Add(cur);}else p[0]=D(v);break;
@@ -79,15 +82,17 @@ public static partial class Acs {
       }
       if(!LY.TryGetValue(lay,out var L)){L=new Layer(lay);doc.Layers.Add(L);LY[lay]=L;}e.Layer=L;
       if(lt!=null&&LT.TryGetValue(lt,out var T))e.LineType=T;
-      if(tc>=0)e.Color=Color.FromTrueColor((uint)tc);else if(aci>=0)e.Color=new Color(aci);
+      if(tc>=0)e.Color=new Color((byte)((tc>>16)&255),(byte)((tc>>8)&255),(byte)(tc&255));else if(aci>=0)e.Color=new Color(aci);
       if(lw!=-999)e.LineWeight=(LineWeightType)lw; if(!double.IsNaN(lts))e.LineTypeScale=lts; if(tra>=0)e.Transparency=Transparency.FromAlphaValue(tra);
-      made.Add(e);
+      if(hd!=0)SetH(e,hd);made.Add(e);
     }
     var old=doc.Entities.ToList();
     if(seq==null||seq.IndexOf('F')<0||seq.LastIndexOf('D')<seq.IndexOf('F')){foreach(var e in made)doc.Entities.Add(e);}
     else{
       // keep the drawing order: take the DXF-read entities out and put everything back in Pergel's order
-      foreach(var e in old)doc.Entities.Remove(e);
+      var oh=old.Select(e=>e.Handle).ToList();
+      // remove from the end: the collection then refills its freed places front to back, so it lists the entities in the order they are added again
+      for(int i=old.Count-1;i>=0;i--)doc.Entities.Remove(old[i]);for(int i=0;i<old.Count;i++)SetH(old[i],oh[i]);
       int di=0,fi=0;foreach(var ch in seq){if(ch=='F'){if(fi<made.Count)doc.Entities.Add(made[fi++]);}else if(di<old.Count)doc.Entities.Add(old[di++]);}
       while(di<old.Count)doc.Entities.Add(old[di++]);while(fi<made.Count)doc.Entities.Add(made[fi++]);
       sb.Append("Order: "+seq.Length+"\n");
