@@ -7,7 +7,7 @@ silindir çap 0.8 yükseklik 3 konum 1.5,1 ad d
 çıkar k1 d`;
   const A=await ev(`(async()=>{loadDoc(newDoc());const r=tfRun(__tf);if(!r.ok)throw new Error(r.msg);
     const L0=doc.layers[0];L0.color='#ffffff';doc.layers.push({id:'lyK',name:'KIRMIZI',color:'#ff0000',on:true});indexLayers();
-    doc.entities.push({id:'w1',t:'line',a:[0,5,0],b:[5,5,0],l:L0.id,col:'#ffffff'},{id:'r1',t:'line',a:[0,6,0],b:[5,6,0],l:'lyK'},{id:'g1',t:'line',a:[0,7,0],b:[5,7,0],l:L0.id,col:'#33aa55'});
+    doc.entities.push({id:'w1',t:'line',p1:[0,5,0],p2:[5,5,0],l:L0.id,col:'#ffffff'},{id:'r1',t:'line',p1:[0,6,0],p2:[5,6,0],l:'lyK'},{id:'g1',t:'line',p1:[0,7,0],p2:[5,7,0],l:L0.id,col:'#33aa55'});
     const out={};for(const v of [0,1]){const s=dxf2013(v),X=dxf2013.last||{},ln=s.split(/\\r?\\n/),pr=[];for(let i=0;i+1<ln.length;i+=2)pr.push([ln[i].trim(),ln[i+1]]);
       const rec=(typ,nm)=>{for(let i=0;i<pr.length;i++)if(pr[i][0]==='0'&&pr[i][1]===typ){let j=i+1,g=[];while(j<pr.length&&pr[j][0]!=='0'){g.push(pr[j]);j++;}if(nm(g))return g;}return null;};
       const ly=rec('LAYER',g=>g.some(q=>q[0]==='2'&&q[1]==='0')),lr=rec('LAYER',g=>g.some(q=>q[0]==='2'&&q[1]==='KIRMIZI'));
