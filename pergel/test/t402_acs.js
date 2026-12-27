@@ -19,7 +19,7 @@ async function T(ev,log,W){
     if(pos)log('   konum farkı '+pos+' '+JSON.stringify(pk));
     chk(A.u===B.u&&!diff.length&&!pos,f+' '+tag+': yazıp yeniden açınca her katman ve türde aynı ('+keys.length+' grup, '+A.n+' nesne, fark '+diff.length+')');};
   
-  const t0=performance.now();const {dotnet}=await import(new URL('acs/_framework/dotnet.js',location.href).href);const rt=await dotnet.create();const X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;
+  const t0=performance.now();const {dotnet}=await import(new URL('../acs/_framework/dotnet.js',location.href).href);const rt=await dotnet.create();const X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;
   const tl=performance.now()-t0;log('ACadSharp WebAssembly yüklendi '+(tl/1000).toFixed(2)+' s');W.__tload=tl;
   /* Pergel'in kendi çizimi: katılar (BREP), yaylı/eğri çizgiler, yazı, tarama, ölçü */
   const own=`kutu 2 x 1 x 0.5 konum 0,0 ad k1

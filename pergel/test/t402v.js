@@ -3,7 +3,7 @@
 const RAW='https://raw.githubusercontent.com/LibreDWG/libredwg/master/test/test-data/';
 async function T(ev,log,W){ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   const f=new URLSearchParams(location.search).get('f')||'pergel:katılar';
-  const {dotnet}=await import(new URL('acs/_framework/dotnet.js',location.href).href);const rt=await dotnet.create();const X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;
+  const {dotnet}=await import(new URL('../acs/_framework/dotnet.js',location.href).href);const rt=await dotnet.create();const X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;
   W.__own=`kutu 2 x 1 x 0.5 konum 0,0 ad k1
 silindir çap 0.6 yükseklik 2 konum 1,0.5 ad d
 çıkar k1 d
