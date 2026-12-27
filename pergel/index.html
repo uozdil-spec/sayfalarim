@@ -24011,7 +24011,7 @@ let DWGW=null,DWGWQ=null;
 function dwgWork(buf,tick){return new Promise((res,rej)=>{
   if(!DWGW){if(typeof Worker==='undefined'){const e=new Error('noworker');e.noW=1;rej(e);return;}
     const src="self.window=self;self.document={currentScript:null};let inst=null,L=null;"+
-      "self.onmessage=async e=>{const d=e.data;try{if(!inst){importScripts(d.js);const r=await fetch(d.wasm);if(!r.ok)throw new Error('wasm '+r.status);const bin=await r.arrayBuffer();const mod=await self.createModule({wasmBinary:bin});L=self['libredwg-web'];inst=L.LibreDwg.createByWasmInstance(mod);}"+
+      "self.onmessage=async e=>{const d=e.data;try{if(!inst){self.document.currentScript={src:d.js};importScripts(d.js);const r=await fetch(d.wasm);if(!r.ok)throw new Error('wasm '+r.status);const bin=await r.arrayBuffer();const mod=await self.createModule({wasmBinary:bin});L=self['libredwg-web'];inst=L.LibreDwg.createByWasmInstance(mod);}"+
       "self.postMessage({s:'read'});const dwg=inst.dwg_read_data(d.buf,L.Dwg_File_Type?L.Dwg_File_Type.DWG:0);if(!dwg)throw new Error('read');self.postMessage({s:'conv'});const db=inst.convert(dwg);try{inst.dwg_free(dwg);}catch(_){}"+
       "const E=db.entities||[];db.entities=[];const BR=((db.tables||{}).BLOCK_RECORD||{}).entries||[];const BE=BR.map(b=>{const x=b.entities||[];b.entities=[];return x;});let n=E.length;for(const x of BE)n+=x.length;self.postMessage({h:db,n});"+
       "const C=3000;for(let i=0;i<E.length;i+=C)self.postMessage({e:E.slice(i,i+C)});for(let k=0;k<BE.length;k++)for(let i=0;i<BE[k].length;i+=C)self.postMessage({b:k,e:BE[k].slice(i,i+C)});self.postMessage({done:1});"+
