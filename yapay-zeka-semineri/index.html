@@ -1,10 +1,9 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261226-2229">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/svg+xml" href="ikon.svg?v=20261226-2229"><link rel="icon" type="image/png" sizes="32x32" href="ikon-32.png?v=20261226-2229"><link rel="apple-touch-icon" href="ikon-180.png?v=20261226-2229"><link rel="manifest" href="manifest.webmanifest?v=20261226-2229"><meta name="theme-color" content="#5B2FB5"><title>Yapay Zeka Semineri</title>
+<link rel="icon" type="image/svg+xml" href="ikon.svg"><link rel="icon" type="image/png" sizes="32x32" href="ikon-32.png"><link rel="apple-touch-icon" href="ikon-180.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5B2FB5"><title>Yapay Zeka Semineri</title>
 <style>
 /* Düzen fikri: 1280x720 sabit sahne, pencereye göre ölçeklenir; solda renkli bölüm şeridi, üstte bölüm etiketi, altta gezinme çubuğu. */
 :root{
@@ -181,6 +180,18 @@ button.card:hover{border-color:var(--ac)}
 .imza .ad{color:#4B2A8A;letter-spacing:.02em}
 .imza-s{font-family:'Cormorant Garamond','Palatino Linotype',Georgia,serif;font-style:italic;font-weight:600;font-size:16px;color:#4B2A8A;opacity:.85;white-space:nowrap}
 #prev{margin-left:30px}
+
+/* kısa sürüm: kartlar içeriği kadar, ortalı ve daha büyük yazı */
+.body{justify-content:safe center}
+.body>.grid:not(#roadmap){flex:0 1 auto;grid-auto-rows:auto}
+.body>.grid .card{padding-top:20px;padding-bottom:22px}
+.body>.grid .card p{font-size:21px}
+.body>.grid .card h4{font-size:26px}
+.body>.grid.g4 .card p{font-size:20px}
+.body>.grid .lg{font-size:21px}
+.two{flex:0 1 auto}
+.two>div>.card:last-child:not(:only-child){flex:0 1 auto}
+#sl-n-egilim .body>.grid .card{padding-top:12px;padding-bottom:12px}#sl-n-egilim .ic{font-size:38px}
 </style>
 </head>
 <body>
@@ -193,177 +204,14 @@ button.card:hover{border-color:var(--ac)}
   <aside id="drawer" aria-label="Bölümler ve ayarlar"></aside>
 </div>
 <script>
-/* ============================================================
-   GÜNCELLEME NOTU
-   Sunumun "değişen" bilgileri (tarih, modeller, planlar, fiyatlar) bu VERI bölümündedir.
-   İleride yalnızca burayı yeni bilgilerle değiştirmek yeterlidir; slaytlar buradan otomatik oluşur.
-   Bilgiler 1 Aralık 2026 tarihli araştırmaya dayanır. Fiyatlar ABD dolarıdır, vergi hariçtir;
-   Türkiye'de fiyat, plan ve özellikler farklı olabilir.
-   ============================================================ */
+/* Güncellenecek bilgiler: tarih ve imza burada; slayt metinleri 04_slides.js içinde. Bilgiler 27 Aralık 2026 tarihli araştırmaya dayanır. */
 const VERI = {
   sunum: {
     baslik: "Yapay Zeka Semineri",
-    altBaslik: "Sıfırdan başlayıp ileriye: Claude, ChatGPT, Gemini, Grok ve Meta AI ile işimizi nasıl kolaylaştırırız?",
-    tarih: "2026-12-01",          // sunum tarihi (menüden de değiştirilebilir)
-    bilgiTarihi: "1 Aralık 2026",  // bilgilerin güncel olduğu tarih
-    surum: "1.0",
-    imza: "Uğur ÖZDİL"          // sunum imzası (kapakta, kapanışta ve her slaydın altında)
+    altBaslik: "Aralık 2026'nın yeni modelleri ve özellikleri: hangisi ne işe yarar, mesleğimizde nasıl kullanırız?",
+    tarih: "2026-12-27", bilgiTarihi: "27 Aralık 2026", surum: "2.0", imza: "Uğur ÖZDİL"
   },
-  ai: {
-    claude: {
-      ad: "Claude", firma: "Anthropic", renk: "#D97757", emoji: "🟠",
-      slogan: "Dikkatli, titiz ve uzun işlerde çok güçlü",
-      modeller: [
-        { ad: "Haiku 5.5", boy: "Hızlı", rol: "Çok hızlı ve ucuz. Özet, sınıflama, kısa cevap, alt görevler.", plan: "Ücretsiz planda var" },
-        { ad: "Sonnet 5.5", boy: "Dengeli", rol: "Hız ile zekânın dengesi. Günlük işler, belge, sunum, tablo, kod.", plan: "Ücretsiz planda var (sınırlı)" },
-        { ad: "Opus 5.5", boy: "Güçlü", rol: "Uzun süren, çok adımlı kod ve bilgi işleri.", plan: "Pro ve üstü" },
-        { ad: "Fable 5.2", boy: "En güçlü", rol: "En zor ve en uzun akıl yürütme ve ajan işleri.", plan: "Max/Ultra'da dahil; Pro'da ek kullanım kredisiyle" }
-      ],
-      not: "Mythos adlı daha da güçlü model herkese açık değildir; yalnızca onaylı güvenlik ve bilim ekiplerinde kullanılır.",
-      planlar: [
-        { ad: "Ücretsiz", usd: 0, ne: "Sonnet ve Haiku, sohbet, Projeler, sınırlı kullanım" },
-        { ad: "Pro", usd: 20, ne: "Opus, Claude Code, araştırma, Chrome ve Microsoft 365 eklentileri (yıllık ödemede ayda 17)" },
-        { ad: "Max", usd: 100, ne: "Pro'nun 5 katı kullanım, Fable dahil" },
-        { ad: "Ultra", usd: 200, ne: "Pro'nun 20 katı kullanım, tüm modeller" },
-        { ad: "Team", usd: 20, ne: "Ekipler için, koltuk başına (20 dolardan başlar)" }
-      ],
-      oneCikan: [
-        ["📄", "Uzun belge ve dosya", "Yüzlerce sayfayı okur; çelişki, eksik ve hata bulmada titizdir."],
-        ["💻", "Kod ve otomasyon", "Claude Code ile bilgisayarda kod yazar, dosya düzenler, test eder."],
-        ["🧩", "Skill, MCP, Projeler", "Kendi çalışma düzeninizi ve uygulamalarınızı bağlayabilirsiniz."],
-        ["🧪", "Bilim ve profesyonel iş", "Teknik yazı, analiz, hesap kontrolü, araştırma raporu."],
-        ["🗂️", "Dosya üretimi", "Word, Excel, PowerPoint, PDF, sunum ve web sayfası hazırlar."],
-        ["🌐", "Chrome'da ajan", "Tarayıcıda sizin yerinize adım adım iş yapabilir (izinle)."]
-      ],
-      sinir: "Resim ve video üretmez (kodla çizim, animasyon ve grafik yapabilir). Ücretsiz planda kullanım sınırı çabuk dolar."
-    },
-    gpt: {
-      ad: "ChatGPT", firma: "OpenAI", renk: "#10A37F", emoji: "🟢",
-      slogan: "Her işe uyan, en yaygın kullanılan asistan",
-      modeller: [
-        { ad: "GPT-6 Luna", boy: "Hızlı", rol: "Günlük sohbet ve hızlı cevaplar.", plan: "Ücretsiz ve Go planlarında" },
-        { ad: "GPT-6 Sol", boy: "Ana model", rol: "Çoğu işin ana modeli. 6.2 sürümü Kasım sonunda kademeli açıldı.", plan: "Plus ve üstü" },
-        { ad: "GPT-6 Astra", boy: "Güçlü", rol: "Ağır akıl yürütme, ajan ve kod işleri (ChatGPT Work, Codex). 6.2 sürümü 17 Kasım'da geldi.", plan: "Plus ve üstü" },
-        { ad: "Astra Ultrafast", boy: "En hızlı", rol: "Astra'nın hızlı servis katmanı.", plan: "Yalnızca Pro 500" }
-      ],
-      not: "Model adları OpenAI tarafından sık değiştirilir; uygulamadaki model seçiciye bakın.",
-      planlar: [
-        { ad: "Ücretsiz", usd: 0, ne: "GPT-6 Luna, sınırlı dosya ve görsel, reklam görülebilir" },
-        { ad: "Go", usd: 8, ne: "Daha yüksek limit, aynı model, reklam görülebilir (fiyat bölgeye göre)" },
-        { ad: "Plus", usd: 20, ne: "Sol ve Astra, ChatGPT Work ve Codex, geniş bağlam" },
-        { ad: "Pro", usd: 100, ne: "Üç kademe: 100, 200 ve 500 dolar; yoğun ajan ve Codex kullanımı" },
-        { ad: "Business", usd: 25, ne: "Ekipler için: kullanıcı başına 20-25 dolar" }
-      ],
-      oneCikan: [
-        ["💬", "Her işe uyan sohbet", "Yazı, çeviri, fikir, analiz; en geniş kullanıcı kitlesi ve eklenti yelpazesi."],
-        ["🤖", "ChatGPT Work", "Çok adımlı işleri sizin adınıza yürüten ajan."],
-        ["⌨️", "Codex", "Kod yazan ve düzenleyen yazılım ajanı."],
-        ["🎨", "Resim üretimi", "Sohbet içinde görsel üretme ve düzenleme."],
-        ["🎙️", "Sesli sohbet", "Konuşarak sorma ve cevap alma."],
-        ["🧠", "Hafıza ve Projeler", "Tercihlerinizi ve proje dosyalarınızı hatırlar."]
-      ],
-      sinir: "En iyi modeller ücretli plandadır. Ücretsiz ve Go planlarında reklam çıkabilir. Video seçenekleri plana ve bölgeye göre değişir."
-    },
-    gem: {
-      ad: "Gemini", firma: "Google", renk: "#7C5CFF", emoji: "🟣",
-      slogan: "Google hizmetleriyle iç içe; resim, video ve araştırmada geniş araç seti",
-      modeller: [
-        { ad: "Gemini 4 Hydrogen", boy: "Hızlı", rol: "Hızlı ve ekonomik günlük model. Herkese açık (ücretsiz dahil), Arama AI Modu'nda varsayılan.", plan: "Ücretsiz dahil herkes" },
-        { ad: "Gemini 4 Neon", boy: "Dengeli", rol: "18 Kasım'da geldi. Kod ve ajan işleri için derinlik ile hız dengesi.", plan: "AI Pro ve üstü" },
-        { ad: "Gemini 4 Carbon", boy: "En güçlü", rol: "10 Kasım'da geldi. En zor, en uzun işler.", plan: "AI Ultra (uygulamada)" },
-        { ad: "Gemini 4 Argon", boy: "Önceki sürüm", rol: "Ekim'de çıkan kararlı model; Neon'un gelmesiyle geri çekiliyor.", plan: "Kalkıyor" }
-      ],
-      not: "Google, Gemini 4 sürümlerine kimyasal element adları veriyor: Hydrogen, Neon, Argon, Carbon. Pro/Flash adlandırması bıraktı.",
-      planlar: [
-        { ad: "Ücretsiz", usd: 0, ne: "Hydrogen, Nano Banana 2, Antigravity için haftalık kota" },
-        { ad: "AI Plus", usd: null, ne: "Orta kademe (fiyat ülkeye göre)" },
-        { ad: "AI Pro", usd: 19.99, ne: "Neon, daha yüksek limit, Gemini Notebook ve depolama" },
-        { ad: "AI Ultra", usd: 99.99, ne: "Carbon, en yüksek limit; 99,99 ve 199,99 dolarlık kademeler" }
-      ],
-      oneCikan: [
-        ["🚀", "Antigravity", "Ajan odaklı kod platformu; ücretsiz haftalık kotayla başlanır."],
-        ["🎬", "Flow ve Veo", "Yapay zekâ ile video ve kısa film üretimi."],
-        ["📚", "Gemini Notebook", "Eski adıyla NotebookLM: kendi belgelerinizden kaynaklı özet, soru-cevap, sesli özet."],
-        ["🍌", "Nano Banana", "Resim üretme ve düzenleme (2 ve Pro sürümleri)."],
-        ["🔎", "Arama AI Modu", "Google Arama içinde yapay zekâ cevapları."],
-        ["📧", "Google hizmetleri", "Gmail, Drive, Docs ve Takvim ile birlikte çalışır."]
-      ],
-      sinir: "En güçlü modeller pahalı Ultra planda. Model adları ve plan kapsamı sık değişiyor."
-    },
-    grok: {
-      ad: "Grok", firma: "xAI", renk: "#C026D3", emoji: "🟤",
-      slogan: "X (Twitter) ile bağlantılı, doğrudan ve esprili",
-      modeller: [
-        { ad: "Grok 4.7", boy: "Güncel", rol: "21 Eylül 2026'da çıkan amiral gemisi: kod, ajan ve bilgi işi.", plan: "Herkes (ücretsizde sınırlı)" },
-        { ad: "Grok 4.6 / 4.5", boy: "Önceki", rol: "Temmuz-Ağustos 2026 sürümleri; 4.7'ye geçildi.", plan: "Eski" },
-        { ad: "Grok 5", boy: "Henüz yok", rol: "Eğitimde olduğu açıklandı; çıkış tarihi belli değil.", plan: "—" }
-      ],
-      not: "Şirket yapısı değişiyor (SpaceX çatısı altında). Ürün adı hâlâ Grok.",
-      planlar: [
-        { ad: "Ücretsiz", usd: 0, ne: "Sınırlı kullanım" },
-        { ad: "SuperGrok Lite", usd: 10, ne: "Giriş seviyesi, daha fazla kullanım, video" },
-        { ad: "SuperGrok", usd: 30, ne: "Yüksek limit, DeepSearch, Imagine" },
-        { ad: "SuperGrok Plus", usd: 100, ne: "Çok yüksek limit, öncelikli erişim" },
-        { ad: "SuperGrok Heavy", usd: 300, ne: "En yüksek bireysel kademe" }
-      ],
-      oneCikan: [
-        ["📰", "Güncel konular", "X platformundaki anlık gündeme yakınlığı."],
-        ["🔍", "DeepSearch", "Derin web araştırması yapıp rapor çıkarır."],
-        ["🎞️", "Imagine", "Resim ve video üretimi (video ücretli planlarda)."],
-        ["🤖", "Grok Bot 1.0", "11 Kasım'da çıktı; belirlediğiniz işleri kendi başına yürüten, sürekli çalışan ajanlar."],
-        ["🗣️", "Grok Voice 3.0", "Sesli sohbet."],
-        ["🛠️", "Grok Build", "Kod yazma aracı."]
-      ],
-      sinir: "Üslubu serbesttir; resmî yazışmada çıktıyı mutlaka düzenleyin. Ücretsiz planda limitler düşüktür."
-    },
-    meta: {
-      ad: "Meta AI", firma: "Meta", renk: "#0866FF", emoji: "🔵",
-      slogan: "WhatsApp ve Instagram'ın içinde, ücretsiz ve cebinizde",
-      modeller: [
-        { ad: "Muse Spark (1.3)", boy: "Ücretsiz", rol: "Nisan 2026'da gelen model Meta AI'nın beyni oldu; sürümler 1.1, 1.2 ve Kasım'da 1.3'e ilerledi.", plan: "Ücretsiz" },
-        { ad: "Muse Wonder", boy: "En güçlü", rol: "12 Ekim'de çıktı. En gelişmiş model; Muse ajan uygulamasında ücretli planla.", plan: "Ücretli (20 / 100 dolar)" },
-        { ad: "Muse Image / Video", boy: "Üretim", rol: "Resim üretimi (Temmuz); video önizleme aşamasında.", plan: "Ücretsiz (bölgeye göre)" }
-      ],
-      not: "Meta, açık Llama modellerinden kendi kapalı Muse modellerine geçti. Türkiye'de bazı özellikler gecikmeli açılabilir.",
-      planlar: [
-        { ad: "Meta AI", usd: 0, ne: "meta.ai, uygulama, WhatsApp, Instagram, Messenger: ücretsiz" },
-        { ad: "Muse (ajan)", usd: 20, ne: "Wonder modeli ve ajan özellikleri: 20 ve 100 dolarlık planlar" }
-      ],
-      oneCikan: [
-        ["📱", "Zaten cebinizde", "WhatsApp, Instagram, Messenger içinde soru sorabilirsiniz."],
-        ["🆓", "Ücretsiz kullanım", "Sohbet, resim, ses ve canlı kamera anlayışı ücretsiz."],
-        ["🤖", "Muse ajanı", "Planlar, takipçiler ve 'Spaces' ile günlük işleri düzenler."],
-        ["🛍️", "Alışveriş ve sağlık", "Alışveriş modu ve sağlık odaklı cevaplar."],
-        ["👓", "Gözlüklerde", "Ray-Ban ve Oakley Meta gözlüklerinde sesli asistan."],
-        ["📷", "Instagram DM", "Kaydettiğiniz gönderilerden plan çıkarır (24 Kasım'da başladı)."]
-      ],
-      sinir: "İş belgesi, kod ve uzun analiz için diğerleri daha güçlüdür. Kişisel verilerinizi Meta hesabınızla ilişkilendirir."
-    }
-  },
-  diger: {
-    sohbet: [
-      { ic: "🐋", ad: "DeepSeek", firma: "Çin", ne: "V4.1 Flash ve V4 Pro, 1 milyon token bağlam. Web ve uygulamada ücretsiz; açık ağırlıklı. Resim ve video üretmez.", dikkat: "Veriler Çin'de işlenir; kurumsal veri yüklemeyin." },
-      { ic: "🐼", ad: "Qwen", firma: "Alibaba, Çin", ne: "Qwen 3.7 Max (Mayıs 2026). chat.qwen.ai'da ücretsiz; kod ve çok dilli işlerde güçlü.", dikkat: "Gizli belge yüklemeyin." },
-      { ic: "🌙", ad: "Kimi", firma: "Moonshot AI, Çin", ne: "Kimi K2.6 (Nisan 2026), 256 bin token bağlam. Uzun belge okumak için ücretsiz.", dikkat: "Yalnızca herkese açık belgelerde kullanın." },
-      { ic: "🇪🇺", ad: "Mistral Le Chat", firma: "Fransa, Avrupa", ne: "Hızlı, çok dilli Avrupa asistanı; ücretsiz katmanı var. Yazı, araştırma ve resim.", dikkat: "Resimde Gemini ve ChatGPT kadar güçlü değil." },
-      { ic: "🪟", ad: "Microsoft Copilot", firma: "Microsoft", ne: "Windows ve Edge ile gelen ücretsiz asistan. Office içindeki tam sürümü ücretlidir.", dikkat: "Kurum hesabıyla girmek daha güvenli." },
-      { ic: "🔎", ad: "Perplexity", firma: "ABD", ne: "Kaynak göstererek arama yapar. Ücretsizde temel arama var; gelişmiş arama günlük sınırlı.", dikkat: "Araştırma aracıdır; yazı işi için değil." }
-    ],
-    acik: [
-      { ic: "💻", ad: "OpenCode", firma: "Açık kaynak (MIT)", ne: "Açık kaynaklı kod ajanı; Claude Code'a alternatif. Hesapsız denenebilen ücretsiz modeller içerir, 200'den fazla sağlayıcıya bağlanır. Go planı yaklaşık 10 dolar/ay.", dikkat: "Teknik araç; ücretsiz modellerde girdiler saklanır." },
-      { ic: "🦙", ad: "Ollama", firma: "Açık kaynak", ne: "Açık modelleri (Llama, Qwen, Mistral, Phi, Gemma vb.) kendi bilgisayarınızda çalıştırır. Hiçbir veri dışarı çıkmaz.", dikkat: "Hız ve kalite bilgisayarınızın ekran kartı ve belleğine bağlı." },
-      { ic: "🖥️", ad: "LM Studio", firma: "Ücretsiz uygulama", ne: "Ollama'nın görsel arayüzlü eşi: model indir, sohbet et. Komut satırı gerekmez; gizli belgeler için en güvenli yol.", dikkat: "Büyük modeller 8-16 GB ve üzeri bellek ister." }
-    ]
-  },
-  kaynaklar: [
-    "Diğer araçlar: chat.deepseek.com, chat.qwen.ai, kimi.com, chat.mistral.ai, opencode.ai, ollama.com, lmstudio.ai",
-    "Claude: platform.claude.com/docs/en/models/overview ve claude.com planlar sayfası",
-    "ChatGPT: chatgpt.com/pricing ve OpenAI sürüm notları",
-    "Gemini: gemini.google/release-notes, Google AI planları ve Antigravity sayfaları",
-    "Grok: x.ai/pricing ve docs.x.ai sürüm notları",
-    "Meta AI: Meta newsroom ve meta.ai",
-    "Fiyatlar ve model adları birden çok kaynakla karşılaştırıldı; resmî sayfalardan teyit edin."
-  ]
+  ai: {}
 };
 
 /* ---------- Ortak yardımcılar ---------- */
@@ -371,18 +219,16 @@ const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const SL = [];
 const add = o => SL.push(o);
-const AI = VERI.ai;
 
 const CH = [
-  { id: 'kapak',    ad: 'Açılış',               renk: '#4F46E5', sabit: true },
-  { id: 'temel',    ad: 'Yapay zekaya giriş',    renk: '#4F46E5', baslangic: true, info: 'Yapay zeka nedir, nasıl çalışır, hayatımızı nasıl değiştirir' },
-  { id: 'kavram',   ad: 'Temel kavramlar',       renk: '#F26B0F', baslangic: true, info: 'Komut, model, bağlam, ücretsiz ve ücretli fark, sözlük' },
-  { id: 'yapilir',  ad: 'Neler yapılır?',        renk: '#00A99D', info: 'Sohbet, resim, video, motion grafik, kod, dosya, araştırma' },
-  { id: 'ileri',    ad: 'Ajanlar, Skill, MCP',   renk: '#E62E8B', info: 'Yapay zekanın kendi başına iş yapması ve uygulamalara bağlanması' },
-  { id: 'araclar',  ad: 'Beş yapay zeka',        renk: '#1E7FE8', info: 'Claude, ChatGPT, Gemini, Grok, Meta AI: modeller, planlar, güçlü yönler' },
-  { id: 'meslek',   ad: 'Mesleğime göre',        renk: '#16A862', info: 'Peyzaj, inşaat, mimarlık, makine, elektrik, orman, ziraat, harita' },
-  { id: 'guvenlik', ad: 'Güvenli kullanım',      renk: '#E5484D', info: 'Gizlilik, yanlış bilgiyi yakalama, etik' },
-  { id: 'kapanis',  ad: 'Plan ve kapanış',       renk: '#4F46E5', info: 'İyi komut şablonu, 30 günlük yol haritası, kaynaklar' }
+  { id: 'kapak',    ad: 'Açılış',              renk: '#4F46E5', sabit: true },
+  { id: 'temel',    ad: 'Temeller',             renk: '#4F46E5', info: 'Yapay zeka nedir, iyi komut nasıl yazılır' },
+  { id: 'ileri',    ad: 'Aralık 2026 yenileri', renk: '#E62E8B', info: 'Yeni modeller ve yeni yetenekler' },
+  { id: 'araclar',  ad: 'Araçlar',              renk: '#1E7FE8', info: 'Claude, ChatGPT, Gemini, Grok, Meta, açık araçlar' },
+  { id: 'yapilir',  ad: 'Neler yapılır?',       renk: '#00A99D', info: 'İş türleri; ajan, Skill, MCP' },
+  { id: 'meslek',   ad: 'Mesleklerde kullanım', renk: '#16A862', info: 'Kim neden faydalanır, hazır komutlar' },
+  { id: 'guvenlik', ad: 'Güvenli kullanım',     renk: '#E5484D', info: 'Gizlilik ve doğrulama' },
+  { id: 'kapanis',  ad: 'Plan ve kapanış',      renk: '#4F46E5', info: 'Dört haftalık plan, kaynaklar' }
 ];
 const CHN = Object.fromEntries(CH.map(c => [c.id, c.ad]));
 
@@ -406,9 +252,9 @@ function clearTimers(el) { (el._t || []).forEach(([id, once]) => once ? clearTim
 
 const imza = (px, by = true) => `<div class="imza" style="font-size:${px}px">${by ? '<span class="by">by</span>' : ''}<span class="ad">${VERI.sunum.imza}</span></div>`;
 
-/* ============ KAPAK ve YOL HARİTASI ============ */
+/* ============ AÇILIŞ ============ */
 add({
-  id: 'kapak', ch: 'kapak', raw: true, kisa: true,
+  id: 'kapak', ch: 'kapak', raw: true,
   html: () => `
 <section class="slide c-kapak" id="sl-kapak" style="flex-direction:row;align-items:center;gap:10px;padding-top:36px">
   <div style="flex:1.15;display:flex;flex-direction:column;gap:16px;z-index:2">
@@ -417,8 +263,7 @@ add({
     <p class="lead rv" style="--i:2;font-size:22px">${VERI.sunum.altBaslik}</p>
     <div class="row rv" style="--i:3">
       <button class="btn" data-act="start" type="button">▶ Baştan başla</button>
-      <button class="btn ghost" data-act="skipbasic" type="button">⏭ Başlangıcı atla</button>
-      <button class="btn ghost" data-act="pickprof" type="button">🎯 Mesleğime git</button>
+      <button class="btn ghost" data-act="skipbasic" type="button">⏭ Temelleri atla</button>
     </div>
     <div class="rv" style="--i:4;margin-top:10px">${imza(27)}</div>
     <div class="sm rv js-sunucu" style="--i:5"></div>
@@ -437,992 +282,233 @@ add({
 });
 
 add({
-  id: 'yol', ch: 'kapak', kisa: true, title: 'Bugünkü yolculuk: istediğiniz durakta inin',
+  id: 'yol', ch: 'kapak', title: 'Bugünkü yolculuk: <em>istediğiniz durakta inin</em>',
   html: () => `
-<p class="lead rv">Her bölüm ayrı bir durak. Kutulara tıklayarak ilgilenmediğiniz bölümleri kapatın; slayt sayısı ve süre anında değişir.</p>
+<p class="lead rv">Kutulara tıklayarak bölümleri açıp kapatın; slayt sayısı ve süre anında değişir.</p>
 <div id="roadmap" class="grid g4"></div>
 <div class="row rv" style="--i:6">
-  <button class="btn" data-act="preset-tam" type="button">Tam seminer</button>
-  <button class="btn ghost" data-act="preset-ileri" type="button">Başlangıcı atla</button>
-  <button class="btn ghost" data-act="pickprof" type="button">Sadece mesleğim (kısa)</button>
+  <button class="btn" data-act="preset-tam" type="button">Tam sunum</button>
+  <button class="btn ghost" data-act="preset-ileri" type="button">Temelleri atla</button>
   <span class="sm" id="roadsum"></span>
 </div>`,
   enter: el => renderRoad(el)
 });
 
-/* ============ 1) YAPAY ZEKAYA GİRİŞ ============ */
-const NP = [
-  { t: 'Türk kahvesinin yanında en çok', n: [['lokum', 46], ['su', 24], ['çikolata', 15], ['kurabiye', 9], ['şeker', 6]] },
-  { t: "İstanbul'un en güzel mevsimi", n: [['ilkbahar', 36], ['sonbahar', 33], ['yaz', 17], ['kış', 8], ['hepsi', 6]] },
-  { t: 'Ağaçlar havadaki karbondioksiti', n: [['emer', 52], ['tutar', 21], ['azaltır', 14], ['temizler', 8], ['depolar', 5]] }
-];
-function npRun(el) {
-  const box = $('.np-sent', el), list = $('.np-list', el); let k = 0;
-  const go = () => {
-    const s = NP[k % NP.length]; k++;
-    list.innerHTML = ''; box.textContent = ''; box.classList.add('cur');
-    let i = 0;
-    const id = setInterval(() => {
-      box.textContent = s.t.slice(0, ++i);
-      if (i >= s.t.length) { clearInterval(id); show(s); }
-    }, 42);
-    (el._t = el._t || []).push([id, false]);
-  };
-  const show = s => {
-    list.innerHTML = s.n.map(([w, p], j) =>
-      `<div style="display:grid;grid-template-columns:92px 1fr;gap:8px;align-items:center;margin:5px 0"><span style="font-weight:750;font-size:17px">${w}</span><div class="bar g" style="width:${Math.max(p * 1.9, 14)}%;--i:${j};--c:${j === 0 ? 'var(--ac)' : '#9AA6D6'}">${p}%</div></div>`).join('');
-    timer(el, () => { box.textContent += ' ' + s.n[0][0]; timer(el, go, 2600, true); }, 2300, true);
-  };
-  go();
-}
+/* ============ TEMELLER ============ */
 add({
-  id: 't-nedir', ch: 'temel', kisa: true, title: 'Yapay zeka nedir? <em>Çok okumuş bir stajyer</em>',
+  id: 't-nedir', ch: 'temel', title: 'Yapay zeka nedir? <em>Çok okumuş bir stajyer</em>',
   html: () => `
-<div class="two wide">
-  <div style="display:flex;flex-direction:column;gap:14px">
-    <p class="lead rv">Yapay zeka, çok sayıda örnekten <b>kalıpları öğrenen</b> ve bu kalıplarla yazı, resim, ses ve kod üreten bir bilgisayar yazılımıdır.</p>
-    ${note('En kolay benzetme: <b>çok kitap okumuş, hiç yorulmayan bir stajyer.</b> Hızlı ve bilgili; ama bazen emin bir sesle yanılır. İşi siz denetlersiniz.', 1)}
-    <div class="row rv" style="--i:2;gap:8px;flex-wrap:nowrap">
-      <div class="card col" style="flex:1;text-align:center"><div style="font-size:30px">⌨️</div><b>Siz sorarsınız</b><div class="xs">komut (prompt)</div></div>
-      <div style="font-size:30px;color:var(--ac)">➜</div>
-      <div class="card col" style="flex:1;text-align:center"><div style="font-size:30px">🧠</div><b>Model düşünür</b><div class="xs">kalıpları kullanır</div></div>
-      <div style="font-size:30px;color:var(--ac)">➜</div>
-      <div class="card col" style="flex:1;text-align:center"><div style="font-size:30px">✨</div><b>Cevap gelir</b><div class="xs">yazı, resim, kod…</div></div>
-    </div>
-  </div>
-  <div class="card col rv" style="--i:2">
-    <h4>Aslında ne yapıyor? Sıradaki kelimeyi tahmin ediyor</h4>
-    <div class="sm" style="margin-bottom:6px">Bir cümlenin başını görür, en olası devamı seçer.</div>
-    <div class="np-sent" style="font-size:24px;font-weight:800;min-height:68px;line-height:1.25"></div>
-    <div class="np-list" style="min-height:190px"></div>
-    <div class="xs">Örnek gösterim: oranlar anlatım amaçlıdır, gerçek model çıktısı değildir.</div>
-  </div>
-</div>`,
-  enter: el => npRun(el)
-});
-
-function netSVG() {
-  const L = [4, 5, 5, 3], W = 560, H = 250, xs = L.map((_, i) => 36 + i * (W - 72) / (L.length - 1));
-  const pos = L.map((n, i) => Array.from({ length: n }, (_, j) => [xs[i], 24 + (j + .5) * (H - 48) / n]));
-  let lines = '', nodes = '';
-  for (let i = 0; i < L.length - 1; i++) for (const a of pos[i]) for (const b of pos[i + 1]) lines += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}"/>`;
-  const cols = ['#4F46E5', '#E62E8B', '#F26B0F', '#00A99D'];
-  pos.forEach((c, i) => c.forEach((p, j) => nodes += `<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="${cols[i]}" style="transform-origin:${p[0]}px ${p[1]}px;animation:pulse 2.2s ${(i * .35 + j * .13).toFixed(2)}s infinite"/>`));
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Basitleştirilmiş sinir ağı çizimi"><g stroke="#AEB8E6" stroke-width="1.3" stroke-dasharray="6 6" style="animation:dash 1.1s linear infinite">${lines}</g>${nodes}</svg>`;
-}
-add({
-  id: 't-ogrenir', ch: 'temel', title: 'Nasıl öğrenir? <em>Ezberlemez, kalıp yakalar</em>',
-  html: () => `
-<div class="two wide">
-  <div class="card rv">${netSVG()}
-    <div class="row" style="justify-content:space-between;font-size:14px;font-weight:750;color:var(--muted)"><span>Girdi</span><span>Kalıp arayan katmanlar</span><span>Çıktı</span></div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:12px">
-    ${[['1', '📚', 'Çok veri okur', 'Milyarlarca sayfa yazı, resim ve kod görür.'], ['2', '🔎', 'Kalıpları yakalar', 'Hangi kelime, hangisinin yanında geliyor; hangi resim neye benziyor.'], ['3', '🎯', 'Yeni soruda tahmin eder', 'Ezberi okumaz; öğrendiği kalıpla yeni bir cevap kurar.']].map((s, i) =>
-      `<div class="card col rv" style="--i:${i + 1};display:flex;gap:14px;align-items:center"><span style="font-size:34px">${s[1]}</span><div><h4>${s[2]}</h4><p>${s[3]}</p></div></div>`).join('')}
-  </div>
-</div>
-${note('Bu yüzden <b>yaratıcıdır</b> (yeni cümle kurar) ama <b>yanılabilir</b> (kalıp tutmayınca uydurabilir). Bunu hep aklımızda tutacağız.', 4)}`
+<p class="lead rv">Çok sayıda örnekten <b>kalıpları öğrenen</b> ve yazı, resim, ses, video ve kod üreten bir yazılım.</p>
+${tiles([
+  { ic: '⚡', b: 'Hızlı ve bilgili', a: 'Saatlik bir taslağı dakikalar içinde çıkarır.' },
+  { ic: '🤔', b: 'Bazen yanılır', a: 'Emin bir sesle yanlış söyleyebilir; denetleyen sizsiniz.' },
+  { ic: '🧑‍🔧', b: 'Artık iş de yapıyor', a: 'Yalnız cevap vermiyor; dosya hazırlıyor, uygulama kullanıyor.' }
+], 'g3')}
+${note('Sözlük: <b>Model</b> = yapay zekanın beyni · <b>Komut (prompt)</b> = sizin isteğiniz · <b>Ajan</b> = verilen işi adım adım kendisi yürüten yapay zeka.', 4)}`
 });
 
 add({
-  id: 't-tarih', ch: 'temel', ctr: true, title: 'Kısa tarih: <em>70 yılda mutfaktan şantiyeye</em>',
-  html: () => `
-<div class="tl">
-  ${[['1950', 'Alan Turing "Makineler düşünebilir mi?" sorusunu sordu.'], ['1997', 'Deep Blue, satranç dünya şampiyonu Kasparov\'u yendi.'], ['2016', 'AlphaGo, Go oyununda dünya şampiyonunu yendi.'], ['2017', '"Transformer" mimarisi çıktı; bugünkü modellerin temeli.'], ['2022', 'ChatGPT herkese açıldı; yapay zeka günlük hayata girdi.'], ['2026', 'Ajanlar iş yürütüyor; yeni modeller haftalar içinde birbirini geçiyor.']].map((t, i) =>
-    `<div class="pp" style="--i:${i + 1}"><b>${t[0]}</b>${t[1]}</div>`).join('')}
-</div>
-${note('Terimin kendisi 1956\'da Dartmouth toplantısında doğdu. Bugün yaşadığımız hız ise son birkaç yılın işi: <b>ChatGPT\'den bu yana yalnızca dört yıl geçti.</b>', 7)}`
-});
-
-add({
-  id: 't-onem', ch: 'temel', title: 'İnsan hayatındaki yeri: <em>her masada bir yardımcı</em>',
+  id: 't-komut', ch: 'temel', title: 'İyi komut: <em>dört parça</em>',
   html: () => `
 ${tiles([
-    { ic: '🗣️', b: 'Günlük hayat', a: 'Çeviri, yazışma, tarif, seyahat planı, yazı düzeltme.' },
-    { ic: '🎓', b: 'Öğrenme', a: 'Konuyu istediğiniz seviyede anlatan, sabırlı bir özel öğretmen.' },
-    { ic: '💼', b: 'İş hayatı', a: 'Rapor, tablo, sunum, e-posta, araştırma ve kod taslağı.' },
-    { ic: '🎨', b: 'Yaratıcılık', a: 'Fikir, görsel, müzik, video ve tasarım denemeleri.' },
-    { ic: '♿', b: 'Erişilebilirlik', a: 'Sesli okuma, görsel tarif, altyazı ve basit anlatım.' },
-    { ic: '🩺', b: 'Bilgi edinme', a: 'Sağlık ve hukukta ön bilgi verir; doktorun ve avukatın yerine geçmez.' }
-  ], 'g3')}
-${note('Önemli olan <b>bir uzmanın yerine geçmesi değil</b>, uzmanın günlük işlerde yanında olması.', 7)}`
+  { ic: '🎭', b: 'Rol', a: '"Deneyimli bir peyzaj mimarı gibi davran."' },
+  { ic: '🎯', b: 'İş', a: '"Park bakım programı için bilgi notu yaz."' },
+  { ic: '📎', b: 'Bilgi', a: 'Dosyayı ekleyin; dönem, yer, sayılar.' },
+  { ic: '📐', b: 'Biçim', a: '"Tek sayfa, 5 madde, resmî dil."' }
+], 'g4')}
+<div class="sm rv" style="--i:4">Kopyalayıp deneyin:</div>
+${prompt('Deneyimli bir teknik ofis mühendisi gibi davran. Ekteki şartnamede birbiriyle çelişen ve eksik kalan maddeleri bul. Her biri için madde numarasını, sorunu ve önerini tablo olarak ver. Emin olmadığın yerleri ayrıca belirt.', 5)}`
+});
+
+/* ============ ARALIK 2026 ============ */
+add({
+  id: 'n-takvim', ch: 'ileri', title: 'Son üç haftada <em>neler çıktı?</em>',
+  html: () => `<table class="cmp"><tbody>
+${[['8 Aralık', 'gem', 'Nano Banana 3', 'Yeni resim üretme ve düzenleme modeli (katman, şeffaf zemin, 8K).'],
+   ['11 Aralık', 'gpt', 'GPT-6.3 Astra', 'Yeni amiral gemisi; ses ve videoyu doğrudan algılıyor.'],
+   ['16 Aralık', 'meta', 'Muse Video 2 ve Image 2', '30 saniyeye kadar sesli video üretimi.'],
+   ['18 Aralık', 'gem', 'Gemini Helium', 'Hızlı ve ucuz yeni model; ücretsiz planda da var.'],
+   ['18 Aralık', 'meta', 'Muse Glimmer 1.5', 'Açık model; tek ekran kartlı bilgisayarda çalışabiliyor.'],
+   ['21 Aralık', 'claude', 'Claude Opus 5.6 ve Sonnet 5.6', 'Görsel ve 3B işlerde güçlenme; 3D Builds (deneme sürümü).']]
+  .map((r, i) => `<tr class="rv" style="--i:${i}"><td style="width:140px">${r[0]}</td><td style="width:120px">${tg(r[1])}</td><td style="width:340px"><b>${r[2]}</b></td><td>${r[3]}</td></tr>`).join('')}
+</tbody></table>
+${note('Sırada: <b>Grok 4.8</b> duyuruldu ama 27 Aralık itibarıyla henüz yayımlanmadı.', 7)}`
 });
 
 add({
-  id: 't-degisim', ch: 'temel', title: 'Neleri değiştiriyor? <em>İlk taslak makineden, son söz sizden</em>',
-  html: () => `
-<div class="two">
-  <div class="card col rv"><h4>⚡ Hızlanan işler</h4>
-    ${['İlk taslak yazmak', 'Uzun belgeyi özetlemek', 'Tablo ve formül hazırlamak', 'Çeviri ve düzeltme', 'Kod ve otomasyon', 'Görsel ve sunum denemeleri'].map((x, i) => `<div class="lg sl" style="--i:${i};margin:7px 0"><i>➜</i>${x}</div>`).join('')}
-  </div>
-  <div class="card col rv" style="--i:1;--ac:var(--green)"><h4>🧭 İnsanda kalan işler</h4>
-    ${['Karar vermek ve sorumluluk almak', 'Sahayı görmek, ölçmek, dokunmak', 'Mevzuat ve güvenlik denetimi', 'İnsanlarla güven kurmak', 'Hangi sorunun sorulacağını seçmek', 'Çıktıyı doğrulayıp imzalamak'].map((x, i) => `<div class="lg sl" style="--i:${i + 2};margin:7px 0"><i>✔</i>${x}</div>`).join('')}
-  </div>
-</div>
-${note('Meslekler ortadan kalkmaktan çok <b>iş dağılımı değişiyor</b>: yapay zekayı iyi yöneten mühendis, yönetmeyene göre belirgin biçimde daha hızlı çalışıyor.', 6)}`
-});
-
-add({
-  id: 't-kurallar', ch: 'temel', kisa: false, title: 'İki yüzlü araç ve <em>üç altın kural</em>',
-  html: () => `
-<div class="two">
-  <div class="card rv" style="display:grid;place-items:center">
-    <div style="position:relative;width:440px;height:300px">
-      <div style="position:absolute;left:50%;bottom:0;margin-left:-18px;width:36px;height:120px;background:var(--ink);border-radius:10px 10px 0 0"></div>
-      <div style="position:absolute;left:0;right:0;top:0;height:182px;transform-origin:50% 100%;animation:sway 3.4s ease-in-out infinite">
-        <div style="position:absolute;left:0;bottom:12px;width:200px;text-align:center;font-weight:800;font-size:21px;line-height:1.3"><div style="font-size:44px">🚀</div>Hızlı, bilgili,<br>yaratıcı</div>
-        <div style="position:absolute;right:0;bottom:12px;width:200px;text-align:center;font-weight:800;font-size:21px;line-height:1.3"><div style="font-size:44px">⚠️</div>Yanılabilir,<br>uydurabilir</div>
-        <div style="position:absolute;left:0;right:0;bottom:0;height:14px;background:var(--ac);border-radius:9px"></div>
-      </div>
-    </div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:12px">
-    ${[['1', 'Net iste', 'Ne istediğinizi, kime yazdığınızı, hangi biçimde istediğinizi söyleyin.'], ['2', 'Doğrula', 'Sayıyı, kaynağı, mevzuatı bağımsız bir yerden kontrol edin.'], ['3', 'Sorumluluğu siz alın', 'Yapay zeka taslak çıkarır; imza ve karar sizindir.']].map((r, i) =>
-      `<div class="card col pp" style="--i:${i + 1};display:flex;gap:14px;align-items:center"><span style="font-size:40px;font-weight:900;color:var(--ac)">${r[0]}</span><div><h4>${r[1]}</h4><p>${r[2]}</p></div></div>`).join('')}
-  </div>
-</div>`
-});
-
-/* ============ 2) TEMEL KAVRAMLAR ============ */
-add({
-  id: 'k-komut', ch: 'kavram', kisa: true, title: 'Komut (prompt): <em>cevabın kalitesi sorunun kalitesi</em>',
-  html: () => `
-<div class="row rv"><button class="btn" id="pk-w" type="button">Zayıf komut</button><button class="btn ghost" id="pk-s" type="button">Güçlü komut</button><span class="sm">Düğmelere tıklayın ve farkı görün.</span></div>
-<div class="two wide">
-  <div class="card col rv" style="--i:1"><h4>Komut</h4><div id="pk-cmd" style="font-size:23px;line-height:1.5"></div>
-    <div class="row" style="margin-top:10px;gap:6px">${['ROL', 'GÖREV', 'BAĞLAM', 'BİÇİM', 'KURAL'].map((c, i) => `<span class="pill pp" style="--i:${i + 2}">${c}</span>`).join('')}</div></div>
-  <div class="card rv" style="--i:2"><h4>Cevap <span class="xs">(örnek, kısaltılmış)</span></h4><div id="pk-out" style="font-size:20px;line-height:1.5"></div></div>
-</div>`,
-  init: el => {
-    const W = { c: '"Bahçe için bitki öner."', o: '<p>Gül, lavanta, çim, kırmızı yapraklı kızılcık, begonvil…</p><p class="xs">Genel bir liste. Hangi iklim, hangi alan, ne kadar bakım? Bilmiyor, tahmin ediyor.</p>' };
-    const S = {
-      c: '<b>Rol:</b> Deneyimli bir peyzaj mimarısın.<br><b>Görev:</b> 8 bitki öner.<br><b>Bağlam:</b> İstanbul, güneşli ve rüzgârlı, 200 m² okul bahçesi, düşük bakım.<br><b>Biçim:</b> Tablo: Latince ad, boy, çiçeklenme, su ihtiyacı.<br><b>Kural:</b> Emin olmadığını "doğrulayın" diye işaretle.',
-      o: '<table class="cmp" style="margin:0"><tr><th>Bitki</th><th>Boy</th><th>Çiçek</th><th>Su</th></tr><tr><td>Rosmarinus officinalis</td><td>1-1,5 m</td><td>Mar-May</td><td>Az</td></tr><tr><td>Lavandula angustifolia</td><td>0,6 m</td><td>Haz-Tem</td><td>Az</td></tr><tr><td>Santolina chamaecyparissus</td><td>0,5 m</td><td>Haz-Tem</td><td>Az</td></tr><tr><td>Cistus × purpureus</td><td>1 m</td><td>May-Haz</td><td>Az</td></tr></table><p class="xs">Tablo, iklime uygun ve ölçülü. Yine de bitki listesini katalogdan doğrulayın.</p>'
-    };
-    const set = k => { $('#pk-cmd', el).innerHTML = (k === 'w' ? W : S).c; $('#pk-out', el).innerHTML = (k === 'w' ? W : S).o; $('#pk-w', el).className = 'btn' + (k === 'w' ? '' : ' ghost'); $('#pk-s', el).className = 'btn' + (k === 's' ? '' : ' ghost'); };
-    $('#pk-w', el).onclick = () => set('w'); $('#pk-s', el).onclick = () => set('s'); el._set = set;
-  },
-  enter: el => el._set('w')
-});
-
-add({
-  id: 'k-baglam', ch: 'kavram', title: 'Model, token ve bağlam: <em>yapay zekanın çalışma masası</em>',
-  html: () => `
-<div class="two">
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <div class="card col rv"><h4>🧠 Model</h4><p>Yapay zekanın "beyni". Claude Sonnet, GPT-6 Sol, Gemini 4 Neon birer modeldir. Uygulama ise modele açılan penceredir.</p></div>
-    <div class="card col rv" style="--i:1"><h4>🧩 Token</h4><p>Modelin okuduğu kelime parçası. Türkçe, ekler yüzünden İngilizceden daha çok token harcar.</p></div>
-    <div class="card col rv" style="--i:2"><h4>🪟 Bağlam penceresi</h4><p>Modelin aynı anda "masasında tutabildiği" metin. Ne kadar büyükse, o kadar uzun belgeyi birlikte okur.</p></div>
-  </div>
-  <div class="card rv" style="--i:2"><h4>Bağlam penceresi boyutu <span class="xs">(model sınırı)</span></h4>
-    ${[['Claude (Fable, Opus, Sonnet, Haiku 5.x)', 100, '1 milyon', 'var(--claude)'], ['Gemini 4 (dört model)', 100, '1 milyon', 'var(--gem)'], ['Grok 4.7 (API)', 50, '500 bin', 'var(--grok)']].map((b, i) =>
-      `<div style="margin:12px 0 4px;font-weight:750;font-size:16px">${b[0]}</div><div class="bar g" style="width:${b[1]}%;--c:${b[3]};--i:${i}">${b[2]} token</div>`).join('')}
-    <p class="xs" style="margin-top:12px">1 milyon token, yaklaşık birkaç yüz bin kelime, yani onlarca kitap demektir. ChatGPT'de pencere plana göre değişir. Uygulamada gördüğünüz sınır, modelin teknik sınırından küçük olabilir.</p>
-  </div>
-</div>`
-});
-
-add({
-  id: 'k-boyut', ch: 'kavram', title: 'Model adları kafa karıştırmasın: <em>hepsi küçük, orta, büyük</em>',
-  html: () => `
-<p class="sm rv">Her firma farklı isim verse de mantık aynı: küçük model hızlı ve ucuz, büyük model daha derin düşünür ve daha pahalı.</p>
-<table class="cmp rv" style="--i:1">
-  <tr><th></th><th>Hızlı ve ucuz</th><th>Dengeli</th><th>Güçlü</th><th>En üst</th></tr>
-  <tr><td style="color:var(--claude)">Claude</td><td>Haiku 5.5</td><td>Sonnet 5.5</td><td>Opus 5.5</td><td>Fable 5.2</td></tr>
-  <tr><td style="color:var(--gpt)">ChatGPT</td><td>GPT-6 Luna</td><td>GPT-6 Sol</td><td>GPT-6 Astra</td><td>Astra Ultrafast (Pro 500)</td></tr>
-  <tr><td style="color:var(--gem)">Gemini</td><td>4 Hydrogen</td><td>4 Neon</td><td>4 Carbon</td><td>—</td></tr>
-  <tr><td style="color:var(--grok)">Grok</td><td colspan="3">Grok 4.7 (tek amiral gemisi; fark plan limitinde)</td><td>Grok 5 yolda</td></tr>
-  <tr><td style="color:var(--meta)">Meta AI</td><td>Muse Spark 1.3</td><td>—</td><td>Muse Wonder (ücretli)</td><td>—</td></tr>
-</table>
-${note('Gemini\'nin element adları (Hydrogen, Neon, Carbon, Argon) ve ChatGPT\'nin <b>Luna, Sol, Astra</b> adları da aynı merdivenin basamaklarıdır. Yeni bir isim duyunca "bu hangi basamak?" diye sorun.', 3)}`
-});
-
-add({
-  id: 'k-ucret', ch: 'kavram', title: 'Ücretsiz mi, ücretli mi? <em>Üç fark</em>',
-  html: () => `
-<div class="grid g3">
-  ${[['🧠', 'Model gücü', 'Ücretsiz planda genelde hızlı model; ücretli planda en güçlüler.', 28, 100], ['⏱️', 'Kullanım limiti', 'Ücretsizde birkaç saatte dolan limit; ücretlide kat kat daha fazla.', 18, 100], ['🛠️', 'Araçlar', 'Ajan, derin araştırma, kod ve dosya araçları çoğunlukla ücretli planda.', 12, 100]].map((c, i) =>
-    `<div class="card col rv" style="--i:${i}"><span style="font-size:32px">${c[0]}</span><h4>${c[1]}</h4><p>${c[3] ? c[2] : ''}</p>
-     <div class="xs" style="margin-top:10px">Ücretsiz</div><div class="bar g" style="width:${c[3] + 6}%;--c:#9AA6D6;--i:${i}">&nbsp;</div>
-     <div class="xs" style="margin-top:6px">Ücretli</div><div class="bar g" style="width:100%;--c:var(--ac);--i:${i + 1}">&nbsp;</div></div>`).join('')}
-</div>
-<p class="xs">Şematik gösterim; oranlar yaklaşık fikir vermek içindir.</p>
-${note('<b>Öneri:</b> Önce ücretsiz sürümlerle denemek, bir iki hafta sonra her gün limite çarpıyorsanız <b>tek bir</b> ücretli plan almak. Beşine birden para vermeye gerek yok.', 4)}`
-});
-
-const SOZ = {
-  'Model': 'Yapay zekanın beyni; belirli bir şirketin eğittiği programdır.',
-  'Prompt (komut)': 'Yapay zekaya yazdığınız soru veya talimat.',
-  'Token': 'Modelin okuduğu kelime parçası; sınırlar ve fiyat token ile ölçülür.',
-  'Bağlam': 'Modelin aynı anda görebildiği tüm metin: sorunuz, belgeleriniz, önceki konuşma.',
-  'Halüsinasyon': 'Modelin emin bir tonla uydurduğu yanlış bilgi.',
-  'Multimodal': 'Yazı, resim, ses ve videoyu birlikte anlayabilen model.',
-  'Ajan': 'Hedef verince adımları kendisi planlayıp araç kullanarak işi yürüten yapay zeka.',
-  'MCP': 'Yapay zekayı uygulamalara (takvim, e-posta, Drive) bağlayan ortak "priz" standardı.',
-  'Skill': 'Yapay zekaya bir işi nasıl yapacağını öğreten talimat klasörü.',
-  'RAG': 'Cevap vermeden önce sizin belgelerinizde arama yapıp ona dayanma yöntemi.',
-  'Açık / kapalı model': 'Açık modelin dosyaları indirilebilir (örn. Llama); kapalı model yalnızca firmanın hizmetinden kullanılır.',
-  'API': 'Yazılımların yapay zekaya doğrudan bağlanma kapısı; kullanım kadar ödenir.'
-};
-add({
-  id: 'k-sozluk', ch: 'kavram', title: 'Cep sözlüğü: <em>12 kelime yeter</em>',
-  html: () => `
-<p class="sm rv">Bir kelimeye tıklayın.</p>
-<div class="row rv" style="--i:1">${Object.keys(SOZ).map(k => `<button class="chipbtn" data-soz="${esc(k)}" type="button">${k}</button>`).join('')}</div>
-<div class="card col rv" style="--i:2;flex:1;justify-content:center"><h4 id="soz-t" style="font-size:40px">Halüsinasyon</h4><p id="soz-d" style="font-size:30px;line-height:1.4">${SOZ['Halüsinasyon']}</p></div>`,
-  init: el => {
-    el.addEventListener('click', e => {
-      const b = e.target.closest('[data-soz]'); if (!b) return;
-      $$('[data-soz]', el).forEach(x => x.classList.toggle('sel', x === b));
-      $('#soz-t', el).textContent = b.dataset.soz; $('#soz-d', el).textContent = SOZ[b.dataset.soz];
-    });
-  }
-});
-
-/* ============ 3) NELER YAPILIR? ============ */
-add({
-  id: 'y-genel', ch: 'yapilir', kisa: true, title: 'Bir yapay zekayla <em>neler yapılır?</em>',
+  id: 'n-egilim', ch: 'ileri', title: 'Asıl değişen ne? <em>Altı yeni yetenek</em>',
   html: () => tiles([
-    { ic: '💬', b: 'Sohbet ve yazı', a: 'Yazı, e-posta, özet, çeviri, fikir.', t: ['claude', 'gpt', 'gem', 'grok', 'meta'] },
-    { ic: '🎨', b: 'Resim', a: 'Konsept, afiş, düzenleme, önce-sonra.', t: ['gem', 'gpt', 'grok', 'meta'] },
-    { ic: '🎬', b: 'Video', a: 'Kısa klip, tanıtım, animasyonlu anlatım.', t: ['gem', 'grok', 'meta'] },
-    { ic: '✨', b: 'Motion grafik', a: 'Hareketli grafik, sayaç, kısa animasyon.', t: ['claude', 'gem'] },
-    { ic: '💻', b: 'Kod', a: 'Program, otomasyon, Excel makrosu, web sayfası.', t: ['claude', 'gpt', 'gem'] },
-    { ic: '📎', b: 'Dosya üretimi', a: 'Word, Excel, PowerPoint, PDF.', t: ['claude', 'gpt', 'gem'] },
-    { ic: '🔬', b: 'Araştırma', a: 'Kaynaklı rapor, belge analizi, karşılaştırma.', t: ['gem', 'claude', 'gpt', 'grok'] },
-    { ic: '🎙️', b: 'Ses ve çeviri', a: 'Konuşarak sorma, canlı çeviri, sesli özet.', t: ['gpt', 'gem', 'grok', 'meta'] }
-  ], 'g4') + note('Bunların hepsini <b>tek bir uygulamada</b> yapabilirsiniz; ama her yapay zekanın <b>en iyi olduğu bir alan</b> var. Ona sonraki bölümde bakacağız.', 8)
+    { ic: '⏳', b: 'Uzun işler', a: 'Ajanlar saatlerce, bazen bir günü aşan işleri yürütebiliyor.', t: ['gpt', 'claude'] },
+    { ic: '👁️', b: 'Görüp duyuyor', a: 'Kamerayı veya ekranı gösterip konuşarak sorabiliyorsunuz.', t: ['gpt', 'gem'] },
+    { ic: '🧊', b: '3B tasarım', a: 'Anlattığınız nesneyi modelleyip STEP, STL olarak veriyor (Claude Pro ve üstü).', t: ['claude'] },
+    { ic: '🎬', b: 'Sesli video', a: '30 saniyelik, sesi ve müziği hazır klipler.', t: ['meta', 'Kling'] },
+    { ic: '🏠', b: 'Kendi bilgisayarında', a: 'Açık modeller gizli belgeyi dışarı çıkarmadan işliyor.', t: ['meta', 'DeepSeek', 'Mistral'] },
+    { ic: '📐', b: 'Çizim programlarında', a: 'Autodesk Assistant ve Siemens araçları CAD/BIM içinde iş yapmaya başladı.', t: ['Autodesk', 'Siemens'] }
+  ], 'g3').replace('dense', '')
 });
 
-add({
-  id: 'y-sohbet', ch: 'yapilir', title: 'Sohbet ve yazı: <em>en kolay başlangıç</em>',
-  html: () => `
-<div class="two wide">
-  <div class="card" style="display:flex;flex-direction:column;gap:12px;background:#EEF1FF">
-    <div class="sl" style="--i:0;align-self:flex-end;max-width:84%;background:var(--ac);color:#fff;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:21px">Müdürlüğe gidecek, 5 maddelik bir bilgi notu hazırla. Konu: park bakım programı.</div>
-    <div class="sl" style="--i:3;max-width:88%;background:#fff;padding:11px 15px;border-radius:18px 18px 18px 4px;font-size:21px;border:2px solid var(--line)">Elbette. Üç şeyi netleştireyim: hangi parklar, hangi dönem, bütçe notu eklensin mi?</div>
-    <div class="sl" style="--i:6;align-self:flex-end;max-width:84%;background:var(--ac);color:#fff;padding:11px 15px;border-radius:18px 18px 4px 18px;font-size:21px">Beş park, 2027 ilkbahar, bütçeyi ekleme.</div>
-    <div class="sl" style="--i:9;max-width:88%;background:#fff;padding:11px 15px;border-radius:18px 18px 18px 4px;font-size:21px;border:2px solid var(--line)">1) Kapsam ve dönem…<br>2) Yapılacak işler…<span class="cur"></span></div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    ${[['✍️', 'Yaz', 'Dilekçe, yazı, rapor, mesaj taslağı'], ['📝', 'Özetle', 'Uzun belgeyi 5 maddeye indir'], ['🌍', 'Çevir', 'Teknik terimleri de koruyarak'], ['🧹', 'Düzelt', 'Dil bilgisi, resmî dil, sade anlatım'], ['💡', 'Fikir ver', 'Alternatif çözüm, başlık, plan']].map((r, i) =>
-      `<div class="card col rv" style="--i:${i};display:flex;gap:12px;align-items:center;padding:10px 16px"><span style="font-size:28px">${r[0]}</span><div><b style="font-size:23px">${r[1]}</b><div class="sm">${r[2]}</div></div></div>`).join('')}
-  </div>
-</div>`
-});
-
-add({
-  id: 'y-resim', ch: 'yapilir', title: 'Resim üretmek: <em>cümleden görsele</em>',
-  html: () => `
-<div class="two wide">
-  <div class="card rv" style="padding:12px">
-    <svg viewBox="0 0 480 280" width="100%" role="img" aria-label="Yapay zeka ile üretilmiş türden basit bir park çizimi" style="border-radius:12px;display:block">
-      <defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8EC5FF"/><stop offset="1" stop-color="#FFE9B8"/></linearGradient></defs>
-      <rect width="480" height="280" fill="url(#skyg)"/>
-      <circle class="ly" style="--i:1" cx="390" cy="62" r="30" fill="#FFC21A"/>
-      <path class="ly" style="--i:2" d="M0 170 Q120 100 250 160 T480 150 V280 H0Z" fill="#7BCB8A"/>
-      <path class="ly" style="--i:3" d="M0 215 Q140 165 290 215 T480 200 V280 H0Z" fill="#3FAE6A"/>
-      <ellipse class="ly" style="--i:4" cx="95" cy="232" rx="62" ry="17" fill="#6EC6F2"/>
-      <path class="ly" style="--i:5" d="M230 280 Q262 238 340 222" stroke="#F3E3C0" stroke-width="24" fill="none" stroke-linecap="round"/>
-      <g class="ly" style="--i:6"><rect x="355" y="130" width="10" height="55" fill="#8A5A3C"/><circle cx="360" cy="115" r="38" fill="#2E9E5B"/><circle cx="338" cy="135" r="24" fill="#3FB06B"/></g>
-      <g class="ly" style="--i:7"><rect x="60" y="150" width="8" height="45" fill="#8A5A3C"/><circle cx="64" cy="135" r="30" fill="#E8689A"/><circle cx="46" cy="150" r="18" fill="#F08CB3"/></g>
-      <g class="ly" style="--i:8"><circle cx="190" cy="236" r="7" fill="#fff"/><circle cx="210" cy="244" r="6" fill="#FFC21A"/><circle cx="170" cy="248" r="6" fill="#E62E8B"/></g>
-    </svg>
-    <div class="xs" style="margin-top:6px">Gösterim amaçlı basit çizim; gerçek araçlar çok daha gerçekçi çıktı verir.</div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <div class="card col rv"><h4>Komutun anatomisi</h4>
-      <div class="row" style="gap:6px">${['Konu', 'Mekân', 'Işık', 'Kamera', 'Stil', 'Kısıt'].map((x, i) => `<span class="pill pp" style="--i:${i}">${x}</span>`).join('')}</div>
-      <p class="sm" style="margin-top:8px;font-size:17px">"İlkbaharda laleli bir kent parkı; gün batımı ışığı; yürüyüş yolu; kuşbakışı; gerçekçi görselleştirme; <b>yazı ve logo olmasın</b>."</p></div>
-    <div class="card rv" style="--i:2"><h4>Hangi araç?</h4><div class="row" style="gap:6px">${['gem', 'gpt', 'grok', 'meta'].map(tg).join('')}</div>
-      <p class="sm" style="margin-top:6px;font-size:17px">Gemini'de Nano Banana, Grok'ta Imagine, Meta'da Muse Image. <b>Claude resim üretmez</b>; şema ve grafiği kodla çizer.</p></div>
-    ${warn('Üretilen görsel <b>ilham ve konsept</b> içindir; uygulama projesi yerine geçmez.', 3)}
-  </div>
-</div>`
-});
-
-add({
-  id: 'y-video', ch: 'yapilir', title: 'Video üretmek: <em>fikirden kısa klibe</em>',
-  html: () => `
-<div class="card rv" style="padding:8px 14px">
-  <div class="row" style="flex-wrap:nowrap;gap:10px;position:relative">
-    ${[['💡', 'Fikir', 'Tek cümle'], ['🖼️', 'Kareler', 'Storyboard'], ['🎞️', 'Klip', '5-10 sn'], ['🔊', 'Ses', 'Müzik, anlatım'], ['✂️', 'Montaj', 'Birleştirme']].map((s, i) =>
-      `<div class="pp card" style="--i:${i};flex:1;text-align:center;padding:5px 6px"><div style="font-size:24px">${s[0]}</div><b>${s[1]}</b><div class="xs">${s[2]}</div></div>`).join('')}
-  </div>
-  <div style="position:relative;height:10px;border-radius:9px;background:var(--line);margin-top:10px"><div style="position:absolute;top:-4px;width:18px;height:18px;border-radius:50%;background:var(--ac);animation:play 5s ease-in-out infinite alternate"></div></div>
-</div>
-<div class="two">
-  <div class="card col rv" style="--i:2"><h4>Kimde ne var?</h4>
-    <div class="lg" style="margin:2px 0;font-size:18px">${tg('gem')}<span>Flow ve Veo ile sahne sahne film üretimi</span></div>
-    <div class="lg" style="margin:2px 0;font-size:18px">${tg('grok')}<span>Imagine ile video</span></div>
-    <div class="lg" style="margin:2px 0;font-size:18px">${tg('meta')}<span>Muse Video, önizleme aşamasında</span></div>
-    <div class="lg" style="margin:2px 0;font-size:18px">${tg('gpt')}<span>Video seçenekleri plana ve bölgeye göre değişir</span></div>
-    <div class="lg" style="margin:2px 0;font-size:18px">${tg('claude')}<span>Video üretmez; senaryo ve kodla animasyon yapar</span></div></div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    ${note('<b>İpucu:</b> Uzun film yerine <b>5-10 saniyelik</b> klipler üretip birleştirmek çok daha tutarlı sonuç verir.', 3)}
-    ${note('Aynı mekân ve ışık için <b>her komutta aynı tarifi</b> tekrarlayın.', 4)}
-    ${warn('Gerçek kişilerin yüzünü izinsiz taklit etmeyin; paylaşırken "yapay zeka ile üretildi" yazın.', 5)}
-  </div>
-</div>`
-});
-
-add({
-  id: 'y-motion', ch: 'yapilir', title: 'Motion grafik: <em>hareketli anlatım, kodla</em>',
-  html: () => `
-<div class="two wide">
-  <div class="card rv" style="background:var(--ink);color:#fff;border-color:var(--ink);min-height:300px;position:relative;overflow:hidden">
-    <div style="font-weight:850;font-size:21px;margin-bottom:6px">Ağaç dikim kampanyası</div>
-    <div style="display:flex;gap:18px;align-items:flex-end;height:160px;padding-top:8px">
-      ${[40, 62, 55, 85, 100].map((h, i) => `<div style="flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%"><div style="height:${h}%;background:linear-gradient(180deg,#5CF2B2,#16A862);border-radius:8px 8px 0 0;transform-origin:bottom;animation:growY 1.1s ${i * .18}s both,pulse 3s ${1.4 + i * .2}s infinite"></div></div>`).join('')}
-    </div>
-    <div style="display:flex;justify-content:space-between;font-size:13px;opacity:.7;margin-top:4px"><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div>
-    <div style="position:absolute;right:20px;top:16px;width:70px;height:70px;border-radius:50%;border:8px solid #FFC21A;border-top-color:transparent;animation:spin 2.6s linear infinite"></div>
-    <div style="margin-top:10px;font-size:26px;font-weight:900;color:#FFC21A">🌳 <span id="mo-n">0</span> fidan</div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <div class="card col rv" style="--i:1"><h4>Nasıl yapılır?</h4><p>Komut: "Bu rakamlarla 10 saniyelik, animasyonlu bir sütun grafik yap; sayı yukarı saysın." Yapay zeka <b>HTML, SVG ya da video</b> olarak üretir.</p></div>
-    <div class="card rv" style="--i:2"><h4>Ne işe yarar?</h4><p>Sunum açılışı, sosyal medya, vatandaş bilgilendirme, proje özeti.</p><div class="row" style="margin-top:6px;gap:6px">${['claude', 'gem', 'gpt'].map(tg).join('')}</div></div>
-    ${note('Bu kutudaki animasyon da <b>kodla yazılmış</b> bir motion grafiktir.', 3)}
-  </div>
-</div>`,
-  enter: el => { const n = $('#mo-n', el); let v = 0, hold = 0; timer(el, () => { if (hold > 0) { hold--; if (hold === 0) v = 0; else return; } v = Math.min(12500, v + 250); n.textContent = v.toLocaleString('tr-TR'); if (v >= 12500) hold = 60; }, 40); }
-});
-
-add({
-  id: 'y-kod', ch: 'yapilir', title: 'Kod ve dosya üretimi: <em>yazdırın, açın, kullanın</em>',
-  html: () => `
-<div class="row rv" style="gap:16px;justify-content:center;margin:8px 0 6px">
-  ${[['📄', 'Word', '#2B6CB0'], ['📊', 'Excel', '#1E8E4E'], ['📽️', 'PowerPoint', '#D2561F'], ['📕', 'PDF', '#C62F2F'], ['🌐', 'Web sayfası', '#7C5CFF'], ['⚙️', 'Program', '#2B3A67']].map((f, i) =>
-    `<div class="card pp" style="--i:${i};width:150px;text-align:center;border-top:7px solid ${f[2]};animation:bob 3s ${i * .25}s ease-in-out infinite"><div style="font-size:38px">${f[0]}</div><b>${f[1]}</b></div>`).join('')}
-</div>
-<div class="two">
-  <div class="card col rv" style="--i:1"><h4>Kod yazdırmak</h4><p>Excel makrosu, veri temizleme, harita dönüşümü, hesap şablonu… Programcı olmadan isteyip çalıştırabilirsiniz. Önce küçük bir örnekle test edin.</p>
-    <div class="row" style="margin-top:8px;gap:6px">${tg('claude')}<span class="tg t-n">Claude Code</span>${tg('gpt')}<span class="tg t-n">Codex</span>${tg('gem')}<span class="tg t-n">Antigravity</span></div></div>
-  <div class="card col rv" style="--i:2"><h4>Dosya hazırlatmak</h4><p>"Bu notlardan 10 slaytlık sunum yap", "bu tabloyu formüllü Excel'e çevir". Dosya hazır iner; siz son kontrolü yaparsınız.</p></div>
-</div>
-${note('Programcı olmanız gerekmiyor: <b>ne istediğinizi iş diliyle anlatın</b>, yapay zeka kodu yazsın ve test etsin.', 3)}`
-});
-
-add({
-  id: 'y-arastirma', ch: 'yapilir', title: 'Araştırma ve belge analizi: <em>yüz sayfa, bir dakika</em>',
-  html: () => `
-<div class="two wide">
-  <div class="card rv" style="position:relative;min-height:290px;overflow:hidden">
-    ${[0, 1, 2, 3, 4, 5].map(i => `<div style="position:absolute;left:${14 + i * 14}px;top:${20 + (i % 3) * 56}px;font-size:46px;animation:fly 2.2s ${i * .25}s ease-out both,bob 3s ${2.5 + i * .2}s infinite">📄</div>`).join('')}
-    <div style="position:absolute;left:46%;top:40%;font-size:56px;animation:pulse 2s infinite">🧠</div>
-    <div class="card col pp" style="--i:6;position:absolute;right:16px;top:30px;width:200px;padding:12px;background:#fff"><b>Özet raporu</b><div class="xs">✔ Ana bulgular<br>✔ Çelişkiler<br>✔ Kaynak sayfa numaraları</div></div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    ${tiles([{ ic: '📚', b: 'Gemini Notebook', a: 'Yüklediğiniz belgelerden kaynaklı cevap; eski adı NotebookLM.', t: ['gem'] }, { ic: '🔎', b: 'Derin araştırma', a: 'Web taraması yapıp kaynaklı rapor çıkarır.', t: ['claude', 'gpt', 'grok'] }], 'g2')}
-    ${warn('Kaynak sayfa numarası isteyin ve <b>en az iki önemli iddiayı</b> gerçek kaynaktan kontrol edin.', 3)}
-  </div>
-</div>`
-});
-
-/* ============ 4) AJANLAR, SKILL, MCP ============ */
-function ringHTML() {
-  const names = [['🎯', 'Hedef'], ['🗺️', 'Plan'], ['🔧', 'Araç kullan'], ['🔍', 'Kontrol et'], ['📦', 'Teslim']];
-  const cx = 250, cy = 165, R = 125;
-  return `<div id="ring" style="position:relative;width:500px;height:340px;margin:auto">` + names.map((n, i) => {
-    const a = (-90 + i * 72) * Math.PI / 180, x = cx + R * 1.25 * Math.cos(a), y = cy + R * Math.sin(a);
-    return `<div class="node rg" data-i="${i}" style="position:absolute;left:${x - 62}px;top:${y - 40}px;width:124px;height:80px;--c:var(--ac);transition:all .35s;font-size:17px"><div style="font-size:22px">${n[0]}</div>${n[1]}</div>`;
-  }).join('') + `<svg style="position:absolute;inset:0;pointer-events:none" viewBox="0 0 500 340" width="500" height="340"><ellipse cx="250" cy="165" rx="165" ry="125" fill="none" stroke="#E9B7D1" stroke-width="3" stroke-dasharray="8 8" style="animation:dash 1s linear infinite"/></svg></div>`;
-}
-add({
-  id: 'i-ajan', ch: 'ileri', kisa: false, title: 'Ajan nedir? <em>Soru-cevaptan iş-sonuca</em>',
-  html: () => `
-<div class="two">
-  <div class="card rv">${ringHTML()}</div>
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <div class="card rv" style="--i:1"><h4>💬 Sohbet</h4><p>Siz sorarsınız, o cevaplar. Her adımda siz yönlendirirsiniz.</p></div>
-    <div class="card col rv" style="--i:2"><h4>🤖 Ajan</h4><p>Hedefi verirsiniz; <b>adımları kendisi planlar</b>, uygulamaları açar, dosya üretir, hatasını kontrol eder, sonucu getirir.</p></div>
-    ${warn('Ajan sizin adınıza işlem yapar. <b>E-posta göndermek, ödeme yapmak, silmek</b> gibi adımlarda onay vermeyi unutmayın.', 3)}
-  </div>
-</div>`,
-  enter: el => { const r = $$('.rg', el); let k = 0; const f = () => r.forEach((n, i) => n.classList.toggle('hot', i === k % r.length)); f(); timer(el, () => { k++; f(); }, 1100); }
-});
-
-add({
-  id: 'i-ornek', ch: 'ileri', title: 'Ajanlar kimde? <em>Beş markanın ajanları</em>',
-  html: () => tiles([
-    { ic: '🟠', b: 'Claude', a: 'Claude Code: bilgisayarda kod ve dosya işi. Chrome\'da Claude: tarayıcıda adım adım iş. Uzun, çok adımlı işlerde güçlü.', t: ['claude'] },
-    { ic: '🟢', b: 'ChatGPT', a: 'ChatGPT Work: çok adımlı iş ajanı. Codex: yazılım ajanı. İkisi aynı kullanım hakkını paylaşır.', t: ['gpt'] },
-    { ic: '🟣', b: 'Gemini', a: 'Antigravity: ajan odaklı kod platformu. Gemini uygulamasında görevler ve Arama AI Modu.', t: ['gem'] },
-    { ic: '🟤', b: 'Grok', a: 'Grok Bot 1.0 (11 Kasım): programlı ve olay tetikli çalışan, birbirine iş devreden ajanlar.', t: ['grok'] },
-    { ic: '🔵', b: 'Meta AI', a: 'Muse ajan uygulaması: planlama, takip, Spaces; Instagram ve WhatsApp içinde.', t: ['meta'] }
-  ], 'g3 dense') + warn('Ajan özellikleri çoğunlukla <b>ücretli planlarda</b> ve kademeli olarak açılıyor; sizin hesabınızda henüz görünmeyebilir.', 5)
-});
-
-add({
-  id: 'i-skill', ch: 'ileri', title: 'Skill dosyaları: <em>yapay zekaya verilen iş tarifi</em>',
-  html: () => `
-<div class="two">
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <p class="lead rv" style="font-size:21px">Her seferinde aynı talimatı yazmak yerine, <b>bir kez bir tarif dosyası</b> hazırlarsınız. Yapay zeka işe uygun tarifi bulup açar ve uygular.</p>
-    <div class="card col rv" style="--i:1"><h4>🍳 Benzetme: tarif defteri</h4><p>Aşçıya her gün "yumurtayı şöyle kır" demezsiniz; tarif defterine bakar. Skill, yapay zekanın tarif defteridir.</p></div>
-    ${note('Skill (Claude\'da) bir <b>klasör</b>dür: içinde talimat dosyası (SKILL.md), isterseniz şablonlar ve betikler olur. Benzer fikirler diğerlerinde de var: <b>özel GPT\'ler, Gems, Projeler</b> (adları değişebilir).', 2)}
-  </div>
-  <div class="rv" style="--i:2">
-    <div class="xs" style="margin-bottom:4px">📁 hakedis-kontrol / SKILL.md</div>
-    <div class="code">---
-name: hakedis-kontrol
-description: Hakediş tablosunu denetler
----
-1. Metraj toplamlarını yeniden hesapla
-2. Miktar × birim fiyat farklarını işaretle
-3. Sonucu tablo olarak ver, şüpheli
-   satırları kırmızı işaretle<span class="cur"></span></div>
-    <div class="row" style="margin-top:10px;gap:8px"><span class="pill">Bir kez yazılır</span><span class="pill">Ekipçe paylaşılır</span><span class="pill">Her seferinde aynı kalite</span></div>
-  </div>
-</div>`
-});
-
-function mcpHTML() {
-  const apps = [['📅', 'Takvim'], ['✉️', 'E-posta'], ['📁', 'Drive'], ['📊', 'Tablolar'], ['🌐', 'Tarayıcı'], ['🗄️', 'Kendi verileriniz']];
-  const W = 620, H = 340, cx = W / 2, cy = H / 2; let lines = '', nodes = '';
-  apps.forEach((a, i) => {
-    const ang = (-90 + i * 60) * Math.PI / 180, x = cx + 235 * Math.cos(ang), y = cy + 122 * Math.sin(ang);
-    lines += `<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="#E9B7D1" stroke-width="4" stroke-dasharray="8 8" style="animation:dash ${1 + i * .15}s linear infinite"/>`;
-    nodes += `<div class="node pp" style="--i:${i + 1};position:absolute;left:${x - 78}px;top:${y - 40}px;width:156px;height:80px;font-size:16px;white-space:nowrap"><div style="font-size:22px">${a[0]}</div>${a[1]}</div>`;
-  });
-  return `<div style="position:relative;width:${W}px;height:${H}px;margin:auto"><svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" style="position:absolute;inset:0">${lines}</svg>${nodes}<div class="node" style="position:absolute;left:${cx - 72}px;top:${cy - 46}px;width:144px;height:92px;white-space:nowrap;--c:var(--ac);background:var(--ac);color:#fff;font-size:18px;animation:pulse 2s infinite"><div style="font-size:28px">🧠</div>Yapay zeka</div></div>`;
-}
-add({
-  id: 'i-mcp', ch: 'ileri', title: 'MCP ve bağlayıcılar: <em>yapay zekanın prizi</em>',
-  html: () => `
-<div class="two wide">
-  <div class="card rv">${mcpHTML()}</div>
-  <div style="display:flex;flex-direction:column;gap:12px">
-    <div class="card col rv" style="--i:1"><h4>🔌 USB-C benzetmesi</h4><p>Eskiden her cihazın ayrı şarj kablosu vardı. MCP, yapay zeka ile uygulamalar arasında <b>tek bir ortak priz</b> sağlar.</p></div>
-    <div class="card rv" style="--i:2"><h4>Ne işe yarar?</h4><p>"Takvimimde boş saatleri bul, e-postadaki ihale yazısını özetle, Drive'daki tabloyu güncelle" gibi işleri sizin yerinize yapar.</p></div>
-    ${warn('Bağlamadan önce <b>hangi izni verdiğinize</b> bakın; yalnızca gerekli uygulamaları ve yalnızca okuma iznini tercih edin.', 3)}
-  </div>
-</div>`
-});
-
-add({
-  id: 'i-masa', ch: 'ileri', title: 'Hafıza, Proje, Bağlayıcı: <em>yapay zekaya çalışma masası kurmak</em>',
-  html: () => tiles([
-    { ic: '🧠', b: 'Hafıza', a: 'Tercihlerinizi hatırlar (örneğin "resmî dil kullan"). Kapatabilir ve silebilirsiniz.' },
-    { ic: '🗂️', b: 'Projeler', a: 'Bir iş için dosya ve talimat klasörü. Her yeni sohbet masayı hazır bulur.' },
-    { ic: '🔌', b: 'Bağlayıcılar', a: 'Takvim, e-posta, Drive gibi uygulamalarınıza bağlanır (MCP ile).' }
-  ], 'g3') + `
-${note('<b>Altın öneri:</b> Her büyük iş (örneğin bir proje, bir ihale) için ayrı bir <b>proje</b> açın. Şablonlarınızı, kurallarınızı ve örnek dosyalarınızı oraya koyun.', 3)}
-${warn('Hafıza ve bağlayıcılar, kişisel ya da kurumsal verinizin <b>nereye gittiğini</b> değiştirir. Kurumsal hesap kullanıyorsanız bilişim birimine sorun.', 4)}`
-});
-
-add({
-  id: 'i-merdiven', ch: 'ileri', title: 'Beş basamaklı merdiven: <em>siz neredesiniz?</em>',
-  html: () => `
-<div class="stairs">
-  ${[['1', 'Sohbet', 'Soru-cevap', '#4F46E5', 130], ['2', 'Dosyalı sohbet', 'Belge yükle, analiz et', '#7C5CFF', 175], ['3', 'Araçlı', 'Web, hesap, kod çalıştırma', '#E62E8B', 215], ['4', 'Ajan', 'Hedef ver, iş bitsin', '#F26B0F', 265], ['5', 'Ajan ekibi', 'Birden çok ajan birlikte', '#16A862', 320]].map((s, i) =>
-    `<div style="--i:${i};background:${s[3]};height:${s[4]}px"><span style="font-size:30px">${s[0]}</span>${s[1]}<span style="font-weight:600;font-size:14px;opacity:.9">${s[2]}</span></div>`).join('')}
-</div>
-${note('Çoğu kişi 1-2. basamakta. <b>Hedef: 3. basamağa çıkmak</b>; ajanlar için acele etmeyin, önce güveni ve doğrulamayı oturtun.', 6)}`
-});
-
-/* ============ 5) BEŞ YAPAY ZEKA ============ */
-const KEYS = ['claude', 'gpt', 'gem', 'grok', 'meta'];
-const YENI = { claude: 'Fable 5.2 · Opus 5.5 · Sonnet 5.5 · Haiku 5.5', gpt: 'GPT-6.2 Sol · GPT-6.2 Astra · Luna', gem: 'Gemini 4: Hydrogen · Neon · Carbon', grok: 'Grok 4.7 (Grok 5 yolda)', meta: 'Muse Spark 1.3 · Muse Wonder' };
-add({
-  id: 'a-harita', ch: 'araclar', kisa: true, title: 'Beş büyük oyuncu: <em>kim, kimin ürünü?</em>',
-  html: () => `<div class="grid g5">` + KEYS.map((k, i) => {
-    const a = AI[k];
-    return `<div class="card rv" style="--i:${i};border-top:9px solid ${a.renk};display:flex;flex-direction:column;gap:6px;min-height:300px">
-      <div style="font-size:26px;font-weight:900;color:${a.renk}">${a.ad}</div><div class="xs"><b>${a.firma}</b></div>
-      <p style="font-size:15px">${a.slogan}</p><div style="margin-top:auto"><div class="xs">Güncel modeller</div><div style="font-size:14px;font-weight:750;line-height:1.35">${YENI[k]}</div></div></div>`;
-  }).join('') + `</div>` + note('Beşi de sohbet, resim, kod ve dosya işini yapar; <b>farklar en iyi oldukları alanlarda, fiyatta ve hangi uygulamanın içinde yaşadıklarında</b> ortaya çıkıyor. Şimdi her birine bakalım.', 5)
-});
-
-const ONERI = {
-  claude: 'Önce ücretsiz planda Sonnet ile deneyin. Her gün kullanacaksanız Pro (20 $) çoğu kişiye yeter; ağır kod ve çok uzun işler için Max.',
-  gpt: 'Ücretsiz ile Go aynı modeli kullanır; Go yalnızca daha fazla limit verir. Asıl sıçrama Plus\'ta: Sol ve Astra, ChatGPT Work ve Codex.',
-  gem: 'Ücretsiz Hydrogen çoğu soruya yeter. Neon ve daha yüksek limit için AI Pro; Carbon yalnızca Ultra\'da.',
-  grok: 'Ücretsiz ile deneyin; video ve yüksek limit için SuperGrok (30 $). Üst planlar yoğun kullanıcılar içindir.',
-  meta: 'Günlük kullanım için ücretsiz yeterli. Ücretli kısım, Muse ajan uygulaması ve Wonder modeli içindir.'
-};
-KEYS.forEach(k => {
-  const a = AI[k];
-  add({
-    id: `a-${k}-model`, ch: 'araclar', sub: a.ad, accent: a.renk, kisa: k === 'claude' ? false : false,
-    title: `${a.ad}: <em>hangi model ne işe yarar?</em>`,
-    html: () => { const n = a.modeller.length, big = n <= 3; return `<div class="grid g${Math.min(n, 4)}${big ? ' ns' : ''}">` + a.modeller.map((m, i) =>
-      `<div class="card rv" style="--i:${i};border-top:9px solid ${a.renk};display:flex;flex-direction:column;gap:8px">
-         <span class="pill" style="background:${a.renk};color:#fff;align-self:flex-start">${m.boy}</span>
-         <div style="font-size:${big ? 32 : 25}px;font-weight:900;line-height:1.1">${m.ad}</div>
-         <p style="font-size:${big ? 22 : 19}px">${m.rol}</p><div class="xs" style="margin-top:auto"><b>Hangi planda:</b> ${m.plan}</div></div>`).join('') + `</div>` + note(a.not, 5); }
-  });
-  add({
-    id: `a-${k}-plan`, ch: 'araclar', sub: a.ad, accent: a.renk,
-    title: `${a.ad}: <em>ücretsiz ve ücretli sürümler</em>`,
-    html: () => {
-      const mx = Math.max(...a.planlar.map(p => p.usd || 0)) || 1;
-      return a.planlar.map((p, i) => `<div class="card rv" style="--i:${i};padding:7px 16px"><div style="display:grid;grid-template-columns:150px 1fr 120px;align-items:center;gap:12px"><b style="font-size:19px">${p.ad}</b><div class="bar g" style="width:${p.usd ? Math.max(p.usd / mx * 100, 6) : 4}%;--c:${a.renk};--i:${i}">&nbsp;</div><b style="text-align:right;font-size:18px">${usd(p.usd)}</b></div><div class="xs" style="margin-top:3px">${p.ne}</div></div>`).join('') +
-        note('<b>Benim önerim:</b> ' + ONERI[k], 6);
-    }
-  });
-  add({
-    id: `a-${k}-guc`, ch: 'araclar', sub: a.ad, accent: a.renk,
-    title: `${a.ad}: <em>öne çıkan özellikler</em>`,
-    html: () => tiles(a.oneCikan.map(x => ({ ic: x[0], b: x[1], a: x[2] })), 'g3') + warn('<b>Dikkat:</b> ' + a.sinir, 7)
-  });
-  if (k === 'gem') add({
-    id: 'a-gem-eko', ch: 'araclar', sub: 'Gemini', accent: a.renk,
-    title: 'Gemini ekosistemi: <em>Antigravity, Flow, Notebook, Nano Banana</em>',
-    html: () => tiles([
-      { ic: '🚀', b: 'Antigravity', a: 'Ajan odaklı kod platformu. Hedefi yazarsınız; ajanlar plan yapar, kod yazar, tarayıcıda dener, sonucu gösterir. Ücretsiz haftalık kotayla başlanır; 2.0 sürümü Kasım 2026\'da çıktı.' },
-      { ic: '🎬', b: 'Flow', a: 'Video ve kısa film stüdyosu. Veo modelleriyle sahne sahne klip üretir, kredi sistemiyle çalışır; Ultra planda daha çok hak vardır.' },
-      { ic: '📚', b: 'Gemini Notebook (eski NotebookLM)', a: 'PDF, ses ve web sayfalarınızı yükleyin; kaynaklı özet, soru-cevap, sesli özet ve benzeri çıktılar alın.' },
-      { ic: '🍌', b: 'Nano Banana 2 ve Pro', a: 'Resim üretme ve düzenleme. 2 herkese açık; Pro sürümü abonelere.' }
-    ], 'g2 dense') + note('Gemini\'nin gücü, <b>Google hizmetleriyle birlikte</b> çalışması: Gmail, Drive, Docs, Takvim ve Arama içinde.', 5)
-  });
-});
-
-/* ücretsiz ve açık alternatifler */
-add({
-  id: 'a-diger-1', ch: 'araclar', sub: 'Diğer araçlar', accent: '#0F766E',
-  title: 'Beşin dışında: <em>ücretsiz ve yaygın alternatifler</em>',
-  html: () => `<div class="grid g3 dense">${VERI.diger.sohbet.map((x, i) => `<div class="card tile col rv" style="--i:${i}"><span class="ic">${x.ic}</span><h4>${x.ad} <span class="xs">${x.firma}</span></h4><p>${x.ne}</p><div class="xs" style="margin-top:auto"><b>Dikkat:</b> ${x.dikkat}</div></div>`).join('')}</div>` + warn('Çin merkezli hizmetlerde veri yurt dışında işlenir: <b>kurum ve ihale belgelerini</b> yüklemeyin.', 8)
-});
-add({
-  id: 'a-diger-2', ch: 'araclar', sub: 'Diğer araçlar', accent: '#0F766E',
-  title: 'Açık kaynak ve <em>kendi bilgisayarınızda çalışan</em> yapay zeka',
-  html: () => `<div class="grid g3">${VERI.diger.acik.map((x, i) => `<div class="card tile col rv" style="--i:${i}"><span class="ic">${x.ic}</span><h4>${x.ad} <span class="xs">${x.firma}</span></h4><p>${x.ne}</p><div class="xs" style="margin-top:auto"><b>Dikkat:</b> ${x.dikkat}</div></div>`).join('')}</div>` +
-    note('<b>Açık ağırlıklı model nedir?</b> Modelin dosyaları indirilip kendi bilgisayarınızda çalıştırılabilir. Gizli belgeleriniz bilgisayarınızdan çıkmaz; karşılığında kurulum ve donanım sizin işinizdir.', 4) +
-    note('<b>Pratik öneri:</b> Gündelik iş için ücretsiz katmanlar yeter. Gizli belgeler için yalnızca kurumun onayladığı hesabı veya yerel modeli kullanın.', 5)
-});
-
-/* karşılaştırma tablosu */
-const CMP = [
-  ['Yazı ve analiz', [['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['İyi', 'b']]],
-  ['Kod ve otomasyon', [['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['Beta', 'c']]],
-  ['Uzun belge okuma', [['Öne çıkar', 'a'], ['İyi', 'b'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['Sınırlı', 'c']]],
-  ['Resim üretimi', [['Yok (kodla çizer)', 'c'], ['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['İyi', 'b']]],
-  ['Video üretimi', [['Yok', 'c'], ['Plana göre', 'c'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['Önizleme', 'c']]],
-  ['Word-Excel-PPT dosyası', [['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['Sınırlı', 'c'], ['Sınırlı', 'c']]],
-  ['Güncel haber', [['İyi', 'b'], ['İyi', 'b'], ['Öne çıkar', 'a'], ['Öne çıkar', 'a'], ['İyi', 'b']]],
-  ['Ücretsiz kullanım', [['İyi', 'b'], ['İyi', 'b'], ['Öne çıkar', 'a'], ['İyi', 'b'], ['Öne çıkar', 'a']]]
-];
-add({
-  id: 'a-karsi', ch: 'araclar', kisa: true, title: 'Hangisi ne için? <em>Genel eğilim tablosu</em>',
-  html: () => `<table class="cmp rv"><tr><th></th>${KEYS.map(k => `<th style="color:${AI[k].renk};font-size:16px;font-weight:850">${AI[k].ad}</th>`).join('')}</tr>` +
-    CMP.map(r => `<tr><td>${r[0]}</td>${r[1].map(c => `<td><span class="lv ${c[1]}">${c[0]}</span></td>`).join('')}</tr>`).join('') + `</table>
-<div class="xs">Genel eğilimdir ve benim değerlendirmemdir; modeller hızla değişiyor. Kendi işinizle iki-üç araç deneyip karar verin.</div>`
-});
-
-/* fiyat grafiği */
-const TIERS = [
-  { ad: 'Ücretsiz', txt: true, rows: [['claude', 'Sonnet 5.5 ve Haiku 5.5 (sınırlı)'], ['gpt', 'GPT-6 Luna (reklam çıkabilir)'], ['gem', 'Gemini 4 Hydrogen, Nano Banana 2'], ['grok', 'Grok 4.7 (düşük limit)'], ['meta', 'Muse Spark 1.3 (sohbet, resim, ses)']] },
-  { ad: 'Giriş 8-10 $', rows: [['claude', null, 'Bu kademede plan yok'], ['gpt', 8, 'Go'], ['gem', null, 'AI Plus (fiyat ülkeye göre)'], ['grok', 10, 'SuperGrok Lite'], ['meta', null, 'Bu kademede plan yok']] },
-  { ad: 'Standart 20-30 $', rows: [['claude', 20, 'Pro'], ['gpt', 20, 'Plus'], ['gem', 19.99, 'AI Pro'], ['grok', 30, 'SuperGrok'], ['meta', 20, 'Muse']] },
-  { ad: 'Güçlü ~100 $', rows: [['claude', 100, 'Max'], ['gpt', 100, 'Pro 100'], ['gem', 99.99, 'AI Ultra'], ['grok', 100, 'SuperGrok Plus'], ['meta', 100, 'Muse üst plan']] },
-  { ad: 'Üst 200-300 $', rows: [['claude', 200, 'Ultra'], ['gpt', 200, 'Pro 200 (500 $ kademe de var)'], ['gem', 199.99, 'AI Ultra'], ['grok', 300, 'SuperGrok Heavy'], ['meta', null, 'Bu kademede plan yok']] }
-];
-add({
-  id: 'a-fiyat', ch: 'araclar', kisa: true, title: 'Ayda ne ödenir? <em>Kademe kademe fiyat karşılaştırması</em>',
-  html: () => `<div class="row rv" id="tierbtns">${TIERS.map((t, i) => `<button class="chipbtn" data-tier="${i}" type="button">${t.ad}</button>`).join('')}</div>
-<div class="card rv" style="--i:1;flex:1" id="tierbox"></div>
-<div class="xs">ABD fiyatları, aylık, vergi hariç; ${VERI.sunum.bilgiTarihi} itibarıyla. Türkiye'de farklı olabilir. Renk ve ad birlikte kullanılmıştır.</div>`,
-  init: el => {
-    const draw = i => {
-      const t = TIERS[i]; $$('[data-tier]', el).forEach(b => b.classList.toggle('sel', +b.dataset.tier === i));
-      const mx = Math.max(...t.rows.map(r => r[1] || 0), 1);
-      $('#tierbox', el).innerHTML = t.rows.map((r, j) => {
-        const a = AI[r[0]];
-        if (t.txt) return `<div class="price" style="grid-template-columns:130px 1fr"><b style="color:${a.renk};font-size:23px">${a.ad}</b><span style="font-size:22px">${r[1]}</span></div>`;
-        if (r[1] === null) return `<div class="price"><b style="color:${a.renk};font-size:23px">${a.ad}</b><span class="xs" style="font-size:19px">${r[2]}</span><span></span></div>`;
-        return `<div class="price"><b style="color:${a.renk};font-size:23px">${a.ad}</b><div class="bar g" style="width:${Math.max(r[1] / mx * 100, 26)}%;--c:${a.renk};--i:${j};height:46px;font-size:21px">${r[2]}</div><b style="font-size:23px">$${String(r[1]).replace('.', ',')}</b></div>`;
-      }).join('');
-    };
-    $('#tierbtns', el).addEventListener('click', e => { const b = e.target.closest('[data-tier]'); if (b) draw(+b.dataset.tier); });
-    el._draw = draw;
-  },
-  enter: el => el._draw(2)
-});
-
-/* bana hangisi */
-const SEC = [
-  ['Uzun ihale dosyası veya şartname okutmak', 'Claude ve Gemini (Notebook): çok uzun belgeyi birlikte tutar, çelişki arar.', ['claude', 'gem']],
-  ['Kod veya Excel otomasyonu yazdırmak', 'Claude (Claude Code), ChatGPT (Codex) ve Gemini (Antigravity) bu işte öne çıkar.', ['claude', 'gpt', 'gem']],
-  ['Konsept resim üretmek', 'Gemini (Nano Banana) ve ChatGPT güçlü; Meta AI ve Grok ücretsiz denenebilir.', ['gem', 'gpt', 'meta', 'grok']],
-  ['Kısa tanıtım videosu üretmek', 'Gemini (Flow ve Veo) en kapsamlısı; Grok Imagine ve Meta Muse Video alternatif.', ['gem', 'grok', 'meta']],
-  ['Güncel haber ve sosyal medya gündemi', 'Grok (X verisi) ve Gemini (Google Arama) öne çıkar.', ['grok', 'gem']],
-  ['Word, Excel, PowerPoint hazırlatmak', 'Claude ve ChatGPT dosya üretiminde olgun; Gemini de yapabilir.', ['claude', 'gpt', 'gem']],
-  ['Kaynaklı araştırma raporu', 'Gemini Notebook, Claude ve ChatGPT araştırma modları; Grok DeepSearch.', ['gem', 'claude', 'gpt', 'grok']],
-  ['DeepSeek, OpenCode gibi ücretsiz ve açık araçları denemek', 'DeepSeek, Qwen, Kimi ve Mistral ücretsiz sohbet sunar; OpenCode açık kaynak kod ajanıdır; Ollama ve LM Studio ile yerelde çalışır. Gizli belge yüklemeyin.', []],
-  ['Hiç para ödemeden başlamak', 'Gemini (Hydrogen), Meta AI, ChatGPT (Luna) ve Claude (Sonnet) ücretsiz denenebilir.', ['gem', 'meta', 'gpt', 'claude']],
-  ['Telefonda hızlı soru, WhatsApp içinde', 'Meta AI: zaten WhatsApp ve Instagram içinde, ücretsiz.', ['meta']]
-];
-add({
-  id: 'a-sec', ch: 'araclar', kisa: true, title: 'Bana hangisi uygun? <em>İşinizi seçin</em>',
-  html: () => `<div class="row rv" id="secbtns">${SEC.map((s, i) => `<button class="chipbtn" data-sec="${i}" type="button">${s[0]}</button>`).join('')}</div>
-<div class="card col rv" style="--i:1;flex:1;justify-content:center" id="secout"></div><div class="xs">Benim değerlendirmem; kendi işinizle deneyin.</div>`,
-  init: el => {
-    const f = i => { $$('[data-sec]', el).forEach(b => b.classList.toggle('sel', +b.dataset.sec === i)); $('#secout', el).innerHTML = `<h4 style="font-size:34px">${SEC[i][0]}</h4><p style="font-size:27px;line-height:1.4;margin:8px 0 14px">${SEC[i][1]}</p><div class="row" style="gap:6px">${SEC[i][2].map(tg).join('')}</div>`; };
-    $('#secbtns', el).addEventListener('click', e => { const b = e.target.closest('[data-sec]'); if (b) f(+b.dataset.sec); }); el._f = f;
-  },
-  enter: el => el._f(0)
-});
-
-/* ============ 6) MESLEĞİME GÖRE ============ */
-const PROF = [
-  { id: 'peyzaj', ad: 'Peyzaj Mimarlığı', ic: '🌳', renk: '#16A862', ozet: 'Tasarım, bitki, metraj, ihale, sunum' },
-  { id: 'insaat', ad: 'İnşaat Mühendisliği', ic: '🏗️', renk: '#F26B0F', ozet: 'Metraj, şartname, hakediş, şantiye' },
-  { id: 'mimari', ad: 'Mimarlık', ic: '🏛️', renk: '#E62E8B', ozet: 'Konsept, sunum, mevzuat, betik' },
-  { id: 'makine', ad: 'Makine Mühendisliği', ic: '⚙️', renk: '#1E7FE8', ozet: 'Hesap, standart, bakım, Python' },
-  { id: 'elektrik', ad: 'Elektrik Mühendisliği', ic: '⚡', renk: '#C98A00', ozet: 'Hesap, pano, PLC, standart' },
-  { id: 'orman', ad: 'Orman Mühendisliği', ic: '🌲', renk: '#0E8A5C', ozet: 'Envanter, uzaktan algılama, plan' },
-  { id: 'ziraat', ad: 'Ziraat Mühendisliği', ic: '🌾', renk: '#7A9A1E', ozet: 'Bitki sağlığı, planlama, proje' },
-  { id: 'harita', ad: 'Harita Mühendisliği', ic: '🗺️', renk: '#00A3C4', ozet: 'Koordinat, CBS, drone, rapor' }
-];
-const PD = Object.fromEntries(PROF.map(p => [p.id, p]));
-
-add({
-  id: 'm-sec', ch: 'meslek', kisa: true, title: 'Mesleğinizi seçin: <em>size özel kısa sürüm</em>',
-  html: () => `<p class="sm rv">Bir mesleğe tıklarsanız sunum yalnızca o mesleği gösterir. İsterseniz "Tümünü göster" ile hepsini açın.</p>
-<div class="grid g4">${PROF.map((p, i) => `<button class="card pp" data-setprof="${p.id}" type="button" style="--i:${i};text-align:left;border-top:8px solid ${p.renk};cursor:pointer;font:inherit"><div style="font-size:34px">${p.ic}</div><h4 style="margin-top:4px">${p.ad}</h4><p class="xs" style="font-size:14px">${p.ozet}</p></button>`).join('')}</div>
-<div class="row"><button class="btn ghost" data-setprof="hepsi" type="button">Tümünü göster</button><span class="sm" id="profnow"></span></div>`,
-  enter: el => { const n = $('#profnow', el); n.textContent = ST.prof === 'hepsi' ? 'Şu an: tüm meslekler açık.' : 'Şu an seçili: ' + PD[ST.prof].ad; }
-});
-
-function profSlide(p, key, title, html, extra = {}) {
-  add(Object.assign({ id: `${p.id}-${key}`, ch: 'meslek', prof: p.id, sub: p.ad, accent: p.renk, title: `${p.ic} ${title}`, html }, extra));
-}
-function pPrompts(list, dikkat, oneri) {
-  return `<div class="two wide"><div style="display:flex;flex-direction:column;gap:10px"><h4 style="margin:0;font-size:19px">Kopyalayıp deneyin</h4>${list.map((t, i) => prompt(t, i)).join('')}</div>
-  <div style="display:flex;flex-direction:column;gap:10px"><h4 style="margin:0;font-size:19px">Dikkat edilecekler</h4>${dikkat.map((d, i) => warn(d, i + 2)).join('')}${oneri ? note('<b>Başlangıç önerisi:</b> ' + oneri, 6) : ''}</div></div>`;
-}
-function flowHTML(steps) {
-  return `<div class="row" style="flex-wrap:nowrap;gap:8px;align-items:stretch">${steps.map((s, i) => `<div class="card col pp fl" data-i="${i}" style="--i:${i};flex:1;padding:10px 8px;text-align:center;transition:all .3s"><div style="font-size:28px">${s[0]}</div><b style="font-size:17px;line-height:1.2;display:block">${s[1]}</b></div>`).join('')}</div>
-  <div class="two"><div class="card rv" style="--i:9;border-left:8px solid var(--ac)"><h4>🤖 Yapay zeka</h4><p id="fl-ai" style="font-size:27px;line-height:1.4"></p></div><div class="card rv" style="--i:10;border-left:8px solid var(--ink)"><h4>🧑‍💼 Siz</h4><p id="fl-me" style="font-size:27px;line-height:1.4"></p></div></div>`;
-}
-function flowRun(el, steps) {
-  const f = $$('.fl', el); let k = 0;
-  const show = () => { f.forEach((n, i) => { n.style.background = i === k ? 'var(--ac)' : '#fff'; n.style.color = i === k ? '#fff' : 'var(--ink)'; n.style.transform = i === k ? 'translateY(-6px)' : 'none'; }); $('#fl-ai', el).textContent = steps[k][2]; $('#fl-me', el).textContent = steps[k][3]; };
-  show(); timer(el, () => { k = (k + 1) % steps.length; show(); }, 2600);
-}
-
-/* ---------- PEYZAJ (6 slayt) ---------- */
-(() => {
-  const p = PD.peyzaj;
-  profSlide(p, '1', 'Peyzaj: <em>tasarım ve görselleştirme</em>', () => tiles([
-    { ic: '🖼️', b: 'Konsept görsel', a: 'Alan fotoğrafını yükleyin; bitki, oturma alanı ve aydınlatmayla önce-sonra görseli isteyin.', t: ['gem', 'gpt'] },
-    { ic: '🎨', b: 'Ruh hali panosu', a: 'Malzeme, renk ve atmosfer önerileri; müşteriyle konuşmak için hızlı pano.', t: ['gem', 'gpt', 'meta'] },
-    { ic: '🍂', b: 'Mevsim görünümleri', a: 'Aynı alanın ilkbahar, sonbahar ve kış hâli; bitki seçimini anlatmak için.', t: ['gem', 'gpt'] },
-    { ic: '🌙', b: 'Gece aydınlatması', a: 'Aydınlatma sahnesi ve atmosfer görseli.', t: ['gem'] },
-    { ic: '🛰️', b: 'Kuşbakışı çizim', a: 'Basit planı illüstrasyona çevirme; sunum paftası arka planı.', t: ['gem', 'gpt'] },
-    { ic: '🧱', b: '3B çalışma için referans', a: 'SketchUp, Lumion gibi programlar için referans görsel, malzeme ve donatı listesi.', t: ['gpt', 'gem'] },
-    { ic: '🎬', b: 'Yürüyüş videosu', a: 'Konsept görselden kısa tanıtım klibi.', t: ['gem', 'grok'] },
-    { ic: '🧒', b: 'Oyun alanı fikirleri', a: 'Yaş gruplarına göre yerleşim alternatifleri; standartlara uygunluğu uzman denetler.', t: ['claude', 'gpt'] }
-  ], 'g4'));
-  profSlide(p, '2', 'Peyzaj: <em>bitki ve saha bilgisi</em>', () => tiles([
-    { ic: '🌿', b: 'Bitki seçimi', a: 'İklim, güneş, rüzgâr, toprak ve bakım düzeyine göre aday liste; katalogdan doğrulayın.', t: ['claude', 'gem'] },
-    { ic: '📋', b: 'Bitki tablosu', a: 'Latince ad, boy, çiçeklenme, su ihtiyacı, bakım notu.', t: ['claude', 'gpt'] },
-    { ic: '💧', b: 'Sulama', a: 'Damla sulama hesap mantığını ve debi, hat uzunluğu tablolarını kontrol eder; hesabı yeniden yapar.', t: ['claude', 'gpt'] },
-    { ic: '🪱', b: 'Toprak ve drenaj', a: 'Toprak analiz raporunu sade dille yorumlar; iyileştirme seçeneklerini sıralar.', t: ['claude', 'gem'] },
-    { ic: '📅', b: 'Bakım takvimi', a: 'Aylık budama, gübre, sulama ve zararlı kontrol programı; Excel tablosu.', t: ['claude', 'gpt'] },
-    { ic: '🔬', b: 'Hastalık ve zararlı ön tanı', a: 'Yaprak fotoğrafından ön tahmin; kesin tanı için uzman ve resmî etiket.', t: ['gem', 'meta', 'gpt'] },
-    { ic: '🌳', b: 'Ağaç envanteri', a: 'Sayım listesini tabloya çevirir, risk ve koruma notu çıkarır.', t: ['claude', 'gpt'] },
-    { ic: '♻️', b: 'Su dostu tasarım', a: 'Kuraklığa dayanıklı bitki paleti ve yağmur suyu hasadı fikirleri.', t: ['gem', 'claude'] }
-  ], 'g4'));
-  profSlide(p, '3', 'Peyzaj: <em>metraj, ihale ve hakediş</em>', () => tiles([
-    { ic: '📐', b: 'Metraj taslağı', a: 'Proje notlarından alan, adet ve hacim tabloları; formülleri kontrol eder.', t: ['claude', 'gpt', 'Excel'] },
-    { ic: '🏷️', b: 'Poz ve birim fiyat', a: 'İş kalemlerini poz tanımlarıyla eşleştirme önerisi. Resmî birim fiyatı kaynaktan doğrulayın.', t: ['claude', 'gpt'] },
-    { ic: '📜', b: 'Teknik şartname', a: 'Bitkilendirme, bitki kalitesi, garanti ve kabul maddeleri için taslak.', t: ['claude', 'gem'] },
-    { ic: '🔍', b: 'İhale dosyası taraması', a: 'İdari ve teknik şartname arasındaki çelişki ve eksikleri listeler.', t: ['claude', 'gem'] },
-    { ic: '🧾', b: 'Hakediş kontrolü', a: 'Miktar × fiyat, toplam ve kesinti hatalarını bulur; metrajla karşılaştırır.', t: ['claude', 'Excel'] },
-    { ic: '📈', b: 'Fiyat farkı kontrolü', a: 'Formül mantığını ve endeks kullanımını adım adım gözden geçirir; hesap yazılımla teyit edilir.', t: ['claude', 'gpt'] },
-    { ic: '🗓️', b: 'İş programı', a: 'Dikim mevsimine göre Gantt taslağı; hava ve tedarik riskleri.', t: ['gpt', 'claude'] },
-    { ic: '✅', b: 'Kabul ve garanti takibi', a: 'Geçici ve kesin kabul kontrol listesi; bitki tutma oranı takip tablosu.', t: ['gem', 'claude'] }
-  ], 'g4'));
-  profSlide(p, '4', 'Peyzaj: <em>sunum, iletişim ve eğitim</em>', () => tiles([
-    { ic: '📽️', b: 'Sunum hazırlama', a: 'Notlardan slayt iskeleti, konuşma metni ve görsel önerisi.', t: ['claude', 'gpt', 'gem'] },
-    { ic: '📣', b: 'Vatandaş bilgilendirme', a: 'Afiş, broşür ve sosyal medya metni; sade Türkçe.', t: ['gpt', 'gem', 'meta'] },
-    { ic: '🎞️', b: 'Kısa videolar', a: 'Park açılışı, dikim kampanyası için tanıtım ve motion grafik.', t: ['gem', 'claude'] },
-    { ic: '📝', b: 'Toplantı tutanağı', a: 'Konuşma notlarından tutanak ve eylem listesi.', t: ['claude', 'gpt'] },
-    { ic: '📘', b: 'Proje raporu', a: 'Teknik rapor taslağı, yönetici özeti, ek listesi.', t: ['claude', 'gem'] },
-    { ic: '🌸', b: 'Bilgi levhaları', a: 'Park ve botanik alanlar için bitki tanıtımı; çocuklara sade anlatım; çok dilli çeviri.', t: ['gem', 'gpt'] },
-    { ic: '🎙️', b: 'Sesli anlatım', a: 'Eğitim ve tanıtım metinlerinden sesli özet.', t: ['gem'] },
-    { ic: '🤝', b: 'Resmî yazışma', a: 'Paydaşlara yazı ve e-posta taslağı; üslup ayarı.', t: ['claude', 'gpt'] }
-  ], 'g4'));
-  const ST5 = [
-    ['📷', 'Saha gözlemi', 'Fotoğraf ve notlardan alan analizi ve fırsat-sorun listesi.', 'Sahayı görmek, ölçmek ve gerçeği doğrulamak.'],
-    ['🎨', 'Konsept', 'Alternatif konsept görselleri ve ruh hali panosu.', 'Hangi konseptin yerel bağlama uyduğuna karar vermek.'],
-    ['🌿', 'Bitki ve detay', 'Aday bitki tablosu, bakım ve sulama notu.', 'Bitki kataloğundan ve yerel koşullardan doğrulamak.'],
-    ['📐', 'Metraj ve keşif', 'Metraj tabloları ve formül kontrolü.', 'Metraj ve fiyatı resmî kaynaktan teyit etmek.'],
-    ['📜', 'İhale dosyası', 'Şartname taslağı ve çelişki taraması.', 'Mevzuata uygunluğu ve idari kararı vermek.'],
-    ['🚧', 'Uygulama takibi', 'Günlük rapor, program güncelleme, eksik listesi.', 'Sahada kaliteyi ve güvenliği denetlemek.'],
-    ['🧾', 'Hakediş', 'Hakediş tablosu hata taraması ve mutabakat özeti.', 'Metrajı onaylamak ve imza sorumluluğunu taşımak.'],
-    ['📽️', 'Sunum ve duyuru', 'Slayt iskeleti, afiş ve video metni.', 'Mesajı ve kamuoyuna söyleneni onaylamak.']
-  ];
-  profSlide(p, '5', 'Bir peyzaj projesinin yolculuğu: <em>yapay zeka nerede yardım eder?</em>', () => flowHTML(ST5), { enter: el => flowRun(el, ST5) });
-  profSlide(p, '6', 'Peyzaj: <em>hazır komutlar ve dikkat edilecekler</em>', () => pPrompts([
-    'Ekteki saha fotoğrafına bakarak İstanbul iklimine uygun, düşük bakımlı bir bitkilendirme önerisi hazırla. Önce gördüklerini maddele, sonra 8 bitkiyi tabloyla ver (Latince ad, boy, çiçeklenme, su ihtiyacı). Emin olmadığın yeri "doğrulayın" diye işaretle.',
-    'Ekteki metraj cetvelini incele: toplamları yeniden hesapla, birim hatalarını ve tekrar eden kalemleri bul, sorunları tablo halinde ver. Hiçbir sayıyı sessizce değiştirme.',
-    'Bu teknik şartnamenin bitki kalitesi ve garanti maddelerini idari şartnameyle karşılaştır; çelişen veya eksik yerleri madde numarasıyla listele.',
-    '2.000 m² park alanı için aylık bakım takvimini Excel tablosu olarak hazırla: budama, sulama, gübre, zararlı kontrolü; mevsimsel notlarla.'
-  ], [
-    'Bitki bilgisini katalogdan, ilaç ve gübre dozunu resmî ruhsat ve etiketten doğrulayın.',
-    'Birim fiyat ve mevzuat için resmî yayını esas alın; yapay zeka ezberden yanılabilir.',
-    'İhale ve kurum belgelerini ücretsiz kişisel hesaba yüklemeyin; kurumunuzun izin verdiği hesabı kullanın.',
-    'Üretilen görsel uygulama projesi değildir. İmza ve sorumluluk sizdedir.'
-  ], 'Önce fotoğraftan konsept görsel (Gemini veya ChatGPT), sonra metraj kontrolü (Claude) deneyin.'));
-})();
-
-/* ---------- DİĞER MESLEKLER ---------- */
-const DM = {
-  insaat: {
-    g: [
-      ['📐', 'Metraj ve keşif', 'Çizim ve şartname listesinden metraj tablosu taslağı, Excel formülü.', ['claude', 'gpt']],
-      ['🏷️', 'Poz ve birim fiyat', 'Analiz yapısını kurma, formül kontrolü; resmî fiyatı kaynaktan doğrulayın.', ['claude', 'gpt']],
-      ['📜', 'Şartname ve ihale dosyası', 'Taslak yazma, çelişki ve eksik taraması, madde karşılaştırma.', ['claude', 'gem']],
-      ['🧾', 'Hakediş ve fiyat farkı', 'Tablo ve formül hatalarını bulur; hesabı yazılımla teyit edin.', ['claude', 'Excel']],
-      ['🗓️', 'İş programı ve risk', 'Gantt taslağı, kritik yol açıklaması, risk kaydı.', ['gpt', 'claude']],
-      ['📒', 'Şantiye raporu', 'Günlük rapor, tutanak ve yazışma taslağı; sesli notu yazıya çevirme.', ['gpt', 'meta']],
-      ['🧮', 'Hesap sayfası denetimi', 'Ön boyutlandırma fikir kontrolü; nihai hesap lisanslı yazılım ve mühendisindir.', ['claude']],
-      ['📚', 'Standart ve mevzuat özeti', 'Uzun yönetmelikleri özetler; güncel metni resmî kaynaktan teyit edin.', ['gem', 'claude']]
-    ],
-    k: ['Aşağıdaki metraj cetvelini incele: toplam formüllerini, birim hatalarını ve tekrar eden pozları bul; sorunları tablo halinde ver.', 'Bu teknik şartname maddelerini idari şartname ile karşılaştır; çelişen veya eksik yerleri listele.', 'Şantiye günlüğü için şu notlardan resmî dille günlük rapor yaz: hava, işçi sayısı, yapılan işler, aksayan işler.'],
-    d: ['Hesap ve birim fiyatlar resmî kaynaktan doğrulanır.', 'Gizli ihale dosyasını ücretsiz kişisel hesaba yüklemeyin.', 'Yapı güvenliği hesaplarında sorumluluk ve imza mühendistedir.'],
-    o: 'Önce bir metraj tablosunu Claude\'a kontrol ettirin; hatayı bulduğunu görünce güveniniz oturur.'
-  },
-  mimari: {
-    g: [
-      ['🖼️', 'Eskizden konsept görsel', 'Elle çizilmiş eskizi ya da maketi görsele çevirme; malzeme alternatifleri.', ['gem', 'gpt']],
-      ['📋', 'Program ve alan tablosu', 'Mekân ilişki matrisi, alan tablosu ve Excel şablonu.', ['claude', 'gpt']],
-      ['⚖️', 'Mevzuat özeti', 'İmar, yangın, otopark yönetmeliğinin özeti; maddeleri resmî metinden teyit edin.', ['claude', 'gem']],
-      ['🎤', 'Jüri ve müşteri sunumu', 'Proje anlatısı, konuşma metni, slayt iskeleti.', ['claude', 'gpt']],
-      ['🧱', 'Mahal ve bitiş cetveli', 'Mahal listesi, şartname ve malzeme tablosu taslağı.', ['claude', 'gpt']],
-      ['🛠️', 'Betik ve otomasyon', 'Grasshopper, Dynamo veya AutoCAD LISP için kod taslağı.', ['claude', 'gpt']],
-      ['🎬', 'Animasyon ve video', 'Yürüyüş videosu fikri, motion grafik, tanıtım klibi.', ['gem', 'grok']],
-      ['🔭', 'Referans araştırması', 'Benzer proje tarama, kaynaklı rapor, atlas.', ['gem', 'claude']]
-    ],
-    k: ['Şu program için 3 farklı kütle yerleşim senaryosu öner (alan tablosu, güneş ve rüzgâr notu, artı ve eksileriyle).', 'Bu mahal listesinden bitiş cetveli ve şartname taslağı hazırla; eksik bilgiyi sorarak ilerle.', 'Bu proje için 10 dakikalık jüri sunum akışı çıkar: 8 slayt, her birine tek cümlelik ana mesaj.'],
-    d: ['Üretilen görseller ilham içindir; ölçekli, uygulanabilir çizim yerine geçmez.', 'İmar ve yangın maddelerini resmî metinden teyit edin.', 'Telif: referans ve görselleri kaynağıyla belirtin.'],
-    o: 'Eskizinizin fotoğrafını Gemini\'ye yükleyip 3 farklı atmosfer isteyin.'
-  },
-  makine: {
-    g: [
-      ['🧮', 'Hesap kontrolü', 'Mil, rulman, ısı değiştirici hesaplarında formül ve birim denetimi.', ['claude', 'gpt']],
-      ['📖', 'Standart ve katalog okuma', 'ISO, DIN ve katalog tablolarından veri çıkarma.', ['claude', 'gem']],
-      ['🐍', 'Python ile hesap', 'Veri işleme, grafik, optimizasyon betiği.', ['claude', 'gpt']],
-      ['🧰', 'CAD ve CAM otomasyonu', 'SolidWorks makrosu, G-kod kontrolü.', ['claude', 'gpt']],
-      ['🔧', 'Bakım ve arıza analizi', 'Arıza kayıtları, FMEA taslağı, 5 neden analizi.', ['claude', 'gpt']],
-      ['📘', 'Teknik doküman', 'Bakım kılavuzu, test prosedürü, teklif şartnamesi.', ['claude', 'gem']],
-      ['📊', 'Simülasyon yorumu', 'CFD ve FEA raporu özeti, sonuç tutarlılık kontrolü.', ['claude', 'gem']],
-      ['💡', 'Tasarım fikri', 'Alternatif mekanizma, tasarım gözden geçirme.', ['gpt', 'claude']]
-    ],
-    k: ['Bu mil için burulma ve eğilme gerilmesi hesabını adım adım yaz; birimleri her satırda göster ve varsayımları listele.', 'Ekteki arıza kayıtlarından en sık tekrar eden 5 nedeni bul ve FMEA tablosu taslağı çıkar.', 'Bu Excel verisinden basınç düşümü grafiği çizen bir Python betiği yaz; her satırı açıkla.'],
-    d: ['Emniyet kritik hesaplar yazılım, standart ve uzmanca doğrulanır.', 'Sayı ve birim hatası yapabilir; her adımı yeniden hesaplayın.', 'Kodu önce küçük bir örnekle test edin.'],
-    o: 'Kendi bildiğiniz bir hesabı yaptırın ve cevabı kontrol edin; modelin güvenilirlik hissini böyle edinirsiniz.'
-  },
-  elektrik: {
-    g: [
-      ['🧮', 'Yük ve kesit hesabı', 'Kablo kesiti, gerilim düşümü, kısa devre mantığı için formül ve tablo.', ['claude', 'gpt']],
-      ['🗄️', 'Pano ve malzeme listesi', 'Tek hat şeması açıklaması, pano listesi, metraj.', ['claude', 'gpt']],
-      ['🕹️', 'PLC ve SCADA', 'Yapılandırılmış metin (ST) kod taslağı, test senaryosu.', ['claude', 'gpt']],
-      ['📖', 'Standart ve yönetmelik', 'IEC ve ulusal mevzuat özeti; maddeleri teyit edin.', ['gem', 'claude']],
-      ['📈', 'Ölçüm verisi analizi', 'Arıza ve ölçüm kayıtlarını grafiğe döker.', ['claude', 'gpt']],
-      ['📜', 'Teknik şartname ve teklif', 'Şartname taslağı, teklif karşılaştırma tablosu.', ['claude', 'gem']],
-      ['🐍', 'Hesap şablonu', 'Python veya Excel ile tekrar kullanılabilir hesap sayfası.', ['claude', 'gpt']],
-      ['🦺', 'İş güvenliği', 'Prosedür, kontrol listesi ve eğitim materyali.', ['gpt', 'claude']]
-    ],
-    k: ['Bu yük listesi için ana kablo kesitini ve gerilim düşümünü hesapla; formülü, varsayımı ve standardı belirt.', 'Aşağıdaki ölçüm verisinden harmonik bozulmayı grafikle ve kısa yorumla.', 'Bu motor kontrol senaryosu için ST dilinde PLC kod taslağı yaz; emniyet kilitlerini ayrıca listele.'],
-    d: ['Can güvenliği olan işlerde hesabı lisanslı yazılım ve uzmanla doğrulayın.', 'PLC kodunu sahaya almadan önce simülasyonda test edin.', 'Standart maddelerini resmî sürümden teyit edin.'],
-    o: 'Bir hesap şablonunu (Excel) yaptırın, sonra kendi elle hesabınızla karşılaştırın.'
-  },
-  orman: {
-    g: [
-      ['🍃', 'Tür tanıma desteği', 'Yaprak veya gövde fotoğrafından ön tahmin; uzman doğrulaması şart.', ['gem', 'meta']],
-      ['📊', 'Envanter verisi analizi', 'Meşcere tabloları, ağaç ölçümleri, grafik ve özet.', ['claude', 'gpt']],
-      ['🛰️', 'Uzaktan algılama', 'Uydu ve drone görüntü yorumu, NDVI mantığı, kod taslağı.', ['claude', 'gem']],
-      ['🔥', 'Yangın ve zararlı riski', 'Literatür özeti, risk matrisi, erken uyarı raporu.', ['gem', 'claude']],
-      ['📘', 'Amenajman ve rapor', 'Plan metni taslağı, tablo özetleri.', ['claude', 'gem']],
-      ['⚖️', 'Mevzuat özeti', 'Orman mevzuatının özeti; güncel metni resmî kaynaktan teyit edin.', ['claude', 'gem']],
-      ['🌱', 'Ağaçlandırma planı', 'İklim ve toprağa göre tür alternatifleri.', ['claude', 'gem']],
-      ['📣', 'Halk bilgilendirme', 'Broşür, kısa video ve eğitim içeriği.', ['gpt', 'gem']]
-    ],
-    k: ['Ekteki envanter tablosundan hektar başına gövde hacmini ve türe göre dağılımı hesapla; tablo ve grafik ver.', 'Bu bölge için yangın riskini artıran faktörleri sırala ve basit bir risk matrisi çıkar; kaynak göster.', 'Bu uydu görüntüsü sonuçlarını sade bir dille anlat ve bir sonraki saha kontrol listesini yaz.'],
-    d: ['Tür ve zararlı tanıma tahmindir; saha veya laboratuvarla doğrulayın.', 'Bölgesel veriyi ve yerel koşulu resmî kaynaktan alın.', 'Mevzuat maddelerini güncel metinden teyit edin.'],
-    o: 'Kendi envanter tablonuzu yükleyip "bu veride hangi kontrolü yapmalıyım?" diye sorun.'
-  },
-  ziraat: {
-    g: [
-      ['🍅', 'Bitki hastalığı ön tanısı', 'Fotoğraftan ön tahmin; tarlada ve etiketle doğrulama.', ['gem', 'meta']],
-      ['🧪', 'Toprak analizi yorumu', 'Analiz raporunu sade dille özetler; gübre planı taslağı.', ['claude', 'gpt']],
-      ['🔄', 'Ürün planı ve rotasyon', 'Münavebe, maliyet-gelir tablosu.', ['claude', 'gpt']],
-      ['🏡', 'Sera ve iklim verisi', 'Sensör verisi analizi, grafik, uyarı kuralları.', ['claude', 'gpt']],
-      ['📈', 'Verim verisi', 'Hasat kayıtlarından karşılaştırma ve grafikler.', ['claude', 'gpt']],
-      ['📑', 'Proje ve destek başvurusu', 'Hibe ve destek dosyası metni; koşulları güncel kaynaktan doğrulayın.', ['claude', 'gem']],
-      ['🎓', 'Çiftçi eğitimi', 'Broşür, kısa video, sesli anlatım.', ['gem', 'gpt']],
-      ['📚', 'Literatür tarama', 'Konu hakkında kaynaklı özet.', ['gem', 'claude']]
-    ],
-    k: ['Bu toprak analiz sonuçlarını sade Türkçeyle yorumla ve domates için gübreleme planı taslağı çıkar; dozlarda emin değilsen "doğrulayın" yaz.', 'Bu 3 yıllık verim verisini karşılaştır; en çok düşüş olan parseli ve olası nedenleri listele.', 'Çiftçilere yönelik 1 sayfalık, resimli, sade bir damla sulama bakım broşürü metni yaz.'],
-    d: ['İlaç dozu ve ruhsat bilgisini yalnızca resmî etiket ve ruhsatlı ürün listesinden alın.', 'Fotoğraftan tanı kesin değildir; tarlada kontrol edin.', 'Destek programı koşulları sık değişir; güncel metne bakın.'],
-    o: 'Önce bir toprak analizi raporunu yükleyip "bunu bir çiftçiye anlatır gibi özetle" deyin.'
-  },
-  harita: {
-    g: [
-      ['🧭', 'Koordinat dönüşümü', 'Datum ve projeksiyon dönüşüm kodu; sonuçları bilinen noktayla test edin.', ['claude', 'gpt']],
-      ['🗺️', 'CBS iş akışı', 'QGIS adım adım anlatım, PyQGIS betiği.', ['claude', 'gem']],
-      ['🧹', 'Veri temizleme', 'Nokta bulutu ve CSV hatalarını bulur, düzeltir.', ['claude', 'gpt']],
-      ['📏', 'Dengeleme açıklaması', 'En küçük kareler mantığı ve örnek kod; uzman kontrolü şart.', ['claude']],
-      ['📄', 'Ölçü raporu', 'Aplikasyon tutanağı, ölçü raporu ve tablo taslağı.', ['claude', 'gpt']],
-      ['🚁', 'Drone ve fotogrametri', 'Uçuş planı kontrol listesi, çıktı kalite kontrolü.', ['gem', 'claude']],
-      ['⚖️', 'Mevzuat özeti', 'Kadastro ve imar uygulaması özetleri; resmî metni teyit edin.', ['claude', 'gem']],
-      ['🛰️', 'Görüntü yorumu', 'Uydu ve hava fotoğrafı yorumlama, değişim tespiti fikri.', ['gem', 'claude']]
-    ],
-    k: ['ED50 koordinatlarını ITRF96 / TM30 sistemine dönüştüren bir Python betiği yaz; kullandığın yöntemi ve varsayımı açıkla.', 'Ekteki CSV ölçü dosyasında tekrar eden, aykırı ve eksik noktaları bul; temiz bir dosya ve hata raporu üret.', 'Bu drone uçuşu için kontrol listesi hazırla: yer kontrol noktası, örtüşme, hava koşulu, çıktı kalite kontrolü.'],
-    d: ['Datum ve epok seçiminde hata sessiz olabilir; sonucu kayıtlı noktayla test edin.', 'Tapu ve kadastro işlemlerinde resmî sorumluluk mühendistedir.', 'Üretilen kodu önce küçük örnekte deneyin.'],
-    o: 'Önce küçük bir CSV\'yi temizletin; sonra koordinat dönüşümüne geçin.'
-  }
-};
-PROF.filter(p => DM[p.id]).forEach(p => {
-  const d = DM[p.id];
-  profSlide(p, '1', `${p.ad}: <em>yapay zeka ile neler yaptırılır?</em>`, () => tiles(d.g.map(x => ({ ic: x[0], b: x[1], a: x[2], t: x[3] })), 'g4'));
-  profSlide(p, '2', `${p.ad}: <em>örnek komutlar ve dikkat</em>`, () => pPrompts(d.k, d.d, d.o));
-  if (p.id === 'insaat') {
-    const IS = [
-      ['📥', 'Dosyayı hazırla', 'Belgeleri toplar, sayfa ve madde numaralarıyla düzenler.', 'Kurumun izin verdiği hesapla yüklersiniz.'],
-      ['🔍', 'Çelişki ve eksik tara', 'İdari ve teknik şartname arasındaki farkları listeler.', 'Listeyi gözden geçirir, gerçek olanları seçersiniz.'],
-      ['📐', 'Metraj ve poz kontrol', 'Toplamları yeniden hesaplar, tekrar eden pozları bulur.', 'Resmî birim fiyatı ve poz tanımını doğrularsınız.'],
-      ['🧾', 'Hakediş denetimi', 'Miktar × fiyat ve kesinti hatalarını işaretler.', 'Mutabakatı yapar, onaylar, imzalarsınız.'],
-      ['📑', 'Rapor yaz', 'Bulguları resmî dille özet rapora çevirir.', 'Raporu son kez okur ve sunarsınız.']
-    ];
-    profSlide(p, '3', 'İhale ve hakediş masası: <em>yapay zeka bakar, siz karar verirsiniz</em>', () => flowHTML(IS), { enter: el => flowRun(el, IS) });
-  }
-});
-
-/* ============ 7) GÜVENLİ KULLANIM ============ */
-add({
-  id: 'g-gizlilik', ch: 'guvenlik', kisa: true, title: 'Yüklemeden önce üç soru: <em>neyi paylaşabilirim?</em>',
-  html: () => `<div class="grid g3">
-  ${[['🚫', 'Yüklemeyin', '#E5484D', ['Şifre, kimlik ve banka bilgisi', 'Kurumun gizli veya ihale öncesi belgeleri', 'Kişisel veri içeren listeler (KVKK)', 'Sözleşme fiyatları ve teklif dosyaları']],
-      ['⚠️', 'Önce izin alın', '#F2A20F', ['Kurum içi raporlar ve tutanaklar', 'Müşteri veya vatandaş yazışmaları', 'Henüz yayımlanmamış proje çizimleri', 'Önce adları ve sayıları çıkarıp (anonimleştirip) deneyin']],
-      ['✅', 'Rahatça kullanın', '#16A862', ['Kamuya açık belgeler ve mevzuat', 'Genel sorular ve fikirler', 'Kendi yazdığınız genel metinler', 'Kamuya açık fotoğraf ve haritalar']]].map((c, i) =>
-    `<div class="card rv" style="--i:${i};border-top:9px solid ${c[2]}"><div style="font-size:34px">${c[0]}</div><h4 style="color:${c[2]};font-size:23px">${c[1]}</h4>${c[3].map(x => `<div class="lg" style="margin:7px 0"><i style="color:${c[2]}">●</i>${x}</div>`).join('')}</div>`).join('')}
-</div>
-${note('Bazı hizmetlerde konuşmalar, <b>plana ve ayara göre</b> modelin geliştirilmesinde kullanılabiliyor. Ayarlardaki veri seçeneklerine bakın; kurumsal kullanımda <b>bilişim birimiyle</b> konuşun, onaylı bir hesap kullanın.', 3)}`
-});
-
-add({
-  id: 'g-dogrula', ch: 'guvenlik', kisa: true, title: 'Yanlış bilgiyi yakalamak: <em>üç kontrol</em>',
-  html: () => `
-<div class="two">
-  <div class="card rv" style="min-height:260px">
-    <h4>Halüsinasyon örneği <span class="xs">(anlatım amaçlı)</span></h4>
-    <div id="hz-a" style="margin:12px 0;padding:14px 16px;border-radius:14px;background:#FFF0F0;border:2px solid var(--red);font-size:19px;line-height:1.4">🤖 <b>Yapay zeka:</b> "Bu bitki −25 °C'ye kadar dayanır." <span style="display:block;margin-top:6px;font-size:15px">Çok emin konuşuyor…</span></div>
-    <div id="hz-b" style="margin:12px 0;padding:14px 16px;border-radius:14px;background:#E9F9F0;border:2px solid var(--green);font-size:19px;line-height:1.4">🧑‍💼 <b>Siz:</b> Katalogdan kontrol ettiniz → "−10 °C" <span style="display:block;margin-top:6px;font-size:15px">Yanlışı yakaladınız. Proje kurtuldu.</span></div>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    ${[['1', '🔗', 'Kaynak isteyin', '"Hangi belge, hangi sayfa, hangi madde?" diye sorun ve bakın.'], ['2', '🧮', 'Yeniden hesaplayın', 'Sayıyı başka bir yolla (elle, Excel, ikinci araç) doğrulayın.'], ['3', '👥', 'İkinci göz', 'Önemli işte ikinci bir yapay zekaya veya bir uzmana gösterin.']].map((r, i) =>
-      `<div class="card col pp" style="--i:${i + 1};display:flex;gap:12px;align-items:center;padding:10px 16px"><span style="font-size:32px">${r[1]}</span><div><h4>${r[2]}</h4><p>${r[3]}</p></div></div>`).join('')}
-    ${warn('Sağlık, hukuk, yapı güvenliği ve para konularında yapay zekanın cevabı <b>yalnızca ön bilgidir</b>.', 4)}
-  </div>
-</div>`,
-  enter: el => { const a = $('#hz-a', el), b = $('#hz-b', el); b.style.opacity = '.18'; a.style.opacity = '1'; let s = 0; timer(el, () => { s = 1 - s; a.style.opacity = s ? '.35' : '1'; b.style.opacity = s ? '1' : '.18'; }, 3200); }
-});
-
-add({
-  id: 'g-etik', ch: 'guvenlik', title: 'Etik ve şeffaflık: <em>doğru ve dürüst kullanım</em>',
-  html: () => tiles([
-    { ic: '🏷️', b: 'Üretildiğini belirtin', a: 'Görsel, video ve metinde "yapay zeka ile üretildi" notu güveni artırır.' },
-    { ic: '©️', b: 'Telif', a: 'Başkasının eserini taklit etmeyin; kaynak ve görsel haklarını kontrol edin.' },
-    { ic: '👤', b: 'Gerçek kişiler', a: 'İzinsiz yüz ve ses taklidi yapmayın; kişisel fotoğrafları paylaşmayın.' },
-    { ic: '⚖️', b: 'Önyargı', a: 'Modeller önyargılı çıktı verebilir; kişileri etkileyen kararlarda insan denetimi şart.' },
-    { ic: '🏢', b: 'Kurum kuralları', a: 'Kurumunuzun yapay zeka kullanım politikası varsa ona uyun; yoksa birimle konuşun.' },
-    { ic: '🧭', b: 'Sorumluluk', a: 'Çıktıyı siz onaylıyorsanız sorumluluk sizdedir; "yapay zeka söyledi" bir gerekçe değildir.' }
-  ], 'g3')
-});
-
-add({
-  id: 'g-kurum', ch: 'guvenlik', title: 'Kurumda nasıl başlarız? <em>Küçük, güvenli, paylaşarak</em>',
-  html: () => `<div class="stairs" style="height:300px">
-  ${[['Pilot', 'Birkaç gönüllü, tek iş', '#4F46E5', 120], ['Kural', 'Neyi yükleyebiliriz? Hangi hesap?', '#7C5CFF', 160], ['Havuz', 'İyi komutları paylaşalım', '#E62E8B', 200], ['Eğitim', 'Aylık 30 dakika paylaşım', '#F26B0F', 245], ['Yaygın', 'Ekip alışkanlığı', '#16A862', 290]].map((s, i) =>
-    `<div style="--i:${i};background:${s[2]};height:${s[3]}px"><span style="font-size:24px">${s[0]}</span><span style="font-weight:600;font-size:14.5px">${s[1]}</span></div>`).join('')}</div>
-${note('<b>Öneri:</b> önce kurumun onaylı hesabını netleştirin; sonra iki-üç kişilik bir <b>pilot grup</b> kurup somut bir işte (örneğin hakediş kontrolü) kazancı ölçün.', 6)}`
-});
-
-/* ============ 8) PLAN ve KAPANIŞ ============ */
-add({
-  id: 'c-sablon', ch: 'kapanis', kisa: true, title: 'Komut oluşturucu: <em>beş kutuyu doldurun</em>',
-  html: () => `
-<div class="two">
-  <div style="display:flex;flex-direction:column;gap:8px">
-    ${[['rol', 'Rol', 'Deneyimli bir peyzaj mimarısın.'], ['gorev', 'Görev', 'Bu park için 8 bitki öner.'], ['baglam', 'Bağlam', 'İstanbul, güneşli ve rüzgârlı, 500 m², düşük bakım.'], ['bicim', 'Biçim', 'Tablo: Latince ad, boy, çiçeklenme, su ihtiyacı.'], ['kural', 'Kural', 'Emin olmadığını "doğrulayın" diye işaretle.']].map((f, i) =>
-      `<label class="rv" style="--i:${i};display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:center;font-weight:800;font-size:20px"><span>${f[1]}</span><input data-f="${f[0]}" type="text" id="cf-${f[0]}" value="${esc(f[2])}" style="font:inherit;font-size:20px;padding:12px 12px;border:2px solid var(--line);border-radius:10px;width:100%"></label>`).join('')}
-  </div>
-  <div style="display:flex;flex-direction:column;gap:10px"><h4 style="margin:0;font-size:19px">Hazır komutunuz</h4>
-    <div class="prompt rv" style="--i:3;min-height:230px;font-size:22px;line-height:1.5"><span class="ptxt" id="cf-out"></span><button class="cp" data-cp type="button">Kopyala</button></div>
-    ${note('Bir yapay zekaya yapıştırın, ilk cevabı beğenmezseniz <b>kutuları değiştirip</b> tekrar deneyin.', 4)}</div>
-</div>`,
-  init: el => {
-    const f = () => { $('#cf-out', el).textContent = ['rol', 'gorev', 'baglam', 'bicim', 'kural'].map(k => $('#cf-' + k, el).value.trim()).filter(Boolean).join(' '); };
-    el.addEventListener('input', f); f();
-  }
-});
-
-add({
-  id: 'c-yol', ch: 'kapanis', title: '30 günlük yol haritası: <em>her gün 15 dakika</em>',
-  html: () => `<div class="grid g4">
-  ${[['1', 'Hafta', 'Sohbet ve yazı', 'Her gün bir gerçek işi yaptırın: e-posta, özet, çeviri. İki farklı yapay zeka deneyin.', '#4F46E5'], ['2', 'Hafta', 'Belge ve tablo', 'Bir PDF ve bir Excel tablosunu yükleyin; özet ve hata kontrolü isteyin.', '#E62E8B'], ['3', 'Hafta', 'Üretim', 'Görsel, sunum veya basit bir kod yazdırın. Çıktıyı mutlaka doğrulayın.', '#F26B0F'], ['4', 'Hafta', 'Düzen kurma', 'Bir proje açın, komut şablonunuzu kaydedin, ekiple bir iyi örnek paylaşın.', '#16A862']].map((w, i) =>
-    `<div class="card rv" style="--i:${i};border-top:9px solid ${w[4]}"><div style="font-size:44px;font-weight:900;color:${w[4]}">${w[0]}</div><b style="font-size:14px;color:var(--muted)">${w[1]}</b><h4 style="margin-top:2px;font-size:22px">${w[2]}</h4><p>${w[3]}</p></div>`).join('')}
-</div>
-<div style="height:14px;border-radius:9px;background:var(--line);overflow:hidden"><div class="bar g" style="--c:linear-gradient(90deg,#4F46E5,#E62E8B,#F26B0F,#16A862);width:100%;height:14px;padding:0;animation-duration:2.5s">&nbsp;</div></div>
-${note('Kural basit: <b>ne kadar çok gerçek iş yaptırırsanız, o kadar çabuk öğrenirsiniz.</b> Oyuncak sorular değil, bugün yapmanız gereken işler.', 5)}`
-});
-
-add({
-  id: 'c-alistirma', ch: 'kapanis', title: 'Hemen deneyin: <em>altı mini alıştırma</em>',
-  html: () => `<p class="sm rv">Yaptıkça kutuları işaretleyin.</p><div class="grid g3">
-  ${['Bugünkü e-postanı daha kısa ve resmî yazdır', 'Bir PDF yükle, 5 maddede özetlet', 'Bir Excel tablosunun hatalarını buldur', 'Bir konsept görseli üret ve beğenmediğin yerini düzelttir', 'Bir toplantı notundan tutanak yazdır', 'Aynı soruyu iki yapay zekaya sor, farkı karşılaştır'].map((t, i) =>
-    `<button class="card rv chk" style="--i:${i};text-align:left;font:inherit;display:flex;gap:12px;align-items:center;cursor:pointer" type="button"><span class="bx" style="width:30px;height:30px;border-radius:9px;border:3px solid var(--ac);flex:none;display:grid;place-items:center;font-weight:900;color:#fff"></span><span style="font-size:18px;line-height:1.3">${t}</span></button>`).join('')}</div>
-<div class="note rv" style="--i:7" id="chk-s">0 / 6 tamamlandı</div>`,
-  init: el => {
-    el.addEventListener('click', e => {
-      const b = e.target.closest('.chk'); if (!b) return; b.classList.toggle('done');
-      const bx = $('.bx', b), d = b.classList.contains('done'); bx.style.background = d ? 'var(--ac)' : 'transparent'; bx.textContent = d ? '✓' : '';
-      $('#chk-s', el).textContent = $$('.chk.done', el).length + ' / 6 tamamlandı' + ($$('.chk.done', el).length === 6 ? ' 🎉' : '');
-    });
-  }
-});
-
-add({
-  id: 'c-kaynak', ch: 'kapanis', title: 'Kaynaklar ve güncelleme: <em>bu sunum yaşayan bir dosya</em>',
+/* ============ ARAÇLAR ============ */
+const firma = (id, baslik, modeller, ozellik, plan) => add({
+  id, ch: 'araclar', title: baslik,
   html: () => `<div class="two">
-  <div class="card col rv"><h4>Bilgilerin kaynağı</h4>${VERI.kaynaklar.map(k => `<div class="lg" style="margin:5px 0;font-size:16px"><i>•</i>${k}</div>`).join('')}</div>
-  <div style="display:flex;flex-direction:column;gap:10px">
-    <div class="card rv" style="--i:1"><h4>Sunum güncel mi?</h4><p>Bilgiler <b>${VERI.sunum.bilgiTarihi}</b> tarihli araştırmaya göredir. Yapay zeka dünyasında model ve fiyat bilgisi haftalar içinde değişir.</p></div>
-    <div class="card col rv" style="--i:2"><h4>Nasıl güncellenir?</h4><p>Modeller, planlar ve fiyatlar dosyanın başındaki <b>VERI</b> bölümünde tek yerde durur. Güncelleme için dosyayı bir yapay zekaya verip "bu sunumu bugünkü bilgilerle güncelle" demeniz yeter.</p></div>
-    ${note('Sürüm ' + VERI.sunum.surum + ' · Bilgi tarihi: ' + VERI.sunum.bilgiTarihi, 3)}
-  </div>
-</div>`
+  <div>${modeller.map((m, i) => `<div class="card col rv" style="--i:${i};padding:10px 18px"><div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline"><b style="font-size:23px">${m[0]}</b><span class="pill">${m[1]}</span></div><div class="sm" style="font-size:18px">${m[2]}</div></div>`).join('')}</div>
+  <div><div class="card rv" style="--i:3"><h4>Öne çıkanlar</h4>${ozellik.map(o => `<div class="lg" style="margin:10px 0"><i>${o[0]}</i><span>${o[1]}</span></div>`).join('')}</div>
+  ${note(plan, 5)}</div></div>`
+});
+firma('a-claude', 'Claude: <em>uzun belge, kontrol ve dosya işi</em>',
+  [['Opus 5.6', 'güçlü', 'Karmaşık belge ve kod işleri; kendi işini kontrol etmede daha iyi.'],
+   ['Sonnet 5.6', 'dengeli', 'Günlük işler. Ücretsiz planda varsayılan model.'],
+   ['Haiku 5.5', 'hızlı', 'Kısa özet, sınıflama, basit işler.'],
+   ['Fable 5.2', 'en güçlü', 'En zor ve en uzun akıl yürütme işleri.']],
+  [['📄', 'Yüzlerce sayfada çelişki ve eksik bulma'], ['🗂️', 'Word, Excel, sunum ve web sayfası hazırlama'], ['🧊', '3D Builds ile parça tasarımı (deneme sürümü)'], ['🧩', 'Skill ve bağlayıcılarla kendi iş akışınız']],
+  'Ücretsiz · Pro 20 $ · Max 100 $ · Ultra 200 $ (aylık). <b>Resim ve video üretmez.</b>');
+firma('a-gpt', 'ChatGPT: <em>her işe uyan, en yaygın asistan</em>',
+  [['GPT-6.3 Astra', 'Plus ve üstü', 'En güçlü model; ses ve videoyu da anlıyor.'],
+   ['GPT-6.2 Sol', 'Plus ve üstü', 'Günlük sohbetin ana modeli.'],
+   ['GPT-6 Luna', 'ücretsiz, Go', 'Hızlı günlük cevaplar.']],
+  [['🤖', 'Sohbet ve çok adımlı "Work" ajanı tek ekranda birleşti'], ['📱', 'Sesli sohbette kamera ve ekran paylaşımı (Plus, Pro; telefonda)'], ['🎵', 'Ses efekti, müzik ve konuşma üretimi (ücretli planlar)'], ['🎨', 'Sohbet içinde resim üretme ve düzenleme']],
+  'Ücretsiz · Go 8 $ · Plus 20 $ · Pro 100 / 200 / 500 $ (aylık).');
+firma('a-gem', 'Gemini: <em>Google ile iç içe, görsel araçları geniş</em>',
+  [['Gemini 4 Carbon', 'Ultra', 'En zor ve uzun işler.'],
+   ['Gemini 4 Neon', 'Pro ve üstü', 'Derin analiz, büyük belgeler.'],
+   ['Gemini Helium', 'herkese', 'Yeni hızlı model; ücretsizde de var.']],
+  [['🍌', 'Nano Banana 3: resim üretme ve parça parça düzenleme'], ['🎬', 'Flow ve Veo 3.1: video (ücretsiz günlük kredi)'], ['📚', 'Gemini Notebook: kendi belgelerinizden kaynaklı cevap'], ['🚀', 'Antigravity: kod ajanı; Gmail, Drive, Docs bağlantısı']],
+  'Ücretsiz · AI Plus 4,99 $ · Pro 19,99 $ · Ultra 99,99 / 199,99 $. Yeni Gemini ajanı henüz birkaç ülkede.');
+add({
+  id: 'a-grokmeta', ch: 'araclar', title: 'Grok ve Meta AI: <em>gündem ve cep telefonu</em>',
+  html: () => `<div class="grid g2">
+  <div class="card col rv"><h4>${tg('grok')} &nbsp;Grok 4.7</h4>
+    ${['X (Twitter) gündemine yakın, DeepSearch ile web araştırması', 'Imagine ile resim ve video', 'Grok 4.8 duyuruldu, henüz çıkmadı', 'Ücretsiz · SuperGrok Lite 10 $ · SuperGrok 30 $ · Plus 100 $ · Heavy 300 $'].map(x => `<div class="lg" style="margin:12px 0"><i>●</i><span>${x}</span></div>`).join('')}</div>
+  <div class="card col rv" style="--i:1"><h4>${tg('meta')} &nbsp;Muse</h4>
+    ${['WhatsApp, Instagram ve Messenger içinde; ücretsiz kullanım', 'Muse Image 2 ve Video 2: 30 saniyelik sesli video', 'Muse ajanı: günlük plan ve takip işleri', 'Özellikler ülkeye göre kademeli açılıyor'].map(x => `<div class="lg" style="margin:12px 0"><i>●</i><span>${x}</span></div>`).join('')}</div></div>`
+});
+add({
+  id: 'a-acik', ch: 'araclar', title: 'Ücretsiz ve açık araçlar: <em>unutmayalım</em>',
+  html: () => tiles([
+    { ic: '🐋', b: 'DeepSeek', a: 'V4.1 Flash (14 Aralık): açık model, ücretsiz sohbet.' },
+    { ic: '🐼', b: 'Qwen', a: 'Alibaba\'nın yeni Qwen 4 ailesi; çok dilli, kodda güçlü.' },
+    { ic: '🌙', b: 'Kimi', a: 'K3 serisi; uzun belge okumada iyi.' },
+    { ic: '🇪🇺', b: 'Mistral', a: 'Avrupa asistanı; yeni Mistral 5 modelleri.' },
+    { ic: '🪟', b: 'Copilot ve Perplexity', a: 'Windows\'ta hazır asistan; kaynak gösteren arama.' },
+    { ic: '💻', b: 'OpenCode', a: 'Açık kaynak kod ajanı; ücretsiz modellerle denenebilir.' },
+    { ic: '🖥️', b: 'LM Studio ve Ollama', a: 'Model bilgisayarınızda çalışır; veri dışarı çıkmaz.' },
+    { ic: '⚠️', b: 'Dikkat', a: 'Çin merkezli çevrim içi hizmetlere kurum belgesi yüklemeyin.' }
+  ], 'g4')
+});
+add({
+  id: 'a-sec', ch: 'araclar', title: 'Hangi iş için hangisi? <em>Kısa cevap</em>',
+  html: () => `<table class="cmp"><thead><tr><th>İşiniz</th><th>İlk deneyin</th><th>Alternatif</th></tr></thead><tbody>
+${[['Şartname, sözleşme, uzun rapor inceleme', 'Claude', 'Gemini Notebook'],
+   ['Yazışma, çeviri, fikir, genel soru', 'ChatGPT', 'Claude, Gemini'],
+   ['Resim ve görsel düzenleme', 'Gemini (Nano Banana 3)', 'ChatGPT'],
+   ['Kısa video', 'Flow (Veo), Kling', 'Muse, Runway'],
+   ['Güncel konu, kaynaklı araştırma', 'Perplexity', 'ChatGPT, Grok'],
+   ['Gizli belge', 'LM Studio (bilgisayarda)', 'Kurum onaylı hesap']]
+  .map((r, i) => `<tr class="rv" style="--i:${i}"><td>${r[0]}</td><td><b>${r[1]}</b></td><td>${r[2]}</td></tr>`).join('')}
+</tbody></table>
+${warn('Model adları ve fiyatlar sık değişir; dolar fiyatları vergisizdir, Türkiye\'de farklı olabilir.', 7)}`
 });
 
+/* ============ NASIL ÇALIŞTIRILIR ============ */
 add({
-  id: 'c-son', ch: 'kapanis', kisa: true, raw: true,
+  id: 'y-genel', ch: 'yapilir', title: 'Neler yapılır? <em>Yazıdan 3B modele</em>',
+  html: () => tiles([
+    { ic: '💬', b: 'Yazı ve çeviri', a: 'Taslak, özet, düzeltme, e-posta.' },
+    { ic: '📎', b: 'Dosya hazırlama', a: 'Word, Excel, sunum, PDF.' },
+    { ic: '🔬', b: 'Belge ve araştırma', a: 'Karşılaştırma, hata bulma, kaynaklı rapor.' },
+    { ic: '🎨', b: 'Görsel', a: 'Konsept, afiş, fotoğraf üzerinde öneri.' },
+    { ic: '🎬', b: 'Video ve ses', a: 'Tanıtım klibi, seslendirme, müzik.' },
+    { ic: '🧊', b: '3B ve çizim', a: 'Parça modeli, şema, diyagram.' },
+    { ic: '💻', b: 'Kod', a: 'Excel makrosu, küçük program, web sayfası.' },
+    { ic: '🎙️', b: 'Canlı yardım', a: 'Kameradan sahayı gösterip soru sorma.' }
+  ], 'g4')
+});
+add({
+  id: 'y-ajan', ch: 'yapilir', title: 'Ajan, Skill, MCP: <em>işi yaptıran üçlü</em>',
   html: () => `
-<section class="slide c-kapanis" id="sl-c-son" style="align-items:center;justify-content:center;text-align:center;gap:14px">
-  <canvas id="cfti" width="1280" height="720" style="position:absolute;inset:0;pointer-events:none"></canvas>
-  <div class="chip rv" style="font-size:18px">Teşekkürler</div>
-  <h1 class="rv" style="--i:1;font-size:84px;margin:0;line-height:1;font-weight:900;letter-spacing:-.03em"><span class="grad">Sorular?</span></h1>
-  <p class="lead rv" style="--i:2;text-align:center;margin:0 auto">Yapay zeka sizin yerinize düşünmez; <b>sizinle birlikte, sizden hızlı taslak çıkarır.</b></p>
-  <div class="row rv" style="--i:3;justify-content:center"><button class="btn" data-act="start" type="button">Başa dön</button><button class="btn ghost" data-act="pickprof" type="button">Mesleğime git</button></div>
-  <div class="rv" style="--i:4;margin-top:6px">${imza(29)}</div>
-  <div class="sm rv js-sunucu" style="--i:5"></div><div class="sm rv" style="--i:6"><span class="js-date"></span></div>
-</section>`,
-  enter: el => {
-    const cv = $('#cfti', el), cx = cv.getContext('2d'), P = Array.from({ length: 110 }, () => ({ x: Math.random() * 1280, y: -Math.random() * 720, v: 2 + Math.random() * 3, s: 6 + Math.random() * 8, c: ['#4F46E5', '#E62E8B', '#F26B0F', '#00A99D', '#FFC21A', '#1E7FE8'][Math.floor(Math.random() * 6)], r: Math.random() * 6 }));
-    let n = 0; timer(el, () => { cx.clearRect(0, 0, 1280, 720); P.forEach(p => { p.y += p.v; p.r += .1; p.x += Math.sin(p.r) * 1.5; if (p.y > 740) p.y = -10; cx.save(); cx.translate(p.x, p.y); cx.rotate(p.r); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 4, p.s, p.s / 2); cx.restore(); }); if (++n > 400) clearTimers(el); }, 33);
-  }
+${tiles([
+  { ic: '🤖', b: 'Ajan', a: 'Hedefi verirsiniz; adımları planlar, yapar, kontrol eder. Örnek: 20 dosyadan özet tablo.' },
+  { ic: '📘', b: 'Skill', a: 'Bir işin sizdeki yapılış tarifi. Örnek: "kurum yazısı böyle yazılır".' },
+  { ic: '🔌', b: 'MCP ve bağlayıcı', a: 'Yapay zekayı e-posta, takvim, Drive veya çizim programına bağlayan ortak fiş.' }
+], 'g3')}
+${warn('Ajana silme, gönderme, ödeme gibi geri dönüşü olmayan işlerde <b>onay şartı</b> koyun.', 4)}`
+});
+
+/* ============ MESLEKLER (GENEL) ============ */
+add({
+  id: 'm-genel', ch: 'meslek', title: 'Hangi meslek <em>nasıl faydalanır?</em>',
+  html: () => tiles([
+    { ic: '🌳', b: 'Peyzaj', a: 'Konsept görseli, önce-sonra, bitki listesi taslağı, sunum.' },
+    { ic: '🏗️', b: 'İnşaat', a: 'Şartname ve metraj kontrolü, hakediş tablosu, saha raporu.' },
+    { ic: '🏛️', b: 'Mimarlık', a: 'Cephe ve iç mekân denemeleri, mahal listesi, proje anlatımı.' },
+    { ic: '⚙️', b: 'Makine', a: '3B parça denemesi, teknik şartname, bakım planı.' },
+    { ic: '⚡', b: 'Elektrik', a: 'Malzeme listesi, arıza adımları, standart özetleme.' },
+    { ic: '🌲', b: 'Orman', a: 'Envanter verisi özeti, rapor, risk notları.' },
+    { ic: '🌾', b: 'Ziraat', a: 'Sulama ve gübreleme planı taslağı, fotoğraftan ön fikir.' },
+    { ic: '🗺️', b: 'Harita', a: 'Koordinat dönüştürme betiği, veri temizleme, CBS yardımı.' }
+  ], 'g4') + note('Her meslekte sonuç <b>taslaktır</b>: imzayı atan mühendis veya mimar kontrol eder.', 8)
+});
+add({
+  id: 'm-ortak', ch: 'meslek', title: 'Hepimizin işi: <em>hemen denenecek dört komut</em>',
+  html: () => `<div class="two"><div>
+<div class="sm rv">📝 Toplantı ve yazışma</div>
+${prompt('Bu notlardan karar listesi çıkar: ne, kim, ne zaman. Belirsiz kalanları ayrı yaz.', 0)}
+<div class="sm rv">📄 Belge kontrolü</div>
+${prompt('Ekteki iki sürümü karşılaştır; değişen maddeleri ve doğuracağı riski tablo yap.', 1)}
+</div><div>
+<div class="sm rv">📊 Excel</div>
+${prompt('Bu metraj tablosunda toplam ve birim hatalarını bul; her hatanın hücresini ve doğru hesabını göster.', 2)}
+<div class="sm rv">🎤 Sunum</div>
+${prompt('Bu rapordan yöneticiye 5 slaytlık sade bir sunum planı çıkar; her slayta tek ana fikir yaz.', 3)}
+</div></div>
+${note('Mevzuat ve hesapta yapay zekadan <b>madde numarası</b> isteyin ve yürürlükteki Türk metninden doğrulayın.', 5)}`
+});
+
+/* ============ GÜVENLİK ============ */
+add({
+  id: 'g-gizlilik', ch: 'guvenlik', title: 'Yüklemeden önce: <em>neyi paylaşabilirim?</em>',
+  html: () => `<div class="grid g3">
+  ${[['🚫', 'Yüklemeyin', '#E5484D', ['Şifre, kimlik, banka bilgisi', 'Gizli veya ihale öncesi belgeler', 'Kişisel veri listeleri (KVKK)', 'Teklif ve sözleşme fiyatları']],
+      ['⚠️', 'Önce izin alın', '#B7791F', ['Kurum içi rapor ve tutanaklar', 'Vatandaş yazışmaları', 'Yayımlanmamış projeler', 'Adları çıkarıp anonimleştirin']],
+      ['✅', 'Rahatça kullanın', '#16A862', ['Kamuya açık mevzuat', 'Genel sorular ve fikirler', 'Genel metinleriniz', 'Açık fotoğraf ve haritalar']]].map((c, i) =>
+    `<div class="card rv" style="--i:${i};border-top:9px solid ${c[2]}"><div style="font-size:34px">${c[0]}</div><h4 style="color:${c[2]};font-size:23px">${c[1]}</h4>${c[3].map(x => `<div class="lg" style="margin:9px 0"><i style="color:${c[2]}">●</i>${x}</div>`).join('')}</div>`).join('')}
+</div>
+${note('Ayarlardan konuşmalarınızın model eğitiminde kullanılıp kullanılmadığına bakın.', 3)}`
+});
+add({
+  id: 'g-dogrula', ch: 'guvenlik', title: 'Yanlışı yakalamak: <em>üç kontrol, dürüst kullanım</em>',
+  html: () => `
+${tiles([
+  { ic: '🔗', b: 'Kaynak isteyin', a: '"Hangi belge, hangi madde?" deyin ve açıp bakın.' },
+  { ic: '🧮', b: 'Yeniden hesaplayın', a: 'Sayıyı elle, Excel\'le veya ikinci araçla doğrulayın.' },
+  { ic: '👥', b: 'İkinci göz', a: 'Önemli işte bir uzmana gösterin.' }
+], 'g3')}
+${warn('Üretilen görsel ve videoyu <b>"yapay zeka ile üretildi"</b> diye belirtin; izinsiz yüz ve ses taklidi yapmayın. Sorumluluk onaylayandadır.', 4)}`
+});
+
+/* ============ KAPANIŞ ============ */
+add({
+  id: 'c-plan', ch: 'kapanis', title: 'Yarın nereden başlarız? <em>Dört haftalık plan</em>',
+  html: () => `<div class="stairs" style="height:330px">
+  ${[['1. hafta', 'Ücretsiz bir asistan seçin; her gün bir küçük iş yaptırın.', '#4F46E5', 160], ['2. hafta', 'Kendi belgenizle özet ve karşılaştırma deneyin.', '#7C5CFF', 205], ['3. hafta', 'İşe yarayan komutları ekiple ortak bir dosyada toplayın.', '#E62E8B', 250], ['4. hafta', 'Tekrarlayan bir işi ajana veya Skill\'e bağlayın.', '#16A862', 300]].map((s, i) =>
+    `<div style="--i:${i};background:${s[2]};height:${s[3]}px"><span style="font-size:24px">${s[0]}</span><span style="font-weight:600;font-size:19px;line-height:1.35">${s[1]}</span></div>`).join('')}
+</div>
+${note('Ücretli plana, ücretsiz sınır gerçekten işinizi kesince geçin.', 5)}`
+});
+add({
+  id: 'c-kapanis', ch: 'kapanis', title: 'Teşekkürler — <em>sorular?</em>',
+  html: () => `
+<p class="lead rv">Yapay zeka mesleğinizi değil, <b>tekrar eden işleri</b> devralsın; karar ve imza sizde kalsın.</p>
+<div class="card rv" style="--i:1"><h4>Kaynaklar <span class="xs">(27 Aralık 2026'da bakıldı)</span></h4>
+<div class="sm" style="font-size:17px;line-height:1.7">Claude: anthropic.com/news · support.claude.com · 9to5mac.com · macrumors.com<br>ChatGPT: macrumors.com · adigitalboom.com<br>Diğer firmalar: üretici duyuruları ve teknoloji haberleri.<br>Fiyat ve özellikler ülkeye göre değişebilir; satın almadan önce resmî sayfadan teyit edin.</div></div>
+<div class="rv" style="--i:2">${imza(29)}</div>`
 });
 
 /* ============ MOTOR: oluşturma, gezinme, bölüm atlama ============ */
-const ST = { ch: {}, prof: 'hepsi', kisa: false, date: VERI.sunum.tarih, sunucu: '' };
+const ST = { ch: {}, date: VERI.sunum.tarih, sunucu: '' };
 CH.forEach(c => ST.ch[c.id] = true);
-try { const s = JSON.parse(localStorage.getItem('ai-seminer-v1') || 'null'); if (s) { if (s.date) ST.date = s.date; ST.sunucu = s.sunucu || ''; } } catch (e) { }
-const saveMeta = () => { try { localStorage.setItem('ai-seminer-v1', JSON.stringify({ date: ST.date, sunucu: ST.sunucu })); } catch (e) { } };
+try { const s = JSON.parse(localStorage.getItem('ai-seminer-v2') || 'null'); if (s) { if (s.date) ST.date = s.date; ST.sunucu = s.sunucu || ''; } } catch (e) { }
+const saveMeta = () => { try { localStorage.setItem('ai-seminer-v2', JSON.stringify({ date: ST.date, sunucu: ST.sunucu })); } catch (e) { } };
 
 /* slaytları sayfaya yaz */
 const deckEl = $('#deck');
@@ -1443,8 +529,6 @@ function updateMeta() {
 function isVis(s, ignoreCh) {
   const c = CH.find(x => x.id === s.ch);
   if (!ignoreCh && !c.sabit && !ST.ch[s.ch]) return false;
-  if (s.prof && ST.prof !== 'hepsi' && s.prof !== ST.prof) return false;
-  if (ST.kisa && !s.kisa && !(s.prof && s.prof === ST.prof)) return false;
   return true;
 }
 const vis = () => SL.filter(s => isVis(s));
@@ -1476,10 +560,8 @@ const goIdx = d => { VIS = vis(); const n = VIS.indexOf(cur); const t = VIS[Math
 const goId = id => { const s = SL.find(x => x.id === id); if (s) { if (!isVis(s)) { ST.ch[s.ch] = true; } show(s); } };
 
 function preset(name) {
-  CH.forEach(c => ST.ch[c.id] = true); ST.kisa = false;
-  if (name === 'tam') ST.prof = 'hepsi';
-  if (name === 'ileri') { ST.ch.temel = false; ST.ch.kavram = false; }
-  if (name === 'kisa') { ST.kisa = true; }
+  CH.forEach(c => ST.ch[c.id] = true);
+  if (name === 'ileri') ST.ch.temel = false;
   refresh();
 }
 
@@ -1516,9 +598,7 @@ function renderDrawer() {
   <label class="rng">Efekt sesleri <input type="range" id="eff-v" min="0" max="1" step="0.05" value="${SES.effV()}"></label>
   <label style="gap:10px"><input type="checkbox" id="eff-on" ${SES.isOn() ? 'checked' : ''}><span>🔊 Efekt sesleri açık</span></label></div>
   <h5>Hazır ayarlar</h5>
-  <div class="row"><button class="btn ${!ST.kisa && ST.ch.temel ? 'sel' : 'ghost'}" data-p="tam" type="button">Tam seminer</button><button class="btn ${!ST.kisa && !ST.ch.temel ? 'sel' : 'ghost'}" data-p="ileri" type="button">Başlangıcı atla</button><button class="btn ${ST.kisa ? 'sel' : 'ghost'}" data-p="kisa" type="button">Kısa sürüm</button></div>
-  <h5>Mesleğim</h5>
-  <select id="dsel" aria-label="Meslek seçimi"><option value="hepsi">Tüm meslekler</option>${PROF.map(p => `<option value="${p.id}" ${ST.prof === p.id ? 'selected' : ''}>${p.ic} ${p.ad}</option>`).join('')}</select>
+  <div class="row"><button class="btn ${ST.ch.temel ? 'sel' : 'ghost'}" data-p="tam" type="button">Tam sunum</button><button class="btn ${!ST.ch.temel ? 'sel' : 'ghost'}" data-p="ileri" type="button">Temelleri atla</button></div>
   <h5>Bölümler (kapatarak atlayın)</h5>
   ${CH.filter(c => !c.sabit).map(c => { const n = SL.filter(s => s.ch === c.id && isVis(s, true)).length; return `<label><input type="checkbox" data-ch="${c.id}" ${ST.ch[c.id] ? 'checked' : ''}><span class="dot" style="background:${c.renk}"></span>${c.ad}<small>${n}</small></label>`; }).join('')}
   <h5>Sunum bilgileri</h5>
@@ -1526,18 +606,17 @@ function renderDrawer() {
   <input type="text" id="dname" value="${esc(ST.sunucu)}" placeholder="Sunan kişi (isteğe bağlı)" aria-label="Sunan kişi">
   <h5>Slayta git</h5>
   <div class="jump">${VIS.map((s, i) => `<button type="button" data-jump="${s.id}" class="${s === cur ? 'cur' : ''}" title="${esc(s.title ? s.title.replace(/<[^>]+>/g, '') : s.id)}">${i + 1}</button>`).join('')}</div>
-  <div class="xs" style="margin-top:6px">Kısayollar: ← → gezin · M menü · F tam ekran.<br>Adres sonuna <b>#meslek-peyzaj</b>, <b>#baslangic-atla</b> veya <b>#tam</b> yazarak hazır sürüm açabilirsiniz. Meslek adları: peyzaj, insaat, mimari, makine, elektrik, orman, ziraat, harita.</div>`;
+  <div class="xs" style="margin-top:6px">Kısayollar: ← → gezin · M menü · F tam ekran.</div>`;
 }
 const drawer = $('#drawer');
 function openMenu(o) { drawer.classList.toggle('open', o); $('#menuBtn').setAttribute('aria-expanded', o); if (o) renderDrawer(); }
 drawer.addEventListener('click', e => {
   if (e.target.closest('[data-close]')) return openMenu(false);
-  const p = e.target.closest('[data-p]'); if (p) { preset(p.dataset.p); if (p.dataset.p === 'kisa' && ST.prof === 'hepsi') { goId('m-sec'); } renderDrawer(); return; }
+  const p = e.target.closest('[data-p]'); if (p) { preset(p.dataset.p); renderDrawer(); return; }
   const j = e.target.closest('[data-jump]'); if (j) { goId(j.dataset.jump); openMenu(false); }
 });
 drawer.addEventListener('change', e => {
   const c = e.target.closest('[data-ch]'); if (c) { ST.ch[c.dataset.ch] = c.checked; refresh(); renderDrawer(); }
-  if (e.target.id === 'dsel') { ST.prof = e.target.value; refresh(); renderDrawer(); }
   if (e.target.id === 'ddate' && e.target.value) { ST.date = e.target.value; saveMeta(); updateMeta(); }
 });
 drawer.addEventListener('input', e => { if (e.target.id === 'dname') { ST.sunucu = e.target.value; saveMeta(); updateMeta(); } if (e.target.id === 'ddate' && e.target.value) { ST.date = e.target.value; saveMeta(); updateMeta(); } });
@@ -1550,12 +629,9 @@ document.addEventListener('click', e => {
     const k = a.dataset.act;
     if (k === 'start') { preset('tam'); goId('yol'); }
     if (k === 'skipbasic') { preset('ileri'); goId('yol'); }
-    if (k === 'pickprof') { ST.kisa = false; ST.ch.meslek = true; goId('m-sec'); }
     if (k === 'preset-tam') { preset('tam'); renderRoad(SL.find(x => x.id === 'yol').el); }
     if (k === 'preset-ileri') { preset('ileri'); renderRoad(SL.find(x => x.id === 'yol').el); }
   }
-  const sp = e.target.closest('[data-setprof]');
-  if (sp) { ST.prof = sp.dataset.setprof; ST.ch.meslek = true; refresh(); if (ST.prof !== 'hepsi') { const f = SL.find(x => x.prof === ST.prof); if (f) show(f); } else { const s = SL.find(x => x.id === 'm-sec'); s.enter && s.enter(s.el); } }
   const cp = e.target.closest('[data-cp]');
   if (cp) {
     const t = cp.parentElement.querySelector('.ptxt');
@@ -1603,8 +679,7 @@ addEventListener('resize', fit); fit();
 /* adresten hazır sürüm */
 function fromHash() {
   const h = (location.hash || '').slice(1);
-  let m;
-  if ((m = h.match(/^meslek-([a-z]+)$/)) && PD[m[1]]) { ST.prof = m[1]; preset('kisa'); const f = SL.find(x => x.id === 'kapak'); show(f); return true; }
+  if (h.startsWith('meslek-')) { goId('m-genel'); return true; }
   if (h === 'baslangic-atla') { preset('ileri'); show(SL[0]); return true; }
   if (h === 'tam') { preset('tam'); show(SL[0]); return true; }
   const s = SL.find(x => x.id === h); if (s) { show(s); return true; }
@@ -1784,7 +859,6 @@ document.addEventListener('input', e => {
   const mk = (id, txt, tip) => { const b = document.createElement('button'); b.id = id; b.type = 'button'; b.className = 'nvb hid'; b.textContent = txt; b.title = tip; T.insertBefore(b, $('#prev')); return b; };
   const back = mk('backBtn', '↩ Geri', 'Önceki konuma dön (B)');
   const home = mk('homeBtn', '🏠 Başa', 'Kapağa dön (H)');
-  const meslek = mk('profBtn', '🎯 Meslek seçimi', 'Meslek seçimine dön');
   const stack = [];
   const _show = show; let skipPush = false;
   show = function (s) {
@@ -1799,34 +873,22 @@ document.addEventListener('input', e => {
     if (!cur) return;
     back.classList.toggle('hid', !stack.length);
     home.classList.toggle('hid', cur.id === 'kapak');
-    meslek.classList.toggle('hid', !(cur.prof));
   }
   function goBack() { const id = stack.pop(); if (!id) return; skipPush = true; goId(id); skipPush = false; upd(); }
   back.onclick = goBack;
-  meslek.onclick = () => { ST.kisa = false; ST.ch.meslek = true; goId('m-sec'); };
   home.onclick = () => { stack.length = 0; const f = vis()[0]; goId('kapak'); };
   document.addEventListener('keydown', e => {
     if (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName)) return;
     if (e.key === 'b' || e.key === 'B') goBack();
     if (e.key === 'h' || e.key === 'H') home.onclick();
   });
-  /* meslek seçim slaydındaki ek düğmeler */
-  const ms = SL.find(x => x.id === 'm-sec');
-  if (ms) {
-    const row = ms.el.querySelector('.row');
-    if (row) row.insertAdjacentHTML('beforeend', '<button class="btn ghost" id="ms-home" type="button">🏠 Kapağa dön</button><button class="btn ghost" id="ms-back" type="button">↩ Geri dön</button>');
-    $('#ms-home', ms.el).onclick = () => home.onclick();
-    $('#ms-back', ms.el).onclick = () => { if (stack.length) goBack(); else goIdx(-1); };
-  }
-  /* meslek slaytlarının altına "mesleğimi değiştir" şeridi */
-  SL.filter(x => x.prof && x.id.endsWith('-1') || x.id.endsWith('-1')).forEach(() => { });
   upd();
   /* menü dışına (slayta) tıklayınca menüyü kapat */
   document.addEventListener('pointerdown', e => {
     if (drawer.classList.contains('open') && !e.target.closest('#drawer,#menuBtn,#tools')) openMenu(false);
   }, true);
   /* tıklama gerektiren slaytlarda görünür ipucu */
-  const HINT = { 'm-sec': '👆 Mesleğinizi seçin', 'k-komut': '👆 Düğmelere tıklayın: iki komutu karşılaştırın', 'k-sozluk': '👆 Bir kelimeye tıklayın', 'a-fiyat': '👆 Bir fiyat kademesi seçin', 'a-sec': '👆 İşinizi seçin', 'c-sablon': '✍️ Kutulara kendi bilginizi yazın', 'c-alistirma': '👆 Yaptıkça kutuları işaretleyin', 'yol': '👆 Bölümleri açıp kapatın' };
+  const HINT = { 'yol': '👆 Bölümleri açıp kapatın', 't-komut': '👆 Kopyala düğmesini deneyin', 'm-ortak': '👆 Komutu kopyalayıp deneyin' };
   Object.entries(HINT).forEach(([id, t]) => { const s = SL.find(x => x.id === id); if (!s) return; const sh = s.el.querySelector('.sh'); if (!sh || sh.querySelector('.tik')) return; sh.insertAdjacentHTML('beforeend', `<span class="tik">${t}</span>`); });
 })();
 
