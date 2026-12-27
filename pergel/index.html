@@ -22879,7 +22879,7 @@ function* dxf2013G(v18,F){
   w(9,'$EXTMIN');w(10,nf(e0[0]));w(20,nf(e0[1]));w(30,nf(e0[2]));w(9,'$EXTMAX');w(10,nf(e0[3]));w(20,nf(e0[4]));w(30,nf(e0[5]));
   w(9,'$LTSCALE');w(40,nf(doc.ltsc||S.lts||1));w(9,'$LWDISPLAY');w(290,doc.lwd===0?0:1);w(9,'$INSUNITS');w(70,IUN);w(9,'$MEASUREMENT');w(70,doc.units==='in'||doc.units==='ft'?0:1);w(9,'$LUNITS');w(70,2);w(9,'$LUPREC');w(70,doc.prec==null?2:doc.prec);
   w(9,'$CLAYER');w(8,'0');w(9,'$TEXTSTYLE');w(7,'Standard');w(9,'$DIMSTYLE');w(2,'Standard');w(9,'$PDMODE');w(70,(doc.pdm&&doc.pdm.m)||0);w(9,'$PDSIZE');w(40,nf((doc.pdm&&doc.pdm.s)||0));
-  const hsI=out.length;if(doc.xcf!=null&&isFinite(doc.xcf)){w(9,'$XCLIPFRAME');w(280,doc.xcf|0);}w(9,'$HANDSEED');w(5,'0');w(0,'ENDSEC');
+  if(doc.xcf!=null&&isFinite(doc.xcf)){w(9,'$XCLIPFRAME');w(280,doc.xcf|0);}/* $HANDSEED değeri sonda hsI+3'e yazılır: önüne başka değişken girmesin */const hsI=out.length;w(9,'$HANDSEED');w(5,'0');w(0,'ENDSEC');
   /* CLASSES (yalnız kullanılan sınıf: sayfa) */
   w(0,'SECTION');w(2,'CLASSES');for(const c of [['ACDBDICTIONARYWDFLT','AcDbDictionaryWithDefault',0],['ACDBPLACEHOLDER','AcDbPlaceHolder',0],['LAYOUT','AcDbLayout',0],['MATERIAL','AcDbMaterial',1153],['MLEADERSTYLE','AcDbMLeaderStyle',4095],['WIPEOUT','AcDbWipeout',127,'WipeOut',1],['WIPEOUTVARIABLES','AcDbWipeoutVariables',0,'WipeOut',0]]){w(0,'CLASS');w(1,c[0]);w(2,c[1]);w(3,c[3]||'ObjectDBX Classes');w(90,c[2]);w(91,0);w(280,0);w(281,c[4]||0);}w(0,'ENDSEC');
   /* TABLES */
