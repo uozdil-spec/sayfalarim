@@ -23807,7 +23807,7 @@ function importRaw(R,name){
   const layer=nm=>{let id=lid.get(nm);if(id)return id;id=d.layers.length+1;d.layers.push({id,name:nm,color:'#ffffff',on:true,lock:false});lid.set(nm,id);return id;};
   for(const l of R.layers){if(!l.name||lid.has(l.name))continue;const id=layer(l.name),ly=d.layers[id-1];ly.color=colOf(l)||'#ffffff';ly.on=!l.off;ly.lock=!!l.lock;const t=ltMap(l.lt);if(t)ly.lt=t;if(l.lw>0)ly.lw=l.lw/100;}
   layer('0');
-  let out=[],meshes=new Map(),DEFM=0;const skipped={},bmap=new Map(),pxyN={};let nskip=0,nacis={},nacisE=0,XI={n:0,de:0,ft:0,hs:0,he:0,hd:0},nole=0,nolep=0,nimg=0,ndrop=0,npap=0,nbed=0,CURL=null;const xrf={},nob={};let nxr=0,nxsk=0,XKT=null;const xsk={};const XMK=[];const oleWhy={},imgF={},fap={},apx={};{let k=0;const cnt=L=>{for(const r of L||[]){if(r&&r.type==='OLE')k++;else if(r&&r.type==='GROUP')cnt(r.items);}};cnt(R.ents);for(const b of Object.values(R.blocks||{}))cnt(b.ents);OLEMX=k<=6?1600:k<=24?1024:640;}const v3=new THREE.Vector3();d.blocks=d.blocks||{};
+  let out=[],meshes=new Map(),DEFM=0,MKN=0;const skipped={},bmap=new Map(),pxyN={};let nskip=0,nacis={},nacisE=0,XI={n:0,de:0,ft:0,hs:0,he:0,hd:0},nole=0,nolep=0,nimg=0,ndrop=0,npap=0,nbed=0,CURL=null;const xrf={},nob={};let nxr=0,nxsk=0,XKT=null;const xsk={};const XMK=[];const oleWhy={},imgF={},fap={},apx={};{let k=0;const cnt=L=>{for(const r of L||[]){if(r&&r.type==='OLE')k++;else if(r&&r.type==='GROUP')cnt(r.items);}};cnt(R.ents);for(const b of Object.values(R.blocks||{}))cnt(b.ents);OLEMX=k<=6?1600:k<=24?1024:640;}const v3=new THREE.Vector3();d.blocks=d.blocks||{};
   const ocs=n=>{const N=new THREE.Vector3(n[0],n[1],n[2]);if(N.lengthSq()<1e-12)return null;N.normalize();if(Math.abs(N.x)<1e-9&&Math.abs(N.y)<1e-9&&N.z>0)return null;
     const ax=(Math.abs(N.x)<1/64&&Math.abs(N.y)<1/64)?new THREE.Vector3(0,1,0).cross(N):new THREE.Vector3(0,0,1).cross(N);ax.normalize();const ay=N.clone().cross(ax).normalize();return new THREE.Matrix4().makeBasis(ax,ay,N);};
   const emit=(r,M,depth,inh)=>{
@@ -23863,7 +23863,7 @@ function importRaw(R,name){
         const L2=Math.hypot(C[1][0]-C[0][0],C[1][1]-C[0][1]),H2=Math.hypot(C[3][0]-C[0][0],C[3][1]-C[0][1]),h=Math.min(H2/6,L2/Math.max(6,bn.length*.7));
         if(h>0)push({t:'text',p:[C[0][0]+(C[3][0]-C[0][0])/2+(C[1][0]-C[0][0])*.04,C[0][1]+(C[3][1]-C[0][1])/2+(C[1][1]-C[0][1])*.04,C[0][2]],h,rot:Math.atan2(C[1][1]-C[0][1],C[1][0]-C[0][0])/RAD,al:'l',text:bn,xrl:xr});
         nimg++;imgF[bn]=1;break;}
-      case 'FACE':case 'MESH':{if(r.msm)apx.msm=1;const key=l+'|'+(col||'');let m=meshes.get(key);if(!m){m={t:'mesh',l,v:[],f:[]};if(col)m.col=col;meshes.set(key,m);}const base=m.v.length/3;
+      case 'FACE':case 'MESH':{if(r.msm)apx.msm=1;/* çok yüzlü ağ / ağ: AutoCAD'deki gibi her biri ayrı nesne; tek tek 3B yüzler (3DFACE) katman+renk başına bir ağda toplanır */const key=r.type==='MESH'?'\u0001'+(++MKN):l+'|'+(col||'');let m=meshes.get(key);if(!m){m={t:'mesh',l,v:[],f:[]};if(col)m.col=col;meshes.set(key,m);}const base=m.v.length/3;
         if(r.type==='FACE'){for(const p of r.pts)m.v.push(...tp(...p));m.f.push(base,base+1,base+2);const a=r.pts[2],b=r.pts[3];if(Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2])>1e-9)m.f.push(base,base+2,base+3);}
         else{for(let i=0;i<r.v.length;i+=3)m.v.push(...tp(r.v[i],r.v[i+1],r.v[i+2]));for(const q of r.f)m.f.push(base+q);}break;}
       case 'ELLIPSE':{const N=r.ext?new THREE.Vector3(r.ext[0],r.ext[1],r.ext[2]).normalize():new THREE.Vector3(0,0,1),mj=new THREE.Vector3(...r.m),mn=N.clone().cross(mj).multiplyScalar(r.ratio);
