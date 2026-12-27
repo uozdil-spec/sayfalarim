@@ -4769,11 +4769,11 @@ function* fitBoxG(A,n,all){if(n<12)return all.clone();
    (with the origin far from the drawing every zoom-in later moved it and rebuilt the whole drawing) */
 function orgSet(X,Y,Z){const n=X.length;if(!n)return;const md=a=>(a instanceof Float64Array?a.slice():Float64Array.from(a)).sort()[n>>1],cx=md(X),cy=md(Y),cz=md(Z);
   if(Math.abs(cx)+Math.abs(cy)+Math.abs(cz)>5e4){O[0]=Math.round(cx/1000)*1000;O[1]=Math.round(cy/1000)*1000;O[2]=Math.round(cz/1000)*1000;}}
-function preOrigin(){const X=[],Y=[],Z=[],P=(x,y,z)=>{if(isFinite(x)&&isFinite(y)){X.push(x);Y.push(y);Z.push(isFinite(z)?z:0);}};
-  for(const e of doc.entities){const ly=LM.get(e.l);if(!ly||!ly.on||e.cg)continue;if(isWire(e)){const a=wirePts(e).a;if(a.length<3)continue;let x0=Infinity,y0=Infinity,z0=Infinity,x1=-Infinity,y1=-Infinity,z1=-Infinity;
-      for(let i=0;i<a.length;i+=3){const x=a[i],y=a[i+1],z=a[i+2];if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(z<z0)z0=z;if(z>z1)z1=z;}P((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);}
+function preOrigin(){runS(preOriginG());}
+function* preOriginG(){const n0=doc.entities.length,X=new Float64Array(n0),Y=new Float64Array(n0),Z=new Float64Array(n0);let n=0,k=0;const P=(x,y,z)=>{if(isFinite(x)&&isFinite(y)){X[n]=x;Y[n]=y;Z[n]=isFinite(z)?z:0;n++;}};
+  for(const e of doc.entities){if((++k&8191)===0)yield {};const ly=LM.get(e.l);if(!ly||!ly.on||e.cg)continue;if(isWire(e)){const W=wirePts(e);if(W.a.length<3)continue;const q=wireBB(W);if(q)P((q[0]+q[3])/2,(q[1]+q[4])/2,(q[2]+q[5])/2);}
     else{const q=e.pts?e.pts[e.pts.length>>1]:e.p||e.c||(e.v&&e.v.length>2?e.v:null);if(q)P(q[0],q[1],q[2]||0);}}
-  orgSet(X,Y,Z);}
+  if(n)orgSet(X.subarray(0,n),Y.subarray(0,n),Z.subarray(0,n));}
 function setOrigin(){O[0]=O[1]=O[2]=0;if(EXON&&exOk()){const A=EXC.A,n=EXC.k,X=new Float64Array(n),Y=new Float64Array(n),Z=new Float64Array(n);for(let i=0;i<n;i++){const o=i*6;X[i]=(A[o]+A[o+3])/2;Y[i]=(A[o+1]+A[o+4])/2;Z[i]=(A[o+2]+A[o+5])/2;}orgSet(X,Y,Z);return;}const X=[],Y=[],Z=[];extents(false,q=>{X.push((q.min.x+q.max.x)/2);Y.push((q.min.y+q.max.y)/2);Z.push((q.min.z+q.max.z)/2);});orgSet(X,Y,Z);}
 function zoomFit(anim,onlySel){
   const os=!!onlySel&&sel.size>0,b=os?extents(true):fitExtents();let c=new THREE.Vector3(600*ucm()-O[0],400*ucm()-O[1],-O[2]),r=900*ucm();
@@ -8931,7 +8931,9 @@ function uiTree(){const sec=$('#treeSec'),box=$('#tree');if(!sec||!box||!doc)ret
   if(doc.tf&&doc.tfIds&&doc.tfIds.some(id=>byId(id)))h+=`<div class="trTf"><b>${esc(L('trTf',doc.tf.split('\n').filter(x=>x.trim()&&!/^\s*#/.test(x)).length))}</b><button type="button" data-t="tfe">${esc(L('trEdit'))}</button><button type="button" data-t="tfr">${esc(L('trRe'))}</button></div>`;
   if(doc.sk&&doc.sk.length){h+=`<div class="trL"><span>${esc(L('skTree'))}</span><span class="muted">${doc.sk.length}</span></div>`;for(const k of doc.sk)h+=`<div class="trR trSk${SKA===k.id?' sel':''}" data-sk="${k.id}"><span class="nm">${ico('sketch')} ${esc(k.nm)} <span class="muted">${esc(L('skCnt',skEnts(k.id).length))}${SKA===k.id?' · '+esc(L('skActive')):''}</span></span><button type="button" data-t="ske">${esc(L('skEd'))}</button><button type="button" data-t="skd" title="${esc(L('skDel'))}">×</button></div>`;}
   h+=mtRows();
-  for(const ly of doc.layers){const es=doc.entities.filter(e=>e.l===ly.id&&(!q||pfold(trName(e)).includes(q)));if(!es.length)continue;h+=`<div class="trL"><span>${esc(ly.name)}</span><span class="muted">${es.length}</span></div>`;
+  /* tek geçişte katmanlara ayrılır (büyük çizimde her katman için baştan tarama saniyeler alıyordu); her katmanda en çok 300 satır tutulur, sonuç aynı */
+  const TG=new Map();for(const e of doc.entities){if(q&&!pfold(trName(e)).includes(q))continue;let g=TG.get(e.l);if(!g)TG.set(e.l,g={c:0,es:[]});g.c++;if(g.es.length<300)g.es.push(e);}
+  for(const ly of doc.layers){const g=TG.get(ly.id);if(!g)continue;const es=g.es;h+=`<div class="trL"><span>${esc(ly.name)}</span><span class="muted">${g.c}</span></div>`;more+=g.c-es.length;
     for(const e of es){if(n>=300){more++;continue;}n++;const hd=HID.has(e.id);
       h+=`<div class="trR${sel.has(e.id)?' sel':''}${hd?' hid':''}" data-id="${e.id}"><button type="button" data-t="eye" title="${esc(L('trHide'))}">${ico(hd?'eyeoff':'eye')}</button><span class="nm" title="${esc(L('trRen'))}">${esc(trName(e))}</span><button type="button" data-t="fit" title="${esc(L('trFit'))}">⤢</button></div>`+hfRows(e);
       if(e.fe&&e.fe.length){const G=[];e.fe.forEach((f,i)=>{const g=G.find(x=>x.k===f.k&&Math.abs(x.a-f.a)<1e-12&&(x.b||0)===(f.b||0));if(g)g.i.push(i);else G.push({k:f.k,a:f.a,b:f.b,i:[i]});});G.forEach(f=>{h+=`<div class="trR trF" data-id="${e.id}" data-fi="${f.i.join(',')}"><span class="nm">${esc(L(f.k==='c'?'feC':'feR'))} ${esc(fmt(f.a))}${f.b&&f.b!==f.a?' / '+esc(fmt(f.b)):''} ${esc(uL())}${f.i.length>1?' · '+esc(L('trEdges',f.i.length)):''}</span><button type="button" data-t="fed" title="${esc(L('trFeV'))}">✎</button><button type="button" data-t="fdel" title="${esc(L('trDel'))}">×</button></div>`;});}}}
@@ -22639,7 +22641,7 @@ function* loadDocG(d,keepUndo){EXON++;try{if(LYM){LYM=null;LYVC.clear();}LYBC.cl
   if(!doc.sid)doc.sid=Date.now().toString(36);lastKey=null;WF.h=null;wfBar(false);if(booted)$('#startBox').classList.remove('on');
   indexLayers();syncUnits();sel.clear();if(!keepUndo){undoStack=[];redoStack=[];}measure=null;
   {let k=0;for(const e of doc.entities)if(e.br&&!e.v){e.v=[];e.f=[];e.nm=[];e.fi=[];if(OK)try{occDress(e);}catch(_){}if((++k&15)===0)yield {};}}
-  setTool(null);O[0]=O[1]=O[2]=0;{let k=0;const E=doc.entities,N=Math.max(1,E.length);for(const e of E){if(isWire(e))wireBB(wirePts(e));if((++k&4095)===0)yield {p:k/N};}}preOrigin();yield {};const o0=O.slice();rebuildAll();yield {};yield* exWarmG();setOrigin();if(Math.hypot(O[0]-o0[0],O[1]-o0[1],O[2]-o0[2])<2e4){O[0]=o0[0];O[1]=o0[1];O[2]=o0[2];}else rebuildAll();yield {};
+  setTool(null);O[0]=O[1]=O[2]=0;yield* preOriginG();yield {};const o0=O.slice();rebuildAll();yield {};yield* exWarmG();setOrigin();if(Math.hypot(O[0]-o0[0],O[1]-o0[1],O[2]-o0[2])<2e4){O[0]=o0[0];O[1]=o0[1];O[2]=o0[2];}else rebuildAll();yield {};
   uiLayers();uiProps();uiStatus();uiHist();uiName();yield {};dirty();yield* exWarmG();zoomFit(false);
   if(doc.bld)insFix(0);
 }finally{EXON--;if(!EXON)EXC=null;}}
