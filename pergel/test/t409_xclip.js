@@ -149,5 +149,8 @@ json.dumps(o)`));
   W.__ht=D.ht;W.__xt=D.xt;const X=await ev(`(async()=>{const res=importRaw(parseDXF(__ht),'host');finishImport(res,'host');closeModal(false);const n=await xrefLinkFiles([new File([__xt],'xr.dxf')],true);
     const e=doc.entities.find(q=>q.t==='ins');return {n,has:!!(e&&e.xc),w:e&&xcTop(e)?xcTop(e).w:null};})()`);
   chk(X.has&&near(X.w,D.xp,1e-9),'kırpılmış dış başvuru bağlanınca sınır ezdxf ile aynı: '+JSON.stringify(X.w));
+  /* ?img=1 görsel denetim: aynı paftanın kırpmalı (solda, AutoCAD gibi) ve kırpma kapalı (sağda) çizimi */
+  if(new URLSearchParams(location.search).get('img')){const two=ev(`(()=>{const a=window.__svg;const xs=doc.entities.filter(e=>e.xc);for(const e of xs)e.xc.off=1;XCC.clear();const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});for(const e of xs)delete e.xc.off;XCC.clear();return [a,r&&r.svg];})()`);
+    const box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;background:#fff;z-index:9;display:flex;flex-direction:column;gap:6px';for(const [i,sv] of two.entries()){const d=document.createElement('div');d.style.cssText='border:1px solid #999;height:390px';d.innerHTML='<div style="font:12px sans-serif">'+(i?'kırpma kapalı':'kırpma açık (AutoCAD gibi)')+'</div>'+String(sv||'').replace('<svg','<svg style="width:100%;height:370px"');box.appendChild(d);}document.body.appendChild(box);}
   log('SONUÇ '+ok+'/'+(ok+bad)+(bad?' HATALI':' TAMAM'));
 }
