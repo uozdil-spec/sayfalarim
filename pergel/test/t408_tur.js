@@ -34,9 +34,9 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
   chk(A.m&&A.m.x===0&&A.m.y===20&&A.m.att===1&&A.m.w===20&&A.m.t==='Birinci satır\\Pİkinci satır şğüöçı','kayıtta tek MTEXT, yerleşim (0,20), hizalama 1, genişlik 20, içerik aynen: '+JSON.stringify(A.m));
   const c=A.ci[0]||[],r2=Math.SQRT1_2;
   chk(A.ci.length===1&&Math.abs(c[0]-90)<1e-9&&Math.abs(c[1]-60)<1e-9&&Math.abs(c[2])<1e-9&&c[3]===3&&Math.abs(c[4])<1e-12&&Math.abs(c[5]-r2)<1e-12&&Math.abs(c[6]-r2)<1e-12,'eğik daire CIRCLE kalır, düzlem (0,1,1), merkez OCS (90,60,0), r 3: '+JSON.stringify(A.ci));
-  /* ters yüzlü yay (0,0,−1): OCS x = −X → dünya uçları (110 − 4cos20°, 60 + 4sin20°) ve (110 − 4cos250°, 60 + 4sin250°) */
-  const R=Math.PI/180,ends=a=>[[a[0]+a[2]*Math.cos(a[3]*R),a[1]+a[2]*Math.sin(a[3]*R)],[a[0]+a[2]*Math.cos(a[4]*R),a[1]+a[2]*Math.sin(a[4]*R)]],ex=[[110-4*Math.cos(20*R),60+4*Math.sin(20*R)],[110-4*Math.cos(250*R),60+4*Math.sin(250*R)]];
-  const a2=A.ar.find(a=>Math.abs(a[0]-110)<1e-9);const ee=a2?ends(a2):[];const same=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-9;
+  /* ters yüzlü yay (0,0,−1): OCS x = −X, merkez dünyada (−110, 60); uçlar (−(110 + 4cos20°), 60 + 4sin20°) ve (−(110 + 4cos250°), 60 + 4sin250°) */
+  const R=Math.PI/180,ends=a=>[[a[0]+a[2]*Math.cos(a[3]*R),a[1]+a[2]*Math.sin(a[3]*R)],[a[0]+a[2]*Math.cos(a[4]*R),a[1]+a[2]*Math.sin(a[4]*R)]],ex=[[-(110+4*Math.cos(20*R)),60+4*Math.sin(20*R)],[-(110+4*Math.cos(250*R)),60+4*Math.sin(250*R)]];
+  const a2=A.ar.find(a=>Math.abs(a[0]+110)<1e-9);const ee=a2?ends(a2):[];const same=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-9;
   chk(A.ar.length===2&&a2&&a2[1]===60&&(same(ee[0],ex[0])&&same(ee[1],ex[1])||same(ee[0],ex[1])&&same(ee[1],ex[0])),'ters yüzlü yay ARC kalır, uçlar dünyada aynı: '+JSON.stringify(A.ar));
   chk(A.fc.length===1&&JSON.stringify(A.fc[0])===JSON.stringify([10,80,0,15,80,1,15,85,2,10,85,0]),'3B yüz 3DFACE, köşeler aynı: '+JSON.stringify(A.fc));
   const an=A.ha.find(h=>h[0]==='ANSI31');chk(an&&an[1]==='1'&&+an[2]===15&&+an[3]===.5,'desenli tarama adı ANSI31, hazır desen, açı 15, ölçek 0,5: '+JSON.stringify(an));
