@@ -9,8 +9,8 @@ async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++
     const st=(s.match(/ 7\\r\\nPERGEL_TXT/g)||[]).length;
     loadDoc(newDoc());doc.entities.push({id:'a1',t:'text',p:[0,0,0],h:10,text:'Şişli ığüşöç İĞÜŞÖÇ',l:doc.layers[0].id,rot:0,al:'l'});indexLayers();
     dxf2013(1);const X2=dxf2013.last||{};
-    const ix=s.indexOf('Döndür');return {dbg:s.slice(Math.max(0,ix-400),ix+40),keys:Object.keys(X),tx,n:X.shxTr||0,m,st,n2:X2.shxTr||0,m2:shxTrMsg(X2)};})()`);
-  log('yazılar '+JSON.stringify(A.tx));log('dbg '+JSON.stringify(A.dbg)+' '+JSON.stringify(A.keys));
+    return {err:X.err||0,tx,n:X.shxTr||0,m,st,n2:X2.shxTr||0,m2:shxTrMsg(X2)};})()`);
+  log('yazılar '+JSON.stringify(A.tx));chk(!A.err,'DXF yazılırken hata yok: '+A.err);
   chk(A.n===A.tx.filter(t=>/^(txt|romans|simplex|romand|scripts)$/.test(t[0])&&/[ğĞşŞıİ]/.test(t[1])).length&&A.n>0,'SHX yazı tipinde Türkçe harfli yazılar sayıldı: '+A.n);
   chk(/DİKKAT|NOTE/.test(A.m)&&/değiştirilmedi|not changed/.test(A.m),'kayıt iletisinde uyarı var, stil değiştirilmediği söyleniyor: '+A.m.slice(0,90));
   chk(A.st>0,'yazı stili dosyada korunuyor (PERGEL_TXT, txt): '+A.st);

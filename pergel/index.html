@@ -22718,6 +22718,8 @@ function aciHex(i){
 const ACI=[];for(let i=1;i<=255;i++){const h=aciHex(i);if(h){const n=parseInt(h.slice(1),16);ACI.push([i,n>>16&255,n>>8&255,n&255]);}}
 const aciCache={};
 /* Pergel'in beyazı (#ffffff) AutoCAD'in 7 numaralı rengidir (zemine göre beyaz/siyah): DWG/DXF'te gerçek renk (420) yazılmaz, yoksa beyaz kâğıtta ve baskıda kaybolur. Açılışta ACI 7 → #ffffff (aciHex). */
+/* AutoCAD SHX yazı tipleri (txt, romans…) Türkçe ğ Ğ ş Ş ı İ harflerini çoğu zaman içermez: Autodesk görüntüleyicide 'Döndürülmüş' → 'Döndürülmü?'. Kaydederken stil değiştirilmez, kullanıcıya söylenir. */
+const SHXF=new Set(['txt','romans','simplex','romand','scripts']),TRSHX=/[ğĞşŞıİ]/;
 function isAci7W(c){return /^#?ffffff$/i.test(String(c||'').trim());}
 function nearestAci(hex){if(aciCache[hex])return aciCache[hex];const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;if(r>245&&g>245&&b>245||r<12&&g<12&&b<12)return aciCache[hex]=7;
   let best=1e9,bi=7;for(const a of ACI){if(a[0]===7||a[0]===255)continue;const d=(a[1]-r)**2+(a[2]-g)**2+(a[3]-b)**2;if(d<best){best=d;bi=a[0];}}return aciCache[hex]=bi;}
@@ -22742,9 +22744,7 @@ function dxfString(){
   w(0,'LTYPE');w(2,'DASHED');w(70,0);w(3,'__ __ __ __');w(72,65);w(73,2);w(40,nf(21*q));w(49,nf(14*q));w(49,nf(-7*q));
   w(0,'LTYPE');w(2,'DASHDOT');w(70,0);w(3,'__ . __ . __');w(72,65);w(73,4);w(40,nf(24*q));w(49,nf(14*q));w(49,nf(-5*q));w(49,0);w(49,nf(-5*q));
   w(0,'LTYPE');w(2,'DOT');w(70,0);w(3,'. . . . . .');w(72,65);w(73,2);w(40,nf(6*q));w(49,0);w(49,nf(-6*q));w(0,'ENDTAB');
-  /* AutoCAD SHX yazı tipleri (txt, romans…) Türkçe ğ Ğ ş Ş ı İ harflerini çoğu zaman içermez: Autodesk görüntüleyicide 'Döndürülmüş' → 'Döndürülmü?'. Kaydederken stil değiştirilmez, kullanıcıya söylenir. */
-const SHXF=new Set(['txt','romans','simplex','romand','scripts']),TRSHX=/[ğĞşŞıİ]/;
-const FNF={txt:'txt',romans:'romans.shx',simplex:'simplex.shx',romand:'romand.shx',scripts:'scripts.shx',arimo:'arial.ttf',tinos:'times.ttf',cousine:'cour.ttf',carlito:'calibri.ttf'},fns=new Set();
+  const FNF={txt:'txt',romans:'romans.shx',simplex:'simplex.shx',romand:'romand.shx',scripts:'scripts.shx',arimo:'arial.ttf',tinos:'times.ttf',cousine:'cour.ttf',carlito:'calibri.ttf'},fns=new Set();
   {const sc=l=>{for(const e of l||[])if(e.t==='text'&&FNF[e.fn])fns.add(e.fn);};sc(doc.entities);for(const B of Object.values(doc.blocks||{}))sc(B.ents||B.entities);}
   w(0,'TABLE');w(2,'STYLE');w(70,1+fns.size);w(0,'STYLE');w(2,'STANDARD');w(70,0);w(40,0);w(41,1);w(50,0);w(71,0);w(42,2.5);w(3,'arial.ttf');w(4,'');
   /* DWG/DXF'ten gelen yazıların yazı tipi geri yazılır (asıl dosya adıyla) */
