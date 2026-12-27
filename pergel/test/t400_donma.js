@@ -6,7 +6,17 @@ async function T(ev,log,W){
   const cfg=JSON.parse(new URLSearchParams(location.search).get('c')||'{}'),N=cfg.n!=null?cfg.n:3000,M=cfg.m!=null?cfg.m:200000,errs=[];W.addEventListener('error',e=>errs.push(e.message));
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++;log((c?'✓ ':'✗ ')+m);};
-  W.__N=N;W.__M=M;W.__U=cfg.url||'';
+  if(cfg.dwg){/* DWG: çalışan (worker) yolu ile eski yol aynı veriyi veriyor mu (LibreDWG deney dosyaları, depoya konmaz) */
+    const BU='https://raw.githubusercontent.com/LibreDWG/libredwg/master/test/test-data/';
+    for(const f of ['example_2018.dwg','example_2000.dwg','2000/TS1.dwg','2018/Dynblocks.dwg','r14/Leader.dwg']){W.__F=BU+f;
+      const q=await ev(`(async()=>{const b=await (await fetch(__F)).arrayBuffer();const t0=performance.now();const dbW=await dwgWork(b.slice(0),null);const t1=performance.now();
+        const {lib,inst}=await loadDwgLib();const dwg=inst.dwg_read_data(b,lib.Dwg_File_Type?lib.Dwg_File_Type.DWG:0);const dbM=inst.convert(dwg);try{inst.dwg_free(dwg);}catch(_){}const t2=performance.now();
+        const RW=dwgToRaw(dbW),RM=dwgToRaw(dbM),J=o=>JSON.stringify(o,(k,v)=>v instanceof Uint8Array||ArrayBuffer.isView(v)?Array.from(v):v);const a=J(RW),c=J(RM);
+        const iW=importRaw(dwgToRaw(dbW),'w'),iM=importRaw(dwgToRaw(dbM),'m');
+        return {eq:a===c,la:a.length,lc:c.length,nW:iW.doc.entities.length,nM:iM.doc.entities.length,tw:Math.round(t1-t0),tm:Math.round(t2-t1)};})()`);
+      chk(q.eq&&q.nW===q.nM&&q.nW>0,f+': çalışan yolu = eski yol (ham veri '+q.la+' / '+q.lc+' karakter, nesne '+q.nW+' / '+q.nM+'; çalışan '+q.tw+' ms, eski '+q.tm+' ms)');}
+    W.__U=BU+'example_2018.dwg';}
+  W.__N=N;W.__M=M;if(!cfg.dwg)W.__U=cfg.url||'';
   const r=await ev(`(async()=>{let file;
     if(__U){const b=await (await fetch(__U)).arrayBuffer();file=new File([b],__U.split('/').pop());}
     else{const L=[],P=(...a)=>{for(const x of a)L.push(String(x));};
@@ -34,7 +44,7 @@ async function T(ev,log,W){
     let ex=0;for(const e of doc.entities)if(e.t==='ins')ex+=insEnts(e).length;
     return {n:doc.entities.length,ex,open:Math.round(t1-t0),first:Math.round(t2-t0),gmax:Math.round(gmax),g200,gsum:Math.round(gsum),G:G.slice(0,30).join(' '),lt:LT.sort((a,b)=>b-a).slice(0,8).join(' '),ph:Object.fromEntries(Object.entries(PH).map(([k,v])=>[k,Math.round(v)])),msg:msg.slice(0,200),lg:lg.slice(0,300)};})()`);
   log(JSON.stringify(r));
-  if(!cfg.url){chk(r.n===N+M+(M/10|0),'nesne sayısı tam: '+r.n+' / '+(N+M+(M/10|0)));chk(r.ex===N*151,'blokların içi tam: '+r.ex);}
+  if(!cfg.url&&!cfg.dwg){chk(r.n===N+M+(M/10|0),'nesne sayısı tam: '+r.n+' / '+(N+M+(M/10|0)));chk(r.ex===N*151,'blokların içi tam: '+r.ex);}
   const lim=cfg.lim||300;
   chk(r.gmax<=lim,'en uzun donma '+r.gmax+' ms ≤ '+lim+' ms (açılış '+r.open+' ms, ilk görüntü '+r.first+' ms; 200 ms üstü boşluk '+r.g200+' kez, toplam '+r.gsum+' ms)');
   chk(errs.length===0,'sayfa hatası yok'+(errs.length?': '+errs.slice(0,3).join(' | '):''));
