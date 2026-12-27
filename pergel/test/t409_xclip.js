@@ -3,7 +3,7 @@
    yazı ve nokta yalnız görünen kısımda, paftada kırpma yolu, DXF (ezdxf geri okur) ve DWG (LibreDWG) kaydında sınır aynı, dış başvuru bağlanınca kırpılır,
    taşı/kapat/kaydet-aç, metraj bloğun tamamını sayar ve bunu yazar, eşit olmayan ölçekli kırpılmış blok EKSİK sayılır. */
 async function T(ev,log,W){
-  window.__dbg=1;let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++;log((c?'✓ ':'✗ ')+m);};
+  let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++;log((c?'✓ ':'✗ ')+m);};
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   if(!window.loadPyodide)await new Promise((r,j)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc);});
   const py=await loadPyodide();await py.loadPackage(['micropip','shapely']);await py.pyimport('micropip').install(['ezdxf']);log('ezdxf '+py.runPython('import ezdxf; ezdxf.__version__'));
@@ -138,7 +138,7 @@ json.dumps(o)`));
     const j=JSON.stringify(cleanDoc());loadDoc(JSON.parse(j),true);const e2=doc.entities.find(q=>q.t==='ins'&&q.l===lyId('L1'));
     let full=0;for(const c of insEnts(e2)){if(!isWire(c)||c.t==='point')continue;full+=entQty(c).len||0;}
     showTakeoff();const mt=$('#modal').textContent;window.__mt=mt;closeModal(false);
-    return {mv,off,same:q1===q2,keep:!!(e2&&xcTop(e2)),q1,full,note:/kırpmadan etkilenmez/.test(mt)};})()`);
+    return {mv,off,same:q1===q2,keep:!!(e2&&xcTop(e2)),q1,full,note:/kırpmadan etkilenmez|not affected by clipping/.test(mt)};})()`);
   chk(Q.mv,'yerleşim taşınınca sınır da taşınıyor');
   chk(Q.off,'kırpma kapatılınca (Özellikler › Kırpma) kırpılmıyor');
   chk(Q.same,'metraj kırpma açıkken ve kapalıyken aynı (bloğun tamamı): '+Q.q1);
