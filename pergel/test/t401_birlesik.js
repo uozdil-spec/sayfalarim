@@ -14,7 +14,7 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
     P('0','ENDSEC','0','EOF');const file=new File([L.join('\\n')],'t401.dxf');
     const ch=new MessageChannel();let last=performance.now(),run=true,gmax=0;ch.port1.onmessage=()=>{const t=performance.now();if(t-last>gmax)gmax=t-last;last=t;if(run)setTimeout(()=>ch.port2.postMessage(0),8);};ch.port2.postMessage(0);
     let fl=performance.now(),fmax=0;const fr=()=>{const t=performance.now();if(t-fl>fmax)fmax=t-fl;fl=t;if(run)requestAnimationFrame(fr);};requestAnimationFrame(fr);
-    const t0=performance.now();await openFile(file);const t1=performance.now();await new Promise(r=>setTimeout(r,300));run=false;try{closeModal(false);}catch(e){}
+    const t0=performance.now();await openFile(file);const t1=performance.now();await new Promise(r=>setTimeout(r,300));run=false;for(let i=0;i<20&&!document.getElementById('modal').classList.contains('on');i++)await new Promise(r=>setTimeout(r,100));try{closeModal(false);}catch(e){}
     const marks=xrMarks().length,yol=doc.entities.filter(e=>(doc.layers.find(l=>l.id===e.l)||{}).name==='YOL').length;
     /* başvuru dosyası: gerçek DWG, Plan-A adıyla; bağlama arka plandaki çalışanla okur */
     const b=await (await fetch(__U)).arrayBuffer();let wk=0;const DW=dwgWork;dwgWork=(...a)=>{wk++;return DW(...a);};
@@ -24,10 +24,10 @@ async function T(ev,log,W){let ok=0,n=0;const chk=(c,m)=>{n++;if(c)ok++;log((c?'
     const flat=E=>{let L=E.slice();for(let q=0;q<10;q++){const I=L.filter(e=>e.t==='ins');if(!I.length)break;L=L.filter(e=>e.t!=='ins').concat(explodeIns(I));}return L;};
     const lyN=id=>(doc.layers.find(q=>q.id===id)||{}).name;
     const fx=flat(doc.entities).filter(e=>/^PLAN\\|/.test(lyN(e.l)||'')||((lyN(e.l)==='0')&&false)).length;
-    const tk=JSON.stringify(takeoffRows().map(r=>[r.key,r.n,Math.round((r.L||0)*1e6),Math.round((r.A||0)*1e6),Math.round((r.V||0)*1e6)]));
+    const tk=JSON.stringify(takeoffRows().rows.map(r=>[r.key,r.n,Math.round((r.len||0)*1e6),Math.round((r.area||0)*1e6),Math.round((r.vol||0)*1e6)]));
     const d=JSON.parse(JSON.stringify(cleanDoc(doc)));const f0=flat(doc.entities).length;loadDoc(d,true);const f1=flat(doc.entities).length;
-    const tk2=JSON.stringify(takeoffRows().map(r=>[r.key,r.n,Math.round((r.L||0)*1e6),Math.round((r.A||0)*1e6),Math.round((r.V||0)*1e6)]));
-    const yolL=takeoffRows().filter(r=>/YOL/.test(r.key)).map(r=>r.L);
+    const tk2=JSON.stringify(takeoffRows().rows.map(r=>[r.key,r.n,Math.round((r.len||0)*1e6),Math.round((r.area||0)*1e6),Math.round((r.vol||0)*1e6)]));
+    const yolL=takeoffRows().rows.filter(r=>r.layer==='YOL').map(r=>r.len);
     return {open:Math.round(t1-t0),fmax:Math.round(fmax),gmax:Math.round(gmax),marks,yol,k,wk,left:xrMarks().length,pl:pl.slice(0,8),npl:pl.length,fx,f0,f1,tkEq:tk===tk2,tkN:tk.length,yolL,unit:doc.units||null};})()`);
   log(JSON.stringify(r));
   chk(r.yol===M,'büyük çizimin düz çizgileri tam: '+r.yol+' / '+M);
