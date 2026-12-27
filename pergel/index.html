@@ -22812,7 +22812,7 @@ function dxf2013(v18){
   for(const [,b] of BN){rec('BLOCK_RECORD',b.h,Hh.BR,'AcDbBlockTableRecord',b.n);w(340,'0');w(280,1);w(281,0);}for(const [,b] of EAB){rec('BLOCK_RECORD',b.h,Hh.BR,'AcDbBlockTableRecord',b.n);w(340,'0');w(280,1);w(281,0);}w(0,'ENDTAB');w(0,'ENDSEC');
   /* ortak varlık başı */
   let OWN=Hh.MS,LY0=null;
-  const head=(type,e,sub)=>{w(0,type);w(5,hx());w(330,OWN);w(100,'AcDbEntity');w(8,LY0||LN.get(e.l)||'0');const lt=ltOf(e.lt);if(lt)w(6,lt);if(e.col){w(62,nearestAci(e.col));const v=parseInt(String(e.col).slice(1),16);if(isFinite(v))w(420,v);}if(e.lw>0)w(370,lwSnap(e.lw));if(e.lts>0&&Math.abs(e.lts-1)>1e-9)w(48,nf(e.lts));if(e.op!=null&&e.op<1&&e.op>=0)w(440,0x02000000|Math.round(e.op*255));if(sub)w(100,sub);};
+  const head=(type,e,sub,own)=>{const hh=hx();w(0,type);w(5,hh);w(330,own||OWN);head.h=hh;w(100,'AcDbEntity');w(8,LY0||LN.get(e.l)||'0');const lt=ltOf(e.lt);if(lt)w(6,lt);if(e.col){w(62,nearestAci(e.col));const v=parseInt(String(e.col).slice(1),16);if(isFinite(v))w(420,v);}if(e.lw>0)w(370,lwSnap(e.lw));if(e.lts>0&&Math.abs(e.lts-1)>1e-9)w(48,nf(e.lts));if(e.op!=null&&e.op<1&&e.op>=0)w(440,0x02000000|Math.round(e.op*255));if(sub)w(100,sub);};
   const P=(i,p)=>{w(10+i,nf(p[0]));w(20+i,nf(p[1]));w(30+i,nf(p[2]||0));};
   const ocsOf=n=>{const ax=nrm3(Math.abs(n[0])<1/64&&Math.abs(n[1])<1/64?cross3([0,1,0],n):cross3([0,0,1],n)),ay=cross3(n,ax);return {ax,ay,o:p=>[dt3(p,ax),dt3(p,ay),dt3(p,n)]};};
   const mtx=t=>String(t).replace(/\\/g,'\\\\').replace(/\{/g,'\\{').replace(/\}/g,'\\}').split('\n').join('\\P');
@@ -22833,8 +22833,22 @@ function dxf2013(v18){
     w(98,0);
     if(gr){const hex=c=>parseInt(String(c||'#ffffff').slice(1),16)||0;w(450,1);w(451,0);w(452,0);w(453,2);w(463,0);w(63,nearestAci(gr.c1||'#ffffff'));w(421,hex(gr.c1));w(463,1);w(63,nearestAci(gr.c2||'#ffffff'));w(421,hex(gr.c2));w(460,nf((gr.a||0)*RAD));w(461,0);w(462,1);w(470,gr.k==='cyl'?'CYLINDER':gr.k==='sph'?'SPHERICAL':'LINEAR');}
     if(e.wo)X2.wo=1;};
-  const solidOut=e=>{const g=buildObj(e,false);g.updateMatrixWorld(true);const v=new THREE.Vector3();X2.solid=1;
-    g.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.attributes.position,idx=o.geometry.index,n=idx?idx.count:pos.count;for(let i=0;i+2<n;i+=3){head('3DFACE',e,'AcDbFace');for(let k=0;k<4;k++){const j=Math.min(k,2),vi=idx?idx.getX(i+j):i+j;v.fromBufferAttribute(pos,vi).applyMatrix4(o.matrixWorld);P(k,[v.x+O[0],v.y+O[1],v.z+O[2]]);}}});dispose(g);};
+  /* çok yüzlü ağ (POLYFACE): 71/72 sayıları 16 bitlik → 32767 köşe/yüzde bölünür; VERTEX ve SEQEND sahibi POLYLINE'dır.
+     iç kenar: iki eş düzlemli üçgenin ortak kenarı görünmez (eksi indis), AutoCAD'de katının yüzü tek parça görünür */
+  const pfOut=(e,V,F,inv)=>{const nt=Math.floor(F.length/3),MX=32767;let t0=0;
+    let EH=null;if(inv){EH=new Map();const N=[];for(let t=0;t<nt;t++){const a=F[t*3]*3,b=F[t*3+1]*3,c=F[t*3+2]*3,u=[V[b]-V[a],V[b+1]-V[a+1],V[b+2]-V[a+2]],v=[V[c]-V[a],V[c+1]-V[a+1],V[c+2]-V[a+2]],n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]],l=Math.hypot(...n)||1;N.push([n[0]/l,n[1]/l,n[2]/l,(n[0]*V[a]+n[1]*V[a+1]+n[2]*V[a+2])/l]);
+        for(let k=0;k<3;k++){const i=F[t*3+k],j=F[t*3+(k+1)%3],key=i<j?i+','+j:j+','+i;const L=EH.get(key);if(L)L.push(t);else EH.set(key,[t]);}}
+      const sz=(()=>{let m=0;for(let i=0;i<V.length;i++)m=Math.max(m,Math.abs(V[i]));return Math.max(1,m);})();
+      EH.inv=(t,k)=>{const i=F[t*3+k],j=F[t*3+(k+1)%3],L=EH.get(i<j?i+','+j:j+','+i);if(!L||L.length!==2)return false;const o=L[0]===t?L[1]:L[0],A=N[t],B=N[o];return A[0]*B[0]+A[1]*B[1]+A[2]*B[2]>1-1e-12&&Math.abs(A[3]-B[3])<=1e-9*sz;};}
+    while(t0<nt){const map=new Map(),loc=[],tri=[];let t=t0;for(;t<nt;t++){const need=[F[t*3],F[t*3+1],F[t*3+2]].filter(i=>!map.has(i)).length;if(loc.length+need>MX||tri.length>=MX)break;const r=[];for(let k=0;k<3;k++){const i=F[t*3+k];if(!map.has(i)){map.set(i,loc.length+1);loc.push(i);}r.push(map.get(i)*(EH&&EH.inv(t,k)?-1:1));}tri.push(r);}
+      head('POLYLINE',e,'AcDbPolyFaceMesh');const ph=head.h;w(66,1);w(10,0);w(20,0);w(30,0);w(70,64);w(71,loc.length);w(72,tri.length);
+      for(const i of loc){head('VERTEX',e,'AcDbVertex',ph);w(100,'AcDbPolyFaceMeshVertex');P(0,[V[i*3],V[i*3+1],V[i*3+2]]);w(70,192);}
+      for(const r of tri){head('VERTEX',e,'AcDbVertex',ph);w(100,'AcDbFaceRecord');w(10,0);w(20,0);w(30,0);w(70,128);w(71,r[0]);w(72,r[1]);w(73,r[2]);}
+      head('SEQEND',e,null,ph);t0=t;}};
+  /* katı: kesin B-rep'in ekran üçgenleri; her katı kendi çok yüzlü ağı (önce tek tek 3DFACE idi, açınca katmandaki yüzler birleşip katı sayısı kayboluyordu) */
+  const solidOut=e=>{const g=buildObj(e,false);g.updateMatrixWorld(true);const v=new THREE.Vector3();X2.solid=1;const V=[],F=[],key=new Map();
+    g.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.attributes.position,idx=o.geometry.index,n=idx?idx.count:pos.count;const id=k=>{v.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld);const x=v.x+O[0],y=v.y+O[1],z=v.z+O[2],kk=x+','+y+','+z;let j=key.get(kk);if(j==null){j=V.length/3;V.push(x,y,z);key.set(kk,j);}return j;};
+      for(let i=0;i+2<n;i+=3){const a=id(idx?idx.getX(i):i),b=id(idx?idx.getX(i+1):i+1),c=id(idx?idx.getX(i+2):i+2);if(a!==b&&b!==c&&a!==c)F.push(a,b,c);}});dispose(g);if(F.length)pfOut(e,V,F,1);};
   const ent=e=>{
     if(e.cg&&!e.xl&&!e.ray)return;
     switch(e.t){
@@ -22869,11 +22883,7 @@ function dxf2013(v18){
           head('TOLERANCE',e,'AcDbFcf');w(3,TOLH.get(nf(e.h)));P(0,ip);w(1,str);P(1,[Math.cos(r),Math.sin(r),0]);return;}break;
       case 'rpl':return;
       case 'img':X2.img=1;wireOut(e);return;
-      case 'mesh':if(Array.isArray(e.v)&&Array.isArray(e.f)&&e.f.length>=3&&!e.br){/* yüzey ağı: çok yüzlü ağ (POLYLINE 64), köşeler çift duyarlıkla — kesin */const nv=e.v.length/3,nf3=Math.floor(e.f.length/3);
-        head('POLYLINE',e,'AcDbPolyFaceMesh');w(66,1);w(10,0);w(20,0);w(30,0);w(70,64);w(71,nv);w(72,nf3);
-        for(let i=0;i<nv;i++){head('VERTEX',e,'AcDbVertex');w(100,'AcDbPolyFaceMeshVertex');P(0,[e.v[i*3],e.v[i*3+1],e.v[i*3+2]]);w(70,192);}
-        for(let i=0;i<nf3;i++){head('VERTEX',e,'AcDbVertex');w(100,'AcDbFaceRecord');w(10,0);w(20,0);w(30,0);w(70,128);w(71,e.f[i*3]+1);w(72,e.f[i*3+1]+1);w(73,e.f[i*3+2]+1);}
-        head('SEQEND',e);return;}break;
+      case 'mesh':if(Array.isArray(e.v)&&Array.isArray(e.f)&&e.f.length>=3&&!e.br){/* yüzey ağı: çok yüzlü ağ (POLYLINE 64), köşeler çift duyarlıkla — kesin */pfOut(e,e.v,e.f,0);return;}break;
     }
     if(SOLT[e.t]||e.br||e.t==='mesh'||e.t==='prefab'){solidOut(e);return;}
     X2[e.t]=1;wireOut(e);};

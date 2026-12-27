@@ -38,10 +38,10 @@ async function T(ev,log,W){
   /* bağımsız okuyucu: ezdxf (MIT, Python; tarayıcıda Pyodide ile) yazılan her dosyayı okur ve denetler (audit): hata 0 olmalı */
   if(cfg.ez){try{if(!window.loadPyodide)await new Promise((r,j)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc);});
     const py=await loadPyodide();await py.loadPackage(['micropip']);const mp=py.pyimport('micropip');await mp.install(['ezdxf']);log('ezdxf '+py.runPython('import ezdxf; ezdxf.__version__'));
-    for(const [k,t] of Object.entries(window.__dump)){py.globals.set('T',t);const r=py.runPython(`
+    for(const [k,t] of Object.entries(window.__dump)){log(k+' '+(typeof t)+' '+String(t).length+' '+JSON.stringify(String(t).slice(0,40)));py.globals.set('T',String(t));const r=py.runPython(`
 import ezdxf, io
 from ezdxf import recover
-doc=ezdxf.read(io.StringIO(T))
+doc,au=recover.read(io.BytesIO(T.encode('utf8')))
 a=doc.audit()
 str(doc.dxfversion)+'|'+str(len(a.errors))+'|'+str(len(a.fixes))+'|'+str(len(doc.modelspace()))+'|'+'; '.join(str(e.message)[:90] for e in a.errors[:3])`).split('|');
       chk(r[0]===VA&&r[1]==='0',k+': ezdxf okudu, sürüm '+r[0]+', denetim hatası '+r[1]+', düzeltme '+r[2]+', model nesnesi '+r[3]+(r[4]?' · '+r[4]:''));}}catch(er){chk(false,'ezdxf denetimi çalışmadı: '+er);}}
