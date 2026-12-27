@@ -8,16 +8,17 @@ public static partial class Acs {
   static string last=""; static double tr,tf,tw;
   [JSExport] public static string Notes()=>last;
   [JSExport] public static string Times()=>tr.ToString("F0",CultureInfo.InvariantCulture)+","+tf.ToString("F0",CultureInfo.InvariantCulture)+","+tw.ToString("F0",CultureInfo.InvariantCulture);
-  [JSExport] public static byte[] DxfToDwg(byte[] dxf, string ver)=>Run(dxf,null,null,ver);
-  // fast: model-space LINE/CIRCLE/ARC/POINT/LWPOLYLINE written by Pergel as "code\nvalue\n" pairs (each starts with 0/TYPE),
+  [JSExport] public static byte[] DxfToDwg(byte[] dxf, string ver)=>Run(dxf,null,null,null,null,ver);
+  // fast: model-space LINE/CIRCLE/ARC/POINT/LWPOLYLINE that Pergel would have written into the DXF, sent as numbers:
+  // cd[i] = DXF group code, nv[i] = its value (code 0: type 1 LINE 2 CIRCLE 3 ARC 4 POINT 5 LWPOLYLINE; 5: handle; 8 and 6: index in strs, "\n"-separated)
   // seq: one char per model-space entity in drawing order: 'D' = next entity of the DXF, 'F' = next fast entity.
-  [JSExport] public static byte[] DxfToDwgFast(byte[] dxf, string fast, string seq, string ver)=>Run(dxf,fast,seq,ver);
-  static byte[] Run(byte[] dxf,string fast,string seq,string ver){
+  [JSExport] public static byte[] DxfToDwgFast(byte[] dxf, int[] cd, double[] nv, string strs, string seq, string ver)=>Run(dxf,cd,nv,strs,seq,ver);
+  static byte[] Run(byte[] dxf,int[] cd,double[] nv,string strs,string seq,string ver){
     var sb=new StringBuilder(); NotificationEventHandler nh=(s,e)=>{ if(sb.Length<20000) sb.Append(e.NotificationType).Append(": ").Append(e.Message).Append('\n'); };
     var sw=System.Diagnostics.Stopwatch.StartNew();
     CadDocument doc; using(var ms=new MemoryStream(dxf)){ using var r=new DxfReader(ms,nh); doc=r.Read(); }
     tr=sw.Elapsed.TotalMilliseconds; sw.Restart();
-    if(!string.IsNullOrEmpty(fast)) AddFast(doc,fast,seq,sb);
+    if(cd!=null&&cd.Length>0) AddFast(doc,cd,nv,strs,seq,sb);
     tf=sw.Elapsed.TotalMilliseconds; sw.Restart();
     FixDoc(doc,sb); Risks(doc,sb);
     doc.Header.Version=Enum.Parse<ACadVersion>(ver);
@@ -44,41 +45,42 @@ public static partial class Acs {
   static double D(string s)=>double.Parse(s,NumberStyles.Float,CultureInfo.InvariantCulture);
   static System.Reflection.MethodInfo HS=typeof(CadObject).GetProperty("Handle").GetSetMethod(true);
   // keep the handle Pergel wrote, so the file is the same as the one made through the DXF reader
-  static void SetH(CadObject o,ulong h){HS.Invoke(o,new object[]{h});}
-  static void AddFast(CadDocument doc,string fast,string seq,StringBuilder sb){
-    var lines=fast.Split('\n');var made=new List<Entity>();
+  static readonly Action<CadObject,ulong> HSd=(Action<CadObject,ulong>)Delegate.CreateDelegate(typeof(Action<CadObject,ulong>),HS);
+  static void SetH(CadObject o,ulong h){HSd(o,h);}
+  static void AddFast(CadDocument doc,int[] cd,double[] nv,string strs,string seq,StringBuilder sb){
+    var S=(strs??"").Split('\n');var made=new List<Entity>();
     var LY=new Dictionary<string,Layer>(StringComparer.OrdinalIgnoreCase);foreach(var l in doc.Layers)LY[l.Name]=l;
     var LT=new Dictionary<string,LineType>(StringComparer.OrdinalIgnoreCase);foreach(var l in doc.LineTypes)LT[l.Name]=l;
-    int k=0;
-    while(k+1<lines.Length){
-      if(lines[k]!="0"){k++;continue;}
-      string type=lines[k+1];k+=2;
+    int k=0,N=cd.Length;
+    while(k<N){
+      if(cd[k]!=0){k++;continue;}
+      int ty=(int)nv[k];k++;
       string lay="0",lt=null;short aci=-1;long tc=-1;short lw=-999;double lts=double.NaN;int tra=-1;ulong hd=0;
       var p=new double[6];double r=0,a1=0,a2=0,cw=double.NaN,el=0;int fl=0;var V=new List<LwPolyline.Vertex>();LwPolyline.Vertex cur=null;
-      while(k+1<lines.Length&&lines[k]!="0"){
-        int c=int.Parse(lines[k],CultureInfo.InvariantCulture);string v=lines[k+1];k+=2;
+      while(k<N&&cd[k]!=0){
+        int c=cd[k];double v=nv[k];k++;
         switch(c){
-          case 5:hd=Convert.ToUInt64(v,16);break; case 330:case 100:break;
-          case 8:lay=v;break; case 6:lt=v;break; case 62:aci=short.Parse(v,CultureInfo.InvariantCulture);break; case 420:tc=long.Parse(v,CultureInfo.InvariantCulture);break;
-          case 370:lw=short.Parse(v,CultureInfo.InvariantCulture);break; case 48:lts=D(v);break; case 440:tra=int.Parse(v,CultureInfo.InvariantCulture);break;
-          case 10:if(type=="LWPOLYLINE"){cur=new LwPolyline.Vertex(new XY(D(v),0));V.Add(cur);}else p[0]=D(v);break;
-          case 20:if(type=="LWPOLYLINE")cur.Location=new XY(cur.Location.X,D(v));else p[1]=D(v);break;
-          case 30:p[2]=D(v);break; case 11:p[3]=D(v);break; case 21:p[4]=D(v);break; case 31:p[5]=D(v);break;
-          case 40:if(type=="LWPOLYLINE")cur.StartWidth=D(v);else r=D(v);break;
-          case 41:cur.EndWidth=D(v);break; case 42:cur.Bulge=D(v);break;
-          case 50:a1=D(v);break; case 51:a2=D(v);break;
-          case 90:break; case 70:fl=int.Parse(v,CultureInfo.InvariantCulture);break; case 43:cw=D(v);break; case 38:el=D(v);break;
-          default: throw new Exception("fast: code "+c+" in "+type);
+          case 5:hd=(ulong)v;break;
+          case 8:lay=S[(int)v];break; case 6:lt=S[(int)v];break; case 62:aci=(short)v;break; case 420:tc=(long)v;break;
+          case 370:lw=(short)v;break; case 48:lts=v;break; case 440:tra=(int)v;break;
+          case 10:if(ty==5){cur=new LwPolyline.Vertex(new XY(v,0));V.Add(cur);}else p[0]=v;break;
+          case 20:if(ty==5)cur.Location=new XY(cur.Location.X,v);else p[1]=v;break;
+          case 30:p[2]=v;break; case 11:p[3]=v;break; case 21:p[4]=v;break; case 31:p[5]=v;break;
+          case 40:if(ty==5)cur.StartWidth=v;else r=v;break;
+          case 41:cur.EndWidth=v;break; case 42:cur.Bulge=v;break;
+          case 50:a1=v;break; case 51:a2=v;break;
+          case 90:break; case 70:fl=(int)v;break; case 43:cw=v;break; case 38:el=v;break;
+          default: throw new Exception("fast: code "+c+" in type "+ty);
         }
       }
       Entity e;
-      switch(type){
-        case "LINE":e=new Line(new XYZ(p[0],p[1],p[2]),new XYZ(p[3],p[4],p[5]));break;
-        case "CIRCLE":e=new Circle(new XYZ(p[0],p[1],p[2]),r);break;
-        case "ARC":{var a=new Arc();a.Center=new XYZ(p[0],p[1],p[2]);a.Radius=r;a.StartAngle=a1*Math.PI/180;a.EndAngle=a2*Math.PI/180;e=a;break;}
-        case "POINT":e=new Point(new XYZ(p[0],p[1],p[2]));break;
-        case "LWPOLYLINE":{var q=new LwPolyline(V);q.Flags=(LwPolylineFlags)fl;if(!double.IsNaN(cw))q.ConstantWidth=cw;q.Elevation=el;e=q;break;}
-        default: throw new Exception("fast: type "+type);
+      switch(ty){
+        case 1:e=new Line(new XYZ(p[0],p[1],p[2]),new XYZ(p[3],p[4],p[5]));break;
+        case 2:e=new Circle(new XYZ(p[0],p[1],p[2]),r);break;
+        case 3:{var a=new Arc();a.Center=new XYZ(p[0],p[1],p[2]);a.Radius=r;a.StartAngle=a1*Math.PI/180;a.EndAngle=a2*Math.PI/180;e=a;break;}
+        case 4:e=new Point(new XYZ(p[0],p[1],p[2]));break;
+        case 5:{var q=new LwPolyline(V);q.Flags=(LwPolylineFlags)fl;if(!double.IsNaN(cw))q.ConstantWidth=cw;q.Elevation=el;e=q;break;}
+        default: throw new Exception("fast: type "+ty);
       }
       if(!LY.TryGetValue(lay,out var L)){L=new Layer(lay);doc.Layers.Add(L);LY[lay]=L;}e.Layer=L;
       if(lt!=null&&LT.TryGetValue(lt,out var T))e.LineType=T;

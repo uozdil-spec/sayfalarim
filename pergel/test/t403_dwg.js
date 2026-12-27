@@ -60,7 +60,7 @@ yay merkez 0,0 yarıçap 2 0 90`;
       const j=JSON.stringify(cleanDoc());loadDoc(JSON.parse(j),true);const s2=JSON.stringify(S(null).E.map(e=>[e.k,+e.len.toPrecision(12),+e.area.toPrecision(12)]).sort());return {m:c===rb,k:s1===s2,c:c.slice(0,160),b:rb.slice(0,160)};})()`);
     chk(M.m,f+': metraj tablosu DWG ile DXF 2018 aynı'+(M.m?'':' '+M.c+' | '+M.b));chk(M.k,f+': DWG\'den açılan çizim Pergel\'de kaydedip açınca aynı');
     /* hızlı yol ↔ yalnız DXF yolu: LibreDWG çıktısı alan alan aynı (sıra dahil) */
-    const Q=await ev(`(async()=>{const r=await acsWork({dxf:new TextEncoder().encode(window.__o18b),fast:null,seq:null,ver:'AC1032'});window.__o18b=null;const dbP=await (${W.__rd})(r.b);return (${W.__deep})(dbP,window.__dbF);})()`);
+    const Q=await ev(`(async()=>{const r=await acsWork({dxf:new TextEncoder().encode(window.__o18b),cd:null,ver:'AC1032'});window.__o18b=null;const dbP=await (${W.__rd})(r.b);return (${W.__deep})(dbP,window.__dbF);})()`);
     chk(Q.d===0,f+': doğrudan kurulan nesneler DXF yoluyla alan alan aynı ('+Q.len+' nesne, '+Q.n+' alan, fark '+Q.d+')'+(Q.d?' '+JSON.stringify(Q.ex||Q).slice(0,500):''));
   }
   /* Dışa aktar penceresinde düğme, gerçek kayıt yolu (saveFile yakalanır) */

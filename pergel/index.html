@@ -22797,10 +22797,10 @@ const LWS=[0,5,9,13,15,18,20,25,30,35,40,50,53,60,70,80,90,100,106,120,140,158,2
 function dxf2013(v18,F){return runS(dxf2013G(v18,F));}
 /* F verilirse (DWG kaydı): model alanındaki yalın LINE/CIRCLE/ARC/POINT/LWPOLYLINE kayıtları DXF metnine konmaz, aynı kod/değer çiftleriyle F.s'ye
    yazılır; F.q her üst düzey nesne için sırayı tutar ('D' DXF'te, 'F' F.s'de). ACadSharp bunları DXF okuyucusundan geçirmeden kurar (aynı veri, hızlı). */
-const DFT=new Set(['LINE','CIRCLE','ARC','POINT','LWPOLYLINE']),DFC=new Set([0,5,330,100,8,6,62,420,370,48,440,10,20,30,11,21,31,40,41,42,50,51,90,70,43,38]),DSUB=new Set(['VERTEX','SEQEND','ATTRIB']);
+const DFTY={LINE:1,CIRCLE:2,ARC:3,POINT:4,LWPOLYLINE:5},dfStr=(F,v)=>{let i=F.m.get(v);if(i==null){i=F.t.length;F.t.push(v);F.m.set(v,i);}return i;};const DFT=new Set(['LINE','CIRCLE','ARC','POINT','LWPOLYLINE']),DFC=new Set([0,5,330,100,8,6,62,420,370,48,440,10,20,30,11,21,31,40,41,42,50,51,90,70,43,38]),DSUB=new Set(['VERTEX','SEQEND','ATTRIB']);
 function dxfFastCut(out,k0,F){/* out[k0..]: bir nesnenin yazdığı çiftler; uygun olanları F'ye taşır */const n=out.length;if(n<=k0)return;const keep=[];let i=k0;
   while(i<n){let j=i+2;while(j<n&&out[j]!==0)j+=2;const t=out[i+1];let ok=DFT.has(t);if(ok)for(let k=i;k<j;k+=2)if(!DFC.has(out[k])){ok=false;break;}
-    if(ok){for(let k=i;k<j;k+=2)F.s.push(String(out[k]),String(out[k+1]));F.q.push('F');}else{for(let k=i;k<j;k++)keep.push(out[k]);if(!DSUB.has(t))F.q.push('D');}i=j;}
+    if(ok){for(let k=i;k<j;k+=2){const c=out[k],v=out[k+1];if(c===100||c===330)continue;F.c.push(c);F.v.push(c===0?DFTY[v]:c===5?parseInt(v,16):c===8||c===6?dfStr(F,v):+v);}F.q.push('F');}else{for(let k=i;k<j;k++)keep.push(out[k]);if(!DSUB.has(t))F.q.push('D');}i=j;}
   out.length=k0;for(const v of keep)out.push(v);}
 function* dxf2013G(v18,F){
   const out=[],w=(c,v)=>{out.push(c,v);},nf=v=>{const x=+v;if(!isFinite(x))return '0';const s=x.toPrecision(15).replace(/(\.\d*?)0+(e|$)/,'$1$2').replace(/\.(e|$)/,'$1');return s==='-0'?'0':s;};let H=0x40;const hx=()=>(H++).toString(16).toUpperCase();
@@ -22963,20 +22963,20 @@ let ACSW=null,ACSQ=Promise.resolve();
 function acsWork(m,tick){const job=()=>new Promise((res,rej)=>{
   if(!ACSW){if(typeof Worker==='undefined'){const e=new Error('noworker');e.noW=1;rej(e);return;}
     const src="let X=null;self.onmessage=async e=>{const d=e.data;try{if(!X){self.postMessage({s:'load'});const m=await import(d.js);const rt=await m.dotnet.create();X=(await rt.getAssemblyExports(rt.getConfig().mainAssemblyName)).Acs;}"+
-      "self.postMessage({s:'write'});const b=d.fast!=null?X.DxfToDwgFast(d.dxf,d.fast,d.seq,d.ver):X.DxfToDwg(d.dxf,d.ver);self.postMessage({b,notes:X.Notes(),t:X.Times()},[b.buffer]);}catch(err){self.postMessage({err:String(err&&err.message||err),st:!!X});}};";
+      "self.postMessage({s:'write'});const b=d.cd!=null?X.DxfToDwgFast(d.dxf,d.cd,d.nv,d.st,d.seq,d.ver):X.DxfToDwg(d.dxf,d.ver);self.postMessage({b,notes:X.Notes(),t:X.Times()},[b.buffer]);}catch(err){self.postMessage({err:String(err&&err.message||err),st:!!X});}};";
     try{ACSW=new Worker(URL.createObjectURL(new Blob([src],{type:'text/javascript'})),{type:'module'});}catch(er){const e=new Error('noworker');e.noW=1;rej(e);return;}}
   const W=ACSW,a=document.createElement('a');a.href='acs/_framework/dotnet.js';const js=a.href;if(!/^(https?|file):/.test(js)){rej(new Error('nourl'));return;}
   W.onerror=ev=>{ev.preventDefault&&ev.preventDefault();try{W.terminate();}catch(_){}if(ACSW===W)ACSW=null;rej(new Error('worker'));};
   W.onmessage=ev=>{const d=ev.data||{};if(d.s){if(tick)tick(d.s);return;}W.onmessage=W.onerror=null;if(d.err){if(!d.st){try{W.terminate();}catch(_){}if(ACSW===W)ACSW=null;}rej(new Error(d.err));return;}res(d);};
-  W.postMessage(Object.assign({js},m),[m.dxf.buffer]);});
+  W.postMessage(Object.assign({js},m),[m.dxf.buffer].concat(m.cd?[m.cd.buffer,m.nv.buffer]:[]));});
   const p=ACSQ.then(job,job);ACSQ=p.catch(()=>{});return p;}
 function acsRisk(notes){/* ACadSharp'ta AutoCAD'in açmadığı dosyaya dair açık hata kayıtları olan nesneler (Pergel'in DXF'i bunları yazmaz; gelirse söylenir) */
   const T={MINSERT:TRE('çok sıralı blok (MINSERT)','multiple block insert (MINSERT)'),MTEXTFRAME:TRE('çerçeveli çok satırlı yazı','framed multiline text'),MULTILEADER:TRE('çok oklu not','multileader'),TABLE:TRE('tablo nesnesi','table object')};
   const r=[];for(const l of String(notes||'').split('\n')){const m=/^RISK: (\w+) (\d+)/.exec(l);if(m)r.push((T[m[1]]||m[1])+' ('+m[2]+')');}return r;}
 async function dwg2018(tick){/* {b: DWG baytları, x: patlatılanlar, notes, t} — denemeler de bunu kullanır */
-  const F={s:[],q:[]};const s=await runG(dxf2013G(1,F),v=>tick&&tick({k:'dxf',p:v.p}));const X=dxf2013.last||{};
-  const dxf=new TextEncoder().encode(s),fast=F.s.length?F.s.join('\n')+'\n':'',seq=F.q.join('');
-  const r=await acsWork({dxf,fast,seq,ver:'AC1032'},st=>tick&&tick({k:st}));return {b:r.b,x:X,notes:r.notes,t:r.t,nf:F.q.filter(c=>c==='F').length};}
+  const F={c:[],v:[],t:[],m:new Map(),q:[]};const s=await runG(dxf2013G(1,F),v=>tick&&tick({k:'dxf',p:v.p}));const X=dxf2013.last||{};
+  /* doğrudan kurulacak nesneler sayı olarak gider: metni çözmek yazıcıda zaman alıyordu */const dxf=new TextEncoder().encode(s),cd=new Int32Array(F.c),nv=new Float64Array(F.v),st=F.t.join('\n'),seq=F.q.join('');
+  const r=await acsWork({dxf,cd,nv,st,seq,ver:'AC1032'},st=>tick&&tick({k:st}));return {b:r.b,x:X,notes:r.notes,t:r.t,nf:F.q.filter(c=>c==='F').length};}
 async function exportDWG18(){const P=progOpen(TRE('DWG (AutoCAD 2018) kaydediliyor','Saving DWG (AutoCAD 2018)'));let pc=.02,iv=null;
   const tk=v=>{if(v.k==='dxf')P(TRE('Çizim hazırlanıyor','Preparing the drawing'),.02+.28*(v.p||0));else if(v.k==='load')P(TRE('DWG yazıcısı yükleniyor (ilk kayıtta bir kez, yaklaşık 3 MB)','Loading the DWG writer (once, on the first save, about 3 MB)'),.32);
     else if(v.k==='write'){pc=.4;P(TRE('DWG yazılıyor','Writing the DWG'),pc);if(!iv)iv=setInterval(()=>{pc+=(.97-pc)*.04;P(null,pc);},400);}};
