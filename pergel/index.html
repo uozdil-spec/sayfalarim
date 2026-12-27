@@ -24023,7 +24023,9 @@ function dwgWork(buf,tick){return new Promise((res,rej)=>{
     if(m.h){db=m.h;n=Math.max(1,m.n||1);BR=((db.tables||{}).BLOCK_RECORD||{}).entries||[];db.entities=[];return;}
     if(m.e){const T=m.b==null?db.entities:(BR[m.b].entities||(BR[m.b].entities=[]));for(const q of m.e)T.push(q);k+=m.e.length;tick&&tick({p:.3+.7*k/n});return;}
     if(m.done){W.onmessage=W.onerror=null;res(db);}};
-  const base=document.baseURI||location.href;W.postMessage({js:new URL('dwg/dwg-reader.js'+VER,base).href,wasm:new URL('dwg/libredwg-web.wasm'+VER,base).href,buf},[buf]);});}
+  /* adres sayfanın kendi temel adresine göre çözülür (a öğesi; gömülü çerçevede de doğru); çözülemezse eski yol */
+  const abs=u=>{const x=document.createElement('a');x.href=u;return x.href;};let js,wasm;try{js=abs('dwg/dwg-reader.js'+VER);wasm=abs('dwg/libredwg-web.wasm'+VER);if(!/^(https?|file):/.test(js))throw 0;}catch(_){fail('nourl');return;}
+  W.postMessage({js,wasm,buf},[buf]);});}
 let OPENT0=0;
 async function openFile(file){OPENT0=performance.now();
   const name=file.name||'',ext=name.split('.').pop().toLowerCase(),base=name.replace(/\.[^.]+$/,'').replace(/\.pergel$/i,'');
