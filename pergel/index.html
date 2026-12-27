@@ -22715,6 +22715,8 @@ function aciHex(i){
 }
 const ACI=[];for(let i=1;i<=255;i++){const h=aciHex(i);if(h){const n=parseInt(h.slice(1),16);ACI.push([i,n>>16&255,n>>8&255,n&255]);}}
 const aciCache={};
+/* Pergel'in beyazı (#ffffff) AutoCAD'in 7 numaralı rengidir (zemine göre beyaz/siyah): DWG/DXF'te gerçek renk (420) yazılmaz, yoksa beyaz kâğıtta ve baskıda kaybolur. Açılışta ACI 7 → #ffffff (aciHex). */
+function isAci7W(c){return /^#?ffffff$/i.test(String(c||'').trim());}
 function nearestAci(hex){if(aciCache[hex])return aciCache[hex];const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;if(r>245&&g>245&&b>245||r<12&&g<12&&b<12)return aciCache[hex]=7;
   let best=1e9,bi=7;for(const a of ACI){if(a[0]===7||a[0]===255)continue;const d=(a[1]-r)**2+(a[2]-g)**2+(a[3]-b)**2;if(d<best){best=d;bi=a[0];}}return aciCache[hex]=bi;}
 
@@ -22841,7 +22843,7 @@ function* dxf2013G(v18,F){
   tab('LTYPE',Hh.LTT,LT.length);for(const [n,pt] of LT){rec('LTYPE',hx(),Hh.LTT,'AcDbLinetypeTableRecord',n);w(3,'');w(72,65);w(73,pt.length);w(40,nf(pt.reduce((a,b)=>a+Math.abs(b),0)));for(const d of pt){w(49,nf(d));w(74,0);}}w(0,'ENDTAB');
   const lys=doc.layers.slice();tab('LAYER',Hh.LAY,lys.length+(LN.has('__0')?1:0));
   if(LN.has('__0')){rec('LAYER',hx(),Hh.LAY,'AcDbLayerTableRecord','0');w(62,7);w(6,'Continuous');w(370,-3);w(390,Hh.PH);w(347,Hh.MG);}
-  for(const ly of lys){const fl=(ly.lock?4:0);rec('LAYER',hx(),Hh.LAY,'AcDbLayerTableRecord',LN.get(ly.id),fl);const ac=nearestAci(ly.color||'#ffffff');w(62,(ly.on===false?-1:1)*ac);if(ly.color){const v=parseInt(String(ly.color).slice(1),16);if(isFinite(v))w(420,v);}w(6,ltOf(ly.lt)||'Continuous');if(ly.np)w(290,0);w(370,ly.lw>0?lwSnap(ly.lw):-3);w(390,Hh.PH);w(347,Hh.MG);}w(0,'ENDTAB');
+  for(const ly of lys){const fl=(ly.lock?4:0);rec('LAYER',hx(),Hh.LAY,'AcDbLayerTableRecord',LN.get(ly.id),fl);const ac=nearestAci(ly.color||'#ffffff');w(62,(ly.on===false?-1:1)*ac);if(ly.color&&!isAci7W(ly.color)){const v=parseInt(String(ly.color).slice(1),16);if(isFinite(v))w(420,v);}w(6,ltOf(ly.lt)||'Continuous');if(ly.np)w(290,0);w(370,ly.lw>0?lwSnap(ly.lw):-3);w(390,Hh.PH);w(347,Hh.MG);}w(0,'ENDTAB');
   tab('STYLE',Hh.STY,1+fns.size);rec('STYLE',hx(),Hh.STY,'AcDbTextStyleTableRecord','Standard');w(40,0);w(41,1);w(50,0);w(71,0);w(42,2.5);w(3,'arial.ttf');w(4,'');
   for(const k of fns){rec('STYLE',hx(),Hh.STY,'AcDbTextStyleTableRecord','PERGEL_'+k.toUpperCase());w(40,0);w(41,1);w(50,0);w(71,0);w(42,2.5);w(3,FNF[k]);w(4,'');}w(0,'ENDTAB');
   tab('VIEW',Hh.VIEW,0);w(0,'ENDTAB');tab('UCS',Hh.UCS,0);w(0,'ENDTAB');
@@ -22853,7 +22855,7 @@ function* dxf2013G(v18,F){
   for(const [,b] of BN){rec('BLOCK_RECORD',b.h,Hh.BR,'AcDbBlockTableRecord',b.n);w(340,'0');w(280,1);w(281,0);}for(const [,b] of EAB){rec('BLOCK_RECORD',b.h,Hh.BR,'AcDbBlockTableRecord',b.n);w(340,'0');w(280,1);w(281,0);}w(0,'ENDTAB');w(0,'ENDSEC');
   /* ortak varlık başı */
   let OWN=Hh.MS,LY0=null;
-  const head=(type,e,sub,own)=>{const hh=hx();w(0,type);w(5,hh);w(330,own||OWN);head.h=hh;w(100,'AcDbEntity');w(8,LY0||LN.get(e.l)||'0');const lt=ltOf(e.lt);if(lt)w(6,lt);if(e.col){w(62,nearestAci(e.col));const v=parseInt(String(e.col).slice(1),16);if(isFinite(v))w(420,v);}if(e.lw>0)w(370,lwSnap(e.lw));if(e.lts>0&&Math.abs(e.lts-1)>1e-9)w(48,nf(e.lts));if(e.op!=null&&e.op<1&&e.op>=0)w(440,0x02000000|Math.round(e.op*255));if(sub)w(100,sub);};
+  const head=(type,e,sub,own)=>{const hh=hx();w(0,type);w(5,hh);w(330,own||OWN);head.h=hh;w(100,'AcDbEntity');w(8,LY0||LN.get(e.l)||'0');const lt=ltOf(e.lt);if(lt)w(6,lt);if(e.col){w(62,nearestAci(e.col));const v=parseInt(String(e.col).slice(1),16);if(isFinite(v)&&!isAci7W(e.col))w(420,v);}if(e.lw>0)w(370,lwSnap(e.lw));if(e.lts>0&&Math.abs(e.lts-1)>1e-9)w(48,nf(e.lts));if(e.op!=null&&e.op<1&&e.op>=0)w(440,0x02000000|Math.round(e.op*255));if(sub)w(100,sub);};
   const P=(i,p)=>{w(10+i,nf(p[0]));w(20+i,nf(p[1]));w(30+i,nf(p[2]||0));};
   const ocsOf=n=>{const ax=nrm3(Math.abs(n[0])<1/64&&Math.abs(n[1])<1/64?cross3([0,1,0],n):cross3([0,0,1],n)),ay=cross3(n,ax);return {ax,ay,o:p=>[dt3(p,ax),dt3(p,ay),dt3(p,n)]};};
   const mtx=t=>String(t).replace(/\\/g,'\\\\').replace(/\{/g,'\\{').replace(/\}/g,'\\}').split('\n').join('\\P');
@@ -22887,9 +22889,15 @@ function* dxf2013G(v18,F){
       for(const r of tri){head('VERTEX',e,'AcDbVertex',ph);w(100,'AcDbFaceRecord');w(10,0);w(20,0);w(30,0);w(70,128);w(71,r[0]);w(72,r[1]);w(73,r[2]);}
       head('SEQEND',e,null,ph);t0=t;}};
   /* katı: kesin B-rep'in ekran üçgenleri; her katı kendi çok yüzlü ağı (önce tek tek 3DFACE idi, açınca katmandaki yüzler birleşip katı sayısı kayboluyordu) */
+  /* Köşe paylaşımı keskin kenarda kesilir (SMC 30°): görüntüleyiciler (AutoCAD, Autodesk Viewer) ortak köşedeki yüzlerin normallerini ortalar; düz yüzle delik/yan yüz aynı köşeyi paylaşınca düz üst yüz gölgeli görünüyordu.
+     Yüz yönleri birbirine 30°'den yakın üçgenler (eğri yüzün komşu dilimleri, aynı düzlemdeki üçgenler) köşeyi paylaşır: eğri yüz yumuşak, iç kenarlar görünmez kalır; geometri ve köşe koordinatları değişmez. */
+  const SMC=Math.cos(30*Math.PI/180);
   const solidOut=e=>{const g=buildObj(e,false);g.updateMatrixWorld(true);const v=new THREE.Vector3();X2.solid=1;const V=[],F=[],key=new Map();
-    g.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.attributes.position,idx=o.geometry.index,n=idx?idx.count:pos.count;const id=k=>{v.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld);const x=v.x+O[0],y=v.y+O[1],z=v.z+O[2],kk=x+','+y+','+z;let j=key.get(kk);if(j==null){j=V.length/3;V.push(x,y,z);key.set(kk,j);}return j;};
-      for(let i=0;i+2<n;i+=3){const a=id(idx?idx.getX(i):i),b=id(idx?idx.getX(i+1):i+1),c=id(idx?idx.getX(i+2):i+2);if(a!==b&&b!==c&&a!==c)F.push(a,b,c);}});dispose(g);if(F.length)pfOut(e,V,F,1);};
+    g.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.attributes.position,idx=o.geometry.index,n=idx?idx.count:pos.count;const pt=k=>{v.fromBufferAttribute(pos,k).applyMatrix4(o.matrixWorld);return [v.x+O[0],v.y+O[1],v.z+O[2]];};
+      for(let i=0;i+2<n;i+=3){const A=pt(idx?idx.getX(i):i),B=pt(idx?idx.getX(i+1):i+1),C=pt(idx?idx.getX(i+2):i+2),ka=A.join(','),kb=B.join(','),kc=C.join(',');if(ka===kb||kb===kc||ka===kc)continue;
+        const u=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],w2=[C[0]-A[0],C[1]-A[1],C[2]-A[2]],nn=[u[1]*w2[2]-u[2]*w2[1],u[2]*w2[0]-u[0]*w2[2],u[0]*w2[1]-u[1]*w2[0]],l=Math.hypot(nn[0],nn[1],nn[2]);if(!(l>0))continue;const N=[nn[0]/l,nn[1]/l,nn[2]/l];
+        const id=(P,kk)=>{let L=key.get(kk);if(!L){L=[];key.set(kk,L);}for(const q of L)if(q.n[0]*N[0]+q.n[1]*N[1]+q.n[2]*N[2]>=SMC)return q.j;const j=V.length/3;V.push(P[0],P[1],P[2]);L.push({n:N,j});return j;};
+        F.push(id(A,ka),id(B,kb),id(C,kc));}});dispose(g);if(F.length)pfOut(e,V,F,1);};
   const ent=e=>{
     if(e.cg&&!e.xl&&!e.ray)return;
     switch(e.t){
