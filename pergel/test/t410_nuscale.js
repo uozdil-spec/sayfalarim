@@ -45,11 +45,14 @@ def ell_len(rx,ry,t0,t1):
         a=t0+i*h;x=a+(GX+1)*h/2;s+=float(np.sum(GW*np.sqrt((rx*np.sin(x))**2+(ry*np.cos(x))**2)))*h/2
     return s
 def one(e,out):
-    t=e.dxftype();o={'t':t}
-    if t in('CIRCLE','ARC'):e=e.to_ellipse(replace=False);t='ELLIPSE';o['t']=t
+    t=e.dxftype();o={'t':t};ct=None
+    if t in('CIRCLE','ARC'):
+        from ezdxf.math import ConstructionEllipse
+        oc=e.ocs();r=e.dxf.radius;a0=math.radians(e.dxf.start_angle) if t=='ARC' else 0.0;a1=math.radians(e.dxf.end_angle) if t=='ARC' else 2*math.pi
+        ct=ConstructionEllipse(center=oc.to_wcs(e.dxf.center),major_axis=oc.to_wcs((r,0,0)),extrusion=e.dxf.extrusion,ratio=1,start_param=a0,end_param=a1);t='ELLIPSE';o['t']=t
     if t=='LINE':o['p']=[L(e.dxf.start),L(e.dxf.end)];o['len']=(e.dxf.end-e.dxf.start).magnitude
     elif t=='ELLIPSE':
-        ct=e.construction_tool();o['c']=L(ct.center);o['rx']=ct.major_axis.magnitude;o['ry']=ct.minor_axis.magnitude;o['u']=L(ct.major_axis.normalize())
+        ct=ct or e.construction_tool();o['c']=L(ct.center);o['rx']=ct.major_axis.magnitude;o['ry']=ct.minor_axis.magnitude;o['u']=L(ct.major_axis.normalize())
         sp=(ct.end_param-ct.start_param)%(2*math.pi)
         o['full']=sp<1e-9 or abs(sp-2*math.pi)<1e-9
         if o['full']:sp=2*math.pi
@@ -68,8 +71,7 @@ def collect(ins,out,M=None):
     for c in blk.query('INSERT'):
         Mc=c.matrix44()@Mp
         for q in doc.blocks.get(c.dxf.name):
-            if q.dxftype() in('CIRCLE','ARC'):w=q.to_ellipse(replace=False)
-            else:w=q.copy()
+            w=q.to_ellipse(replace=False) if q.dxftype() in('CIRCLE','ARC') else q.copy()
             w.transform(Mc);one(w,out)
 def hatch_ref(ins):
     # blok içindeki taramalar: sınır alanı ve desen çizgileri blok koordinatında üretilir, yerleşim matrisiyle dünyaya taşınır
