@@ -85,7 +85,7 @@ def carea(items):
       wireGroup.traverse(o=>{if(!o.material||!o.material.color||o.material.color.getHex()!==col)return;if(o.isLineSegments||o.isLineSegments2)segLen(o,acc);else if(o.isMesh)triA(o,acc);});
       const oi=objMap.get(e.id);if(oi)oi.traverse(o=>{if(o.isMesh&&o.material&&o.material.color&&o.material.color.getHex()===col)triA(o,acc);});
       /* beklenen: bloğun kendi koordinatındaki parçalar (ekrandaki ile aynı bölme), yerleşimin dönüşümüyle dünyaya; sınırlar: iç içe olanlar (çocukta) + yerleşimin kendisi */
-      const m=insM(e),T=(x,y)=>[m[0]*x+m[1]*y+m[5],m[2]*x+m[3]*y+m[6]],TP=P=>({w:P.w.map(q=>T(q[0],q[1])),inv:P.inv,ow:P.ow?P.ow.map(q=>T(q[0],q[1])):null}),top=xcTop(e),f=Object.assign({},e,{p:[0,0,0],rot:0,s:1,mx:false,xc:undefined}),items=[],tris=[];
+      const m=insM(e),T=(x,y)=>[m[0]*x+m[1]*y+m[5],m[2]*x+m[3]*y+m[6]],TP=P=>({w:P.w.map(q=>T(q[0],q[1])),inv:P.inv,ow:P.ow?P.ow.map(q=>T(q[0],q[1])):null}),top=xcTop(e),f=Object.assign({},e,{p:[0,0,0],rot:0,s:1,mx:false,xc:undefined,nu:undefined,zs:undefined}),items=[],tris=[];
       for(const c of insEnts(f,0,1)){if(c.t==='point'||c.t==='text')continue;const xp=(c._xp||[]).map(TP).concat(top?[{w:top.w,inv:top.inv,ow:top.ow}]:[]);
         if(isWire(c)){const w=wirePts(c),a=w.a,n2=a.length/3,s=[],P=k=>T(a[k],a[k+1]);const sp=(i,j)=>{const A=P(i),B=P(j);s.push(A[0],A[1],B[0],B[1]);};
           if(w.pairs)for(let k=0;k+5<a.length;k+=6)sp(k,k+3);else for(let i=0;i+1<n2||(w.closed&&i<n2&&n2>2);i++)sp(i*3,((i+1)%n2)*3);items.push({s,xp});
