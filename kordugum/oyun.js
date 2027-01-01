@@ -304,8 +304,8 @@ $('#uyku').addEventListener('pointerdown', function (e) { e.preventDefault(); e.
 
 /* ---------- başlat ---------- */
 var SUR = (document.querySelector('meta[name=surum]') || {}).content || '1';
-function hata(m) { var y = $('#yok'); y.innerHTML = m; y.style.display = 'flex'; }
-try { KS.kur(cv, { q: A.q }); } catch (e) { hata('Bu tarayıcı 3B çizimi (WebGL) açamadı.<br>Tarayıcını güncelleyip yeniden dene.'); return; }
+function hata(m) { var y = $('#yok'); y.innerHTML = '<div>' + m + '</div>'; y.style.display = 'flex'; }
+try { KS.kur(cv, { q: A.q }); } catch (e) { hata('Bu tarayıcı 3B çizimi (WebGL) açamadı.<br>Tarayıcını güncelleyip yeniden dene.<br><br><a href="../index.html" style="color:#f0d48a">Tüm oyunlar</a>'); return; }
 cv.addEventListener('webglcontextlost', function (e) { e.preventDefault(); }); cv.addEventListener('webglcontextrestored', function () { location.reload(); });
 KS.egim(EG[A.egim]); kenar(); vitrin(); goster('ana'); oled();
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { yerlesim(); });
