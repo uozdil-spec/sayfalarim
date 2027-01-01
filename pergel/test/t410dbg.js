@@ -22,7 +22,8 @@ d2,au=recover.read(io.BytesIO(T.encode('utf8')))
 import logging,io as _io
 buf=_io.StringIO();h=logging.StreamHandler(buf);logging.getLogger('ezdxf').addHandler(h);logging.getLogger('ezdxf').setLevel(logging.DEBUG)
 d=ezdxf.read(io.StringIO(T));logging.getLogger('ezdxf').removeHandler(h)
-'LOG: '+buf.getvalue()[:3000]+' | layouts: '+str([ (l.name,len(l)) for l in d.layouts])+' db '+str(len(d.entitydb))`));
+'LOG: '+buf.getvalue()[:300]+' root '+str(d.rootdict.dxf.handle)+' C: '+str(d.entitydb.get('C'))+' 22: '+str(d.entitydb.get('22'))+' 1F: '+str(d.entitydb.get('1F'))+' 50: '+str(d.entitydb.get('50'))+' secs '+str([s for s in ('HEADER','CLASSES','TABLES','BLOCKS','ENTITIES','OBJECTS') if ('SECTION\\n  2\\n'+s) in T or ('SECTION\\n2\\n'+s) in T])+' | layouts: '+str([ (l.name,len(l)) for l in d.layouts])+' db '+str(len(d.entitydb))`));
   const i=dx.indexOf('ENTITIES');log(dx.slice(i,i+600).replace(/\n/g,'|'));
   const j=dx.indexOf('*Model_Space');log(dx.slice(Math.max(0,j-300),j+200).replace(/\n/g,'|'));
+  {const o=dx.indexOf('OBJECTS');log('OBJ: '+dx.slice(o-60,o+1400).replace(/\n/g,'|'));const hs=dx.indexOf('SECTION');log('HEAD: '+dx.slice(0,900).replace(/\n/g,'|'));}
   log('BİTTİ');}
