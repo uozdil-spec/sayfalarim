@@ -173,7 +173,7 @@ json.dumps(o)`));
   chk(X.un,'geri al eski yerleşimi birebir getiriyor');
   /* ?img=1 görsel denetim: Pergel'in tek bloğu (solda) ve ezdxf'in patlattığı aynı çizim (sağda) */
   {const ex=py.runPython(`
-d2=ezdxf.read(io.StringIO(T));m2=d2.modelspace()
+d2,_au=recover.read(io.BytesIO(T.encode('utf8')));m2=d2.modelspace()  # Pergel CRLF yazar; StringIO satır sonunu çevirmez, recover baytla okur
 for e in list(m2.query('INSERT')):
     if e.dxf.layer in ('A','B'):
         for v in e.virtual_entities():
@@ -181,7 +181,7 @@ for e in list(m2.query('INSERT')):
                 for w in v.virtual_entities():m2.add_entity(w)
             else:m2.add_entity(v)
     m2.delete_entity(e)
-s2=io.StringIO();d2.write(s2);s2.getvalue()`);W.__ex=ex;log('  ex: '+py.runPython(`str(sorted(__import__('collections').Counter((q.dxftype(),q.dxf.layer) for q in ezdxf.read(io.StringIO(`+JSON.stringify(ex)+`)).modelspace()).items()))`));
+s2=io.StringIO();d2.write(s2);s2.getvalue()`);W.__ex=ex;
    const S=ev(`(()=>{const sv=()=>{const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});return r&&r.svg;};const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id;for(const e of doc.entities)if(!(e.l===lyId('A')||e.l===lyId('B')))HID.add(e.id);const a=sv();HID.clear();
      const res=importRaw(parseDXF(__ex),'ex');finishImport(res,'ex');closeModal(false);const b=sv();window.__two=[a,b];return {a:!!a,b:!!b,nil:doc.entities.filter(e=>e.t==='ins').map(e=>(doc.layers.find(l=>l.id===e.l)||{}).name+'/'+((doc.blocks[e.b]||{}).name||e.b)).join(','),ni:doc.entities.filter(e=>e.t==='ins'&&(e.l===lyId('A')||e.l===lyId('B'))).length};})()`);
    if(S.ni)log('  ex ins: '+S.nil);chk(S.a&&S.b&&S.ni===0,'görsel karşılaştırma için pafta çizildi (Pergel bloğu / ezdxf patlatması)');
