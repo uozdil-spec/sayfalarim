@@ -16,12 +16,12 @@ var EG = [.02, .15, .3];
 
 /* ---------- bölümler ---------- */
 var BOL = [
-  { ad: 'İlmek', alt: 'Ceviz tahta, pamuk ip', t: { tahta: 'ceviz', civi: 'mese', ip: 'pamuk', renk: 'canli', kumas: 0x1e4034 } },
-  { ad: 'Örgü', alt: 'Meşe tahta, jüt ip', t: { tahta: 'mese', civi: 'ceviz', ip: 'jut', renk: 'dogal', kumas: 0x2c3344 } },
-  { ad: 'Kement', alt: 'Mermer tahta, ipek ip, vidalı çiviler', t: { tahta: 'mermer', civi: 'abanoz', ip: 'ipek', renk: 'canli', kumas: 0x1a1d25 } },
-  { ad: 'Halat', alt: 'Zeytin ağacı, pamuk halat', t: { tahta: 'zeytin', civi: 'abanoz', ip: 'pamuk', renk: 'canli', kumas: 0x182c50 } },
-  { ad: 'Sırma', alt: 'Abanoz tahta, sırmalı ipek', t: { tahta: 'abanoz', civi: 'zeytin', ip: 'sim', renk: 'canli', kumas: 0x451828 } },
-  { ad: 'Kördüğüm', alt: 'Ceviz tahta, ipek; en zor düğümler', t: { tahta: 'ceviz', civi: 'abanoz', ip: 'ipek', renk: 'canli', kumas: 0x0f3a40 } }
+  { ad: 'İlmek', alt: 'Ceviz tahta, pamuk ip', t: { tahta: 'ceviz', civi: 'mese', ip: 'pamuk', renk: 'canli', kumas: 0x1e4034, motif: 'lale' } },
+  { ad: 'Örgü', alt: 'Meşe tahta, jüt ip', t: { tahta: 'mese', civi: 'ceviz', ip: 'jut', renk: 'dogal', kumas: 0x2c3344, motif: 'gecme' } },
+  { ad: 'Kement', alt: 'Mermer tahta, ipek ip, vidalı çiviler', t: { tahta: 'mermer', civi: 'abanoz', ip: 'ipek', renk: 'canli', kumas: 0x1a1d25, motif: 'rumi' } },
+  { ad: 'Halat', alt: 'Zeytin ağacı, pamuk halat', t: { tahta: 'zeytin', civi: 'abanoz', ip: 'pamuk', renk: 'canli', kumas: 0x182c50, motif: 'lale' } },
+  { ad: 'Sırma', alt: 'Abanoz tahta, sırmalı ipek', t: { tahta: 'abanoz', civi: 'zeytin', ip: 'sim', renk: 'canli', kumas: 0x451828, motif: 'rumi' } },
+  { ad: 'Kördüğüm', alt: 'Ceviz tahta, ipek; en zor düğümler', t: { tahta: 'ceviz', civi: 'abanoz', ip: 'ipek', renk: 'canli', kumas: 0x0f3a40, motif: 'gecme' } }
 ];
 var SER = ['Kolay', 'Orta', 'Zor'], N0 = KB.b.reduce(function (a, b) { a.push(a[a.length - 1] + b.length); return a; }, [0]), TOP = N0[N0.length - 1];
 function bolOf(i) { var b = 0; while (i >= N0[b + 1]) b++; return { b: b, k: i - N0[b] }; }

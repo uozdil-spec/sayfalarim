@@ -65,12 +65,35 @@ function serit(A, w, z, mat) { /* kakma şerit */
   const c = new T.CatmullRomCurve3(A.map(p => new T.Vector3(p.x, p.y, z)), true, 'centripetal'); const g = new T.TubeGeometry(c, 240, w, 6, true); g.translate(0, 0, -z); g.scale(1, 1, .35); g.translate(0, 0, z); const m = new T.Mesh(g, mat); m.receiveShadow = true; return m;
 }
 function temizle(g) { for (let i = g.children.length - 1; i >= 0; i--) { const c = g.children[i]; g.remove(c); c.traverse(x => { if (x.geometry && !x.userData.keep) x.geometry.dispose(); if (x.material && !x.userData.keepM) { if (x.userData.tex) x.material.map && x.material.map.dispose(); x.material.dispose(); } }); } }
-function yildiz(g, x, y, r, n, lw) { g.lineWidth = lw; for (let k = 0; k < 2; k++) { g.beginPath(); for (let i = 0; i <= 4; i++) { const a = i * TAU / 4 + k * TAU / 8; g[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * r, y + Math.sin(a) * r); } g.stroke(); } g.beginPath(); g.arc(x, y, r * .54, 0, 7); g.stroke(); }
-function motif(renk) {
-  const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.strokeStyle = renk; g.lineJoin = 'round'; g.translate(512, 512);
-  yildiz(g, 0, 0, 200, 8, 5); yildiz(g, 0, 0, 176, 8, 2);
-  for (let i = 0; i < 8; i++) { g.save(); g.rotate(i * TAU / 8); yildiz(g, 300, 0, 74, 8, 3); g.beginPath(); g.moveTo(200, 0); g.lineTo(226, 0); g.stroke(); g.restore(); }
-  g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 404, 0, 7); g.stroke(); g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 416, 0, 7); g.stroke();
+/* iç kumaştaki işleme: yalnız kıvrımlı, bitkisel çizgiler (yıldız ve çokgen yok) */
+function yol(g, a, dol) { g.beginPath(); g.moveTo(a[0], a[1]); for (let i = 2; i < a.length; i += 6) g.bezierCurveTo(a[i], a[i + 1], a[i + 2], a[i + 3], a[i + 4], a[i + 5]); if (dol) { g.globalAlpha = dol; g.fill(); g.globalAlpha = 1; } g.stroke(); }
+function cift(g, a, dol) { yol(g, a, dol); g.save(); g.scale(1, -1); yol(g, a, dol); g.restore(); }
+function don(g, n, f, k) { for (let i = 0; i < n; i++) { g.save(); g.rotate((i + (k || 0)) * TAU / n); f(i); g.restore(); } }
+const MOTIF = {
+  lale(g) { /* lale çelengi */
+    g.lineWidth = 4; don(g, 8, () => { cift(g, [150, 0, 176, 10, 196, 0, 214, 0]); 
+      yol(g, [214, 0, 222, -34, 262, -44, 330, -30, 306, -14, 300, -8, 352, 0, 300, 8, 306, 14, 330, 30, 262, 44, 222, 34, 214, 0], .22);
+      cift(g, [232, 0, 256, -18, 286, -18, 318, 0]); });
+    g.lineWidth = 3; don(g, 8, () => { cift(g, [120, 0, 170, 6, 205, 40, 262, 26, 232, 0, 190, -14, 120, 0], .12); g.beginPath(); g.arc(300, 0, 7, 0, 7); g.fill(); g.beginPath(); g.arc(326, 0, 4, 0, 7); g.fill(); }, .5);
+    g.lineWidth = 3.5; don(g, 12, () => yol(g, [40, 0, 62, -26, 92, -22, 112, 0, 92, 22, 62, 26, 40, 0], .18)); g.beginPath(); g.arc(0, 0, 30, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 11, 0, 7); g.fill();
+  },
+  gecme(g) { /* birbirine geçen ip örgüsü */
+    const tel = (r, a, k, f, w) => { g.lineWidth = w; g.beginPath(); for (let i = 0; i <= 720; i++) { const t = i / 720 * TAU, q = r + a * Math.sin(k * t + f); g[i ? 'lineTo' : 'moveTo'](Math.cos(t) * q, Math.sin(t) * q); } g.stroke(); };
+    for (let i = 0; i < 3; i++) { tel(296, 44, 12, i * TAU / 3, 4); tel(296, 33, 12, i * TAU / 3, 1.5); }
+    for (let i = 0; i < 2; i++) { tel(182, 24, 14, i * TAU / 2, 3); }
+    g.lineWidth = 3.5; don(g, 10, () => yol(g, [44, 0, 70, -32, 108, -26, 138, 0, 108, 26, 70, 32, 44, 0], .18)); don(g, 10, () => { g.beginPath(); g.arc(122, 0, 5, 0, 7); g.fill(); }, .5); g.beginPath(); g.arc(0, 0, 32, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 12, 0, 7); g.fill();
+  },
+  rumi(g) { /* kıvrık dal ve yapraklar */
+    don(g, 7, () => { g.lineWidth = 4; yol(g, [96, 0, 150, -84, 262, -96, 300, -22, 318, 26, 276, 62, 244, 38, 222, 18, 240, -10, 262, 2]);
+      g.lineWidth = 3; yol(g, [172, -66, 196, -124, 250, -138, 300, -126, 268, -112, 250, -92, 214, -79, 196, -72, 184, -68, 172, -66], .22); yol(g, [300, -22, 344, -30, 356, -64, 342, -104, 330, -74, 306, -62, 300, -22], .22); yol(g, [136, -42, 150, -6, 178, 10, 206, 6, 186, -8, 176, -34, 136, -42], .2);
+      g.beginPath(); g.arc(262, 3, 8, 0, 7); g.fill(); g.beginPath(); g.arc(352, 20, 5, 0, 7); g.fill(); });
+    g.lineWidth = 3.5; don(g, 14, () => yol(g, [38, 0, 56, -16, 76, -14, 92, 0, 76, 14, 56, 16, 38, 0], .18)); g.beginPath(); g.arc(0, 0, 28, 0, 7); g.stroke(); g.beginPath(); g.arc(0, 0, 10, 0, 7); g.fill();
+  }
+};
+function motif(renk, ad) {
+  const c = document.createElement('canvas'); c.width = c.height = 1024; const g = c.getContext('2d'); g.strokeStyle = g.fillStyle = renk; g.lineJoin = g.lineCap = 'round'; g.translate(512, 512);
+  g.save(); g.rotate(-TAU / 4); (MOTIF[ad] || MOTIF.lale)(g); g.restore();
+  g.lineWidth = 3; g.beginPath(); g.arc(0, 0, 404, 0, 7); g.stroke(); g.lineWidth = 1.5; g.beginPath(); g.arc(0, 0, 416, 0, 7); g.stroke(); don(g, 60, () => { g.beginPath(); g.arc(391, 0, 2.6, 0, 7); g.fill(); });
   const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
 }
 function imza(sh, d, h, koyu) { /* çemberin altına işlenmiş imza */
@@ -97,7 +120,7 @@ export function tahta(sh, tema) {
   /* iç kumaş */
   const lm = new T.MeshPhysicalMaterial({ map: tex('keten', true, 5), normalMap: tex('keten_n', false, 5), normalScale: new T.Vector2(.7, .7), color: tema.kumas, roughness: 1, sheen: .5, sheenRoughness: .5, sheenColor: new T.Color(tema.kumas).lerp(new T.Color(0xffffff), .25) });
   const cs = new T.Shape(off(-.12)), cg = new T.ShapeGeometry(cs); const cu = cg.attributes.uv, cp = cg.attributes.position; for (let i = 0; i < cu.count; i++) cu.setXY(i, cp.getX(i) / 2 + .5, cp.getY(i) / 2 + .5); const cl = new T.Mesh(cg, lm); cl.position.z = -.185; cl.receiveShadow = true; G.add(cl);
-  const mo = new T.Mesh(new T.PlaneGeometry(1.5 * Math.min(1, sh.rx + .02), 1.5 * Math.min(1, sh.rx + .02)), new T.MeshStandardMaterial({ map: motif('#e7c67c'), transparent: true, metalness: .55, roughness: .42, opacity: .34, normalMap: tex('keten_n', false, 5) })); mo.userData.tex = 1; mo.position.z = -.183; mo.receiveShadow = true; G.add(mo);
+  const mo = new T.Mesh(new T.PlaneGeometry(1.5 * Math.min(1, sh.rx + .02), 1.5 * Math.min(1, sh.rx + .02)), new T.MeshStandardMaterial({ map: motif('#e7c67c', tema.motif), transparent: true, metalness: .55, roughness: .42, opacity: .42, normalMap: tex('keten_n', false, 5) })); mo.userData.tex = 1; mo.position.z = -.183; mo.receiveShadow = true; G.add(mo);
   /* masa: kenarlara doğru tam siyaha döner (OLED) */
   const mc = document.createElement('canvas'); mc.width = mc.height = 256; const mg = mc.getContext('2d'), gr = mg.createRadialGradient(118, 112, 40, 128, 128, 126); gr.addColorStop(0, '#2b2622'); gr.addColorStop(.6, '#17130f'); gr.addColorStop(.86, '#050403'); gr.addColorStop(1, '#000'); mg.fillStyle = gr; mg.fillRect(0, 0, 256, 256);
   const mtx = new T.CanvasTexture(mc); mtx.colorSpace = T.SRGBColorSpace; const masa = new T.Mesh(new T.PlaneGeometry(4.6, 4.9), new T.MeshLambertMaterial({ map: mtx })); masa.userData.tex = 1; masa.material.envMapIntensity = 0; masa.position.z = -.201; masa.receiveShadow = true; G.add(masa);
