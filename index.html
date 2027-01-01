@@ -1,16 +1,16 @@
 <!doctype html>
 <html lang="tr">
 <head>
-<meta name="surum" content="20261227-1745">
+<meta name="surum" content="20270101-1527">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Oyun Salonu · by uozdil</title>
 <meta name="description" content="Reklamsız, ücretsiz, kurulumsuz oyunlar: Okey, Tavla, Satranç, Batak, Pişti ve daha fazlası. by uozdil">
 <meta name="theme-color" content="#0a0c12">
-<link rel="icon" href="salon-ikon.svg?v=20261227-1745" type="image/svg+xml">
-<link rel="icon" href="salon-ikon-32.png?v=20261227-1745" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="salon-ikon-180.png?v=20261227-1745">
-<link rel="manifest" href="salon.webmanifest?v=20261227-1745">
+<link rel="icon" href="salon-ikon.svg?v=20270101-1527" type="image/svg+xml">
+<link rel="icon" href="salon-ikon-32.png?v=20270101-1527" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="salon-ikon-180.png?v=20270101-1527">
+<link rel="manifest" href="salon.webmanifest?v=20270101-1527">
 <meta name="apple-mobile-web-app-title" content="Oyun Salonu">
 <meta name="mobile-web-app-capable" content="yes">
 <style>
@@ -39,6 +39,11 @@ header{padding:28px 4px 18px;text-align:center}
 h1{margin:12px 0 8px;font-size:clamp(30px,6vw,46px);font-weight:700;letter-spacing:-.02em;
   background:linear-gradient(180deg,#fff,#c9cfe3);-webkit-background-clip:text;background-clip:text;color:transparent}
 .alt{margin:0 auto;max-width:520px;color:var(--soluk);font-size:15px;line-height:1.5}
+
+.sayac{display:inline-flex;margin-top:18px;border:1px solid rgba(216,180,106,.32);border-radius:16px;background:linear-gradient(180deg,rgba(216,180,106,.10),rgba(216,180,106,.02));box-shadow:inset 0 1px 0 rgba(255,240,205,.10)}
+.sayac span{padding:10px 24px 9px;min-width:104px}.sayac span+span{border-left:1px solid rgba(216,180,106,.22)}.sayac [hidden]{display:none}
+.sayac b{display:block;font-size:22px;font-weight:700;line-height:1.1;color:var(--altin2);font-variant-numeric:tabular-nums}
+.sayac small{display:block;margin-top:3px;font-size:11.5px;color:var(--soluk)}
 
 .arac{display:flex;flex-direction:column;gap:12px;margin:22px 0 18px}
 .ara{position:relative}
@@ -80,8 +85,8 @@ h1{margin:12px 0 8px;font-size:clamp(30px,6vw,46px);font-weight:700;letter-spaci
 .ikon{width:52px;height:52px;border-radius:13px;flex:none;object-fit:cover;background:#0d1018;box-shadow:0 4px 14px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.06)}
 .ad{font-size:17px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
 .not{font-size:13px;line-height:1.45;color:var(--soluk);flex:1}
-.alt-satir{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
-.etiket{font-size:11px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--cizgi);color:var(--soluk)}
+.alt-satir{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 8px;min-height:22px}
+.etiket{white-space:nowrap;font-size:11px;letter-spacing:.04em;padding:3px 8px;border-radius:999px;border:1px solid var(--cizgi);color:var(--soluk)}
 .etiket.on{color:#8fe3b0;border-color:rgba(143,227,176,.35);background:rgba(143,227,176,.07)}
 .sayi{font-size:12px;color:var(--altin);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sayi:empty{display:none}
@@ -99,6 +104,7 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--cizgi);displa
     <div class="marka">by uozdil</div>
     <h1>Oyun Salonu</h1>
     <p class="alt">Reklamsız, ücretsiz, kurulumsuz. Telefonda ya da bilgisayarda aç, hemen oyna.</p>
+    <div class="sayac" id="sayac" aria-live="polite"><span><b id="syO"></b><small>oyun</small></span><span id="syK" hidden><b id="syT"></b><small>kez açıldı</small></span></div>
   </header>
 
   <div class="arac">
@@ -118,8 +124,8 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--cizgi);displa
   </footer>
 </div>
 
-<script src="sayac.js?v=20261227-1745"></script>
-<script src="oyunlar.js?v=20261227-1745"></script>
+<script src="sayac.js?v=20270101-1527"></script>
+<script src="oyunlar.js?v=20270101-1527"></script>
 <script>
 (function () {
   var OYUNLAR = (window.OYUNLAR || []).slice();
@@ -156,6 +162,8 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--cizgi);displa
     cipKap.appendChild(b);
   });
 
+  document.getElementById('syO').textContent = OYUNLAR.length;
+
   function goster() {
     var n = 0;
     OYUNLAR.forEach(function (o) {
@@ -191,7 +199,7 @@ footer{margin-top:34px;padding-top:20px;border-top:1px solid var(--cizgi);displa
       });
     });
     getir('TOTAL').then(function (x) {
-      if (x.d === 'ok' && x.j && x.j.count && x.j.count !== '0') toplam.textContent = 'Toplam ' + x.j.count + ' oyun açılışı';
+      if (x.d === 'ok' && x.j && x.j.count && x.j.count !== '0') { toplam.textContent = 'Toplam ' + x.j.count + ' oyun açılışı'; document.getElementById('syT').textContent = x.j.count; document.getElementById('syK').hidden = false; }
     });
   }
 })();

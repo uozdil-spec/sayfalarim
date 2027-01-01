@@ -18,6 +18,7 @@ window.OYUNLAR = [
     {ad:'Kelime Avı & Hafıza', yol:'kelime-avi-hafiza.html', ikon:'kelime-avi-ikon.svg',   not:'Kelime avı ve hafıza oyunları.',                            k:['Kelime','Bulmaca']},
     {ad:'Çini',            yol:'cini/',                 ikon:'cini/ikon.svg',              not:'İznik çinisi ve Selçuklu motifleriyle eşleştirme.',         k:['Bulmaca']},
     {ad:'Oklar',           yol:'oklar/',                ikon:'oklar/icon-192.png',         not:'Hepsini dışarı çıkar. 400 bölümlük ok labirenti.',          k:['Bulmaca']},
+    {ad:'Kördüğüm',        yol:'kordugum/',             ikon:'kordugum/ikon-192.png',      not:'Gerçekçi ipler, ahşap ve mermer tahtalar: düğümü en az hamlede çöz.', k:['Bulmaca']},
     {ad:'Eksik Raylar',    yol:'eksik-raylar.html',     ikon:'eksik-raylar-ikon.svg',      not:'Eksik rayları döşe, istasyondan çıkışa hattı tamamla.',     k:['Bulmaca']},
     {ad:'Sekiz Sıra',      yol:'sekizsira/',            ikon:'sekizsira/icons/icon.svg',   not:'Sekiz sıralı kart oyunu; OLED ekranlar için yanık korumalı.', k:['Kart']},
     {ad:'Burç Yorumcusu',  yol:'burc-yorumcusu.html',   ikon:'burc-ikon.svg',              not:'Burç yorumları.',                                k:['Eğlence']},

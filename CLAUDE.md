@@ -17,6 +17,9 @@ Ana sayfa (`index.html`) tüm oyunların menüsüdür; liste `oyunlar.js` içind
 - `spider/` ve `kelime-oyunu/` eski adreslerden yönlendirmedir; menüye eklenmez.
 - Kullanıcı teknik olmayan, sade çözümleri tercih eder; komut satırı istemeyin.
 
+## Kördüğüm (kordugum/) — kısa not
+İp/düğüm çözme bulmacası (1.1.2027). `fizik.js` ip fiziği + işaretli kesişim sayısı + çözücü; `oyun.js` oyun ve ekranlar; `sahne.js` DERLENMİŞ (three.js içerir), kaynağı `kaynak/sahne.src.js` (esbuild, iife, global KS); `bolumler.js` üretilmiş bölümler (`kaynak/uret.js` → `yenile.js` → `paket.py`); `doku/` kaplamalar (`kaynak/tex.py`). Kural: taşınan uç hep en üstten geçer; serbest kalan ip kalkar. Fizik değişirse bölümler `yenile.js` ile yeniden doğrulanmalı.
+
 ## Pergel (pergel/) — kısa not
 **YENİ SOHBET İSE ÖNCE `pergel/DEVAM.md` OKU** (yapılanlar + yapılacaklar + ilk adım: kullanıcının yapıştıracağı ChatGPT analizini maddele, doğrula, plan sun). Aşağıdaki uzun 'BEKLEYEN İŞLER' bloğu ayrıntı arşividir; gerekirse grep.
 Ayrıntılı geçmiş (yapılan her iş, doğrulama sayıları, dersler) **YAPILANLAR.md** içinde. Tamamını OKUMA (çok büyük); gerekirse `grep -n "anahtar kelime" YAPILANLAR.md` ile yalnız ilgili satırı bul.
