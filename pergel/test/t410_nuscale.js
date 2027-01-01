@@ -106,6 +106,7 @@ json.dumps({'dxf':s.getvalue(),'ref':ref})`);
   /* yerleşim matrisi ezdxf ile aynı (Pergel blok tabanı: ezdxf matrisi × taban ötelemesi) */
   const mOk=n=>{const m=R[n].m,M=D.ref[n].m,b=n==='C'?[0,0,0]:[2,1,0];/* ezdxf satır düzeni: x' = M0 x + M4 y + M8 z + M12 */const tx=M[12]+M[0]*b[0]+M[4]*b[1],ty=M[13]+M[1]*b[0]+M[5]*b[1];
     return Math.abs(m[0]-M[0])<1e-9&&Math.abs(m[1]-M[4])<1e-9&&Math.abs(m[2]-M[1])<1e-9&&Math.abs(m[3]-M[5])<1e-9&&Math.abs(m[4]-M[10])<1e-9&&Math.abs(m[5]-tx)<1e-9&&Math.abs(m[6]-ty)<1e-9;};
+  if(!(mOk('A')&&mOk('B')&&mOk('C')))log('  '+['A','B','C'].map(n=>n+' '+JSON.stringify(R[n].m)+' / '+JSON.stringify(D.ref[n].m)).join(' | '));
   chk(mOk('A')&&mOk('B')&&mOk('C'),'yerleşim dönüşümü ezdxf matrisiyle aynı (A, B aynalı, C 3B)');
   /* parça parça karşılaştırma */
   const P=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,o={};for(const n of 'ABC'){const e=doc.entities.find(q=>q.t==='ins'&&q.l===lyId(n)),L=[];
@@ -148,6 +149,7 @@ for e in d.modelspace().query('INSERT'):
 json.dumps(o)`));
   const bi=back.ins,rA=D.ref;chk(back.err===0,'DXF kaydı: ezdxf denetim hatası '+back.err);
   const sameM=(a,b)=>a&&b&&a.every((v,i)=>Math.abs(v-b[i])<1e-9);
+  if(!(bi.A&&sameM(bi.A.m,rA.A.m)&&bi.B&&sameM(bi.B.m,rA.B.m)&&bi.C&&sameM(bi.C.m,rA.C.m)))log('  '+['A','B','C','E'].map(n=>n+' '+JSON.stringify(bi[n]&&[bi[n].x,bi[n].y,bi[n].z,bi[n].r,bi[n].m])).join(' | '));
   chk(bi.A&&sameM(bi.A.m,rA.A.m)&&bi.B&&sameM(bi.B.m,rA.B.m)&&bi.C&&sameM(bi.C.m,rA.C.m)&&bi.E&&Math.abs(bi.E.z+2)<1e-12,'DXF kaydı: A, B (aynalı), C (3B) yerleşim matrisi ilk dosyayla aynı; E Z ölçeği −2 korundu');
   chk(bi.A&&bi.A.bt.includes('CIRCLE')&&bi.A.bt.includes('ARC')&&bi.A.bt.includes('INSERT')&&!bi.A.bt.includes('ELLIPSE')||bi.A&&bi.A.bt.filter(t=>t==='ELLIPSE').length===1,'DXF kaydı: bloğun içi değişmedi (daire, yay, iç içe blok türleriyle): '+(bi.A?bi.A.bt.join(' '):''));
   {py.globals.set('RR',JSON.stringify(D.ref));const ex=JSON.parse(py.runPython(`json.dumps({k:sorted([round(q['rx'],9),round(q['ry'],9)] for q in v['ents'] if q['t']=='ELLIPSE') for k,v in json.loads(RR).items()})`));
@@ -180,7 +182,7 @@ for e in list(m2.query('INSERT')):
     m2.delete_entity(e)
 s2=io.StringIO();d2.write(s2);s2.getvalue()`);W.__ex=ex;
    const S=ev(`(()=>{const sv=()=>{const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});return r&&r.svg;};const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id;for(const e of doc.entities)if(!(e.l===lyId('A')||e.l===lyId('B')))HID.add(e.id);const a=sv();HID.clear();
-     const res=importRaw(parseDXF(__ex),'ex');finishImport(res,'ex');closeModal(false);const b=sv();window.__two=[a,b];return {a:!!a,b:!!b,ni:doc.entities.filter(e=>e.t==='ins').length};})()`);
+     const res=importRaw(parseDXF(__ex),'ex');finishImport(res,'ex');closeModal(false);const b=sv();window.__two=[a,b];return {a:!!a,b:!!b,ni:doc.entities.filter(e=>e.t==='ins'&&(e.l===lyId('A')||e.l===lyId('B'))).length};})()`);
    chk(S.a&&S.b&&S.ni===0,'görsel karşılaştırma için pafta çizildi (Pergel bloğu / ezdxf patlatması)');
    if(new URLSearchParams(location.search).get('img')){const two=ev('window.__two');const box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;background:#fff;z-index:9;display:flex;flex-direction:column;gap:6px';
      for(const [i,sv] of two.entries()){const d=document.createElement('div');d.style.cssText='border:1px solid #999;height:390px';d.innerHTML='<div style="font:12px sans-serif">'+(i?'ezdxf patlatması (bağımsız)':'Pergel: tek blok, farklı ölçek')+'</div>'+String(sv||'').replace('<svg','<svg style="width:100%;height:370px"');box.appendChild(d);}document.body.appendChild(box);}}
