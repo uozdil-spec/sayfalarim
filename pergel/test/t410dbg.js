@@ -3,7 +3,12 @@ async function T(ev,log,W){
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   if(!window.loadPyodide)await new Promise((r,j)=>{const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/pyodide/v0.27.7/full/pyodide.js';sc.onload=r;sc.onerror=j;document.head.appendChild(sc);});
   const py=await loadPyodide();await py.loadPackage(['micropip']);await py.pyimport('micropip').install(['ezdxf']);
-  const dx=ev(`(()=>{newDoc&&newDoc();const e={id:uid(),t:'line',a:[0,0,0],b:[10,0,0],l:doc.layers[0].id};addEnt(e);const c={id:uid(),t:'circle',c:[5,5,0],r:2,l:doc.layers[0].id};addEnt(c);return dxf2013(1);})()`);
+  const src=py.runPython(`
+import ezdxf,io
+d=ezdxf.new('R2018');m=d.modelspace();m.add_line((0,0),(10,0));m.add_circle((5,5),2)
+b=d.blocks.new('BB');b.add_line((0,0),(1,1));m.add_blockref('BB',(3,3),dxfattribs={'xscale':2,'yscale':1})
+s=io.StringIO();d.write(s);s.getvalue()`);W.__src=src;
+  const dx=ev(`(()=>{const res=importRaw(parseDXF(__src),'dd');finishImport(res,'dd');closeModal(false);return dxf2013(1);})()`);
   py.globals.set('T',dx);
   log(py.runPython(`
 import ezdxf,io
