@@ -90,5 +90,5 @@ for e in msp.query('INSERT'):
 s=io.StringIO();doc.write(s)
 json.dumps({'dxf':s.getvalue(),'ref':ref})`);
   const D=JSON.parse(G);W.__dx=D.dxf;
-  log(JSON.stringify(ev(`(()=>{const R=parseDXF(__dx);return R.blocks.NU.ents.map(q=>{const o={t:q.type};for(const k of ['elev','thick','th','ext','p','p1','p2','p3','c','m'])if(q[k]!=null)o[k]=q[k];if(q.pts)o.pts=q.pts.slice(0,2);if(q.ctrl)o.ctrl=q.ctrl.slice(0,2);if(q.fit)o.fit=q.fit.slice(0,2);return o;});})()`)));
+  log(JSON.stringify(ev(`(()=>{const R=parseDXF(__dx);const E=R.ents.filter(q=>q.type==='INSERT').map(q=>({n:q.name,l:q.layer,sx:q.sx,sy:q.sy,sz:q.sz,ext:q.ext,m:!!q.m,rot:q.rot}));return E;})()`)));
   log('SONUÇ 0/0 TAMAM');}
