@@ -63,7 +63,7 @@ def hatch_ref(ins):
         a=Polygon([(q[0],q[1]) for q in pts]).area;ln=0
         if hh.dxf.solid_fill==0:
             for ln_ in hatching.hatch_entity(hh,jiggle_origin=False):
-                s,e2=ln_.start,ln_.end;A=m.transform((s[0]-blk.block.dxf.base_point[0],s[1]-blk.block.dxf.base_point[1],0));Bq=m.transform((e2[0]-blk.block.dxf.base_point[0],e2[1]-blk.block.dxf.base_point[1],0));ln+=(Bq-A).magnitude
+                s,e2=(ln_.start,ln_.end) if hasattr(ln_,'start') else ln_;A=m.transform((s[0]-blk.block.dxf.base_point[0],s[1]-blk.block.dxf.base_point[1],0));Bq=m.transform((e2[0]-blk.block.dxf.base_point[0],e2[1]-blk.block.dxf.base_point[1],0));ln+=(Bq-A).magnitude
         res.append({'area':a,'pat':ln,'solid':hh.dxf.solid_fill==1})
     return res
 ref={}
