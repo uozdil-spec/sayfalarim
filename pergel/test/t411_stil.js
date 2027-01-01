@@ -27,7 +27,7 @@ s=io.StringIO();doc.write(s)
 def sty(d):
     o={}
     for x in d.styles:
-        ff=x.get_extended_font_data() if x.has_extended_font_data() else None
+        ff=x.get_extended_font_data() if x.has_extended_font_data else None
         o[x.dxf.name]={'f':x.dxf.font,'bf':x.dxf.bigfont,'h':x.dxf.height,'w':x.dxf.width,'ob':x.dxf.oblique,'fam':ff[0] if ff else ''}
     return o
 json.dumps({'dxf':s.getvalue(),'sty':sty(doc)})`);
