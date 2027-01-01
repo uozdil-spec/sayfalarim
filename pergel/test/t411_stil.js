@@ -51,7 +51,7 @@ json.dumps(o)`));
   const same=n=>{const a=D.sty[n],b=back.sty[n];return a&&b&&a.f===b.f&&a.bf===b.bf&&Math.abs(a.h-b.h)<1e-12&&Math.abs(a.w-b.w)<1e-12&&Math.abs(a.ob-b.ob)<1e-12&&a.fam===b.fam;};
   chk(['Başlık','ROMANS_S','ISOCP','KULLANILMAYAN','AILE','Standard'].every(same),'STYLE tablosu: yazı tipi dosyası, büyük yazı tipi, sabit yükseklik, genişlik, eğiklik ve TrueType aile adı ilk dosyayla aynı; kullanılmayan stil de kaldı');
   if(!['Başlık','ROMANS_S','ISOCP','KULLANILMAYAN','AILE','Standard'].every(same))log('  ilk '+JSON.stringify(D.sty)+' / kayıt '+JSON.stringify(back.sty));
-  chk(X===1,'SHX yazı tipli Türkçe harfli yazı uyarısı (ağaç işçi, romans.shx) özgün yazı tipine göre: '+X);
+  chk(X===2,'SHX yazı tipli Türkçe harfli yazı uyarısı özgün yazı tipine göre: ağaç işçi (romans.shx) ve İKİNCİ (isocp.shx) = 2; Arial ve Calibri ailesi sayılmaz: '+X);
   /* DWG */
   const DW=await ev(`(async()=>{const r=await dwg2018();const {lib,inst}=await loadDwgLib();const g=inst.dwg_read_data(r.b,lib.Dwg_File_Type?lib.Dwg_File_Type.DWG:0);const db=inst.convert(g);const res=importRaw(dwgToRaw(db),'b');
     return {sty:Object.values(res.doc.sty||{}).map(q=>[q.n,q.f,+(q.wf||1).toFixed(9),+(q.ob||0).toFixed(9)]),sn:res.doc.entities.filter(e=>e.t==='text').map(e=>[e.text.split('\\n')[0],e.sn||''])};})()`);
