@@ -7,10 +7,10 @@ g=9.81
 FsC=([.25,.5,.75,1,1.25,1.5],[1.3,1.3,1.2,1.2,1.2,1.2]);F1C=([.1,.2,.3,.4,.5,.6],[1.5,1.5,1.5,1.5,1.5,1.4])  # Tablo 2.1, 2.2 ZC
 SYS={'A11':(8,3,.1),'A15':(7,2.5,.07),'C11':(8,3,.08)}  # Tablo 4.1, 4.7.3.4
 gp,gw=np.polynomial.legendre.leggauss(12)
-def sec(s,k,crack):
+def sec(s,k,crack,bag=0):
     if 'pr' in s: p=s['pr'];return dict(E=p['E'],G=p['G'],A=p['A'],I3=p['I3'],I2=p['I2'],J=p['J'],As2=p['As'],As3=p['As'],w=None)
     a,b=s['t3'],s['t2'];fck=float(s['mat'][1:]);E=(3250*math.sqrt(fck)+14000)*1e3
-    c={'kiris':.35,'kolon':.7,'perde':.5}[k] if crack else 1;cv=.5 if crack and k=='perde' else 1
+    c={'kiris':.15 if bag else .35,'kolon':.7,'perde':.5}[k] if crack else 1;cv=.5 if crack and k=='perde' else 1
     hi,lo=max(a,b),min(a,b)
     # dikdörtgen burulma sabiti: seri çözüm (Timoshenko–Goodier)
     Jt=hi*lo**3/3*(1-192*lo/(math.pi**5*hi)*sum(math.tanh(n*math.pi*hi/(2*lo))/n**5 for n in range(1,200,2)))
@@ -40,7 +40,7 @@ def run(D):
     LD={}
     for l in M['LD']: LD.setdefault(l['f'],[]).append(l)
     for idx,f in enumerate(M['F'],1):
-        a,b=J[f['i']-1],J[f['j']-1];d=b-a;L=np.linalg.norm(d);x=d/L;s=sec(SE[f['sec']],f['k'],cr)
+        a,b=J[f['i']-1],J[f['j']-1];d=b-a;L=np.linalg.norm(d);x=d/L;s=sec(SE[f['sec']],f['k'],cr,f.get('bg',0))
         if abs(x[2])>.999: t=math.radians(f['ang']);yv=np.array([math.cos(t),math.sin(t),0])
         else: z=np.array([0,0,1.]);yv=z-x*(x@z);yv/=np.linalg.norm(yv)
         Rm=np.array([x,yv,np.cross(x,yv)]);T=np.kron(np.eye(4),Rm);k,_,_=elem(L,s)
@@ -123,10 +123,16 @@ def rel(a,b):
     a,b=np.asarray(a,float),np.asarray(b,float);return float(np.max(np.abs(a-b))/max(1e-9,np.max(np.abs(b))))
 def izd(a,s):  # iç kuvvet özeti: sabit katsayılı üç toplam (eleman i, bileşen c)
     a=np.asarray(a,float);i,c=np.indices(a.shape);return [float((a*np.cos(s*1.7+i*(.37+.11*s)+c*(1.3-.2*s))).sum()) for s in range(3)]
+def tam(D):  # TBDY 4.5.8.3: depremsiz düşey yük (D0, G0, Q0) brüt kesitle
+    o=run(D)
+    if D['crack']:
+        b=run(dict(D,crack=False))['el']
+        for c in 'DGQ': o['el'][c+'0']=b[c]
+    return o
 if __name__=='__main__':
     X=json.load(open(sys.argv[1]));bad=0
     for k,D in X.items():
-        o,r=run(D),D['r'];res={'T':rel(r['T'],o['T'][:len(r['T'])]),'kütle':rel([m['m'] for m in r['masters']],[m[0] for m in o['mas']]),'merkez':max(abs(a['x']-b[1])+abs(a['y']-b[2]) for a,b in zip(r['masters'],o['mas'])),'Iθ/m':rel([m['r2'] for m in r['masters']],[m[3] for m in o['mas']]),'kat boyutu':max(abs(a['Lx']-b[4])+abs(a['Ly']-b[5]) for a,b in zip(r['masters'],o['mas']))}
+        o,r=tam(D),D['r'];res={'T':rel(r['T'],o['T'][:len(r['T'])]),'kütle':rel([m['m'] for m in r['masters']],[m[0] for m in o['mas']]),'merkez':max(abs(a['x']-b[1])+abs(a['y']-b[2]) for a,b in zip(r['masters'],o['mas'])),'Iθ/m':rel([m['r2'] for m in r['masters']],[m[3] for m in o['mas']]),'kat boyutu':max(abs(a['Lx']-b[4])+abs(a['Ly']-b[5]) for a,b in zip(r['masters'],o['mas']))}
         for d in 'XY':
             for q in ('V','Fi','T1','eta','Dbi','dr','lim','lam','th','tl','bII'): res[q+d]=rel(r['elf'][d][q],o['elf'][d][q])
         for c in o['el']: res['iç kuvvet '+c]=rel(r['el'][c],o['el'][c])
@@ -135,7 +141,7 @@ if __name__=='__main__':
     if len(sys.argv)>2:
         B={}
         for k,D in X.items():
-            o=run(D);f=lambda v:[float('%.10g'%x) for x in np.ravel(v)]
+            o=tam(D);f=lambda v:[float('%.10g'%x) for x in np.ravel(v)]
             B[k]=dict(T=f(o['T']),m=f([m[0] for m in o['mas']]),x=f([m[1] for m in o['mas']]),y=f([m[2] for m in o['mas']]),r2=f([m[3] for m in o['mas']]),elf={d:{q:f(v) for q,v in e.items()} for d,e in o['elf'].items()},el={c:f(izd(a,0)) for c,a in o['el'].items()})
         json.dump(B,open(sys.argv[2],'w'),separators=(',',':'))
     print('TAMAM' if not bad else 'FARKLI %d'%bad);sys.exit(bool(bad))
