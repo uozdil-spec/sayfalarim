@@ -14,5 +14,5 @@
     const ev=c=>W.__ev(c);log('Pergel hazır: OCC '+ev('!!OK'));
     const src=await (await fetch(s,{cache:'no-store'})).text();const T=new Function('ev','log','W',src+'\nreturn T(ev,log,W);');
     const t0=performance.now();await T(ev,log,W);log('BİTTİ '+((performance.now()-t0)/1000).toFixed(1)+' s');if(q.has('gor')){f.style.width='100%';out.style.display='none';}else f.style.display='none';/* sonuç kısa okunsun */document.title='BİTTİ';
-  }catch(er){log('HATA '+er.message+'\n'+(er.stack||''));document.title='HATA';}})();
+  }catch(er){document.getElementById('f').style.display='none';log('HATA '+er.message+'\n'+(er.stack||''));document.title='HATA';}})();
 </script></body></html>
