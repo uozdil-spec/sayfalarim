@@ -10996,7 +10996,7 @@ function rcTorStir(o,q,m,b,d,V,cc,smax){const T=YON.ts500,Vn=V*1e3,Td=q.Td*1e6;o
   o.Vr=(o.Vc+rcA(o.ph,o.legs)/o.s*m.fyd*d)/1e3;return o;}
 /* Sürekli kirişin tasarım açıklıkları: kiriş, altındaki kolon ve perdelerde ayrı açıklıklara bölünür; perdenin üstünde kalan parça (rijit bölge) yalnız en az donatı alır.
    Her açıklıkta mesnet yüzü, düğümden kirişin doğrultusunda mesnet izinin sınırına kadar olan uzaklıktır */
-function rcSub(R,el,a,b){const V=el.vb.slice(a,b+1),t0=V[0].t0,t1=V[V.length-1].t1,w=t1-t0,rz=V.every(s=>!s.el),f=Object.assign({},el.f,{i:rz?0:V[0].f.i,j:rz?0:V[V.length-1].f.j,A:V[0].f.A,B:V[V.length-1].f.B});
+function rcSub(R,el,a,b){const V=el.vb.slice(a,b+1),t0=V[0].t0,t1=V[V.length-1].t1,w=t1-t0,rz=V.every(s=>!s.el),f=Object.assign({},el.f,{i:V[0].f.i,j:V[V.length-1].f.j,A:V[0].f.A,B:V[V.length-1].f.B});
   return Object.assign({},el,{f,L:V.reduce((q,s)=>q+(s.el?s.el.L:(s.t1-s.t0)*el.L),0),vb:V.map(s=>Object.assign({},s,{t0:(s.t0-t0)/w,t1:(s.t1-t0)/w})),sub:[a,b],rz,x0:t0*el.L,tt:[0,0]});}
 function rcFace(R,f,j,dx,dy){const M=R.M,m=um(),P=M.J[j-1],hit=new Set([j]);for(const r of M.rig||[])if(r.s===j)hit.add(r.w);let D=0;const V=R.EL.filter(q=>(q.f.k==='kolon'||q.f.k==='perde')&&(hit.has(q.f.j)||q.f.js&&q.f.js.includes(j)&&Math.abs(M.J[q.f.j-1].z-P.z)<1e-4)&&q.f.e);
   for(const q of V){let F=null;try{F=planFoot(q.f.e);}catch(_){}if(!F||F.length<3)continue;F=F.map(p=>[p[0]*m-P.x,p[1]*m-P.y]);for(let i=0;i<F.length;i++){const a=F[i],b=F[(i+1)%F.length],ex=b[0]-a[0],ey=b[1]-a[1],den=dx*ey-dy*ex;if(Math.abs(den)<1e-12)continue;const s=(a[0]*ey-a[1]*ex)/den,t=(a[0]*dy-a[1]*dx)/den;if(t>-1e-6&&t<1+1e-6&&s>D)D=s;}}
@@ -11168,7 +11168,7 @@ function rcColFinish(res){const {m,Y,Z,cc,pe,dm,cds,el}=res,w=res.w=(res.w0||[])
 function rcColScwb(res,all,beams,Rr){const Tb=YON.tbdy,el=res.el,R=Rr,Ac=res.Y*res.Z,ang=(el.f.ang||0)*Math.PI/180,uy=[Math.cos(ang),Math.sin(ang)],J=R.M.J,out=[];
   for(const top of [true,false]){const jid=top?el.f.j:el.f.i,partners=R.EL.filter(q=>q.f.k==='kolon'&&q!==el&&(top?q.f.i===jid:q.f.j===jid));if(!partners.length)continue;
     const pa=partners[0],pr=all.get(pa.f.id);if(!pr||!pr.bars)continue;
-    const bs=beams.filter(b=>b.ok&&b.Mr&&(b.el.f.i===jid||b.el.f.j===jid));if(!bs.length)continue;
+    const bs=beams.filter(b=>b.ok&&b.Mr&&!b.rz&&(b.el.f.i===jid||b.el.f.j===jid));if(!bs.length)continue;
     if(res.dm.NsMax*1e3<=Tb.colScwbN*Ac*res.m.fck&&pr.dm.NsMax*1e3<=Tb.colScwbN*pr.Y*pr.Z*pr.m.fck)continue;
     for(const dir of [3,2]){let sP={t:0,b:0},sN={t:0,b:0},cnt=0;
       for(const b of bs){const atI=b.el.f.i===jid,A=J[b.el.f.i-1],B=J[b.el.f.j-1],dx=atI?B.x-A.x:A.x-B.x,dy=atI?B.y-A.y:A.y-B.y,L=Math.hypot(dx,dy)||1,cy=(dx*uy[0]+dy*uy[1])/L;
