@@ -22848,7 +22848,7 @@ let LTDI=null;
 function ltMap(n){n=String(n||'').toUpperCase();if(!n||n==='BYLAYER'||n==='BYBLOCK'||n==='CONTINUOUS')return null;if(LTDI){const q=LTDI[n];if(q&&q.length&&q.some(x=>Math.abs(x)>1e-12))return 'L:'+n;}if(/DASHDOT|CENTER|DIVIDE|PHANTOM|BORDER/.test(n))return 'x';if(/DOT/.test(n))return 'o';if(/DASH|HIDDEN/.test(n))return 'd';return null;}
 /* --- DXF writer (ASCII, R12 layout: opens in every CAD program) --- */
 function dxfString(){
-  const out=[],w=(c,v)=>{out.push(c,v);},nf=v=>{const s=(+v).toFixed(6).replace(/\.?0+$/,'');return s===''||s==='-0'?'0':s;};
+  const out=[],w=(c,v)=>{out.push(c,v);},nf=v=>{/* 10 ondalık (eskiden 6): açı ve konum kayıtta kesin kalsın (AutoCAD DXFOUT 16 haneye dek yazar) */const s=(+v).toFixed(10).replace(/\.?0+$/,'');return s===''||s==='-0'?'0':s;};
   const SYM={'²':'2','³':'3','Ø':'%%c','°':'%%d','±':'%%p','·':'-','×':'x','−':'-','’':"'",'“':'"','”':'"','–':'-','—':'-','Σ':'Toplam','…':'...'};
   const us=s=>String(s).replace(/[²³Ø°±·×−’“”–—Σ…]/g,ch=>SYM[ch]).replace(/[^\x20-\x7e]/g,ch=>'\\U+'+ch.charCodeAt(0).toString(16).toUpperCase().padStart(4,'0'));
   const tmap={'ç':'c','Ç':'C','ş':'s','Ş':'S','ğ':'g','Ğ':'G','ü':'u','Ü':'U','ö':'o','Ö':'O','ı':'i','İ':'I'};
