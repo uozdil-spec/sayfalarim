@@ -1370,8 +1370,11 @@ const XOC=new Map();function xpOcc(h,L,key){if(!OK||h==null)return h;const k=key
   const pr=(W,a,b)=>occPrism(null,W.map(q=>[q[0],q[1],a]),[0,0,1],0,b-a);
   /* derinlik (ön/arka düzlem): prizma iki yatay düzlemin arasına kısalır; ters kırpmada yalnız bu kısa iç prizma çıkarılır */
   for(const P of L){if(r==null)break;const a=P.z&&P.z.lo!=null?Math.max(z0,P.z.lo):z0,b=P.z&&P.z.hi!=null?Math.min(z1,P.z.hi):z1;let T;
-    if(!P.inv){if(!(b>a)){r=null;break;}T=pr(P.w,a,b);}else{T=pr(P.ow||P.w,z0,z1);if(b>a)T=OK.cut(T,pr(P.w,a,b));}
-    r=OK.common(r,T);if(!OK.getSubShapes(r,'face').length)r=null;}
+    if(!P.inv){if(!(b>a)){r=null;break;}T=pr(P.w,a,b);r=OK.common(r,T);}
+    else{/* ters: iç prizma boydan boya çıkarılır, iç kısmın düzlemlerin dışında kalan iki dilimi ayrıca eklenir (iç boşluklu katıyla ortak işlem yüz kaybediyordu) */
+      const R0=r,pc=[OK.common(R0,OK.cut(pr(P.ow||P.w,z0,z1),pr(P.w,z0,z1)))];if(b>a){if(a>z0)pc.push(OK.common(R0,pr(P.w,z0,a)));if(z1>b)pc.push(OK.common(R0,pr(P.w,b,z1)));}else pc.push(OK.common(R0,pr(P.w,z0,z1)));
+      const F=[];for(const q of pc)if(q!=null)for(const f of OK.getSubShapes(q,'face'))F.push(f);r=F.length?OK.makeCompound(F):null;}
+    if(r!=null&&!OK.getSubShapes(r,'face').length)r=null;}
   if(k){if(XOC.size>200)XOC.delete(XOC.keys().next().value);XOC.set(k,r);}return r;}
 const XCC=new Map();/* üst düzey yerleşimin sınırı dünyada (yerleşim değişince yenilenir) */
 function xcTop(e){if(!xcOn(e))return null;const k=JSON.stringify([e.p,e.rot,e.s,e.mx,e.nu,e.xc]);let c=XCC.get(e.id);if(!c||c.k!==k){c=xcPoly(e);c.k=k;XCC.set(e.id,c);}return c;}

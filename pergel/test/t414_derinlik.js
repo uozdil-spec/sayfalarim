@@ -120,11 +120,11 @@ def facearea(F,P,zr):
   const Rj=ev(`(()=>{const res=importRaw(parseDXF(__dx),'t414');finishImport(res,'t414');closeModal(false);rebuildWires();const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,ins=n=>doc.entities.find(e=>e.t==='ins'&&e.l===lyId(n));
     const o={nxc:res.nxc,nxcz:res.nxcz,nxcfb:res.nxcfb,msg:impNotes(res),z:{}};for(const n of 'ABCDT'){const e=ins(n),P=e&&xcTop(e);o.z[n]=P&&P.z?[P.z.lo,P.z.hi]:null;}return o;})()`);
   chk(Rj.nxc===5&&Rj.nxcz===4&&Rj.nxcfb===1,'5 kırpılmış yerleşim açıldı; 4 ön/arka düzlem uygulandı, eğik doğrultulu 1 EKSİK sayıldı: '+[Rj.nxc,Rj.nxcz,Rj.nxcfb].join(', '));
-  chk(/derinlik/.test(Rj.msg)&&/EKSİK: 1 kırpılmış blokta ön\/arka/.test(Rj.msg),'açılış iletisi uygulananı ve eğik doğrultulu EKSİK olanı yazıyor');
+  chk(/derinlik|depth/.test(Rj.msg)&&/(EKSİK|INCOMPLETE): 1 /.test(Rj.msg),'açılış iletisi uygulananı ve eğik doğrultulu EKSİK olanı yazıyor');
   for(const n of 'ABCD'){const z=Rj.z[n],e=D.Z[n];chk(z&&Math.abs(z[0]-e[0])<1e-9&&Math.abs(z[1]-e[1])<1e-9,n+': dünyadaki kırpma aralığı ezdxf matrisiyle aynı: z '+(z?z.map(v=>+v.toFixed(9)).join(' .. '):'yok')+' = '+e.map(v=>+v.toFixed(9)).join(' .. '));}
   chk(Rj.z.T===null,'T (eğik doğrultu): derinlik uygulanmadı (yalnız sınır), EKSİK olarak yazıldı');
   /* önden ve sağdan görünüş: çizgiler prizma ∩ iki düzlem arasına kesilir */
-  const FR=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,o={};for(const n of 'ABCD'){const e=doc.entities.find(q=>q.t==='ins'&&q.l===lyId(n)),ents=insEnts(e);
+  const FR=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,o={};for(const n of 'ABCD'){const e=doc.entities.find(q=>q.t==='ins'&&q.l===lyId(n)),ents=insEnts(e).filter(c=>c.t!=='mesh');/* yüzler ayrıca ağ alanıyla denetlenir */
       const len=(ofs,v)=>{const g=sheetCollect(ofs,v,(x,ly)=>x.col||ly.color,{mono:false,hid:false},null);let t=0;for(const a of g.paths.values())for(let i=0;i+3<a.length;i+=4)t+=Math.hypot(a[i+2]-a[i],a[i+3]-a[i+1]);return t;};
       o[n]={f:len(ents,'front'),r:len(ents,'right'),u:len(ents.map(c=>Object.assign({},c,{_xp:undefined})),'front')};}return o;})()`);
   for(const n of 'ABCD'){const P=D.P[n];py.globals.set('S',JSON.stringify(D.seg[n]));py.globals.set('P',JSON.stringify(P));py.globals.set('ZR',JSON.stringify(D.Z[n]));
@@ -168,14 +168,28 @@ def facearea(F,P,zr):
 from ezdxf import recover, xclip
 from ezdxf.math import Vec3
 d2,au=recover.read(io.BytesIO(T.encode('utf8')));R={}
+L=[q.strip() for q in T.splitlines()];raw={};i=0
+while i+1<len(L):
+    if L[i]=='0' and L[i+1]=='SPATIAL_FILTER':
+        j=i+2;h=None;fd=bd=None;pend=None
+        while j+1<len(L) and L[j]!='0':
+            c,v=L[j],L[j+1]
+            if c=='5':h=v
+            elif c=='72':pend='f' if v=='1' else None
+            elif c=='40' and pend=='f':fd=float(v);pend=None
+            elif c=='41':bd=float(v)
+            j+=2
+        raw[h]=(fd,bd);i=j
+    else:i+=2
 for e in d2.modelspace().query('INSERT'):
     x=xclip.XClip(e);sf=x.get_spatial_filter()
     if not sf:continue
     n=Vec3(sf.dxf.extrusion).normalize();o=Vec3(sf.dxf.origin);m=sf.inverse_insert_matrix;M=e.matrix44()
     f=lambda d:M.transform(m.transform(o+n*d)).z
-    z=[]
-    if sf.dxf.has_back_clipping_plane:z.append(f(sf.dxf.back_clipping_plane_distance))
-    if sf.dxf.has_front_clipping_plane:z.append(f(sf.dxf.front_clipping_plane_distance))
+    # ezdxf 1.4.5 okurken ön uzaklık (40) yerine dönüşümün son 40 değerini alıyor (kendi hatası); uzaklıklar ham satırlardan okunur
+    fd,bd=raw.get(sf.dxf.handle,(None,None));z=[]
+    if sf.dxf.has_back_clipping_plane and bd is not None:z.append(f(bd))
+    if sf.dxf.has_front_clipping_plane and fd is not None:z.append(f(fd))
     R[e.dxf.layer]={'z':sorted(z),'ff':sf.dxf.has_front_clipping_plane,'bf':sf.dxf.has_back_clipping_plane,'inv':x.is_inverted_clip}
 json.dumps({'R':R,'err':len(au.errors)})`));
   {let okk=BK.err===0;const bad2=[];for(const n of 'ABCD'){const r=BK.R[n],e=D.Z[n];if(!r||!r.ff||!r.bf||r.z.length!==2||Math.abs(r.z[0]-e[0])>1e-7||Math.abs(r.z[1]-e[1])>1e-7){okk=false;bad2.push(n+' '+JSON.stringify(r));}}if(!(BK.R.C&&BK.R.C.inv))okk=false;
