@@ -125,7 +125,7 @@ def trace(p,H,P):
   chk(K.k1.ns===0,'kırpılan kutu kapaksız (katı değil, yüzeyler): AutoCAD görünüş kırpması gibi');
   for(const k of ['k1','k2','k3']){py.globals.set('R',JSON.stringify(K[k].rect));py.globals.set('P',JSON.stringify(k==='k3'?{in:K[k].w,out:K[k].ow}:K[k].w));const ex=py.runPython(`boxarea(json.loads(R),json.loads(P),${hz})`);
     chk(K[k].sa!=null&&Math.abs(K[k].sa-ex)<1e-6*Math.max(1,ex),({k1:'düz',k2:'L biçimli, 35° dönük',k3:'ters (ortası delik)'})[k]+' kırpma: kesin yüzey alanı shapely ile aynı: '+(K[k].sa||0).toFixed(9)+' = '+ex.toFixed(9));
-    chk(Math.abs(K[k].mesh-ex)<1e-3*Math.max(1,ex/1000),({k1:'düz',k2:'L biçimli',k3:'ters'})[k]+' kırpma: ekrandaki ağ alanı aynı: '+K[k].mesh.toFixed(6));}
+    chk(Math.abs(K[k].mesh-ex)<1e-5*Math.max(1,ex),({k1:'düz',k2:'L biçimli',k3:'ters'})[k]+' kırpma: ekrandaki ağ alanı aynı (ekran ağı 32 bit sayı, 1e-5 içinde): '+K[k].mesh.toFixed(6));}
   chk(Math.abs(K.sec-K.esec)<1e-6&&Math.abs(K.sec0-2*(x1-x0)-2*hz)<1e-6,'kesit (kutunun ortasından): kırpılmış katıda yalnız görünen kısmın çizgileri, elle aynı: '+K.sec.toFixed(6)+' = '+K.esec+' (kırpılmamış '+K.sec0.toFixed(6)+')');
   chk(K.fr[2]>0&&Math.abs(K.fr[0]-K.efr[0])<1e-6&&Math.abs(K.fr[1]-K.efr[1])<1e-6,'önden gizli çizgili görünüşte kutu yalnız sınır içinde: x '+K.fr.slice(0,2).map(x=>x.toFixed(6)).join(' .. ')+' = '+K.efr.join(' .. '));
   /* üstten görünüş (t409'daki yol) değişmedi: kutu üstten de kırpılır */
@@ -138,8 +138,18 @@ def trace(p,H,P):
   /* kaydet-aç: kutu yerleşimleri kırpmalarıyla duruyor */
   const KA=ev(`(()=>{const j=JSON.stringify(cleanDoc());loadDoc(JSON.parse(j),true);return window.__t412.map(id=>{const e=byId(id);return !!(e&&xcTop(e));});})()`);
   chk(KA.every(x=>x),'kaydet-aç sonrası kırpma duruyor');
-  /* ?img=1 görsel denetim: önden görünüş (kırpmalı / kırpma kapalı) */
-  if(new URLSearchParams(location.search).get('img')){const two=ev('[window.__f1,window.__f0]');
-    const box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;background:#fff;z-index:9;display:flex;flex-direction:column;gap:6px';for(const [i,sv] of two.entries()){const d=document.createElement('div');d.style.cssText='border:1px solid #999;height:390px';d.innerHTML='<div style="font:12px sans-serif">'+(i?'önden, kırpma kapalı':'önden, kırpma açık (AutoCAD gibi)')+'</div>'+String(sv||'').replace('<svg','<svg style="width:100%;height:370px"');box.appendChild(d);}document.body.appendChild(box);}
+  /* ?img=1 görsel denetim: her yerleşim önden ve eğik (izometrik, gizli çizgili) görünüşte, kırpma açık / kapalı; kırpma sınırı kesikli kırmızı (yerleşimin yüksekliğinde) */
+  if(new URLSearchParams(location.search).get('img')){const V=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,I=n=>doc.entities.find(q=>q.t==='ins'&&q.l===lyId(n));
+      const n=[1,-1,1].map(x=>x/Math.sqrt(3)),U=[1/Math.SQRT2,1/Math.SQRT2,0],Vv=[-1/Math.sqrt(6),1/Math.sqrt(6),2/Math.sqrt(6)],key='lytvI';
+      const one=(e,view,clip)=>{const ents=insEnts(e).map(c=>clip?c:Object.assign({},c,{_xp:undefined}));let g,PJ;if(view==='iso'){VIEWDIR[key]=[-n[0],-n[1],-n[2]];VIEWUV[key]=[U,Vv];VIEWPJ[key]=PJ=(x,y,z)=>[x*U[0]+y*U[1]+z*U[2],x*Vv[0]+y*Vv[1]+z*Vv[2]];}else PJ=VIEWPJ[view];
+        try{g=sheetCollect(ents,view==='iso'?key:view,(x,ly)=>x.col||ly.color||'#000',{mono:false},null);}finally{delete VIEWDIR[key];delete VIEWUV[key];delete VIEWPJ[key];}const L=[];for(const [k,a] of g.paths)for(let i=0;i+3<a.length;i+=4)L.push([a[i],a[i+1],a[i+2],a[i+3],k.split('|')[1]]);
+        const X=xcTop(e),fr=[];if(X)for(const W of [X.w].concat(X.ow?[X.ow]:[]))for(let i=0;i<W.length;i++){const p=PJ(W[i][0],W[i][1],e.p[2]||0),q=PJ(W[(i+1)%W.length][0],W[(i+1)%W.length][1],e.p[2]||0);fr.push([p[0],p[1],q[0],q[1]]);}return {L,fr};};
+      const out=[];for(const [nm,e] of [['A (çizgiler, L sınır, 30° dönük)',I('A')],['F (düşey yüz)',I('F')],['Kutu, düz',byId(window.__t412[0])],['Kutu, L sınır 35°',byId(window.__t412[1])],['Kutu, ters',byId(window.__t412[2])]])
+        for(const v of ['front','iso'])out.push({nm:nm+' · '+(v==='iso'?'izometrik':'önden'),a:one(e,v,1),b:one(e,v,0)});return out;})()`);
+    const sv=(g,fr)=>{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const l of g.L.concat(fr||[]))for(const k of [0,2]){x0=Math.min(x0,l[k]);x1=Math.max(x1,l[k]);y0=Math.min(y0,l[k+1]);y1=Math.max(y1,l[k+1]);}
+      if(!isFinite(x0))return '<svg width="170" height="120"></svg>';const d=Math.max(x1-x0,y1-y0)*.08||1,w=x1-x0+2*d,h=y1-y0+2*d,k=Math.min(170/w,120/h),T=(x,y)=>((x-x0+d)*k).toFixed(2)+','+((y1+d-y)*k).toFixed(2);
+      return '<svg width="170" height="120" style="background:#fff;border:1px solid #ccc">'+g.L.map(l=>'<line x1="'+T(l[0],l[1]).split(',')[0]+'" y1="'+T(l[0],l[1]).split(',')[1]+'" x2="'+T(l[2],l[3]).split(',')[0]+'" y2="'+T(l[2],l[3]).split(',')[1]+'" stroke="'+(l[4]==='#ffffff'?'#000':l[4])+'" stroke-width="1"/>').join('')+(fr||[]).map(l=>'<line x1="'+T(l[0],l[1]).split(',')[0]+'" y1="'+T(l[0],l[1]).split(',')[1]+'" x2="'+T(l[2],l[3]).split(',')[0]+'" y2="'+T(l[2],l[3]).split(',')[1]+'" stroke="#e00" stroke-dasharray="3 2" stroke-width=".8"/>').join('')+'</svg>';};
+    const box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;height:100%;overflow:auto;background:#fff;z-index:9;font:11px sans-serif;display:grid;grid-template-columns:repeat(2,1fr);gap:4px';
+    for(const r of V){const d=document.createElement('div');d.innerHTML='<div>'+r.nm+'</div>'+sv(r.a,r.a.fr)+' '+sv(r.b);box.appendChild(d);}document.body.appendChild(box);}
   log('SONUÇ '+ok+'/'+(ok+bad)+(bad?' HATALI':' TAMAM'));
 }
