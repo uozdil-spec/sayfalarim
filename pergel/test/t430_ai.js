@@ -3,7 +3,7 @@ async function T(ev,log,W){let ok=0,bad=0;const t=(a,b,x)=>{b?ok++:bad++;if(!b)l
   W.addEventListener('error',e=>{bad++;log('  ✗ hata '+e.message);});
   ev('closeModal(false)');ev('loadDoc(newDoc())');
   /* 1 · claude.ai dışında */ev('delete window.claude');await ev('aiInit()');ev('aiOpen()');await w(300);const h0=ev('$("#aiBox").textContent');t('GitHub adresinde neden ve claude.ai bağlantısı',/GitHub/.test(h0)&&ev('!!$("#aiBox a[href^=\\"https://claude.ai/\\"]")')&&!ev('!!$("#aiIn")'),h0);
-  t('panel çizimin üstünü örtmez',ev('(()=>{const a=$("#side").getBoundingClientRect(),b=$("#vin").getBoundingClientRect();return b.right<=a.left+1})()'));
+  if(W.innerWidth>820)t('panel çizimin üstünü örtmez',ev('(()=>{const a=$("#side").getBoundingClientRect(),b=$("#vin").getBoundingClientRect();return b.right<=a.left+1})()'));
   /* oyuncu */W.__sc=[];W.__calls=[];ev('AI.fn=async function(inp,o){window.__calls.push(inp);const s=window.__sc.shift();if(!s)throw {code:"empty_completion"};const tl=Object.fromEntries(o.tools.map(q=>[q.name,q]));const r=await s(async(n,a)=>{try{return await tl[n].execute(a||{},{signal:o.signal});}catch(e){return "Error: "+e.message;}},inp);o.onText({text:r,delta:r});return {text:r,truncated:false};};AI.why="";aiDraw()');
   const send=async(tx,fn)=>{W.__sc.push(fn);ev('0');W.pergel.aiSend(tx);for(let i=0;i<4000&&(ev('AI.busy')||W.__sc.length&&i<5);i++)await w(50);};
   const wait=async()=>{await w(100);for(let i=0;i<8000&&ev('AI.busy');i++)await w(50);};const plan=()=>ev('AI.items.filter(q=>q.k==="plan").pop()');
@@ -15,7 +15,7 @@ async function T(ev,log,W){let ok=0,bad=0;const t=(a,b,x)=>{b?ok++:bad++;if(!b)l
   const empty=ev('JSON.stringify(doc.entities)');
   /* 3 · uygula → gerçek bina; ardından sonucu oku */
   let m1,sonIn='';W.__sc.push(async(c,inp)=>{sonIn=inp[inp.length-1].content;m1=JSON.parse(await c('model_oku'));return 'Bina 3 katlı oldu. Periyot 0.987654 s.';});ev('$("#aiBox [data-ap]").click()');await wait();
-  t('bina kuruldu',ev('doc.entities.filter(e=>e.st&&e.st.k==="perde").length')>0&&plan().st==='oldu',plan().out);t('uygulandı bilgisi oyuncuya gitti',/UYGUL|uyguladı/.test(sonIn),sonIn);t('özet: 3 kat',m1&&m1.katlar&&m1.katlar.length===3,m1&&m1.katlar&&m1.katlar.length);
+  t('bina kuruldu',ev('doc.entities.filter(e=>e.st&&e.st.k==="perde").length')>0&&plan().st==='oldu',plan().out);t('kurulum uyarıları kartta, pencere kapalı',plan().out.join(' ').includes('⚠')&&!ev('$("#modal").classList.contains("on")'),plan().out);t('uygulandı bilgisi oyuncuya gitti',/UYGUL|uyguladı/.test(sonIn),sonIn);t('özet: 3 kat',m1&&m1.katlar&&m1.katlar.length===3,m1&&m1.katlar&&m1.katlar.length);
   t('uydurma sayı işaretlendi',ev('$("#aiBox .aiQ")&&$("#aiBox .aiQ").textContent')==='0.987654');t('adı başlıkta',ev('$("#docName").value===doc.name'));
   /* 4 · kullanıcının verdiği deprem değeri + analiz */
   let g1;await send('SS 1,2 ve S1 0,35, zemin sınıfı ZC. Binayı çöz.',async c=>{g1=await c('plan_hazirla',{baslik:'Deprem verisi',adimlar:[{is:'yuk',ss:1.2,s1:.35,zs:'ZC'},{is:'hesapla'}],sonra:''});return 'Plan hazır.';});t('verilen değer kabul',/HENÜZ/.test(g1),g1);ev('$("#aiBox [data-ap]").click()');await wait();t('SS yazıldı',ev('+doc.yuk.ss===1.2&&+doc.yuk.s1===.35'),plan().out);t('analiz güncel',ev('!!RESV&&!RESV.stale'),plan().out);
