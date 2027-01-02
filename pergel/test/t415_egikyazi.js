@@ -88,8 +88,15 @@ json.dumps({'R':R,'err':len(au.errors)})`));
   const KA=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,g=()=>JSON.stringify(['M1','M2','M3','M4'].map(n=>{const e=doc.entities.find(q=>q.t==='text'&&q.l===lyId(n));return e&&[e.p,e.u,e.v,e.h,e.mw||0];}));const a=g();loadDoc(JSON.parse(JSON.stringify(cleanDoc())),true);return [a,g()];})()`);
   chk(KA[0]===KA[1]&&!/null/.test(KA[0]),'kaydet-aç sonrası eğik yazılar aynı');
   /* önden paftada eğik yazı: düzlem izdüşümüyle eğilmiş (matrix) yazı olarak çizilir; düzleme yandan bakılan (kenardan görünen) yazı çizilmez */
-  const SV=ev(`(()=>{const r=sheetSVG({view:'front',paper:'A3',land:true,scale:'fit',il:false}),g=sheetCollect(doc.entities.filter(e=>e.t==='text'),'front',(x,ly)=>x.col||ly.color,{mono:false,hid:false},null);return {ok:!!(r&&r.svg),m:r?r.svg.split('matrix(').length-1:0,n:g.texts.length,mm:g.texts.filter(x=>x.t._m).length,tx:r?r.svg.split('<text').length-1+r.svg.split('<path').length-1:0};})()`);
-  chk(SV.ok&&SV.mm>=3&&SV.m>=SV.mm,'önden paftada eğik yazılar izdüşüm matrisiyle çiziliyor (toplanan '+SV.n+', matrisli '+SV.mm+', SVG içinde '+SV.m+', yazı/yol öğesi '+SV.tx+')');
+  /* pafta: üstten görünüşte ve AutoCAD paftasının önden penceresinde (lytv) eğik yazı, düzlemin izdüşümüyle eğilmiş (matrix) yazı olarak; Pergel'in kendi önden görünüşü yazı çizmez (eskisi gibi) */
+  const SV=ev(`(()=>{const k='lytvF';VIEWDIR[k]=VIEWDIR.front;VIEWUV[k]=VIEWUV.front;VIEWPJ[k]=VIEWPJ.front;const T=doc.entities.filter(e=>e.t==='text'),o={};
+    try{for(const v of ['top',k]){const g=sheetCollect(T,v,(x,ly)=>x.col||ly.color,{mono:false,hid:false},null);o[v]={n:g.texts.length,mm:g.texts.filter(x=>x.t._m).length,m:g.texts.map(x=>x.t._m||null)};}}finally{delete VIEWDIR[k];delete VIEWUV[k];delete VIEWPJ[k];}
+    const r=sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false});o.svg=r?r.svg.split('matrix(').length-1:0;return o;})()`);
+  /* beklenen: üstten u' = (ux,uy), v' = (vx,vy) → lu = |u'|, c = v'·u'/lu, d = (u' × v')/lu */
+  const em=(P,k)=>{const u=P(E[k].u),v=P(E[k].v),lu=Math.hypot(...u);return [lu,(v[0]*u[0]+v[1]*u[1])/lu,(u[0]*v[1]-u[1]*v[0])/lu];};
+  {const top=SV.top,fr=SV.lytvF;/* M4 dik duvarda: üstten kenardan görünür (atlanır), önden düz (matrissiz) */
+    const ok1=top.n===5&&top.mm===5,ok2=fr.n===6&&fr.mm===5;chk(ok1&&ok2&&SV.svg>=5,'pafta: üstten 5 eğik satır matrisli (M1, M2, M3 iki satır, açılan I3; dik duvardaki M4 kenardan görünür, atlandı), önden pencerede 6 satır (5 matrisli, duvardaki düz); SVG içinde '+SV.svg+' matris (üstten '+top.n+'/'+top.mm+', önden '+fr.n+'/'+fr.mm+')');
+    const M1t=em(q=>[q[0],q[1]],'M1'),got=top.m.find(m=>m&&Math.abs(m[0]-M1t[0])<1e-9);chk(!!got&&Math.abs(got[1]-M1t[1])<1e-9&&Math.abs(got[2]-M1t[2])<1e-9,'M1 üstten izdüşüm matrisi elle aynı: '+M1t.map(v=>v.toFixed(9)).join(' '));}
   /* ?img=1 görsel denetim: izometrik ve önden, her yazının dörtgeni (kırmızı), satır başları (mavi nokta) ve düzlem normali (yeşil) */
   if(new URLSearchParams(location.search).get('img')){const n=[1,-1,1].map(x=>x/Math.sqrt(3)),U=[1/Math.SQRT2,1/Math.SQRT2,0],V=[-1/Math.sqrt(6),1/Math.sqrt(6),2/Math.sqrt(6)];
     const views=[['izometrik',q=>[d3(q,U),d3(q,V)]],['önden',q=>[q[0],q[2]]],['üstten',q=>[q[0],q[1]]]],box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;height:100%;overflow:auto;background:#fff;z-index:9;font:11px sans-serif';
