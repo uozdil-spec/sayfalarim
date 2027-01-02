@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="tr"><head>
+<meta name="surum" content="20270102-1351"><meta charset="utf-8"><title>Pergel sıralı deneme</title>
+<style>body{margin:0;font:13px monospace;background:#111;color:#cfc}pre{white-space:pre-wrap;padding:8px}#k{position:fixed;left:-3000px;top:0;width:1400px;height:900px;border:0}</style></head>
+<body><pre id="o">sırada…</pre><div id="h"></div>
+<script>
+/* Yalnız deneme: ?l=a.js,b.js@o=st (virgülle sıra, @ ile ek sorgu) — kosu.html ardışık çalışır, yalnız kalan (✗), SONUÇ/TAMAM/KALDI/HATA/BİTTİ satırları yazılır; &tum=1 hepsini yazar */
+(async()=>{const q=new URLSearchParams(location.search),o=document.getElementById('o'),L=(q.get('l')||'').split(',').filter(s=>/^[A-Za-z0-9_\-]+\.js(@[A-Za-z0-9_=&.\-]*)?$/.test(s)),sh=document.getElementById('h').attachShadow({mode:'closed'});
+  for(const s of L){const [f,x]=s.split('@'),i=document.createElement('iframe');i.style.cssText='position:fixed;left:0;top:40vh;width:1400px;height:900px;border:0;opacity:.01;pointer-events:none';i.src='kosu.html?s='+f+(x?'&'+x:'')+(q.get('ix')?'&ix='+encodeURIComponent(q.get('ix')):'');sh.append(i);const t0=Date.now();let d=null;
+    for(;;){await new Promise(r=>setTimeout(r,500));try{d=i.contentDocument;}catch(e){}if(d&&/BİTTİ|HATA/.test(d.title)||Date.now()-t0>6e5)break;}
+    const T=((d&&d.getElementById('out')||{}).textContent||'zaman aşımı').split('\n');o.textContent+='\n== '+s+'\n'+(q.get('tum')?T:T.filter(l=>/✗|SONUÇ|TAMAM|KALDI|HATA|BİTTİ|hata/.test(l))).map(l=>l.slice(0,700)).join('\n');i.remove();}
+  o.textContent+='\nHEPSİ BİTTİ';document.title='HEPSİ BİTTİ';})();
+</script></body></html>
