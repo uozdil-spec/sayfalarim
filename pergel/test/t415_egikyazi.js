@@ -88,8 +88,8 @@ json.dumps({'R':R,'err':len(au.errors)})`));
   const KA=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,g=()=>JSON.stringify(['M1','M2','M3','M4'].map(n=>{const e=doc.entities.find(q=>q.t==='text'&&q.l===lyId(n));return e&&[e.p,e.u,e.v,e.h,e.mw||0];}));const a=g();loadDoc(JSON.parse(JSON.stringify(cleanDoc())),true);return [a,g()];})()`);
   chk(KA[0]===KA[1]&&!/null/.test(KA[0]),'kaydet-aç sonrası eğik yazılar aynı');
   /* önden paftada eğik yazı: düzlem izdüşümüyle eğilmiş (matrix) yazı olarak çizilir; düzleme yandan bakılan (kenardan görünen) yazı çizilmez */
-  const SV=ev(`(()=>{const r=sheetSVG({view:'front',paper:'A3',land:true,scale:'fit',il:false});return {ok:!!(r&&r.svg),m:r?(r.svg.match(/matrix\\(/g)||[]).length:0};})()`);
-  chk(SV.ok&&SV.m>=3,'önden paftada eğik yazılar izdüşüm matrisiyle çiziliyor ('+SV.m+' yazı)');
+  const SV=ev(`(()=>{const r=sheetSVG({view:'front',paper:'A3',land:true,scale:'fit',il:false}),g=sheetCollect(doc.entities.filter(e=>e.t==='text'),'front',(x,ly)=>x.col||ly.color,{mono:false,hid:false},null);return {ok:!!(r&&r.svg),m:r?r.svg.split('matrix(').length-1:0,n:g.texts.length,mm:g.texts.filter(x=>x.t._m).length,tx:r?r.svg.split('<text').length-1+r.svg.split('<path').length-1:0};})()`);
+  chk(SV.ok&&SV.mm>=3&&SV.m>=SV.mm,'önden paftada eğik yazılar izdüşüm matrisiyle çiziliyor (toplanan '+SV.n+', matrisli '+SV.mm+', SVG içinde '+SV.m+', yazı/yol öğesi '+SV.tx+')');
   /* ?img=1 görsel denetim: izometrik ve önden, her yazının dörtgeni (kırmızı), satır başları (mavi nokta) ve düzlem normali (yeşil) */
   if(new URLSearchParams(location.search).get('img')){const n=[1,-1,1].map(x=>x/Math.sqrt(3)),U=[1/Math.SQRT2,1/Math.SQRT2,0],V=[-1/Math.sqrt(6),1/Math.sqrt(6),2/Math.sqrt(6)];
     const views=[['izometrik',q=>[d3(q,U),d3(q,V)]],['önden',q=>[q[0],q[2]]],['üstten',q=>[q[0],q[1]]]],box=document.createElement('div');box.style.cssText='position:fixed;left:0;top:0;width:760px;height:100%;overflow:auto;background:#fff;z-index:9;font:11px sans-serif';
