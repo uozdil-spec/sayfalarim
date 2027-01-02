@@ -10865,9 +10865,9 @@ function rcFlex(m,b,d,dp,Mkn){const T=YON.ts500,Mn=Math.max(0,Mkn)*1e6,q=.85*m.f
   const amax=.85*m.k1*m.cb*d,disc=d*d-2*Mn/q,a1=disc>=0?d-Math.sqrt(disc):1e9;
   if(a1<=amax){o.As=q*a1/m.fyd;return o;}
   const Mmax=q*amax*(d-amax/2),c=amax/m.k1,es=T.ecu*(c-dp)/c;if(!(es>0)||d-dp<=0){o.fail=true;return o;}
-  const ss=Math.min(m.fyd,T.Es*es),dM=Mn-Mmax;o.dbl=true;o.As=q*amax/m.fyd+dM/(m.fyd*(d-dp));o.Asc=dM/(ss*(d-dp));return o;}
+  /* basınç donatısının yerini tuttuğu beton (0,85fcd) düşülür (kolon hesabıyla aynı; 2.1.2027'ye dek düşülmüyordu, As′ ≈ %5 az) */const ss=Math.min(m.fyd,T.Es*es)-(dp<=amax?.85*m.fcd:0),dM=Mn-Mmax;o.dbl=true;o.As=q*amax/m.fyd+dM/(m.fyd*(d-dp));o.Asc=dM/(ss*(d-dp));return o;}
 /* verilen donatıyla moment kapasitesi Mr (kNm); Asc basınç donatısı */
-function rcMr(m,b,d,dp,As,Asc){const T=YON.ts500,q=.85*m.fcd*b;let a=As*m.fyd/q,ss=0;for(let i=0;i<40;i++){const c=a/m.k1;ss=Asc>0&&c>dp?Math.min(m.fyd,T.Es*T.ecu*(c-dp)/c):0;const an=(As*m.fyd-Asc*ss)/q;if(Math.abs(an-a)<1e-7)break;a=Math.max(an,1e-6);}
+function rcMr(m,b,d,dp,As,Asc){const T=YON.ts500,q=.85*m.fcd*b;let a=As*m.fyd/q,ss=0;for(let i=0;i<40;i++){const c=a/m.k1;ss=Asc>0&&c>dp?Math.min(m.fyd,T.Es*T.ecu*(c-dp)/c)-(a>=dp?.85*m.fcd:0):0;const an=(As*m.fyd-Asc*ss)/q;if(Math.abs(an-a)<1e-7)break;a=Math.max(an,1e-6);}
   return (q*a*(d-a/2)+Asc*ss*(d-dp))/1e6;}
 const rcNet=ph=>{const T=YON.ts500;return Math.max(T.sNet,ph,T.aggK*T.agg);};
 /* gereken alana göre çap/adet (en çok iki sıra) */
