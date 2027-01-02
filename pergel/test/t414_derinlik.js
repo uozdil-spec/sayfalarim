@@ -154,10 +154,11 @@ def facearea(F,P,zr):
       const o=objMap.get(e.id);let a=0;if(o){o.updateMatrixWorld(true);o.traverse(m=>{if(!m.isMesh)return;const p=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:p.count,Wp=i=>v.fromBufferAttribute(p,ix?ix.getX(i):i).applyMatrix4(m.matrixWorld).clone();for(let i=0;i+2<n;i+=3){const A=Wp(i),B=Wp(i+1),Cc=Wp(i+2);a+=B.clone().sub(A).cross(Cc.clone().sub(A)).length()/2;}});}out[k].mesh=a;}
     window.__t414=[e1.id,e2.id,e3.id];return out;})()`);
   {const b=K.bb,x0=b[0],x1=b[3],y0=b[1],y1=b[4],H=b[5]-b[2],cl=(a,lo,hi)=>Math.max(lo,Math.min(hi,a)),W1=Math.min(x1,25)-Math.max(x0,-10),H1=Math.min(y1,40)-Math.max(y0,-10),per=(x0>=-10?H1:0)+(x1<=25?H1:0)+(y0>=-10?W1:0)+(y1<=40?W1:0),e1=10*per;
-    const Ain=(28-10)*(22-8),e2=2*(x1-x0)*(y1-y0)+H*2*((x1-x0)+(y1-y0))-0*Ain;/* iç sınır kutunun içinde: yalnız üst/alt yüzün iç kısmı aralık dışı (z 0 ve 20) → görünür; yan yüzler iç sınırın dışında */
+    /* ters: iç sınır [10,28]×[8,22]; kutunun x = 20 ve y = 15 yan yüzlerini keser → o yüzlerde iç sınır içinde ve 5..15 arasında kalan parça gizlenir; üst/alt yüz aralık dışında (z 0 ve 20) → görünür */
+    const ov=(a,b,c,d)=>Math.max(0,Math.min(b,d)-Math.max(a,c)),inX=x=>x>=10&&x<=28,inY=y=>y>=8&&y<=22,cut=10*((inX(x0)?ov(y0,y1,8,22):0)+(inX(x1)?ov(y0,y1,8,22):0)+(inY(y0)?ov(x0,x1,10,28):0)+(inY(y1)?ov(x0,x1,10,28):0)),e2=2*(x1-x0)*(y1-y0)+H*2*((x1-x0)+(y1-y0))-cut;
     chk(Math.abs(K.k1.sa-e1)<1e-6*Math.max(1,e1),'kutu, düz kırpma + derinlik 5..15: kesin yüzey alanı (yalnız yan yüzler, yükseklik 10) elle aynı: '+K.k1.sa.toFixed(9)+' = '+e1.toFixed(9));
     chk(Math.abs(K.k1.mesh-e1)<1e-5*Math.max(1,e1),'kutu, düz kırpma + derinlik: ekrandaki ağ alanı aynı (32 bit, 1e-5): '+K.k1.mesh.toFixed(6));
-    chk(Math.abs(K.k2.sa-e2)<1e-6*e2&&Math.abs(K.k2.mesh-e2)<1e-5*e2,'kutu, ters kırpma + derinlik: iç sınır kutunun içinde, yüzeyleri aralık dışında → kutunun tamamı görünür: '+K.k2.sa.toFixed(6)+' = '+e2.toFixed(6));
+    chk(Math.abs(K.k2.sa-e2)<1e-6*e2&&Math.abs(K.k2.mesh-e2)<1e-5*e2,'kutu, ters kırpma + derinlik: iç sınırın yan yüzlerde 5..15 arasına düşen parçası gizlenir ('+cut+'), gerisi görünür: '+K.k2.sa.toFixed(6)+' = '+e2.toFixed(6));
     chk(K.k3.sa===0&&K.k3.mesh<1e-9,'kutu, derinlik 30..50 (kutu 0..20): hiç görünmez');}
   /* nokta ve yakalama: aralık dışındaki nokta sayılmaz */
   const PN=ev(`(()=>{const P=[{w:[[0,0],[10,0],[10,10],[0,10]],z:{lo:5,hi:15}}],Q=[{w:[[2,2],[8,2],[8,8],[2,8]],ow:[[0,0],[10,0],[10,10],[0,10]],inv:1,z:{lo:5,hi:15}}];return [xpInAll(P,5,5,8),xpInAll(P,5,5,20),xpInAll(P,5,5),xpInAll(Q,5,5,8),xpInAll(Q,5,5,20),xpInAll(Q,1,1,8)];})()`);
