@@ -10969,7 +10969,7 @@ function rcSec(m,Y,Z,bars,th,c){const T=YON.ts500,ct=Math.cos(th),st=Math.sin(th
   for(let i=0;i<4;i++){const p=P[i],q=P[(i+1)%4],sp=p[0]*ct+p[1]*st-dsT,sq=q[0]*ct+q[1]*st-dsT;if(sp>=0)O.push(p);if((sp>=0)!==(sq>=0)){const t=sp/(sp-sq);O.push([p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]);}}
   let A=0,cy=0,cz=0;for(let i=0;i<O.length;i++){const p=O[i],q=O[(i+1)%O.length],w=p[0]*q[1]-q[0]*p[1];A+=w;cy+=(p[0]+q[0])*w;cz+=(p[1]+q[1])*w;}
   let N=0,M3=0,M2=0;if(O.length>2&&Math.abs(A)>1e-9){A/=2;cy/=6*A;cz/=6*A;N=fc*A;M3=N*cy;M2=N*cz;}
-  for(const b of bars){const s=b.y*ct+b.z*st,t=dm-s,eps=T.ecu*(c-t)/c,sg=Math.max(-m.fyd,Math.min(m.fyd,T.Es*eps)),F=b.a*(sg-(s>=dsT?fc:0));N+=F;M3+=F*b.y;M2+=F*b.z;}
+  for(const b of bars){const s=b.y*ct+b.z*st,t=dm-s,eps=T.ecu*(c-t)/c,sg=Math.max(-m.fyd,Math.min(m.fyd,T.Es*eps)),r=Math.sqrt(b.a/Math.PI),u=(s-dsT)/r,/* basınç bloğu içinde kalan çubuk alanı oranı (daire parçası) */ic=u>=1?1:u<=-1?0:(Math.acos(-u)+u*Math.sqrt(1-u*u))/Math.PI,F=b.a*(sg-fc*ic);N+=F;M3+=F*b.y;M2+=F*b.z;}
   return [N,M3,M2];}
 /* verilen N için taşıma gücü eğrisi (M3,M2 çokgeni); N sığmıyorsa null */
 function rcCont(m,Y,Z,bars,N,NA){NA=NA||16;const D=Math.hypot(Y,Z),pts=[];
@@ -10978,6 +10978,16 @@ function rcCont(m,Y,Z,bars,N,NA){NA=NA||16;const D=Math.hypot(Y,Z),pts=[];
   return pts;}
 /* doğrultu (d3,d2) boyunca eğriye çarpma: kapasite/talep katsayısı t (talep·t = kapasite) */
 function rcRay(pts,d3,d2){if(!pts)return 0;const n=pts.length;let best=Infinity;for(let i=0;i<n;i++){const p=pts[i],q=pts[(i+1)%n],ex=q[0]-p[0],ey=q[1]-p[1],den=d3*ey-d2*ex;if(Math.abs(den)<1e-12)continue;const t=(p[0]*ey-p[1]*ex)/den,u=(p[0]*d2-p[1]*d3)/den;if(t>0&&u>=-1e-9&&u<=1+1e-9&&t<best)best=t;}return best===Infinity?0:best;}
+/* verilen θ ve N için denge: N(c) = N (tek yönlü artan); önceki c'den başlayan parantez + Illinois (tolerans 1e-8·0,85fcd·Ac). Dönen: {c, r:[N,M3,M2]} */
+function rcAtN(m,Y,Z,bars,th,N,c0){const D=Math.hypot(Y,Z),L0=1e-4*D,H0=60*D,tol=1e-8*.85*m.fcd*Y*Z+1e-9,f=c=>{const r=rcSec(m,Y,Z,bars,th,c);r.push(r[0]-N);return r;};let a=Math.min(H0,Math.max(L0,c0||.5*D)),ra=f(a),b,rb,k=1.15;
+  if(Math.abs(ra[3])<=tol)return {c:a,r:ra};const up=ra[3]<0;for(;;){b=up?Math.min(H0,a*k):Math.max(L0,a/k);rb=f(b);if(Math.abs(rb[3])<=tol||(rb[3]<0)!==(ra[3]<0))break;if(b===H0||b===L0)return {c:b,r:rb};a=b;ra=rb;k*=1.4;}
+  let fa=ra[3],fb=rb[3],side=0;for(let i=0;i<80;i++){if(Math.abs(rb[3])<=tol||Math.abs(b-a)<=1e-13*D)break;let x=(a*fb-b*fa)/(fb-fa);if(!(x>Math.min(a,b)&&x<Math.max(a,b)))x=(a+b)/2;if(i%9===8)x=(a+b)/2;const rx=f(x);if(Math.abs(rx[3])<=tol){b=x;rb=rx;break;}if((rx[3]<0)===(rb[3]<0)){b=x;rb=rx;fb=rx[3];if(side===1)fa/=2;side=1;}else{a=b;ra=rb;fa=rb[3];b=x;rb=rx;fb=rx[3];side=0;}}
+  return {c:b,r:rb};}
+/* çift simetrik kesitte (m3, m2 ≥ 0) talep doğrultusundaki kesin taşıma gücü: tarafsız eksen açısı θ ∈ [0, 90°], moment bileşkesi talebe paralel olana dek çözülür (çokgen yaklaşımı yok). Dönen: kapasite/talep; N kesitin sınırları dışındaysa 0 */
+function rcCapU(m,Y,Z,bars,N,d3,d2,h){const fc=.85*m.fcd;let As=0;for(const b of bars)As+=b.a;if(N<-As*m.fyd-1||N>fc*(Y*Z-As)+As*m.fyd+1)return 0;h=h||{};const dm=Math.hypot(d3,d2);if(d2<=1e-9*dm)return Math.max(0,rcAtN(m,Y,Z,bars,0,N,h.c).r[1])/d3;if(d3<=1e-9*dm)return Math.max(0,rcAtN(m,Y,Z,bars,Math.PI/2,N,h.c).r[2])/d2;
+  const g=t=>{const q=rcAtN(m,Y,Z,bars,t,N,h.c);h.c=q.c;return {t,x:(q.r[1]*d2-q.r[2]*d3)/dm,q:q.r};};let a=g(0),b=g(Math.PI/2);if(!(a.x>0)||!(b.x<0))return 0;let fa=a.x,fb=b.x,side=0,c=b;
+  for(let i=0;i<60;i++){let t=(a.t*fb-b.t*fa)/(fb-fa);if(!(t>a.t&&t<b.t)||i%7===6)t=(a.t+b.t)/2;c=g(t);const M=Math.hypot(c.q[1],c.q[2]);if(Math.abs(c.x)<=1e-6*M||b.t-a.t<1e-12)break;if(c.x>0){a=c;fa=c.x;if(side===1)fb/=2;side=1;}else{b=c;fb=c.x;if(side===-1)fa/=2;side=-1;}}
+  return Math.max(0,(c.q[1]*d3+c.q[2]*d2)/(dm*dm));}
 /* donatı adayları (çevre donatısı nY × nZ), kesit alanına göre sıralı */
 function rcColCands(Y,Z,cc,pe){const T=YON.ts500,Tb=YON.tbdy,out=[],Ac=Y*Z;
   for(const ph of [14,16,18,20,22,25,28,32]){if(ph<Tb.colPhi)continue;const net=rcNet(ph),cap=v=>Math.floor((v-2*(cc+pe)-ph+net)/(ph+net))+1;
@@ -10986,7 +10996,7 @@ function rcColCands(Y,Z,cc,pe){const T=YON.ts500,Tb=YON.tbdy,out=[],Ac=Y*Z;
 function rcColBars(Y,Z,cd,cc,pe){const e=cc+pe+cd.ph/2,a=Math.PI*cd.ph*cd.ph/4,o=[],ys=[],zs=[];for(let i=0;i<cd.nY;i++)ys.push(-Y/2+e+i*(Y-2*e)/(cd.nY-1));for(let j=0;j<cd.nZ;j++)zs.push(-Z/2+e+j*(Z-2*e)/(cd.nZ-1));
   for(let i=0;i<cd.nY;i++)for(let j=0;j<cd.nZ;j++)if(i===0||i===cd.nY-1||j===0||j===cd.nZ-1)o.push({y:ys[i],z:zs[j],a});return o;}
 /* tek doğrultuda taşıma gücü momenti (kNm) verilen N (kN) için */
-function rcMrCol(m,Y,Z,bars,Nkn,dir){const pts=rcCont(m,Y,Z,bars,Nkn*1e3);if(!pts)return 0;const t=dir===3?rcRay(pts,1,0):rcRay(pts,0,1);return t/1e6;}
+function rcMrCol(m,Y,Z,bars,Nkn,dir){return rcCapU(m,Y,Z,bars,Nkn*1e3,dir===3?1:0,dir===3?0:1)/1e6;}
 /* tek kolon: talepler → boyuna donatı seçimi (SCWB için ek indeks bm), kesme/etriye */
 function rcColDemand(R,el,sN){const cmb=rcCombos(),D=(depSp(yukDoc())||{}).D||2.5,pts=[],V={y:0,z:0,gy:0,gz:0,dy:0,dz:0};let Ndm=-1e18,Nmin=1e18,Nmax=-1e18,NsMin=1e18,NsMax=-1e18;
   for(const c of cmb){const cf=c.eq?bodF(R,el,c.f):c.f,r=cEl(R,el,cf);
@@ -10995,7 +11005,10 @@ function rcColDemand(R,el,sN){const cmb=rcCombos(),D=(depSp(yukDoc())||{}).D||2.
     if(c.eq&&c.f.Q===1){const f2=R.bod&&R.bod.on?bodF(R,el,c.f,D):Object.assign({},c.f,{EX:c.f.EX*D,EY:c.f.EY*D}),r2=cEl(R,el,f2);let wy=0,wz=0;for(let i=0;i<=40;i++){wy=Math.max(wy,Math.abs(r2.V2[i]));wz=Math.max(wz,Math.abs(r2.V3[i]));}V.dy=Math.max(V.dy,wy);V.dz=Math.max(V.dz,wz);}}
   {const g=RCMAG&&RCMAG.get(el.f.id);if(g)for(const q of pts){q.m3*=Math.min(g.b3,99);q.m2*=Math.min(g.b2,99);}}
   return {pts,V,Ndm,Nmin,Nmax,NsMin:NsMin>1e17?Nmin:NsMin,NsMax:NsMax<-1e17?Nmax:NsMax};}
-function rcColUse(m,Y,Z,bars,pts){let u=0;for(const p of pts){const c=rcCont(m,Y,Z,bars,p.N*1e3);if(!c)return Infinity;const mm=Math.hypot(p.m3,p.m2)*1e6;if(mm<1e-3)continue;const t=rcRay(c,p.m3*1e6,p.m2*1e6);u=Math.max(u,t>0?1/t:Infinity);if(u>1)return u;}return u;}
+/* en elverişsiz nokta başa alınır (yetmeyen aday hemen elenir); değer değişmez */
+function rcColUse(m,Y,Z,bars,pts){let u=0,w=-1;const O=pts._o||(Object.defineProperty(pts,'_o',{value:pts.map((_,i)=>i),writable:true}),pts._o),h={};const top=k=>{if(k>0){const v=O[k];O.splice(k,1);O.unshift(v);}};
+  for(let k=0;k<O.length;k++){const p=pts[O[k]],mm=Math.hypot(p.m3,p.m2)*1e6,t=mm<1e-3?rcCapU(m,Y,Z,bars,p.N*1e3,1,0,h):rcCapU(m,Y,Z,bars,p.N*1e3,p.m3*1e6,p.m2*1e6,h);if(!(t>0)){top(k);return Infinity;}if(mm<1e-3)continue;if(1/t>u){u=1/t;w=k;}if(u>1){top(k);return u;}}
+  top(w);return u;}
 function rcColPick(m,Y,Z,cds,cc,pe,pts){let lo=0,hi=cds.length-1,ans=-1;
   while(lo<=hi){const mid=(lo+hi)>>1,u=rcColUse(m,Y,Z,rcColBars(Y,Z,cds[mid],cc,pe),pts);if(u<=1){ans=mid;hi=mid-1;}else lo=mid+1;}
   if(ans>0)for(let k=Math.max(0,ans-6);k<ans;k++){if(rcColUse(m,Y,Z,rcColBars(Y,Z,cds[k],cc,pe),pts)<=1){ans=k;break;}}
@@ -11158,7 +11171,7 @@ function rcQty(R,o){const T=YON.ts500,Tb=YON.tbdy,B=bldDoc(),kn=id=>{const k=B.k
 Object.assign(YON.tbdy,{perSfMu:1.0,perSfK:[.2,3.3,.08],perVeKC:.65,perAc:.35,perT:250,perTH:16,perUcK:[.2,2,.1,1],perHcr:2,perRedL:.8,perRedT:.5,perGov:.0025,perGovS:250,perUc1:.002,perUc2:.001,perUcMax:.03,perUcPhi:14,perUcN:4,perUcSV:[150,50,6,3],perUcSO:200,perBv:1.5,perBv1:1,perMp:1.25,perVd:1.2,perVrK:.65,perVeK:.85,perHL:2,perCir:[10,4],
   refPer:'TBDY 2018 7.6.1.1 (Ac ≥ Ndm/0,35fck), 7.6.1.2 (t ≥ H/16, 250), 7.6.2 (uç bölgesi Hw/lw>2: kritik Hcr = max(lw, Hw/6) ≤ 2lw; uç boyu max(0,2lw; 2t) / max(0,1lw; t)), 7.6.3 (gövde ρ ≥ 0,0025, aralık ≤ 250), 7.6.5 (uç düşey ≥ 0,002Ag/0,001Ag, ≥ 4Ø14, ≤ 0,03; sargı 2/3·0,075), 7.6.6 (Ve = βv(Mp/Md)Vd, Mp ≤ 1,25Mr), 7.6.7 (Vr = Ach(0,65fctd + ρsh·fywd); Ve ≤ 0,85Ach√fck)'});
 /* tek doğrultu (θ=0) taşıma gücü momenti, N (N), N·mm */
-function rcMrUni(m,Y,Z,bars,N){let lo=1e-4*Y,hi=60*Y;const nl=rcSec(m,Y,Z,bars,0,lo)[0],nh=rcSec(m,Y,Z,bars,0,hi)[0];if(N<nl-1||N>nh+1)return 0;let r=null;for(let i=0;i<34;i++){const c=(lo+hi)/2;r=rcSec(m,Y,Z,bars,0,c);if(r[0]<N)lo=c;else hi=c;}return r[1];}
+function rcMrUni(m,Y,Z,bars,N){return rcCapU(m,Y,Z,bars,N,1,0);}
 function rcWallBars(lw,t,Lb,ub,web,cc,pe){const o=[],ae=Math.PI*ub.ph*ub.ph/4,aw=web?Math.PI*web.ph*web.ph/4:0,ze=t/2-cc-pe-ub.ph/2;
   const zs=[];for(let j=0;j<ub.nz;j++)zs.push(ub.nz===1?0:-ze+j*2*ze/(ub.nz-1));
   for(const sg of [-1,1]){const y0=sg*(lw/2-cc-pe-ub.ph/2),y1=sg*(lw/2-Lb+cc+pe+ub.ph/2),ys=[];for(let i=0;i<ub.nL;i++)ys.push(y0+(y1-y0)*i/(ub.nL-1));
