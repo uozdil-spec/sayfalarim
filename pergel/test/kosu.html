@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="tr"><head>
-<meta name="surum" content="20270102-1419"><meta charset="utf-8"><title>Pergel deneme koşucusu</title>
+<meta name="surum" content="20270102-1423"><meta charset="utf-8"><title>Pergel deneme koşucusu</title>
 <style>body{margin:0;font:13px monospace}#out{position:fixed;right:0;top:0;width:46%;height:100%;overflow:auto;background:#111;color:#cfc;white-space:pre-wrap;padding:6px;box-sizing:border-box;z-index:9}iframe{width:54%;height:100vh;border:0}</style></head>
 <body><iframe id="f"></iframe><pre id="out">yükleniyor…</pre>
 <script>
@@ -9,7 +9,7 @@
   let f0=document.getElementById('f');try{const q=new URLSearchParams(location.search),s=q.get('s');if(!/^[A-Za-z0-9_\-]+\.js$/.test(s||''))throw Error('?s= deneme dosyası yok');
     const ix=q.get('ix'),ixu=ix&&/^https:\/\/raw\.githack\.com\/uozdil-spec\/sayfalarim\/[A-Za-z0-9_\/-]+\/pergel\/index\.html$/.test(ix)?ix:'../index.html';let h=await (await fetch(ixu,{cache:'no-store'})).text();const i=h.lastIndexOf('\n})();');h=h.slice(0,i)+'\nwindow.__ev=s=>eval(s);'+h.slice(i);
     h=h.replace('<head>','<head><base href="'+new URL('../',location.href).href+'">');
-    const f=document.getElementById('f');if(q.get('son')){/* çerçeve kapalı gölge ağaçta: otomatik sayfa okuyucular yalnız sonuç metnini görür */const hd=document.createElement('div');document.body.prepend(hd);hd.attachShadow({mode:'closed'}).append(f);f.style.cssText='width:54vw;height:100vh;border:0';}f.srcdoc=h;await new Promise(r=>f.onload=r);const W=f.contentWindow;
+    const f=document.getElementById('f');if(q.get('son')){/* çerçeve kapalı gölge ağaçta: otomatik sayfa okuyucular yalnız sonuç metnini görür */const hd=document.createElement('div');document.body.prepend(hd);hd.attachShadow({mode:'closed'}).append(f);f.style.cssText='width:54vw;height:100vh;border:0';}if(+q.get('en'))f.style.width=(+q.get('en'))+'px';/* çerçeve genişliği: masaüstü düzeni için en=1360 */f.srcdoc=h;await new Promise(r=>f.onload=r);const W=f.contentWindow;
     for(let k=0;k<240&&!(W.__ev&&W.__ev('typeof OK!=="undefined"&&!!OK'));k++)await new Promise(r=>setTimeout(r,500));
     const ev=c=>W.__ev(c);log('Pergel hazır: OCC '+ev('!!OK'));
     const src=await (await fetch(s,{cache:'no-store'})).text();const T=new Function('ev','log','W',src+'\nreturn T(ev,log,W);');

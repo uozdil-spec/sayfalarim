@@ -16,15 +16,15 @@ async function T(ev,log,W){const q=new URLSearchParams(location.search);const wa
     return bad;`);
   const WS=q.get('w')?[+q.get('w')]:[1920,1536,1360,1100],H={1920:1080,1536:864,1360:768,1100:700};
   const ST=[['2B','S.p2d=true;v3Open(false)'],['3B','S.p2d=false;v3Open(false)'],['2B + 3B penceresi','S.p2d=true;v3Open(true)'],['3B penceresi tam ekran','S.p2d=true;v3Open(true);const w3=document.getElementById("v3w");if(!w3.classList.contains("full"))w3.querySelector("[data-v=full]").click()']];
-  const RL=[['panel açık','railOffSet(false);railMinSet(false)'],['panel dar','railOffSet(false);railMinSet(true)'],['panel kapalı','railMinSet(false);railOffSet(true)']];
+  if(q.get('v3')==='0')ST.splice(2);/* 3B penceresi açılamayan (WebGL'siz) tarayıcıda yalnız 2B/3B */const RL=[['panel açık','railOffSet(false);railMinSet(false)'],['panel dar','railOffSet(false);railMinSet(true)'],['panel kapalı','railMinSet(false);railOffSet(true)']];
   for(const w of WS){W.frameElement.style.width=w+'px';W.frameElement.style.height=(H[w]||800)+'px';await wait(500);
     for(const [rn,rc] of RL)for(const [sn,sc] of ST){ev(`(()=>{const w0=document.getElementById("v3w");if(w0&&w0.classList.contains("full"))w0.querySelector("[data-v=full]").click();${rc};${sc};wiresDirty=true;requestRender();katBar();stpBar();})()`);await wait(650);
       const b=over();chk(`${w} px · ${rn} · ${sn}: üst üste binen yok`,!b.length,b.join(' | '));}}
-  /* tam ekran 3B'de ana görünüm düğmeleri saklı, kapatınca geri gelir */
+if(q.get('v3')!=='0'){  /* tam ekran 3B'de ana görünüm düğmeleri saklı, kapatınca geri gelir */
   ev(`(()=>{railOffSet(false);railMinSet(false);S.p2d=true;v3Open(true);const w=document.getElementById("v3w");if(!w.classList.contains("full"))w.querySelector("[data-v=full]").click();})()`);await wait(400);
   chk('tam ekran 3B: görünüm düğmeleri saklı',ev(`getComputedStyle(document.getElementById('viewbar')).display`)==='none');
   ev(`v3Open(false)`);await wait(400);chk('3B kapanınca görünüm düğmeleri geri',ev(`getComputedStyle(document.getElementById('viewbar')).display`)!=='none');
-  /* sol panel: kapat / aç, menüde, Varsayılana dön, kayıt */
+}  /* sol panel: kapat / aç, menüde, Varsayılana dön, kayıt */
   ev(`document.getElementById('railOffB').click()`);await wait(300);chk('panel içindeki düğme paneli kapatır, yerinde ince açma şeridi kalır',ev(`document.getElementById('rail').getBoundingClientRect().width<=30&&getComputedStyle(document.getElementById('railBackB')).display!=='none'`)&&ev(`S.railOff===true`));
   ev(`document.getElementById('railTogB').click()`);await wait(300);chk('üst çubuktaki düğme geri açar',ev(`getComputedStyle(document.getElementById('rail')).display`)!=='none'&&ev(`S.railOff===false`));
   chk('çizim alanı panel kapalıyken genişler',J(`railOffSet(true);const a=document.getElementById('view').getBoundingClientRect().width;railOffSet(false);return a;`)>0);
