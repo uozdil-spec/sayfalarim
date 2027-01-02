@@ -44,7 +44,7 @@ def ell_len(rx,ry,t0,t1):
     for i in range(n):
         a=t0+i*h;x=a+(GX+1)*h/2;s+=float(np.sum(GW*np.sqrt((rx*np.sin(x))**2+(ry*np.cos(x))**2)))*h/2
     return s
-from ezdxf.math import ConstructionEllipse
+from ezdxf.math import ConstructionEllipse, Vec3
 def cell(e):
     oc=e.ocs();r=e.dxf.radius;t=e.dxftype();a0=math.radians(e.dxf.start_angle) if t=='ARC' else 0.0;a1=math.radians(e.dxf.end_angle) if t=='ARC' else 2*math.pi
     return ConstructionEllipse(center=oc.to_wcs(e.dxf.center),major_axis=oc.to_wcs((r,0,0)),extrusion=e.dxf.extrusion,ratio=1,start_param=a0,end_param=a1)
@@ -58,7 +58,7 @@ def one(e,out,ct=None):
         o['full']=sp<1e-9 or abs(sp-2*math.pi)<1e-9
         if o['full']:sp=2*math.pi
         o['s']=L(ct.start_point);o['e']=L(ct.end_point);o['len']=ell_len(o['rx'],o['ry'],ct.start_param,ct.start_param+sp)
-    elif t=='TEXT':o['p']=L(e.ocs().to_wcs(e.dxf.insert));o['h']=e.dxf.height;o['rot']=e.dxf.rotation;o['wf']=e.dxf.width;o['ob']=e.dxf.oblique;o['txt']=e.dxf.text;o['ez']=e.dxf.extrusion.z
+    elif t=='TEXT':o['p']=L(e.ocs().to_wcs(e.dxf.insert));o['h']=e.dxf.height;o['rot']=e.dxf.rotation;o['wf']=e.dxf.width;o['ob']=e.dxf.oblique;o['txt']=e.dxf.text;o['ez']=e.dxf.extrusion.z;oc=e.ocs();ra=math.radians(e.dxf.rotation);U=oc.to_wcs(Vec3(math.cos(ra),math.sin(ra),0));V=oc.to_wcs(Vec3(-math.sin(ra),math.cos(ra),0));gf=e.dxf.get('text_generation_flag',0);U=-U if gf&2 else U;V=-V if gf&4 else V;o['U']=L(U);o['V']=L(V)
     elif t=='SPLINE':o['cp']=[L(q) for q in e.control_points];o['len']=sum((b-a).magnitude for a,b in zip(*(lambda v:(v[:-1],v[1:]))(list(P.make_path(e).flattening(1e-10)))))
     elif t=='POINT':o['p']=L(e.dxf.location)
     elif t=='3DFACE':o['v']=[L(q) for q in e.wcs_vertices()]
@@ -111,7 +111,7 @@ json.dumps({'dxf':s.getvalue(),'ref':ref})`);
   /* parça parça karşılaştırma */
   const P=ev(`(()=>{const lyId=n=>(doc.layers.find(l=>l.name===n)||{}).id,o={};for(const n of 'ABC'){const e=doc.entities.find(q=>q.t==='ins'&&q.l===lyId(n)),L=[];
       for(const c of insEnts(e)){const q={t:c.t};if(c.t==='line')q.p=[c.p1,c.p2];else if(c.t==='ellipse'){q.c=c.c;q.rx=c.rx;q.ry=c.ry;q.u=cFr(c).u;q.full=!elArc(c);if(elArc(c)){q.s=cPt(c,c.t1,c.rx,c.ry);q.e=cPt(c,c.t1+elSpan(c),c.rx,c.ry);}}
-        else if(c.t==='circle'||c.t==='arc'){q.c=c.c;q.r=c.r;}else if(c.t==='text'){q.p=c.p;q.h=c.h;q.rot=c.rot||0;q.wf=c.wf||1;q.ob=c.ob||0;q.txt=c.text;}else if(c.t==='poly'&&c.nb)q.cp=c.nb.cp;else if(c.t==='point')q.p=c.p;else if(c.t==='mesh')q.v=c.v;
+        else if(c.t==='circle'||c.t==='arc'){q.c=c.c;q.r=c.r;}else if(c.t==='text'){q.p=c.p;q.h=c.h;q.rot=c.rot||0;q.wf=c.wf||1;q.ob=c.ob||0;q.txt=c.text;{const a=(c.rot||0)*Math.PI/180,gx=c.gm&2?-1:1,gy=c.gm&4?-1:1;q.U=[gx*Math.cos(a),gx*Math.sin(a),0];q.V=[-gy*Math.sin(a),gy*Math.cos(a),0];}}else if(c.t==='poly'&&c.nb)q.cp=c.nb.cp;else if(c.t==='point')q.p=c.p;else if(c.t==='mesh')q.v=c.v;
         else if(c.t==='hatch'){q.area=entQty(c).area;if(c.pl){const a=[];hatchPat(c,a);let s=0;for(let k=0;k+5<a.length;k+=6)s+=Math.hypot(a[k+3]-a[k],a[k+4]-a[k+1]);q.pat=s;}q.solid=c.pat==='solid';}
         if(c.t==='poly'&&!c.nb){q.ea=eaOk(c);if(q.ea)c.ea.forEach((s,i)=>{if(!s)return;const x=eaEll(s),k={t:'ellipse',c:x.c,rx:x.rx,ry:x.ry,u:cFr(x).u,full:false,s:cPt(x,x.t1,x.rx,x.ry),e:cPt(x,x.t1+elSpan(x),x.rx,x.ry),pa:1};L.push(k);});}if(isWire(c)&&c.t!=='point'&&c.t!=='text')q.len=entQty(c).len;L.push(q);}o[n]=L;}return o;})()`);
   const d3=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],(a[2]||0)-(b[2]||0));
@@ -122,8 +122,8 @@ json.dumps({'dxf':s.getvalue(),'ref':ref})`);
       const ends=r.full?q.full:(!q.full&&((d3(q.s,r.s)<1e-9&&d3(q.e,r.e)<1e-9)||(d3(q.s,r.e)<1e-9&&d3(q.e,r.s)<1e-9)));if(!(Math.abs(q.rx-r.rx)<1e-9&&Math.abs(q.ry-r.ry)<1e-9&&par&&ends)){eOk=false;log('  elips farklı '+JSON.stringify([q,r]));}}
     chk(eOk,n+': daire, yay, elips ve iç içe bloğun dairesi elips oldu; merkez, iki yarıçap, eksen yönü ve yay uçları ezdxf ile aynı ('+rE.length+' elips)');
     const rL=by(ref,'LINE'),pL=by(mine,'line');chk(rL.length===pL.length&&rL.every(r=>pL.some(q=>(d3(q.p[0],r.p[0])<1e-9&&d3(q.p[1],r.p[1])<1e-9)||(d3(q.p[0],r.p[1])<1e-9&&d3(q.p[1],r.p[0])<1e-9))),n+': çizgiler ezdxf ile aynı ('+rL.length+')');
-    const rT=by(ref,'TEXT'),pT=by(mine,'text');let tOk=rT.length===pT.length&&rT.length===2;for(const r of rT){const q=pT.find(x=>x.txt===r.txt);const da=q?(((q.rot-r.rot)%360)+540)%360-180:9;if(!q||d3(q.p,r.p)>1e-9||Math.abs(q.h-r.h)>1e-9*r.h||(r.ez>0&&Math.abs(da)>1e-9)||Math.abs(q.wf-r.wf)>1e-9||Math.abs((((Math.abs(q.ob)-Math.abs(r.ob))%360)+540)%360-180)>1e-9&&Math.abs((((q.ob-r.ob)%360)+540)%360-180)>1e-9){tOk=false;log('  yazı farklı '+JSON.stringify([q,r]));}}
-    chk(tOk,n+': yazılar (30° dönük ve düz) konum, yükseklik, genişlik çarpanı, eğiklik'+(n==='B'?' (aynalı blokta: paftada AutoCAD gibi ters; dünyaya açılan kopyada yazı okunur yönde, açı denetlenmez — EKSİK)':' ve açıyla')+' ezdxf ile aynı');
+    const rT=by(ref,'TEXT'),pT=by(mine,'text');let tOk=rT.length===pT.length&&rT.length===2;for(const r of rT){const q=pT.find(x=>x.txt===r.txt);const da=q?(((q.rot-r.rot)%360)+540)%360-180:9;if(!q||d3(q.p,r.p)>1e-9||Math.abs(q.h-r.h)>1e-9*r.h||d3(q.U,r.U)>1e-9||d3(q.V,r.V)>1e-9||Math.abs(q.wf-r.wf)>1e-9||Math.abs((((Math.abs(q.ob)-Math.abs(r.ob))%360)+540)%360-180)>1e-9&&Math.abs((((q.ob-r.ob)%360)+540)%360-180)>1e-9){tOk=false;log('  yazı farklı '+JSON.stringify([q,r]));}}
+    chk(tOk,n+': yazılar (30° dönük ve düz) konum, yükseklik, genişlik çarpanı, eğiklik'+(n==='B'?' ve aynalı blokta AutoCAD gibi ters (okuma yönü ve yukarı yönü ezdxf yazı düzlemiyle aynı)':' ve okuma/yukarı yönü')+' ezdxf ile aynı');
     const rS=by(ref,'SPLINE'),pS=mine.filter(q=>q.cp);chk(rS.length===1&&pS.length===1&&rS[0].cp.every((c,i)=>d3(c,pS[0].cp[i])<1e-9),n+': eğrinin kontrol noktaları ezdxf ile aynı');
     const rP=by(ref,'POINT'),pP=by(mine,'point');chk(rP.length===1&&pP.length===1&&d3(rP[0].p,pP[0].p)<1e-9,n+': nokta aynı');
     /* yaylı çoklu çizgi: elips yaylı (kesin) ve boyu ezdxf yolunun boyuyla aynı */const rW=ref.filter(q=>q.t==='LWPOLYLINE'||q.t==='POLYLINE'),pW=mine.filter(q=>q.t==='poly'&&!q.cp);
