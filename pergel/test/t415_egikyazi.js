@@ -95,7 +95,7 @@ json.dumps({'R':R,'err':len(au.errors)})`));
   /* beklenen: üstten u' = (ux,uy), v' = (vx,vy) → lu = |u'|, c = v'·u'/lu, d = (u' × v')/lu */
   const em=(P,k)=>{const u=P(E[k].u),v=P(E[k].v),lu=Math.hypot(...u);return [lu,(v[0]*u[0]+v[1]*u[1])/lu,(u[0]*v[1]-u[1]*v[0])/lu];};
   {const top=SV.top,fr=SV.lytvF;/* M4 dik duvarda: üstten kenardan görünür (atlanır), önden düz (matrissiz) */
-    const ok1=top.n===5&&top.mm===5,ok2=fr.n===6&&fr.mm===5;chk(ok1&&ok2&&SV.svg>=5,'pafta: üstten 5 eğik satır matrisli (M1, M2, M3 iki satır, açılan I3; dik duvardaki M4 kenardan görünür, atlandı), önden pencerede 6 satır (5 matrisli, duvardaki düz); SVG içinde '+SV.svg+' matris (üstten '+top.n+'/'+top.mm+', önden '+fr.n+'/'+fr.mm+')');
+    const ok1=top.n===5&&top.mm===5,ok2=fr.n===5&&fr.mm===4;chk(ok1&&ok2&&SV.svg>=5,'pafta: üstten 5 eğik satır matrisli (M1, M2, M3 iki satır, açılan I3; dik duvardaki M4 kenardan görünür, atlandı), önden pencerede 5 satır (4 matrisli, duvardaki düz; açılan I3 düzlemi Y eksenini içerir → önden kenardan görünür, atlandı); SVG içinde '+SV.svg+' matris (üstten '+top.n+'/'+top.mm+', önden '+fr.n+'/'+fr.mm+')');
     const M1t=em(q=>[q[0],q[1]],'M1'),got=top.m.find(m=>m&&Math.abs(m[0]-M1t[0])<1e-9);chk(!!got&&Math.abs(got[1]-M1t[1])<1e-9&&Math.abs(got[2]-M1t[2])<1e-9,'M1 üstten izdüşüm matrisi elle aynı: '+M1t.map(v=>v.toFixed(9)).join(' '));}
   /* ?img=1 görsel denetim: izometrik ve önden, her yazının dörtgeni (kırmızı), satır başları (mavi nokta) ve düzlem normali (yeşil) */
   if(new URLSearchParams(location.search).get('img')){const n=[1,-1,1].map(x=>x/Math.sqrt(3)),U=[1/Math.SQRT2,1/Math.SQRT2,0],V=[-1/Math.sqrt(6),1/Math.sqrt(6),2/Math.sqrt(6)];
@@ -104,6 +104,6 @@ json.dumps({'R':R,'err':len(au.errors)})`));
       for(const k in P.t){const p=P.t[k];if(!p)continue;const Q=p.q.map(pj).map(T2);s+='<polygon points="'+Q.map(a=>a.join(',')).join(' ')+'" fill="rgba(255,0,0,.12)" stroke="#d00"/>';for(const it of p.it){const a=T2(pj(it));s+='<circle cx="'+a[0]+'" cy="'+a[1]+'" r="2" fill="#06c"/>';}
         const e=E[k],a=T2(pj(p.p)),b=T2(pj(p.p.map((v,i)=>v+e.n[i]*e.h*3)));s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#0a0"/><text x="'+a[0]+'" y="'+a[1]+'">'+k+'</text>';}
       const d=document.createElement('div');d.innerHTML='<div>'+nm+'</div><svg width="760" height="320" style="border:1px solid #ccc">'+s+'</svg>';box.appendChild(d);}
-    const d=document.createElement('div');d.innerHTML='<div>önden pafta</div>'+ev(`sheetSVG({view:'front',paper:'A3',land:true,scale:'fit',il:false}).svg`).replace(/<svg /,'<svg style="width:740px;height:auto;border:1px solid #ccc" ');box.appendChild(d);document.body.appendChild(box);}
+    const d=document.createElement('div');d.innerHTML='<div>üstten pafta</div>'+ev(`(sheetSVG({view:'top',paper:'A3',land:true,scale:'fit',il:false})||{svg:''}).svg`).replace(/<svg /,'<svg style="width:740px;height:auto;border:1px solid #ccc" ');box.appendChild(d);document.body.appendChild(box);}
   log('SONUÇ '+ok+'/'+(ok+bad)+(bad?' HATALI':' TAMAM'));
 }
