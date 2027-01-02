@@ -651,3 +651,11 @@ Kalkan duvarı eğik üst başlık + eğime kesik dikmeler (m.cq), kaba boşluk 
 - Radye: perdeye bitişik kolon (con) TS 500 tek kolon zımbalama formülüne girmez, TBDY 7.11.7 ile perde gibi denetlenir (YORUM); örnek apartman penceresi '0 eleman denetlendi' diyordu (kazıklar eklenince sonuç eskidi sayılıyordu, 24.12'den beri) → düzeltildi, 458 eleman.
 - EKSİK: perde + uç kolon tek kesit (birleşik P–M ve kesme) denetimi; L/T/U perde kolları TBDY 4.5.3.5'e göre tek perde değil; düşey deprem mod hesabı; döşemeye tekil/çizgisel yük. Ekranda EKSİK yazar.
 - Testler: t414_ikincil (numpy bağımsız çözüm t414_bagimsiz.py), t415_imza, t416_perde, t417_radye, t420; sira.html ardışık koşucu (?l=a.js,b.js@o=st&ix=).
+
+## 2.1.2027 — 2. İŞ: YAPAY ZEKA PANELİ + KULLANIM DÜZELTMELERİ (dev, aynı dal; CANLIDA DEĞİL; 1. paket ayrı commit a1c82d6d)
+- Uğur'un seçimi: "Claude hesabımla". Panel yalnız claude.ai'deki Pergel sayfasında çalışır (`claude.use('sample')`, anahtar yok). GitHub adresinde panel nedeni + claude.ai sayfasının adresini gösterir.
+- YAYIN SIRASI: önce artifact'e `declare_capabilities {downloads:{}, sample:{}}`, sonra yeni sayfa. Onaysız yapma.
+- Kod: `const AI` … `aiOpen` (clExec'ten sonra). Yapay zeka hesap yapmaz: `hesap_oku` Pergel'in kendi penceresini gizli açıp metnini alır (aiRead, AIPEN), S.don/etkin kat geri konur. `plan_hazirla` yalnız kart gösterir (aiStep: bina, kesit, malzeme, yuk, zemin, kirisyuku, sil, tarif, hesapla); Uygula → aiApply, hata olursa eski çizim geri yüklenir; 'Bu planı geri al' aiUndo.
+- Sayı denetimi: AI.known (araç çıktıları) + AI.user (kullanıcının yazdıkları); cevapta bulunmayan sayı sarı (.aiQ). SS, S1, zemin sınıfı, qt, ks, ek yük kullanıcı yazmadıysa plan reddedilir (aiGuard).
+- Kullanım: ui10 stil bloğu (sınıfsız kutular, iki sütunlu Yeni bina/Analiz modeli), adım çubuğu 4–6 pencereyi açar, 'Bina kuruldu' uyarı/bilgi ayrımı (binaMsgHtml, \u2139 öneki), ipucu tıklamadan sonra imleç oynayınca (TTq), 'Önce kaydet', bina adı üst satırda.
+- Denemeler: t430_ai.js (yazılı oyuncu), t431_gor.js (c=yeni|ana|kuruldu|donati|ai|aibos|dene, gor=1). DENENMEDİ: gerçek Claude cevabı (claude.ai'de yayın gerekir).
