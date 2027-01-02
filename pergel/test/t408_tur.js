@@ -3,8 +3,8 @@
 async function T(ev,log,W){let ok=0,bad=0;const chk=(c,m)=>{if(c)ok++;else bad++;log((c?'✓ ':'✗ ')+m);};
   ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}})()`);
   W.__tx=await (await fetch('veri/t376_kaynak.dxf')).text();
-  /* ek deneme: ortada-ortalı (5) ve altta-sağda (9), 30° dönük, genişlikli çok satırlı yazılar */
-  const MT=(att,x,y,txt)=>['0','MTEXT','8','M','10',x,'20',y,'30','0','40','2','41','30','71',att,'72','1','50',String(Math.PI/6),'1',txt].join('\r\n');
+  /* ek deneme: ortada-ortalı (5) ve altta-sağda (9), 30° dönük, genişlikli çok satırlı yazılar (MTEXT 50 DERECE: AutoCAD, ezdxf ve ACadSharp derece yazar/okur; DXF başvurusundaki radyan yanlış, 2.1.2027) */
+  const MT=(att,x,y,txt)=>['0','MTEXT','8','M','10',x,'20',y,'30','0','40','2','41','30','71',att,'72','1','50','30','1',txt].join('\r\n');
   W.__mt=['0','SECTION','2','ENTITIES',MT(5,'100','100','Üst satır\\Pikinci çok uzun satır burada kayar\\P{\\C1;renkli} son'),MT(9,'200','50','Tek\\Piki'),'0','ENDSEC','0','EOF'].join('\r\n');
   const A=await ev(`(async()=>{const grp=s=>{const ln=s.split(/\\r?\\n/),pr=[];for(let i=0;i+1<ln.length;i+=2)pr.push([ln[i].trim(),ln[i+1]]);const E=[];let on=false,cur=null;
       for(const q of pr){if(q[0]==='2'&&q[1]==='ENTITIES')on=true;else if(on&&q[0]==='0'){if(q[1]==='ENDSEC'){if(cur)E.push(cur);break;}if(cur)E.push(cur);cur={t:q[1],g:[]};}else if(on&&cur)cur.g.push(q);}return E;};
