@@ -1422,6 +1422,8 @@ function meshClipXP(o,xp){o.updateMatrixWorld(true);const ms=[];o.traverse(m=>{i
 function insLocalSolid(B){const T=blkTypes(B);for(const t of T)if(t!=='line'&&t!=='poly'&&t!=='arc'&&t!=='circle'&&t!=='text'&&t!=='point'&&t!=='ins'&&t!=='ellipse'&&t!=='spline')return true;return false;}
 const insCount=bid=>doc.entities.filter(e=>e.t==='ins'&&e.b===bid).length;
 function blockUses(bid,inBid,seen){const B=doc.blocks&&doc.blocks[inBid];if(!B)return false;seen=seen||new Set();if(seen.has(inBid))return false;seen.add(inBid);return B.ents.some(q=>q.t==='ins'&&(q.b===bid||blockUses(bid,q.b,seen)));}
+/* kayıtta blok tabanı (AutoCAD'den gelen blokta dosyadaki taban noktası): içerik tabana göre tutulduğundan yazarken taban kadar ötelenmiş kopyası yazılır; dünyadaki çizim aynı */
+const bpOf=B=>B&&Array.isArray(B.bp)&&(B.bp[0]||B.bp[1]||B.bp[2])?B.bp:null,bpEnts=B=>{const bp=bpOf(B),L=(B&&B.ents)||[];if(!bp)return L;return L.map(e=>{const c=cloneEnt(e);xfEnt(c,{k:'m',d:bp});return c;});};
 function defineBlock(name,ents,base,bid){
   doc.blocks=doc.blocks||{};if(!bid){bid='b'+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);}
   const loc=ents.map(q=>{const c=cloneEnt(q);delete c.id;delete c._w;if(!c.col){const ly=LM.get(q.l);if(ly&&ly.color)c.col=ly.color;}if(!c.lt){const ly=LM.get(q.l);if(ly&&ly.lt&&ly.lt!=='c')c.lt=ly.lt;}if(c.lw==null){const ly=LM.get(q.l);if(ly&&ly.lw)c.lw=ly.lw;}
@@ -22903,7 +22905,7 @@ function dxfString(){
             for(let k=0;k<4;k++){const j=Math.min(k,2),vi=idx?idx.getX(i+j):i+j;v.fromBufferAttribute(pos,vi).applyMatrix4(o.matrixWorld);pt(k,[v.x+O[0],v.y+O[1],v.z+O[2]]);}}});
         dispose(g);}
     }};
-  w(0,'SECTION');w(2,'BLOCKS');for(const [id,bn] of bnames){const B=doc.blocks[id];w(0,'BLOCK');w(8,'0');w(2,bn);w(70,0);pt(0,[0,0,0]);w(3,bn);L0='0';for(const e of B.ents||[])wEnt(e);L0=null;w(0,'ENDBLK');w(8,'0');}w(0,'ENDSEC');
+  w(0,'SECTION');w(2,'BLOCKS');for(const [id,bn] of bnames){const B=doc.blocks[id];w(0,'BLOCK');w(8,'0');w(2,bn);w(70,0);pt(0,bpOf(B)||[0,0,0]);w(3,bn);L0='0';for(const e of bpEnts(B))wEnt(e);L0=null;w(0,'ENDBLK');w(8,'0');}w(0,'ENDSEC');
   w(0,'SECTION');w(2,'ENTITIES');
   for(const e of doc.entities){const ly=LM.get(e.l);if(ly&&!e.cg)wEnt(e);}
   w(0,'ENDSEC');w(0,'EOF');
@@ -23061,10 +23063,10 @@ function* dxf2013G(v18,F){
     if(SOLT[e.t]||e.br||e.t==='mesh'||e.t==='prefab'){solidOut(e);return;}
     X2[e.t]=1;wireOut(e);};
   /* BLOCKS */
-  w(0,'SECTION');w(2,'BLOCKS');const blk=(h,bh,eh,name,body)=>{w(0,'BLOCK');w(5,bh);w(330,h);w(100,'AcDbEntity');w(8,'0');w(100,'AcDbBlockBegin');w(2,name);w(70,0);w(10,0);w(20,0);w(30,0);w(3,name);w(1,'');if(body){const so=OWN,sl=LY0;OWN=h;LY0=null;try{body();}finally{OWN=so;LY0=sl;}}w(0,'ENDBLK');w(5,eh);w(330,h);w(100,'AcDbEntity');w(8,'0');w(100,'AcDbBlockEnd');};
+  w(0,'SECTION');w(2,'BLOCKS');const blk=(h,bh,eh,name,body,bp)=>{w(0,'BLOCK');w(5,bh);w(330,h);w(100,'AcDbEntity');w(8,'0');w(100,'AcDbBlockBegin');w(2,name);w(70,0);w(10,bp?nf(bp[0]):0);w(20,bp?nf(bp[1]):0);w(30,bp?nf(bp[2]):0);w(3,name);w(1,'');if(body){const so=OWN,sl=LY0;OWN=h;LY0=null;try{body();}finally{OWN=so;LY0=sl;}}w(0,'ENDBLK');w(5,eh);w(330,h);w(100,'AcDbEntity');w(8,'0');w(100,'AcDbBlockEnd');};
   blk(Hh.MS,Hh.MSB,Hh.MSE,'*Model_Space');blk(Hh.PS,Hh.PSB,Hh.PSE,'*Paper_Space');
   for(const [e,b] of EAB)blk(b.h,b.bh,b.eh,b.n,()=>{head('LWPOLYLINE',e,'AcDbPolyline');w(90,b.loc.length);w(70,e.closed?1:0);if(e.pw>0)w(43,nf(e.pw/Math.sqrt(Math.abs(b.sx*b.sy))));for(let i=0;i<b.loc.length;i++){w(10,nf(b.loc[i][0]));w(20,nf(b.loc[i][1]));if(b.G[i])w(42,nf(b.G[i]));}});
-  for(const [id,b] of BN)blk(b.h,b.bh,b.eh,b.n,()=>{for(const e of doc.blocks[id].ents||[]){const l=e.l;try{if(l==null||!LN.has(l))LY0='0';ent(e);}finally{LY0=null;}}});
+  for(const [id,b] of BN)blk(b.h,b.bh,b.eh,b.n,()=>{for(const e of bpEnts(doc.blocks[id])){const l=e.l;try{if(l==null||!LN.has(l))LY0='0';ent(e);}finally{LY0=null;}}},bpOf(doc.blocks[id]));
   w(0,'ENDSEC');
   /* ENTITIES */
   w(0,'SECTION');w(2,'ENTITIES');{let ci=0;const NE=doc.entities.length||1;for(const e of doc.entities){if(!((++ci)&511))yield {p:.1+.8*ci/NE};const ly=LM.get(e.l);if(!ly)continue;const k0=out.length;try{ent(e);}catch(err){X2.err=(X2.err||0)+1;out.length=k0;}if(F)dxfFastCut(out,k0,F);}}w(0,'ENDSEC');
@@ -23080,7 +23082,7 @@ function* dxf2013G(v18,F){
   /* KIRPMA (XCLIP): yerleşimin sözlüğü › ACAD_FILTER › SPATIAL. Köşeler blok koordinatına çevrilip (özgün ters dönüşümle, kesin) birim dönüşümlerle yazılır (ezdxf'in set_block_clipping_path biçimi);
      ACadSharp DWG'ye çevirirken ters dönüşümü taşımıyor (birime dönüyordu), bu yüzden dönüşüm köşelere uygulanır.
      Ters kırpmanın sınırları ACAD_XREC_ROUNDTRIP kaydında aynen geri yazılır. */
-  for(const X of XCO){const x=X.e.xc,r=x.r,d2=hx(),sf=hx(),IM=r?r.im:[1,0,0,0,0,1,0,0,0,0,1,0],tb=q=>[IM[0]*q[0]+IM[1]*q[1]+IM[2]*(q[2]||0)+IM[3],IM[4]*q[0]+IM[5]*q[1]+IM[6]*(q[2]||0)+IM[7],0],V=(r?r.v:x.p).map(tb),inv=r&&r.ii&&r.ii.length,d3=inv?hx():null,xr=inv?hx():null;
+  for(const X of XCO){const x=X.e.xc,r=x.r,d2=hx(),sf=hx(),IM=r?r.im:[1,0,0,0,0,1,0,0,0,0,1,0],XB=bpOf(doc.blocks[X.e.b])||[0,0,0],tb=q=>[IM[0]*q[0]+IM[1]*q[1]+IM[2]*(q[2]||0)+IM[3]+XB[0],IM[4]*q[0]+IM[5]*q[1]+IM[6]*(q[2]||0)+IM[7]+XB[1],0],V=(r?r.v:x.p).map(tb),inv=r&&r.ii&&r.ii.length,d3=inv?hx():null,xr=inv?hx():null;
     w(0,'DICTIONARY');w(5,X.d1);w(330,X.ins);w(100,'AcDbDictionary');w(280,1);w(281,1);w(3,'ACAD_FILTER');w(360,d2);
     w(0,'DICTIONARY');w(5,d2);w(330,X.d1);w(100,'AcDbDictionary');w(280,1);w(281,1);w(3,'SPATIAL');w(360,sf);
     w(0,'SPATIAL_FILTER');w(5,sf);if(d3){w(102,'{ACAD_XDICTIONARY');w(360,d3);w(102,'}');}w(330,d2);w(100,'AcDbFilter');w(100,'AcDbSpatialFilter');w(70,V.length);for(const q of V){w(10,nf(q[0]));w(20,nf(q[1]));}
@@ -24194,7 +24196,7 @@ function* importRawG(R,name){
         /* a plain top-level insert stays a block in Pergel (uniform scale, flat, maybe mirrored) */
         {const ax=Math.abs(r.sx||1),me=M&&M.elements,tOnly=!M||(DEFM&&depth===1&&Math.abs(me[0]-1)<1e-12&&Math.abs(me[5]-1)<1e-12&&Math.abs(me[10]-1)<1e-12&&!me[1]&&!me[2]&&!me[4]&&!me[6]&&!me[8]&&!me[9]),ay=Math.abs(r.sy||1),sz=r.sz==null?1:r.sz,ok=!r.m&&(depth===0||DEFM&&depth===1)&&tOnly&&(!r.ext||!ocs(r.ext))&&r.name&&(r.name[0]!=='*'||/^\*U/i.test(r.name))&&ax>1e-12&&ay>1e-12&&Math.abs(sz)>1e-12&&(sz>0||blkFlat(r.name));
           if(ok){let bid=bmap.get(r.name);if(bid===undefined){bmap.set(r.name,null);const so=out,sm=meshes,sd=DEFM;out=[];meshes=new Map();DEFM=1;const mb=new THREE.Matrix4().makeTranslation(-b.base[0],-b.base[1],-b.base[2]);try{for(const c of b.ents)emit(c,mb,1,null);}finally{DEFM=sd;}for(const m2 of meshes.values())out.push(m2);
-              const ents=out.map(q=>{const c=Object.assign({},q);delete c.id;delete c._xk;if(c.xf)XMK.push(c);return c;});out=so;meshes=sm;bid=ents.length?'dx_'+r.name:null;if(bid)d.blocks[bid]={name:r.name,ents,v:1,dx:1,l0:layer('0'),anon:r.name[0]==='*'?1:undefined};bmap.set(r.name,bid);}
+              const ents=out.map(q=>{const c=Object.assign({},q);delete c.id;delete c._xk;if(c.xf)XMK.push(c);return c;});out=so;meshes=sm;bid=ents.length?'dx_'+r.name:null;if(bid){d.blocks[bid]={name:r.name,ents,v:1,dx:1,l0:layer('0'),anon:r.name[0]==='*'?1:undefined};/* dosyadaki taban noktası: Pergel içeriği tabana göre tutar, kayıtta taban ve içerik özgün koordinatıyla yazılır */if(!(R.xref&&R.xref[r.name])&&b.base&&(b.base[0]||b.base[1]||b.base[2]))d.blocks[bid].bp=[+b.base[0]||0,+b.base[1]||0,+b.base[2]||0];}bmap.set(r.name,bid);}
             if(bid){/* X, Y, Z ölçekleri farklıysa blok yine tek yerleşim kalır (e.nu); içindekiler dönüşüme uygun değilse (ör. eğik dönmüş iç içe blok, kalın çoklu çizgi) eskisi gibi patlatılır */const fl=sz<0&&blkFlat(r.name),ky=ay/ax,kz=fl?1:sz/ax,zs=fl?sz/ax:1,nuN=Math.abs(ky-1)>1e-9||Math.abs(kz-1)>1e-9;let nuR=1;if(nuN){const nk=bid+'|'+ky+'|'+kz;nuR=NUC.has(nk)?NUC.get(nk):(()=>{let v=0;try{v=nuBlockOk(d.blocks[bid],[1,ky,kz],d.blocks);}catch(_){v=0;}NUC.set(nk,v);return v;})();}if(nuR){const nx=(r.sx||1)<0,ny=(r.sy||1)<0,xc=r.xc?xcOf(r):null;if(r.xc){if(xc)nxc++;else nxcx++;}const o=Object.assign({t:'ins',b:bid,p:tp(...r.p),s:ax,rot:(r.rot||0)+(nx?180:0),mx:nx!==ny},xc?{xc}:{});if(nuN){o.nu=[ky,kz];nnu++;if(nuR===2)nnuA++;}if(Math.abs(zs-1)>1e-12)o.zs=zs;push(o);break;}nnuX++;}}}if(r.xc&&r.xc.im)nxcx++;const m=r.m?new THREE.Matrix4().fromArray(r.m).multiply(new THREE.Matrix4().makeTranslation(-b.base[0],-b.base[1],-b.base[2])):new THREE.Matrix4().makeTranslation(r.p[0],r.p[1],r.p[2]).multiply(new THREE.Matrix4().makeRotationZ(r.rot*RAD)).multiply(new THREE.Matrix4().makeScale(r.sx||1,r.sy||1,r.sz||1)).multiply(new THREE.Matrix4().makeTranslation(-b.base[0],-b.base[1],-b.base[2]));
         const M2=M?M.clone().multiply(m):m;for(const c of b.ents)emit(c,M2,depth+1,{layer:lname,col});break;}
       default:nskip++;skipped[r.type]=(skipped[r.type]||0)+1;
