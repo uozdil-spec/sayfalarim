@@ -11,6 +11,6 @@ async function T(ev,log,W){
       strCommit(L);const M=anaModel();let R=null,er='';try{R=feSolve(M,yukDoc(),{});}catch(x){er=x.message;}
       const z=j=>M.J[j-1],bm=M.F.filter(f=>f.k==='kiris');
       return JSON.stringify({J:M.J.length,F:M.F.length,kir:bm.map(f=>[f.e.ad,f.i,f.j]),er,app:R&&R.stat.applied,R:R&&R.stat.R.z,dz:R&&R.stat.dz,
-        uclar:R&&bm.map(f=>{const r=resEl(R,R.EL.find(q=>q.f.id===f.id),{D:1});return [f.e.ad,Object.keys(r||{})];}).slice(0,1)});})()`));
+        kesit:R&&M.F.map((f,k)=>{const r=resEl(R,R.EL.find(q=>q.f===f||q.f.id===f.id),resCases(R)[0]);const g=q=>r[q]&&[+(Math.min(...r[q])).toFixed(2),+(Math.max(...r[q])).toFixed(2)];return [f.e.ad,{M:g('M3'),V:g('V2')}];})});})()`));
   }
 }
