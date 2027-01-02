@@ -85,6 +85,9 @@ def run(D):
         for c in r: ent.append((6*j+c,nq,1));nq+=1
     C=np.zeros((6*nJ,nq))
     for r,c,v in ent: C[r,c]=v
+    for q in M.get('rig',[]):  # rijit kol (TBDY 4.5.3.8): s düğümü w düğümüyle rijit cisim gibi; yatay hareket ve θz zaten diyaframdan
+        a,b=q['w']-1,q['s']-1;d=J[b]-J[a];C[6*b+2]=C[6*a+2]+C[6*a+3]*d[1]-C[6*a+4]*d[0];C[6*b+3]=C[6*a+3];C[6*b+4]=C[6*a+4]
+    use=np.abs(C).sum(0)>0;pos=np.cumsum(use)-1;C=C[:,use];nq=C.shape[1];assert use[:3*N].all()
     Kq=C.T@K@C;inv=lambda f:C@np.linalg.solve(Kq,f)
     U={c:inv(C.T@F[c]) for c in 'DGQ'}
     # modlar
