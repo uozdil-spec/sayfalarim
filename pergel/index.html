@@ -10317,7 +10317,7 @@ function anaModel(){const y=yukDoc(),B=bldDoc(),m=um(),tol=.02,J=[],F=[],SEC=new
   return {J,F:BS.F,SEC,sup,dia,LD:BS.LD,PL,lost,W,ks,SL,VBS:BS.VBS,rig:BJ.rig,trans:BJ.trans,alt:BJ.alt,ykOut,ykJ};}
 /* ---------- İnşaat 7: Pergel'in kendi çözücüsü — 3B çubuk sistem (6 serbestlik/düğüm), rijit kat diyaframı, doğrusal statik, mod analizi, TBDY 2018 4.7 eşdeğer deprem yükü ----------
    kN, m, t. Tam (çatlamamış) kesit; isteğe bağlı TBDY Tablo 4.2 etkin rijitlik (kiriş 0,35, kolon 0,70, perde 0,50 EI). */
-const DEP2={crack:{kiris:.35,bag:.15,kolon:.7,perde:.5,perdeV:.5,kabP:[.5,.25],kabD:[.25,.25]},Ct:{cerceve:.1,perde:.07},g:9.81};
+const DEP2={crack:{kiris:.35,bag:.15,kolon:.7,perde:.5,perdeV:.5,kabP:[.5,.25,.5],kabB:[.8,.5,.5],kabD:[.25,.25,.25]},Ct:{cerceve:.1,perde:.07},g:9.81};
 /* TBDY 2018 Tablo 4.1 — yerinde dökme betonarme: [tr, en, R, D, en küçük BYS, c=yalnız çerçeve | p=yalnız perde | cp=çerçeve+perde]; insapedia + ideCAD wiki ile doğrulandı */
 const SYS41={A11:['Çerçeve (süneklik düzeyi yüksek)','Moment frame (high ductility)',8,3,3,'c'],A12:['Bağ kirişli (boşluklu) perde (SDY)','Coupled walls (HD)',7,2.5,2,'p'],A13:['Boşluksuz perde (SDY)','Solid walls (HD)',6,2.5,2,'p'],
   A14:['Çerçeve + bağ kirişli perde (SDY)','Frame + coupled walls (HD)',8,2.5,2,'cp'],A15:['Çerçeve + boşluksuz perde (SDY)','Frame + solid walls (HD)',7,2.5,2,'cp'],A16:['Tek katlı, çatı bağlantısı mafsallı kolonlar (SDY, H ≤ 12 m)','Single storey, pinned roof columns (HD, H ≤ 12 m)',3,2,0,'c'],
@@ -10403,10 +10403,10 @@ function shellFrame(P){const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],crs=(a,b
   const warp=Math.max(...P.map(p=>{const d=sub(p,c);return Math.abs(d[0]*n[0]+d[1]*n[1]+d[2]*n[2]);}));
   return {R:[e1,e2,n],X,Y,c,warp};}
 /* yerel 24×24 (düğüm başına u v w θx θy θz) */
-function shellKl(X,Y,E,nu,t,fm,fb){fm=fm||1;fb=fb||1;const K=Array.from({length:24},()=>new Float64Array(24)),Dm=fm*E*t/(1-nu*nu),Db=fb*E*t*t*t/(12*(1-nu*nu)),G=E/(2*(1+nu)),ks=5/6*G*t;
+function shellKl(X,Y,E,nu,t,fm,fb,fv){fm=fm||1;fb=fb||1;fv=fv||fm;const K=Array.from({length:24},()=>new Float64Array(24)),Dm=fm*E*t/(1-nu*nu),Db=fb*E*t*t*t/(12*(1-nu*nu)),G=E/(2*(1+nu)),ks=5/6*G*t;
   /* --- zar QM6 --- */
   const J0=feJac(X,Y,feQ4(0,0).dr,feQ4(0,0).ds),Kcc=Array.from({length:8},()=>new Float64Array(8)),Kci=Array.from({length:8},()=>new Float64Array(4)),Kii=Array.from({length:4},()=>new Float64Array(4));
-  const Dmm=[[Dm,Dm*nu,0],[Dm*nu,Dm,0],[0,0,Dm*(1-nu)/2]];let A=0;
+  const Dmm=[[Dm,Dm*nu,0],[Dm*nu,Dm,0],[0,0,fv*G*t]];let A=0;
   for(const r of FEG2)for(const s of FEG2){const q=feQ4(r,s),J=feJac(X,Y,q.dr,q.ds),w=J.det;A+=w;
     const Bc=[new Float64Array(8),new Float64Array(8),new Float64Array(8)];for(let i=0;i<4;i++){const nx=J.i11*q.dr[i]+J.i12*q.ds[i],ny=J.i21*q.dr[i]+J.i22*q.ds[i];Bc[0][2*i]=nx;Bc[1][2*i+1]=ny;Bc[2][2*i]=ny;Bc[2][2*i+1]=nx;}
     /* uyumsuz: (1−r²),(1−s²); türevler merkez Jacobian'ıyla, det0/det ölçeği (yama testi) */
@@ -10440,17 +10440,17 @@ function shellKl(X,Y,E,nu,t,fm,fb){fm=fm||1;fb=fb||1;const K=Array.from({length:
       for(let p=0;p<24;p++){if(!d[p])continue;for(let q2=0;q2<24;q2++)if(d[q2])K[p][q2]+=al*d[p]*d[q2];}}}
   return {K,A};}
 /* genel koordinatlara: Kg = Tᵀ Kl T (T düğüm başına iki 3×3 R bloğu) */
-function shellK(P,E,nu,t,fm,fb){const F=shellFrame(P),{K}=shellKl(F.X,F.Y,E,nu,t,fm,fb),R=F.R,Kg=Array.from({length:24},()=>new Float64Array(24)),T=(i,j)=>{const bi=Math.floor(i/3),bj=Math.floor(j/3);return bi!==bj?0:R[i%3][j%3];};
+function shellK(P,E,nu,t,fm,fb,fv){const F=shellFrame(P),{K}=shellKl(F.X,F.Y,E,nu,t,fm,fb,fv),R=F.R,Kg=Array.from({length:24},()=>new Float64Array(24)),T=(i,j)=>{const bi=Math.floor(i/3),bj=Math.floor(j/3);return bi!==bj?0:R[i%3][j%3];};
   const KT=Array.from({length:24},()=>new Float64Array(24));for(let i=0;i<24;i++)for(let j=0;j<24;j++){let s1=0;const b=Math.floor(j/3)*3;for(let k=b;k<b+3;k++)s1+=K[i][k]*R[k-b][j-b];KT[i][j]=s1;}
   for(let i=0;i<24;i++){const b=Math.floor(i/3)*3;for(let j=0;j<24;j++){let s1=0;for(let k=b;k<b+3;k++)s1+=R[k-b][i-b]*KT[k][j];Kg[i][j]=s1;}}
   return {K:Kg,F};}
 /* yüzeye dik basınç q (yerel +n yönünde) → genel düğüm kuvvetleri */
 function shellPress(P,q){const F=shellFrame(P),f=new Float64Array(24);for(const r of FEG2)for(const s of FEG2){const Q=feQ4(r,s),J=feJac(F.X,F.Y,Q.dr,Q.ds);for(let i=0;i<4;i++)for(let k=0;k<3;k++)f[6*i+k]+=Q.N[i]*J.det*q*F.R[2][k];}return f;}
 /* eleman merkezinde iç kuvvetler (yerel): Nx Ny Nxy (kN/m), Mx My Mxy (kNm/m), Vx Vy */
-function shellRes(P,E,nu,t,ug,fm,fb){fm=fm||1;fb=fb||1;const F=shellFrame(P),R=F.R,ul=new Float64Array(24);for(let i=0;i<8;i++)for(let a=0;a<3;a++){let s1=0;for(let k=0;k<3;k++)s1+=R[a][k]*ug[i*3+k];ul[i*3+a]=s1;}
+function shellRes(P,E,nu,t,ug,fm,fb,fv){fm=fm||1;fb=fb||1;fv=fv||fm;const F=shellFrame(P),R=F.R,ul=new Float64Array(24);for(let i=0;i<8;i++)for(let a=0;a<3;a++){let s1=0;for(let k=0;k<3;k++)s1+=R[a][k]*ug[i*3+k];ul[i*3+a]=s1;}
   const q=feQ4(0,0),J=feJac(F.X,F.Y,q.dr,q.ds),Dm=fm*E*t/(1-nu*nu),Db=fb*E*t**3/(12*(1-nu*nu));let ex=0,ey=0,gxy=0,kx=0,ky=0,kxy=0;
   for(let i=0;i<4;i++){const nx=J.i11*q.dr[i]+J.i12*q.ds[i],ny=J.i21*q.dr[i]+J.i22*q.ds[i],u=ul[6*i],v=ul[6*i+1],tx=ul[6*i+3],ty=ul[6*i+4];ex+=nx*u;ey+=ny*v;gxy+=ny*u+nx*v;kx+=nx*ty;ky-=ny*tx;kxy+=ny*ty-nx*tx;}
-  return {Nx:Dm*(ex+nu*ey),Ny:Dm*(ey+nu*ex),Nxy:Dm*(1-nu)/2*gxy,Mx:Db*(kx+nu*ky),My:Db*(ky+nu*kx),Mxy:Db*(1-nu)/2*kxy,F};}
+  return {Nx:Dm*(ex+nu*ey),Ny:Dm*(ey+nu*ex),Nxy:fv*E*t/(2*(1+nu))*gxy,Mx:Db*(kx+nu*ky),My:Db*(ky+nu*kx),Mxy:Db*(1-nu)/2*kxy,F};}
 /* küçük genel FE çözücü (kabuk + düğüm yükleri): nodes [[x,y,z]], els [{n:[a,b,c,d],E,nu,t,q}], fix {i:[6 bool]}, P [[i,dof,val]] */
 function femRun(M){const nN=M.nodes.length,dof=nN*6,fixed=new Uint8Array(dof);for(const [i,f] of Object.entries(M.fix||{}))f.forEach((b,k)=>{if(b)fixed[+i*6+k]=1;});
   const eq=new Int32Array(dof).fill(-1);const adj=Array.from({length:nN},()=>new Set());for(const e of M.els)for(const a of e.n)for(const b of e.n)if(a!==b)adj[a].add(b);
@@ -10477,11 +10477,11 @@ function jacobiEig(A,n){const a=A.map(r=>Float64Array.from(r)),V=Array.from({len
    perdeye gerçekte değen kiriş ucu, perde üst sırasındaki en yakın düğüme bağlanır. Donatı hesabı (perde) şimdilik çubuk modelden. */
 function kabModel(M,o){o=o||{};const wm=o.w||.75,hm=o.h||.75,m=um(),J=M.J.map(j=>({x:j.x,y:j.y,z:j.z})),KM=new Map(),key=(x,y,z)=>Math.round(x*1e3)+','+Math.round(y*1e3)+','+Math.round(z*1e3);
   J.forEach((j,i)=>{const k=key(j.x,j.y,j.z);if(!KM.has(k))KM.set(k,i+1);});const jt=(x,y,z)=>{const k=key(x,y,z);let id=KM.get(k);if(!id){J.push({x,y,z});id=J.length;KM.set(k,id);}return id;};
-  const SH=[],DW=[],Fw=o.kab?M.F.filter(f=>f.k==='perde'):[],walls=[];
+  const SH=[],DW=[],Fw=o.kab?M.F.filter(f=>f.k==='perde'):[],bodP=Fw.length&&o.crack?bodPer():new Set(),walls=[];
   for(const f of Fw){const a=J[f.i-1],b=J[f.j-1],sc=M.SEC.get(f.sec),L=sc.t3,t=sc.t2,ang=(f.ang||0)*RAD,u=[Math.cos(ang),Math.sin(ang)],z0=Math.min(a.z,b.z),z1=Math.max(a.z,b.z),h=z1-z0;
-    const nw=2*Math.max(1,Math.ceil(L/(2*wm))),nh=Math.max(1,Math.ceil(h/hm)),fck=+String(sc.mat).replace(/\D/g,'')||30,E=ecMPa(fck)*1000,[fm,fb]=o.crack?DEP2.crack.kabP:[1,1],ids=[];
+    const nw=2*Math.max(1,Math.ceil(L/(2*wm))),nh=Math.max(1,Math.ceil(h/hm)),fck=+String(sc.mat).replace(/\D/g,'')||30,E=ecMPa(fck)*1000,[fm,fb,fv]=o.crack?(f.e&&bodP.has(f.e)?DEP2.crack.kabB:DEP2.crack.kabP):[1,1,1],ids=[];
     for(let k=0;k<=nh;k++){const z=k===nh?z1:z0+h*k/nh,row=[];for(let i=0;i<=nw;i++){const s=-L/2+L*i/nw;row.push(i*2===nw?(k===0?f.i:k===nh?f.j:jt(a.x,a.y,z)):jt(a.x+s*u[0],a.y+s*u[1],z));}ids.push(row);}
-    const w1=25*t*(L/nw)*(h/nh)*(f.wf||1),rowB=[],rowT=[];for(let k=0;k<nh;k++)for(let i=0;i<nw;i++){const el={n:[ids[k][i],ids[k][i+1],ids[k+1][i+1],ids[k+1][i]],E,nu:.2,t,w:w1,z0,z1,f,fm,fb};SH.push(el);if(k===0)rowB.push(el);if(k===nh-1)rowT.push(el);}
+    const w1=25*t*(L/nw)*(h/nh)*(f.wf||1),rowB=[],rowT=[];for(let k=0;k<nh;k++)for(let i=0;i<nw;i++){const el={n:[ids[k][i],ids[k][i+1],ids[k+1][i+1],ids[k+1][i]],E,nu:.2,t,w:w1,z0,z1,f,fm,fb,fv};SH.push(el);if(k===0)rowB.push(el);if(k===nh-1)rowT.push(el);}
     DW.push({f:{k:'perde',i:ids[0][0],j:ids[nh][0],e:f.e},gd:null},{f:{k:'perde',i:ids[0][nw],j:ids[nh][nw],e:f.e},gd:null});walls.push({f,c:[a.x,a.y],u,L,t,z1,top:ids[nh],bot:ids[0],nw,rowB,rowT,all:[...new Set(ids.flat())]});}
   for(const d of DW)d.gd=[...Array(6).keys()].map(c=>(d.f.i-1)*6+c).concat([...Array(6).keys()].map(c=>(d.f.j-1)*6+c));
   /* kiriş ucu perdenin orta düğümündeyse gerçek uç noktasına en yakın üst sıra düğümüne taşı */
@@ -10615,7 +10615,7 @@ function feSolve(M,y,opt){opt=opt||{};const TM={t0:performance.now()};if(opt.fle
     for(const [P,F2] of [['D',FD],['G',FG],['Q',FQ]]){const g2=lamT(fe[P]);for(let a=0;a<12;a++)if(g2[a])add(F2,gd[a],g2[a]);}
     EL.push({f,L,R,k,kg,k0,kg0,gd,fe,lam,lamT,Ar,cnd});}
   /* kabuk elemanlar (perde kabuk modeli): rijitlik + öz ağırlık (düğümlere eşit dörtte bir, aşağı) */
-  for(const e of SH){const Pn=e.n.map(i=>[J[i-1].x,J[i-1].y,J[i-1].z]),{K:ke}=shellK(Pn,e.E,e.nu,e.t,e.fm,e.fb),gd=e.n.flatMap(i=>[0,1,2,3,4,5].map(c=>(i-1)*6+c)),ke0=ek?shellK(Pn,e.E,e.nu,e.t,1,1).K:null;e.gd=gd;e.ke=ke;e.ke0=ke0;
+  for(const e of SH){const Pn=e.n.map(i=>[J[i-1].x,J[i-1].y,J[i-1].z]),{K:ke}=shellK(Pn,e.E,e.nu,e.t,e.fm,e.fb,e.fv),gd=e.n.flatMap(i=>[0,1,2,3,4,5].map(c=>(i-1)*6+c)),ke0=ek?shellK(Pn,e.E,e.nu,e.t,1,1).K:null;e.gd=gd;e.ke=ke;e.ke0=ke0;
     for(let a=0;a<24;a++)for(const [ra,ca] of map[gd[a]])for(let b=0;b<24;b++){const v=ke[a][b],v0=ke0?ke0[a][b]:0;if(!v&&!v0)continue;for(const [rb,cb] of map[gd[b]]){Kadd(ra,rb,ca*cb*v);if(ek)K0add(ra,rb,ca*cb*v0);}}
     for(const i of e.n)add(FD,(i-1)*6+2,-e.w/4);
     if(e.pq){const sg=Math.sign(shellFrame(Pn).R[2][2])||1;e.fq={};e.qt={};for(const [pt,F2] of [['G',FG],['Q',FQ]]){const fv=shellPress(Pn,-e.pq[pt]*sg);e.fq[pt]=fv;let tz=0;for(let a=0;a<24;a++){if(fv[a])add(F2,gd[a],fv[a]);if(a%6===2)tz-=fv[a];}e.qt[pt]=tz;}}}
@@ -10788,7 +10788,7 @@ function resPk(o,pk){for(const [x,M] of pk){const i=Math.min(40,Math.max(0,Math.
 function resReact(R,uf,f){const out=new Map(),sup=new Set(R.M.sup);for(const el of R.EL.flatMap(e=>e.vb?e.vb.filter(s=>s.el).map(s=>s.el):[e])){if(el.vw){const g=el.lamT(el.vw(uf,f));for(const [jj,o] of [[el.f.i,0],[el.f.j,6]])if(sup.has(jj)){let r=out.get(jj);if(!r)out.set(jj,r=[0,0,0]);for(let c=0;c<3;c++)r[c]+=g[o+c];}continue;}const ug=new Float64Array(12);for(let a=0;a<12;a++)ug[a]=uf[el.gd[a]];const fx=new Float64Array(12);for(const [P,c] of Object.entries(f))if(el.fe[P]){const g2=el.lamT(el.fe[P]);for(let a=0;a<12;a++)fx[a]+=c*g2[a];}
     for(const [jj,o] of [[el.f.i,0],[el.f.j,6]])if(sup.has(jj)){let r=out.get(jj);if(!r)out.set(jj,r=[0,0,0]);for(let c=0;c<3;c++){let s1=0;for(let b=0;b<12;b++)s1+=(uf.g0&&el.kg0||el.kg)[o+c][b]*ug[b];r[c]+=s1-fx[o+c];}}}return out;}
 /* kabuk eleman merkezi değerleri: S22 düşey gerilme, S12 kesme gerilmesi (MPa), M22 düzlem dışı moment (kNm/m); yerel e1 perde boyunca, e2 düşey */
-function shellVals(R,uf,q){const J=R.M.J;return (R.SH||[]).map(e=>{const ug=new Float64Array(24);for(let a=0;a<24;a++)ug[a]=uf[e.gd[a]];const r=shellRes(e.n.map(i=>[J[i-1].x,J[i-1].y,J[i-1].z]),e.E,e.nu,e.t,ug,uf.g0?1:e.fm,uf.g0?1:e.fb);
+function shellVals(R,uf,q){const J=R.M.J;return (R.SH||[]).map(e=>{const ug=new Float64Array(24);for(let a=0;a<24;a++)ug[a]=uf[e.gd[a]];const r=shellRes(e.n.map(i=>[J[i-1].x,J[i-1].y,J[i-1].z]),e.E,e.nu,e.t,ug,uf.g0?1:e.fm,uf.g0?1:e.fb,uf.g0?1:e.fv);
   const sl=!!e.slab;if(/^MS/.test(q)!==sl)return NaN;return q==='MS1'?r.Mx:q==='MS2'?r.My:q==='S22'?r.Ny/e.t/1000:q==='S12'?r.Nxy/e.t/1000*Math.sign(r.F.R[1][2]||1):q==='S11'?r.Nx/e.t/1000:r.My;});}
 function resDraw(){if(!RESV)return;if(RESV.hc){hcResDraw();return;}if(RESV.yg){ygResDraw();return;}if(!RESV.R)return;const R=RESV.R,k=1/um(),P=j=>[j.x*k-O[0],j.y*k-O[1],j.z*k-O[2]];
   if(!resG){resG={g3:new THREE.Group(),gp:new THREE.Group(),gb:new THREE.Group()};scene.add(resG.g3,resG.gp,resG.gb);}for(const g of [resG.g3,resG.gp,resG.gb])while(g.children.length){const c=g.children.pop();if(c.userData.keep){c.material&&c.material.dispose();}else c.geometry&&c.geometry.dispose();}
@@ -11011,7 +11011,7 @@ function s2kText(M,y,sp){const L=[],T=n=>L.push('\nTABLE:  "'+n+'"'),r=(o)=>L.pu
     T('CONNECTIVITY - AREA');SH.forEach((e,i)=>r({Area:i+1,NumJoints:4,Joint1:e.n[0],Joint2:e.n[1],Joint3:e.n[2],Joint4:e.n[3]}));
     T('AREA SECTION ASSIGNMENTS');SH.forEach((e,i)=>r({Area:i+1,Section:e.s2k,MatProp:'Default'}));
     /* TBDY Tablo 4.2 çarpanları (zar f, eğilme m, kesme v=1); döşemede öz ağırlık G basıncının içinde → ağırlık/kütle çarpanı 0 */
-    T('AREA STIFFNESS MODIFIERS');SH.forEach((e,i)=>{const fm=e.fm||1,fb=e.fb||1,w=e.slab?0:1;r({Area:i+1,f11:fm,f22:fm,f12:fm,m11:fb,m22:fb,m12:fb,v13:1,v23:1,MMod:w,WMod:w});});
+    T('AREA STIFFNESS MODIFIERS');SH.forEach((e,i)=>{const fm=e.fm||1,fb=e.fb||1,w=e.slab?0:1;r({Area:i+1,f11:fm,f22:fm,f12:e.fv||fm,m11:fb,m22:fb,m12:fb,v13:1,v23:1,MMod:w,WMod:w});});
     if(SH.some(e=>e.pq)){T('AREA LOADS - UNIFORM');SH.forEach((e,i)=>{if(!e.pq)return;for(const pt of ['G','Q'])if(e.pq[pt]>0)r({Area:i+1,LoadPat:pt,CoordSys:'GLOBAL',Dir:'Gravity',UnifLoad:f(e.pq[pt])});});}}
   T('JOINT RESTRAINT ASSIGNMENTS');for(const j of M.sup)r({Joint:j,U1:'Yes',U2:'Yes',U3:'Yes',R1:'Yes',R2:'Yes',R3:'Yes'});
   /* esnek döşeme: kabuk döşemesi olan katlara diyafram kısıtı yazılmaz */const DIA=M.dia.filter(d=>!(y&&y.flex&&(M.SH||[]).some(e=>e.slab!=null&&e.n.every(i=>Math.abs(M.J[i-1].z-M.J[d.js[0]-1].z)<1e-3))));
@@ -11457,6 +11457,8 @@ function rcInfo(e){const R=RESV.R,o=Object.assign({},RCDEF,S.don||{}),c=RESV._rc
   if(k==='kiris'&&r.bot&&r.topL)return r.bot.n+'Ø'+r.bot.ph+' / '+r.topL.n+'Ø'+r.topL.ph+'–'+r.topR.n+'Ø'+r.topR.ph+' · '+r.sar.legs+TRE(' kollu ',' leg ')+'Ø'+r.sar.ph+'/'+r.sar.s+'–'+r.ort.s+(r.web?' · '+TRE('gövde ','web ')+'2×'+r.web.nf+'Ø'+r.web.ph:'');
   if(k==='kolon'&&r.bars&&r.stir)return r.bars.n+'Ø'+r.bars.ph+' · Ø'+r.stir.ph+'/'+r.stir.s+'–'+r.stir.sO+' · '+TRE('kullanım ','use ')+f(r.use);
   if(k==='perde'&&r.bars)return TRE('ρ %','ρ %')+f(r.rho*100)+' · '+TRE('kullanım ','use ')+f(r.use);return '';}
+/* bodrum perdeleri (TBDY Tablo 4.2 'Bodrum perdesi'): zemin kat kotunun altındaki katlarda dış kenar boyunca giden perdeler (wallBsmt ile aynı 80 cm ölçüsü) */
+function bodPer(){const o=new Set(),ks=bldDoc().k.slice().sort((a,b)=>a.kot-b.kot),gi=ks.findIndex(k=>k.kot>=-1e-6),tl=stCm(80);for(const k of ks.slice(0,Math.max(0,gi))){const q0=doc.entities.filter(q=>q.kat===k.id&&q.st&&(q.st.k==='kolon'||q.st.k==='perde')),cs=q0.map(q=>planFoot(q)).filter(Boolean).flat();if(!cs.length)continue;const xs=cs.map(p=>p[0]),ys=cs.map(p=>p[1]),bb=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)];for(const q of q0)if(q.st.k==='perde'){const g=lmGeo(q);for(let s=0;s<4;s++){const ax=s<2?0:1;if(Math.abs(g.a[ax]-bb[s])<=tl&&Math.abs(g.b[ax]-bb[s])<=tl)o.add(q);}}}return o;}
 function wallBsmt(R,walls,nS){const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-b.kot),gi=ks.findIndex(k=>k.kot>=-1e-6);if(gi<=0)return null;const zG=ks[gi].kot,b1=ks[gi-1],tl=stCm(80);
   for(const k of ks.slice(0,gi)){const cs=doc.entities.filter(q=>q.kat===k.id&&q.st&&(q.st.k==='kolon'||q.st.k==='perde')).map(q=>planFoot(q)).filter(Boolean).flat();if(!cs.length)return null;const xs=cs.map(p=>p[0]),ys=cs.map(p=>p[1]),bb=[Math.min(...xs),Math.max(...xs),Math.min(...ys),Math.max(...ys)],side=[0,0,0,0];
     for(const q of doc.entities)if(q.kat===k.id&&q.st&&q.st.k==='perde'){const g=lmGeo(q);for(let s=0;s<4;s++){const ax=s<2?0:1;if(Math.abs(g.a[ax]-bb[s])<=tl&&Math.abs(g.b[ax]-bb[s])<=tl)side[s]++;}}if(side.filter(v=>v).length<(nS||4))return null;}
