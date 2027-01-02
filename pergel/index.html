@@ -11168,7 +11168,7 @@ function rcQty(R,o){const T=YON.ts500,Tb=YON.tbdy,B=bldDoc(),kn=id=>{const k=B.k
   const sum=a=>Object.values(a).reduce((s,v)=>s+v,0),kb=sum(by.kb||{})+sum(by.ke||{}),kc=sum(by.lb||{})+sum(by.le||{}),kp=sum(by.pb||{})+sum(by.pe||{}),kd=sum(by.db||{})+sum(by.dt||{}),kt=sum(by.tb||{})+sum(by.tt||{})+sum(by.ts||{})+sum(by.gb||{})+sum(by.gs||{})+sum(by.zb||{})+sum(by.zs||{})+sum(by.zc||{});
   return {rows,by,tot,kats,skipped,volB,volC,volP,volD,volT,kgB:kb,kgC:kc,kgP:kp,kgD:kd,kgT:kt,kg:kb+kc+kp+kd+kt,nB:beams.length,nC:cols.length,nP:walls.length,nD:slabs.length};}
 /* ================= PERDE DONATISI (TS 500 + TBDY 2018 7.6) ================= */
-Object.assign(YON.tbdy,{perSfMu:1.0,perSfK:[.2,3.3,.08],perVeKC:.65,perAc:.35,perT:250,perTH:16,perUcK:[.2,2,.1,1],perHcr:2,perRedL:.8,perRedT:.5,perGov:.0025,perGovS:250,perUc1:.002,perUc2:.001,perUcMax:.03,perUcPhi:14,perUcN:4,perUcSV:[150,50,6,3],perUcSO:200,perBv:1.5,perBv1:1,perMp:1.25,perVd:1.2,perVrK:.65,perVeK:.85,perHL:2,perCir:[10,4],
+Object.assign(YON.tbdy,{perSfMu:1.0,perSfK:[.2,3.3,.08],perVeKC:.65,perAc:.35,perT:250,perTH:16,perUcK:[.2,2,.1,1],perHcr:2,perRedL:.8,perRedT:.5,perGov:.0025,perGovS:250,perUc1:.002,perUc2:.001,perUcMax:.03,perUcPhi:14,perUcN:4,perUcSV:[150,50,6,3],perUcSO:200,perBv:1.5,perBv1:1,perMp:1.25,perVd:1.2,perVdK:1.4,perVrK:.65,perVeK:.85,perHL:2,perCir:[10,4],
   refPer:'TBDY 2018 7.6.1.1 (Ac ≥ Ndm/0,35fck), 7.6.1.2 (t ≥ H/16, 250), 7.6.2 (uç bölgesi Hw/lw>2: kritik Hcr = max(lw, Hw/6) ≤ 2lw; uç boyu max(0,2lw; 2t) / max(0,1lw; t)), 7.6.3 (gövde ρ ≥ 0,0025, aralık ≤ 250), 7.6.5 (uç düşey ≥ 0,002Ag/0,001Ag, ≥ 4Ø14, ≤ 0,03; sargı 2/3·0,075), 7.6.6 (Ve = βv(Mp/Md)Vd, Mp ≤ 1,25Mr), 7.6.7 (Vr = Ach(0,65fctd + ρsh·fywd); Ve ≤ 0,85Ach√fck)'});
 /* tek doğrultu (θ=0) taşıma gücü momenti, N (N), N·mm */
 function rcMrUni(m,Y,Z,bars,N){return rcCapU(m,Y,Z,bars,N,1,0);}
@@ -11189,12 +11189,13 @@ function rcWallH(lw,t,Ve,m,rho0,smax,kf){const T=YON.ts500,Tb=YON.tbdy,Ach=lw*t,
   const rho=Math.max(rho0,(Ve*1e3/Ach-Tb.perVrK*m.fctd)/m.fyd);o.rho=rho;
   for(const ph of [8,10,12,14,16]){const af=Math.PI*ph*ph/4;let s=Math.floor(Math.min(smax,2*af/(rho*t))/25)*25;if(s>=100||ph===16){o.ph=ph;o.s=Math.max(50,s);break;}}
   o.Vr=Ach*(Tb.perVrK*m.fctd+2*Math.PI*o.ph*o.ph/4/(t*o.s)*m.fyd)/1e3;return o;}
-function rcWallDemand(R,el,sN,strong,D){const cmb=rcCombos(),pts=[],V={mx:0,dy:0};let Mmax=0,Vmax=0,Ndm=-1e18,Nmin=1e18,Nmax=-1e18,NsMin=1e18,NsMax=-1e18;
+/* cp: bağ kirişli perde parçası → 7.6.6.3 üst sınırı 1,4D (boşluksuz 1,2D); Mt: perde üst ucundaki en büyük |M| (Şekil 7.12 doğrusu) */
+function rcWallDemand(R,el,sN,strong,D,cp){const cmb=rcCombos(),pts=[],V={mx:0,dy:0};let Mt=0,Mmax=0,Vmax=0,Ndm=-1e18,Nmin=1e18,Nmax=-1e18,NsMin=1e18,NsMax=-1e18;
   for(const c of cmb){const cf=c.eq?bodF(R,el,c.f):c.f,r=cEl(R,el,cf),Ms=strong===3?r.M3:r.M2,Vs=strong===3?r.V2:r.V3;
-    for(const i of [0,40]){const N=sN*r.N[i],M=Math.abs(Ms[i]),Mw=Math.abs((strong===3?r.M2:r.M3)[i]);pts.push({N,M,Mw,eq:c.eq});Mmax=Math.max(Mmax,M);Nmin=Math.min(Nmin,N);Nmax=Math.max(Nmax,N);if(c.eq){NsMin=Math.min(NsMin,N);NsMax=Math.max(NsMax,N);if(c.f.Q===1)Ndm=Math.max(Ndm,N);}}
+    for(const i of [0,40]){const N=sN*r.N[i],M=Math.abs(Ms[i]),Mw=Math.abs((strong===3?r.M2:r.M3)[i]);pts.push({N,M,Mw,eq:c.eq});Mmax=Math.max(Mmax,M);if(i)Mt=Math.max(Mt,M);Nmin=Math.min(Nmin,N);Nmax=Math.max(Nmax,N);if(c.eq){NsMin=Math.min(NsMin,N);NsMax=Math.max(NsMax,N);if(c.f.Q===1)Ndm=Math.max(Ndm,N);}}
     let v=0;for(let i=0;i<=40;i++)v=Math.max(v,Math.abs(Vs[i]));Vmax=Math.max(Vmax,v);
-    if(c.eq&&c.f.Q===1){const k=YON.tbdy.perVd,f0=Object.assign({},c.f,{EX:c.f.EX*k*D,EY:c.f.EY*k*D}),f2=R.bod&&R.bod.on?bodF(R,el,c.f,k*D):f0,r2=cEl(R,el,f2),V2=strong===3?r2.V2:r2.V3;let w=0;for(let i=0;i<=40;i++)w=Math.max(w,Math.abs(V2[i]));V.dy=Math.max(V.dy,w);}}
-  return {pts,Mmax,Vmax,V,Ndm,Nmin,Nmax,NsMin:NsMin>1e17?Nmin:NsMin,NsMax:NsMax<-1e17?Nmax:NsMax};}
+    if(c.eq&&c.f.Q===1){const k=cp?YON.tbdy.perVdK:YON.tbdy.perVd,f0=Object.assign({},c.f,{EX:c.f.EX*k*D,EY:c.f.EY*k*D}),f2=R.bod&&R.bod.on?bodF(R,el,c.f,k*D):f0,r2=cEl(R,el,f2),V2=strong===3?r2.V2:r2.V3;let w=0;for(let i=0;i<=40;i++)w=Math.max(w,Math.abs(V2[i]));V.dy=Math.max(V.dy,w);}}
+  return {pts,Mmax,Mt,Vmax,V,Ndm,Nmin,Nmax,NsMin:NsMin>1e17?Nmin:NsMin,NsMax:NsMax<-1e17?Nmax:NsMax};}
 function rcWallUse(m,lw,t,bars,pts,f){let u=0;for(const p of pts){const c=rcMrUni(m,lw,t,bars,p.N*1e3)/1e6;if(c<=0)return Infinity;u=Math.max(u,p.M*f/c);if(u>1)return u;}return u;}
 /* Özellikler: seçili elemanın donatı özeti (ayarlar: 'Donatı' penceresindeki son değerler; çözüm eskiyse gösterilmez) */
 function rcInfo(e){const R=RESV.R,o=Object.assign({},RCDEF,S.don||{}),c=RESV._rc||(RESV._rc={});const k=e.st.k;
@@ -11210,14 +11211,14 @@ function wallBsmt(R,walls,nS){const B=bldDoc(),ks=B.k.slice().sort((a,b)=>a.kot-
 function rcAllWall(R,kat,o){const y=yukDoc(),Tb=YON.tbdy,J=R.M.J,D=(depSp(y)||{}).D||2.5,sy=SYS41[y.sys],walls=R.EL.filter(el=>el.f.k==='perde'&&el.f.e&&el.f.e.st),out=[],dem=new Map();
   const below=el=>walls.find(q=>q.f.j===el.f.i),above=el=>walls.find(q=>q.f.i===el.f.j),sN=-1,wn=new Map();for(const q of walls){for(const j of q.f.js||[q.f.i,q.f.j]){if(!wn.has(j))wn.set(j,new Set());wn.get(j).add(q.f.id);}}
   const cpl=el=>R.EL.some(b=>b.f.k==='kiris'&&wn.has(b.f.i)&&wn.has(b.f.j)&&![...wn.get(b.f.i)].some(id=>wn.get(b.f.j).has(id))&&([...wn.get(b.f.i)].includes(el.f.id)||[...wn.get(b.f.j)].includes(el.f.id)));
-  for(const el of walls){const sc=R.M.SEC.get(el.f.sec),Y=sc.t3*1000,Z=sc.t2*1000,strong=Y>=Z?3:2;dem.set(el.f.id,{strong,dm:rcWallDemand(R,el,sN,strong,D),lw:Math.max(Y,Z),t:Math.min(Y,Z)});}
+  for(const el of walls){const sc=R.M.SEC.get(el.f.sec),Y=sc.t3*1000,Z=sc.t2*1000,strong=Y>=Z?3:2;dem.set(el.f.id,{strong,dm:rcWallDemand(R,el,sN,strong,D,cpl(el)),lw:Math.max(Y,Z),t:Math.min(Y,Z)});}
   const chain={};for(const el of walls){let b=el;while(below(b))b=below(b);let tp=el;while(above(tp))tp=above(tp);
     /* TBDY 7.6.2.2: plan uzunluğu %20'den fazla ya da kalınlık yarıdan fazla küçülen seviyeler yeni taban */
     const seq=[b];while(above(seq[seq.length-1]))seq.push(above(seq[seq.length-1]));const red=[];for(let i=1;i<seq.length;i++){const p=dem.get(seq[i-1].f.id),c=dem.get(seq[i].f.id);if(c.lw<Tb.perRedL*p.lw-1e-6||c.t<Tb.perRedT*p.t-1e-6)red.push({z:J[seq[i].f.i-1].z,el:seq[i]});}
-    chain[el.f.id]={b,zb:J[b.f.i-1].z,zt:J[tp.f.j-1].z,red,seq};}
+    chain[el.f.id]={b,zb:J[b.f.i-1].z,zt:J[tp.f.j-1].z,red,seq,tp};}
   /* TBDY 7.6.2.2 son paragraf: bodrumda rijit çevre perdeleri (dört kenarda) varsa Hw, Hcr zemin kat döşemesinden; kritik bölge ilk bodrum boyunca aşağı uzar */
   const bs=wallBsmt(R,walls);
-  for(const el of walls){if(kat!=null&&el.f.e.kat!==kat)continue;const e=el.f.e,st=e.st,d=dem.get(el.f.id),dm=d.dm,lw=d.lw,t=d.t,m=rcMat(st.bc,st.sc),cc=o.cc,pe=o.pe,w=[],ch=chain[el.f.id],zb=J[el.f.i-1].z;let Hw;const H=el.L*1000,Ag=lw*t;
+  for(const el of walls){const e=el.f.e,st=e.st,d=dem.get(el.f.id),dm=d.dm,lw=d.lw,t=d.t,m=rcMat(st.bc,st.sc),cc=o.cc,pe=o.pe,w=[],ch=chain[el.f.id],zb=J[el.f.i-1].z;let Hw;const H=el.L*1000,Ag=lw*t;
     let zc=ch.zb,bEl=ch.b,why='';for(const r of ch.red)if(r.z<=zb+1e-6&&r.z>zc){zc=r.z;bEl=r.el;why='red';}
     if(!why&&bs&&zc<bs.zG-1e-6&&ch.zt>bs.zG+1e-6){zc=bs.zG;bEl=ch.seq.find(q=>Math.abs(J[q.f.i-1].z-bs.zG)<1e-6)||ch.b;why='bod';}
     Hw=(ch.zt-zc)*1000;
@@ -11229,9 +11230,9 @@ function rcAllWall(R,kat,o){const y=yukDoc(),Tb=YON.tbdy,J=R.M.J,D=(depSp(y)||{}
     const Ndm=dm.Ndm>-1e17?dm.Ndm:dm.Nmax;if(Ndm*1e3>Tb.perAc*Ag*m.fck)w.push(TRE('Ac ≥ Ndm/(0,35·fck) sağlanmıyor ('+fmt(+Ndm.toFixed(0))+' kN)','Ac ≥ Ndm/(0.35 fck) fails'));
     const Hcr=Math.min(Tb.perHcr*lw,Math.max(lw,Hw/6)),crit=!res.slender||(zb>=zc-1e-6||why==='bod'&&zb>=zc-bs.hB1-1e-6)&&(zb-zc)*1000<Hcr-1,k=Tb.perUcK,Lb0=crit?Math.max(k[0]*lw,k[1]*t):Math.max(k[2]*lw,k[3]*t),Lb1=Math.min(Math.ceil(Lb0/50)*50,lw*.4);
     res.Hcr=Hcr;res.crit=crit;res.Lb=Lb1;
-    /* tasarım momenti: kritik yükseklikte tabandaki değer sabit; üstünde doğrusal */
+    /* tasarım momenti (7.6.6.1, Şekil 7.12): kritik yükseklikte tabandaki değer sabit; üstünde, çözümdeki taban ve tepe momentlerini birleştiren doğruya paralel (tepede Mtepe + (Mtaban − Mtepe)·Hcr/Hw). 29.11.2026 – 2.1.2027 arası doğru tepede sıfıra iniyordu: üst kat momentleri düşüktü */
     const base=dem.get(bEl.f.id),Mb=base?base.dm.Mmax:dm.Mmax,Ht=Math.max(ch.zt-zc,1e-6)*1000;let Md=dm.Mmax;
-    if(res.slender){if(crit)Md=Math.max(dm.Mmax,Mb);else if(zb<zc-1e-6)Md=dm.Mmax;else{const z=(zb-zc)*1000,lin=Mb*Math.max(0,1-(z-Hcr)/Math.max(Ht-Hcr,1));Md=Math.max(dm.Mmax,lin);}}
+    if(res.slender){if(crit)Md=Math.max(dm.Mmax,Mb);else if(zb<zc-1e-6)Md=dm.Mmax;else{const z=(zb-zc)*1000,Mt=dem.get(ch.tp.f.id).dm.Mt,lin=Mb-(Mb-Mt)*(z-Hcr)/Math.max(Ht,1);Md=Math.max(dm.Mmax,lin);}}
     const f=dm.Mmax>1e-9?Md/dm.Mmax:1;res.Md=Md;res.f=f;
     /* uç bölgesi en az boydan başlar; en çok donatıda yetmezse 50 mm adımlarla 0,4·lw'ye kadar uzatılır (yönetmelik en az boyu verir, uzun uç bölgesi serbest) */
     let web,cds,ans=-1,Lb=Lb1;for(;;){web=rcWebV(lw-2*Lb,t,cc,pe,Tb.perGov,Tb.perGovS);cds=rcWallCands(lw,t,Lb,cc,pe,crit,Ag);if(!cds.length)break;
@@ -11240,8 +11241,10 @@ function rcAllWall(R,kat,o){const y=yukDoc(),Tb=YON.tbdy,J=R.M.J,D=(depSp(y)||{}
     if(Lb>Lb1)w.push(TRE('Uç bölgesi boyu en az '+Lb1+' mm yerine '+Lb+' mm alındı (en çok donatıda yetmiyordu)','Boundary zone length '+Lb+' mm instead of the minimum '+Lb1+' mm (max steel was not enough)'));
     res.Lb=Lb;res.web=web;res.cds=cds;if(!cds.length){w.push(TRE('Uç bölgesi donatısı yönetmelik sınırlarında yerleşmiyor','Boundary steel does not fit within code limits'));res.w0=w.slice();out.push(res);continue;}
     if(ans<0){ans=cds.length-1;w.push(TRE('Uç donatısı en çok değerde de yetersiz: perdeyi uzatın/kalınlaştırın','Insufficient even at max boundary steel: lengthen/thicken the wall'));}
-    res.idx=ans;res.w0=w.slice();res.dm=dm;res.cc=cc;res.pe=pe;res.Ag=Ag;res.below=!!below(el);res.above=!!above(el);res.zb=(zb-ch.zb);res.sN=sN;out.push(res);}
-  for(const res of out){if(res.idx==null)continue;rcWallFinish(res,y,sy);let g=0;while(res.sf&&!res.sf.ok&&res.sf.V1<res.sf.V2&&res.idx<res.cds.length-1&&g++<60){res.idx++;rcWallFinish(res,y,sy);}}
+    res.idx=ans;res.w0=w.slice();res.dm=dm;res.cc=cc;res.pe=pe;res.Ag=Ag;res.below=!!below(el);res.above=!!above(el);res.zb=(zb-ch.zb);res.sN=sN;res.zA=zb;res.tbId=bEl.f.id;res.grp=ch.b.f.id+'|'+zc;out.push(res);}
+  /* 7.6.6.3: (Mp)t/(Md)t perde TABANINDAKİ oran, bütün katlara uygulanır; Hw/3 üstünde tasarım kesmesi Şekil 7.12 (c) doğrusunun (Hw/3'teki artırılmış kesme → tepede taban kesmesinin yarısı) altına inmez. Sıra: aşağıdan yukarı, taban önce */
+  const byEl=new Map(out.map(r=>[r.el.f.id,r]));for(const r of out)r.tb=byEl.get(r.tbId)||r;
+  const ord=out.filter(r=>r.idx!=null).sort((a,b)=>(a.tb===a?0:1)-(b.tb===b?0:1)||a.zA-b.zA),fin=()=>{for(const res of ord){res.Vln=rcWallLine(res,ord);rcWallFinish(res,y,sy);let g=0;while(res.sf&&!res.sf.ok&&res.sf.V1<res.sf.V2&&res.idx<res.cds.length-1&&g++<60){res.idx++;rcWallFinish(res,y,sy);}}};fin();
   /* TBDY 7.6.6.2: Hw/lw > 2 perdelerde kat düğümünde perde taşıma gücü momentleri ≥ 1,2 × bağlanan kirişlerinki (Denk 7.3) */
   try{const beams=(o&&o._beams)||rcAll(R,null,o),byId=new Map(out.map(r=>[r.el.f.id,r]));
    for(const res of out){if(res.idx==null||!res.slender)continue;let it=0;
@@ -11254,13 +11257,17 @@ function rcAllWall(R,kat,o){const y=yukDoc(),Tb=YON.tbdy,J=R.M.J,D=(depSp(y)||{}
      if(!cnt){res.scwb=null;break;}const mb=Math.max(sP.t+sN2.b,sP.b+sN2.t),mc=res.Mr+ur.Mr,k=mc/(mb||1e-9);res.scwb={k,mc,mb};
      if(k>=Tb.colScwb)break;if(res.idx>=res.cds.length-1){res.w.push(TRE('Perde–kiriş momenti oranı '+fmt(+k.toFixed(2))+' < '+fmt(Tb.colScwb)+' (TBDY 7.6.6.2): perdeyi büyütün','Wall/beam moment ratio '+fmt(+k.toFixed(2))+' < '+fmt(Tb.colScwb)+' (TBDY 7.6.6.2): enlarge the wall'));break;}
      const need=res.cds[res.idx].As*Math.min(2,Math.max(1.02,Tb.colScwb/k));let ni=res.idx+1;while(ni<res.cds.length-1&&res.cds[ni].As<need)ni++;res.idx=ni;rcWallFinish(res,y,sy);}}}catch(er){log('perde SCWB: '+String(er&&er.message||er),'e');for(const r of out)if(r.slender&&r.w)r.w.push(TRE('Perde–kiriş moment oranı (TBDY 7.6.6.2) hesaplanamadı','Wall/beam moment ratio (TBDY 7.6.6.2) could not be computed'));}
+  /* moment oranı için taban donatısı arttıysa bütün katların kesmesi yeniden */for(let it=0;it<8;it++){const k0=ord.map(r=>r.idx+':'+r.Mr).join();fin();if(ord.map(r=>r.idx+':'+r.Mr).join()===k0)break;}
+  if(kat!=null)for(let i=out.length-1;i>=0;i--)if(out[i].e.kat!==kat)out.splice(i,1);
   for(const res of out){if(res.idx==null||!res.el)continue;try{rcWallSoil(res,R,res.el,Object.assign({zem:zemDoc()},o));}catch(er){log('rcWallSoil: '+String(er&&er.message||er),'e');res.w.push(TRE('Bodrum perdesi toprak itkisi hesaplanamadı','Basement wall earth pressure could not be computed'));}}
   out.sort((a,b)=>String(a.ad).localeCompare(String(b.ad),'tr',{numeric:true}));return out;}
+/* Şekil 7.12 (c): kat altı z > Hw/3 ise doğrudaki kesme (kN), değilse 0. Hw/3 kotunu içeren katın artırılmış kesmesi ile tepedeki 0,5·Vtaban arası */
+function rcWallLine(res,L){if(!res.slender)return 0;const z=res.zA-res.zc,Hw=res.Hw/1000,z3=Hw/3;if(z<=z3+1e-9)return 0;const G=L.filter(r=>r.grp===res.grp&&r.Ve!=null),b=res.tb,c=G.find(r=>r.zA-res.zc<=z3+1e-9&&r.zA-res.zc+r.L>z3+1e-9)||b;if(!b||b.Ve==null||c.Ve==null)return 0;return c.Ve+(.5*b.Ve-c.Ve)*(z-z3)/Math.max(Hw-z3,1e-9);}
 function rcWallFinish(res,y,sy){const Tb=YON.tbdy,{m,lw,t,Lb,cds,web,cc,pe,dm,f}=res,w=res.w=res.w0.slice(),cd=cds[res.idx],bars=rcWallBars(lw,t,Lb,cd,web,cc,pe);res.bars=cd;res.use=rcWallUse(m,lw,t,bars,dm.pts,f);res.ok=res.use<=1;
   const rho=cd.As/(lw*t);res.rho=rho;
-  let Mr=0,Mrmax=0;for(let k=0;k<=6;k++){const N=dm.NsMin+(dm.NsMax-dm.NsMin)*k/6;Mrmax=Math.max(Mrmax,rcMrUni(m,lw,t,bars,N*1e3)/1e6);}Mr=Mrmax;res.Mr=Mr;
+  /* deprem birleşimlerinin N aralığında en büyük Mr: etkileşim eğrisi içbükey → üçe bölme araması (önce yedi noktalı örnekleme) */let a0=dm.NsMin,a1=dm.NsMax;const mr=N=>rcMrUni(m,lw,t,bars,N*1e3)/1e6;for(let k=0;k<30&&a1-a0>1e-3;k++){const p=a0+(a1-a0)/3,q=a1-(a1-a0)/3;if(mr(p)<mr(q))a0=p;else a1=q;}const Mr=Math.max(mr(dm.NsMin),mr(dm.NsMax),mr((a0+a1)/2));res.Mr=Mr;
   const bv=sy&&sy[5]==='p'?Tb.perBv1:Tb.perBv,Vd=dm.Vmax;let Ve=Vd;
-  if(res.slender){Ve=bv*Math.min(Tb.perMp*Mr/Math.max(res.Md,1e-9),1e9)*Vd;const vdy=dm.V.dy;if(vdy>0)Ve=Math.max(Vd,Math.min(Ve,vdy));res.bv=bv;}
+  if(res.slender){const b=res.tb&&res.tb.Mr!=null?res.tb:res;res.kM=Tb.perMp*b.Mr/Math.max(b.Md,1e-9);Ve=bv*res.kM*Vd;const vdy=dm.V.dy;if(vdy>0)Ve=Math.max(Vd,Math.min(Ve,vdy));res.VeA=Ve;if(res.Vln>Ve)Ve=res.Vln;res.bv=bv;}
   res.Ve=Ve;const hz=rcWallH(lw,t,Ve,m,Tb.perGov,Tb.perGovS,res.coupled?Tb.perVeKC:null);res.hz=hz;if(hz.fail)w.push(TRE('Ve > '+(res.coupled?'0,65':'0,85')+'·Ach·√fck ('+fmt(+Ve.toFixed(0))+' > '+fmt(+hz.lim.toFixed(0))+' kN)'+(res.coupled?' (bağ kirişli perde, TBDY 7.6.6.3)':'')+': kesit büyütülmeli','Ve > '+(res.coupled?'0.65':'0.85')+'·Ach·√fck: enlarge section'));
   {const Ac=lw*t,As=bars.reduce((s,b)=>s+b.a,0),mu=Tb.perSfMu,fyd=Math.min(m.fyd,500/YON.ts500.gms),V1=(m.fctd*Ac+mu*As*fyd)/1e3,V2=Math.min(Tb.perSfK[0]*m.fck*Ac,(Tb.perSfK[1]+Tb.perSfK[2]*m.fck)*Ac)/1e3,Vr=Math.min(V1,V2);
    res.sf={Ve,V1,V2,Vr,As,ok:Ve<=Vr+1e-9,need:Math.max(0,(Ve*1e3-m.fctd*Ac)/(mu*fyd))};
