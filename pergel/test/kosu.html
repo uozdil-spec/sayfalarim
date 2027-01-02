@@ -9,7 +9,7 @@
   try{const q=new URLSearchParams(location.search),s=q.get('s');if(!/^[A-Za-z0-9_\-]+\.js$/.test(s||''))throw Error('?s= deneme dosyası yok');
     const ix=q.get('ix'),ixu=ix&&/^https:\/\/raw\.githack\.com\/uozdil-spec\/sayfalarim\/[A-Za-z0-9_\/-]+\/pergel\/index\.html$/.test(ix)?ix:'../index.html';let h=await (await fetch(ixu,{cache:'no-store'})).text();const i=h.lastIndexOf('\n})();');h=h.slice(0,i)+'\nwindow.__ev=s=>eval(s);'+h.slice(i);
     h=h.replace('<head>','<head><base href="'+new URL('../',location.href).href+'">');
-    const f=document.getElementById('f');f.srcdoc=h;await new Promise(r=>f.onload=r);const W=f.contentWindow;
+    const f=document.getElementById('f');if(q.get('son'))f.setAttribute('aria-hidden','true');f.srcdoc=h;await new Promise(r=>f.onload=r);const W=f.contentWindow;
     for(let k=0;k<240&&!(W.__ev&&W.__ev('typeof OK!=="undefined"&&!!OK'));k++)await new Promise(r=>setTimeout(r,500));
     const ev=c=>W.__ev(c);log('Pergel hazır: OCC '+ev('!!OK'));
     const src=await (await fetch(s,{cache:'no-store'})).text();const T=new Function('ev','log','W',src+'\nreturn T(ev,log,W);');
