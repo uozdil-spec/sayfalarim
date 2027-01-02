@@ -5,7 +5,7 @@ async function T(ev,log,W){
   for(const c of [{t:'iki ucu kirişte',b:[[3,0],[3,6]]},{t:'bir ucu kolonda',b:[[0,0],[6,3]]},{t:'ikincil yok',b:null}]){
     log('--- '+c.t);
     log(ev(`(()=>{loadDoc(newDoc());S.ws='gen';wsSet('ins');const m=1/um(),K=strKat().k,c=${JSON.stringify(c)},P=(x,y)=>[x*m,y*m,K.kot*m];
-      const oc=Object.assign({},strSet('kolon'),{b:40,h:40,an:'5',up:false}),ob=Object.assign({},strSet('kiris'),{b:25,h:50,al:0});
+      const oc=Object.assign({},strSet('kolon'),{ks:'40/40',up:false}),ob=Object.assign({},strSet('kiris'),{ks:'25/50',al:0});
       const L=[[0,0],[6,0],[6,6],[0,6]].map(q=>strKolon(P(...q),oc)).filter(Boolean);
       for(const [a,b] of [[[0,0],[6,0]],[[6,0],[6,6]],[[0,6],[6,6]],[[0,0],[0,6]]].concat(c.b?[c.b]:[])){const e=strBar('kiris',P(...a),P(...b),ob);if(e)L.push(e);}
       strCommit(L);const M=anaModel();let R=null,er='';try{R=feSolve(M,yukDoc(),{});}catch(x){er=x.message;}
