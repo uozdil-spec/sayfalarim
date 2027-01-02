@@ -17120,10 +17120,10 @@ function binaBuild(c){return drainG(binaBuildG(c));}
 async function binaRun(c,title){if(!okNeed())return false;const P=progOpen(title||TRE('Bina kuruluyor','Building')),pa=P.part(.01,.6,null);
   if(isYigma(c.sys)){P(TRE('Yığma bina kuruluyor','Building the masonry building'),.1);await pause(60);try{yigmaBuild(c);return true;}catch(er){console.error(er);closeModal(false);openModal(TRE('Bina kurulamadı','Build failed'),`<p class="warn">⚠ ${esc(er.message||String(er))}</p>`,[{label:L('ok'),val:true,pri:true}]);return false;}}
   defStart();try{P(TRE('Akslar ve kolonlar yerleşiyor','Placing grids and columns'),.01);await pause(40);
-    await runG(binaBuildG(Object.assign({},c,{defer:true})),v=>v.ph==='f'?P(v.s!=null?v.s:null,.6+.38*v.p):pa(v));return true;}
+    await runG(binaBuildG(Object.assign({},c,{defer:true})),v=>v.ph==='f'?P(v.s!=null?v.s:null,.6+.38*v.p):pa(v));uiName();return true;}
   catch(er){console.error(er);DEF=null;closeModal(false);openModal(TRE('Bina kurulamadı','Build failed'),`<p class="warn">⚠ ${esc(er.message||String(er))}</p>`,[{label:L('ok'),val:true,pri:true}]);return false;}
   finally{defEnd();}}
-function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklenmedi','Geometry kernel not loaded yet'));if(isYigma(c.sys))return yigmaBuild(c);const SP=c.mer?stairPlan(c):null;if(SP&&SP.ok)c=SP.c;loadDoc(newDoc());if(c.ad)doc.name=c.ad;S.ws='ins';wsApply&&wsApply();const k=1/um(),B=bldDoc(),tr=S.lang==='tr';B.k=[];let id=1;
+function* binaBuildG(c){if(!OK)throw new Error(TRE('Geometri motoru henüz yüklenmedi','Geometry kernel not loaded yet'));if(isYigma(c.sys))return yigmaBuild(c);const SP=c.mer?stairPlan(c):null;if(SP&&SP.ok)c=SP.c;loadDoc(newDoc());S.ws='ins';wsApply&&wsApply();const k=1/um(),B=bldDoc(),tr=S.lang==='tr';B.k=[];let id=1;
   for(let i=c.nb;i>=1;i--)B.k.push({id:id++,ad:TRE(i+'. Bodrum','Basement '+i),kot:+(-i*c.hb).toFixed(3),h:c.hb});
   B.k.push({id:id++,ad:TRE('Zemin Kat','Ground floor'),kot:0,h:c.hz});for(let j=1;j<c.nk;j++)B.k.push({id:id++,ad:TRE(j+'. Kat','Floor '+j),kot:+(c.hz+(j-1)*c.hn).toFixed(3),h:c.hn});
   B.nk=id;const ks=B.k.slice().sort((a,q)=>a.kot-q.kot),low=ks[0],top=ks[ks.length-1];B.ak=low.id;doc.name=c.ad||TRE('Yeni bina','New building');
