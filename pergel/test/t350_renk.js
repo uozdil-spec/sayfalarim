@@ -1,7 +1,7 @@
 /* arayüz 3: renkli simgeler + yer: çizim alanı payı, sağ panel şerit/açılır/iğne, adım çubuğu aynı satırda, renk ayarı simgeye geçer, koyu tema açık renk */
 async function T(ev,log,W){const wait=ms=>new Promise(r=>setTimeout(r,ms));let ok=0,n=0;const chk=(a,c,x)=>{n++;if(c)ok++;log((c?'✓ ':'YETMEDİ ')+a+(x!==undefined?' '+x:''));};
   W.frameElement.style.width='1920px';W.frameElement.style.height='1080px';
-  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}S.tourDone=1;delete S.sidePin;loadDoc(newDoc());closeModal(false);insSample();})()`);
+  ev(`(()=>{try{tourEnd();}catch(e){}try{closeModal(false);}catch(e){}S.tourDone=1;delete S.sidePin;sideMinSync();loadDoc(newDoc());closeModal(false);insSample();})()`);
   for(let i=0;i<150;i++){await wait(1000);if(ev(`/hazır|ready/i.test((document.querySelector('#modal.on h2')||{}).textContent||'')`))break;}
   await wait(1000);ev(`(()=>{closeModal(false);try{tourEnd();}catch(e){}katBar();stpBar();railTab('gTas');sel.clear();selChanged();uiProps();})()`);await wait(1200);
   const R=s=>ev(`(()=>{const b=document.querySelector('${s}').getBoundingClientRect();return [Math.round(b.left),Math.round(b.top),Math.round(b.width),Math.round(b.height)];})()`);
